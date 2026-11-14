@@ -1,6 +1,6 @@
 /* What the scripts of the planner share: talking to the server, keeping the draft, the two rules
- * a focus, a technology and a member of staff have in common, and the chips attached to focus
- * lines. Loaded first. */
+ * a focus, a technology and a member of staff have in common, the chips attached to focus lines,
+ * and the designers a technology or a production line is given. Loaded first. */
 
 window.Planner = (function () {
   "use strict";
@@ -178,6 +178,122 @@ window.Planner = (function () {
     });
   }
 
+  /* The designers, read once off the hidden `#designer-list`: a technology is
+     tagged with one, a production line run by one. Neither is a hire: it dates
+     nothing, and only warns while the line does not meet the designer's own
+     focus requirements, or the plan takes a focus that excludes it. */
+  function designerPicker(ctx) {
+    var catalog = {};  // staff id -> {name, post, requires, excludes}, in page order
+    document.querySelectorAll("#designer-list .row").forEach(function (row) {
+      catalog[row.dataset.id] = {
+        name: row.querySelector(".nm").textContent,
+        post: row.dataset.post,
+        requires: JSON.parse(row.dataset.requires || "[]"),
+        excludes: JSON.parse(row.dataset.excludes || "[]")
+      };
+    });
+
+    /* A designer by id, named from its id when the catalog has lost it. */
+    function of(designerId) {
+      if (!designerId) return null;
+      return catalog[designerId] ||
+        { name: designerId.replace(/_/g, " "), requires: [], excludes: [] };
+    }
+
+    /* Most designer requirements run through branches the focus catalog does
+       not carry: those are named after their id. */
+    function focusNames(ids) {
+      return ids.map(function (id) {
+        return ctx.focusName(id) || id.replace(/_/g, " ");
+      }).join(", ");
+    }
+
+    /* Why a designer cannot work on a line, in words; empty when it can. */
+    function why(designer, focusId) {
+      if (!designer) return "";
+      var plan = ctx.state.plan;
+      var done = taken(plan.slice(0, plan.indexOf(focusId) + 1));
+      var missing = unmet(designer, done).map(function (group) {
+        return (group.length > 1 ? "l'un de " : "") + focusNames(group);
+      });
+      var against = clashes(designer, taken(plan));
+      var reasons = [];
+      if (missing.length) reasons.push(designer.name + " nécessite le focus " + missing.join(", et "));
+      if (against.length) reasons.push(designer.name + " est exclu par " + focusNames(against));
+      return reasons.join(". ");
+    }
+
+    /* A small button until there is a designer, then its name. */
+    function slot(designer) {
+      return designer
+        ? '<button class="mio on" data-act="designer" title="Concepteur : ' + esc(designer.name) +
+          ' (cliquer pour changer)">🏭 ' + esc(designer.name) + "</button>"
+        : '<button class="mio" data-act="designer" title="Associer à un concepteur">🏭</button>';
+    }
+
+    /* Every designer, grouped by post, the posts of `first` at the top; one this
+       line cannot have yet is marked. */
+    function options(current, focusId, first) {
+      var groups = [], byPost = {};
+      Object.keys(catalog).forEach(function (id) {
+        var designer = catalog[id];
+        if (!byPost[designer.post]) {
+          byPost[designer.post] = [];
+          groups.push(designer.post);
+        }
+        byPost[designer.post].push(
+          '<option value="' + esc(id) + '"' + (id === current ? " selected" : "") + ">" +
+          (why(designer, focusId) ? "🔒 " : "") + esc(designer.name) + "</option>");
+      });
+      var preferred = first || [];
+      groups.sort(function (a, b) {
+        return (preferred.indexOf(a) === -1) - (preferred.indexOf(b) === -1);
+      });
+      return '<option value="">— aucun —</option>' + groups.map(function (post) {
+        return '<optgroup label="' + esc(post) + '">' + byPost[post].join("") + "</optgroup>";
+      }).join("");
+    }
+
+    /* Puts the list of designers in place of a chip's slot. Picking one calls
+       `pick` with its id, or null for none; Escape or leaving the list changes
+       nothing. */
+    function open(slotEl, current, pick, first) {
+      var chip = slotEl.closest(".chip");
+      var box = document.createElement("select");
+      box.className = "mio-editor";
+      box.innerHTML = options(current, chip.closest(".line").dataset.focus, first);
+      // A list inside something draggable does not open in every browser.
+      chip.draggable = false;
+      slotEl.replaceWith(box);
+      box.focus();
+      try { box.showPicker(); } catch (ignored) { /* focused is enough */ }
+
+      var closed = false;
+      function close() {
+        if (closed) return;
+        closed = true;
+        ctx.edited();
+      }
+      box.addEventListener("change", function () {
+        pick(box.value || null);
+        close();
+      });
+      box.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") { e.preventDefault(); close(); }
+      });
+      box.addEventListener("blur", close);
+    }
+
+    return {
+      of: of,
+      why: why,
+      slot: slot,
+      open: open,
+      /* Whether a staff id is a designer, which no line hires. */
+      has: function (id) { return !!catalog[id]; }
+    };
+  }
+
   return {
     request: request,
     esc: esc,
@@ -187,6 +303,7 @@ window.Planner = (function () {
     clashes: clashes,
     draftWriter: draftWriter,
     detach: detach,
-    dragChips: dragChips
+    dragChips: dragChips,
+    designerPicker: designerPicker
   };
 })();

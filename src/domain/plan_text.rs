@@ -1,6 +1,6 @@
 use chrono::{Datelike, NaiveDate};
 
-use crate::domain::{EchoRow, PlanFile, parse_start};
+use crate::domain::{EchoProduction, EchoRow, PlanFile, parse_start};
 
 /// The months as the page writes them (`MONTHS` in `static/app.js`).
 const MONTHS: [&str; 12] = [
@@ -9,7 +9,7 @@ const MONTHS: [&str; 12] = [
 ];
 
 /// A plan as plain text, to be copied and pasted: one numbered line per focus, its date and
-/// name, then its technologies, staff and comments on indented lines.
+/// name, then its technologies, staff, production lines and comments on indented lines.
 ///
 /// It is written from the file's readable echo, so the dates are the server's and the ids the
 /// catalog has lost are left out. Nothing reads it back.
@@ -53,11 +53,13 @@ fn focus_block(row: &EchoRow, days_per_focus: i64) -> String {
         .iter()
         .map(|member| format!("{} ({})", member.name, member.post))
         .collect();
+    let production: Vec<String> = row.production.iter().map(production_line).collect();
     let comments: Vec<String> = row.comments.iter().map(|c| one_line(c)).collect();
     let indent = " ".repeat(number.chars().count());
     for (label, items) in [
         ("Technologies", technologies.join(", ")),
         ("État-major", staff.join(", ")),
+        ("Production", production.join(", ")),
         ("Commentaires", comments.join(" ; ")),
     ] {
         if !items.is_empty() {
@@ -65,6 +67,21 @@ fn focus_block(row: &EchoRow, days_per_focus: i64) -> String {
         }
     }
     block
+}
+
+/// `10 usines · Weapons I (Rheinmetall)`, or `chantiers` for a hull.
+fn production_line(line: &EchoProduction) -> String {
+    let kind = match (line.naval, line.factories) {
+        (true, 1) => "chantier",
+        (true, _) => "chantiers",
+        (false, 1) => "usine",
+        (false, _) => "usines",
+    };
+    let mut text = format!("{} {kind} · {}", line.factories, line.name);
+    if let Some(designer) = &line.designer {
+        text.push_str(&format!(" ({designer})"));
+    }
+    text
 }
 
 /// A comment's line breaks as ` / `, so that a focus stays a block of single lines.
@@ -93,7 +110,8 @@ mod tests {
 
     use super::*;
     use crate::domain::{
-        Catalog, Focus, PlanFields, StaffCatalog, StaffMember, Technology, TechnologyCatalog,
+        Catalog, Equipment, EquipmentCatalog, Focus, PlanFields, ProductionLine, StaffCatalog,
+        StaffMember, Technology, TechnologyCatalog,
     };
 
     fn focus(id: &str, name: &str) -> Focus {
@@ -149,6 +167,32 @@ mod tests {
         ])
     }
 
+    fn equipment() -> EquipmentCatalog {
+        let item = |id: &str, name: &str, naval: bool| Equipment {
+            id: id.to_string(),
+            name: name.to_string(),
+            icon: String::new(),
+            icon_page: String::new(),
+            technology: "Construction_I".to_string(),
+            domain: "Infanterie".to_string(),
+            cost: 0.5,
+            naval,
+            position: 0,
+        };
+        EquipmentCatalog::new(vec![
+            item("Weapons_I", "Weapons I", false),
+            item("1936_Destroyer", "1936 Destroyer", true),
+        ])
+    }
+
+    fn line(equipment: &str, factories: i64, designer: Option<&str>) -> ProductionLine {
+        ProductionLine {
+            equipment: equipment.to_string(),
+            factories,
+            designer: designer.map(ToString::to_string),
+        }
+    }
+
     fn fields(focus_ids: &[&str]) -> PlanFields {
         PlanFields {
             focus_ids: focus_ids.iter().map(ToString::to_string).collect(),
@@ -159,6 +203,7 @@ mod tests {
             focus_staff: BTreeMap::new(),
             focus_comments: BTreeMap::new(),
             technology_designers: BTreeMap::new(),
+            focus_production: BTreeMap::new(),
         }
     }
 
@@ -169,6 +214,7 @@ mod tests {
             catalog,
             &technologies(),
             &staff(),
+            &equipment(),
         );
         plan_text(&file)
     }
@@ -249,6 +295,27 @@ mod tests {
             .insert("Construction_I".to_string(), "Porsche".to_string());
         let text = text_of(None, plan, &catalog());
         assert!(text.contains("   Technologies : Construction I (Porsche)\n"));
+    }
+
+    #[test]
+    fn production_lines_say_how_many_factories_or_dockyards_and_who_runs_them() {
+        let mut plan = fields(&["Rhineland"]);
+        plan.focus_production.insert(
+            "Rhineland".to_string(),
+            vec![
+                line("Weapons_I", 10, Some("Porsche")),
+                line("Weapons_I", 1, None),
+                line("1936_Destroyer", 3, None),
+            ],
+        );
+        attach(&mut plan, "Rhineland", &["note"]);
+        let text = text_of(None, plan, &catalog());
+        assert!(text.contains(
+            "   État-major : Heinz Guderian (Theorists)\n   \
+             Production : 10 usines · Weapons I (Porsche), 1 usine · Weapons I, \
+             3 chantiers · 1936 Destroyer\n   \
+             Commentaires : note\n"
+        ));
     }
 
     #[test]

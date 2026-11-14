@@ -7,6 +7,7 @@
       <button class="tab on" data-pane="focus" role="tab">Focus <span class="count" id="focus-count">{{ rows.len() }}</span></button>
       <button class="tab" data-pane="tech" role="tab">Technologies <span class="count" id="tech-count">{{ tech_rows.len() }}</span></button>
       <button class="tab" data-pane="staff" role="tab">État-major <span class="count" id="staff-count">{{ staff_rows.len() }}</span></button>
+      <button class="tab" data-pane="prod" role="tab">Production <span class="count" id="prod-count">{{ equipment_rows.len() }}</span></button>
     </div>
 
     <div class="pane" id="focus-pane">
@@ -120,6 +121,37 @@
         {% endfor %}
       </div>
     </div>
+
+    <div class="pane compact hidden" id="prod-pane">
+      <div class="toolbar">
+        <input type="search" id="prod-q" placeholder="Chercher un équipement…" autocomplete="off">
+        <select id="prod-domain">
+          <option value="">Tous les domaines</option>
+          {% for domain in equipment_domains %}
+            <option value="{{ domain }}">{{ domain }}</option>
+          {% endfor %}
+        </select>
+        <label class="sub" title="Masquer ceux dont la technologie n'est ni acquise au début du plan, ni planifiée à la ligne choisie ou avant">
+          <input type="checkbox" id="prod-ready" checked> seulement les disponibles</label>
+      </div>
+
+      <div class="list" id="prod-list">
+        {% for row in equipment_rows %}
+          {% if row.opens_domain %}
+            <div class="domain">{{ row.item.domain }}</div>
+          {% endif %}
+          <div class="row" data-id="{{ row.item.id }}" data-name="{{ row.search_name }}"
+               data-domain="{{ row.item.domain }}" data-technology="{{ row.item.technology }}"
+               data-cost="{{ row.cost_text }}"{% if row.item.naval %} data-naval{% endif %}
+               title="{{ row.item.name }}">
+            {% if row.item.icon.is_empty() %}<span class="noicon"></span>{% else %}<img src="{{ row.item.icon }}" alt="" loading="lazy">{% endif %}
+            <span class="nm">{{ row.item.name }}</span>
+            <span class="facts">coût {{ row.cost_text }}</span>
+            <span class="add">+</span>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
   </div>
 
   <div class="col">
@@ -140,7 +172,7 @@
       <button id="delete">Supprimer</button>
     </div>
 
-    <div class="heads"><span>Focus</span><span>Technologies</span><span>État-major</span><span>Commentaires</span></div>
+    <div class="heads"><span>Focus</span><span>Technologies</span><span>État-major</span><span>Production</span><span>Commentaires</span></div>
     <div class="plan" id="lines"></div>
 
     <div class="foot">
@@ -174,6 +206,7 @@
 <script src="static/common.js"></script>
 <script src="static/technologies.js"></script>
 <script src="static/staff.js"></script>
+<script src="static/production.js"></script>
 <script src="static/comments.js"></script>
 <script src="static/app.js"
         data-plans-url="api/plans"

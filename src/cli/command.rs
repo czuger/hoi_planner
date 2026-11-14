@@ -11,7 +11,7 @@ pub enum Command {
     Healthcheck,
     /// Reads `data/focuses.html` into `data/focuses.json`.
     ParseFocuses,
-    /// Reads `data/technologies/*.html` into `data/technologies.json`.
+    /// Reads `data/technologies/*.html` into `data/technologies.json` and `data/equipment.json`.
     ParseTechnologies,
     /// Reads `data/politics.html` into its two JSON files, the staff catalog among them.
     ParsePolitics,

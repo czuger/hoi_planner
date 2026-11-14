@@ -7,11 +7,11 @@ use std::fs;
 use common::politics_markup::{
     country_leaders, default_leader, named_staff, staff_section, staff_table,
 };
-use common::technology_markup::{heading, link_to, row, wikitable};
+use common::technology_markup::{heading, item_box, link_to, row, row_with_effects, wikitable};
 use common::wiki_markup::{plain_row, wiki_heading};
 use hoi4_planner::config::DataFiles;
 use hoi4_planner::error::AppError;
-use hoi4_planner::service::{parse_focuses, parse_politics, parse_technologies};
+use hoi4_planner::service::{ResearchCounts, parse_focuses, parse_politics, parse_technologies};
 use serde_json::Value;
 use tempfile::TempDir;
 
@@ -116,7 +116,13 @@ fn save_research_pages(workspace: &Workspace, first: &str) {
 fn a_research_page() -> String {
     heading(2, "Construction")
         + &wikitable(&[
-            row("Construction I", 1936, "–"),
+            row_with_effects(
+                "Construction I",
+                &["Construction_I"],
+                1936,
+                "–",
+                &item_box("Weapons I", "0.50"),
+            ),
             row("Construction II", 1937, &link_to("Construction_I")),
         ])
 }
@@ -126,11 +132,21 @@ fn the_research_pages_become_the_json() {
     let workspace = workspace();
     save_research_pages(&workspace, &a_research_page());
 
-    assert_eq!(parse_technologies(&workspace.files).unwrap(), 2);
+    assert_eq!(
+        parse_technologies(&workspace.files).unwrap(),
+        ResearchCounts {
+            technologies: 2,
+            equipment: 1
+        }
+    );
     let json = read_json(&workspace.files.technologies_json);
     assert_eq!(json[0]["id"], "Construction_I");
     assert_eq!(json[0]["domain"], "Infanterie");
     assert_eq!(json[1]["requires"][0][0], "Construction_I");
+    let equipment = read_json(&workspace.files.equipment_json);
+    assert_eq!(equipment[0]["id"], "Weapons_I");
+    assert_eq!(equipment[0]["technology"], "Construction_I");
+    assert_eq!(equipment[0]["cost"], 0.5);
 }
 
 #[test]
@@ -140,6 +156,17 @@ fn pages_with_no_technology_change_nothing() {
     let error = parse_technologies(&workspace.files).unwrap_err();
     assert!(matches!(error, AppError::NothingParsed { .. }));
     assert!(!workspace.files.technologies_json.exists());
+    assert!(!workspace.files.equipment_json.exists());
+}
+
+#[test]
+fn pages_that_unlock_nothing_to_produce_change_nothing() {
+    let workspace = workspace();
+    save_research_pages(&workspace, &wikitable(&[row("Construction I", 1936, "–")]));
+    let error = parse_technologies(&workspace.files).unwrap_err();
+    assert!(matches!(error, AppError::NothingParsed { .. }));
+    assert!(!workspace.files.technologies_json.exists());
+    assert!(!workspace.files.equipment_json.exists());
 }
 
 #[test]

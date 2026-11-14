@@ -3,4 +3,6 @@
 *.polodb/
 .env
 .idea/
-/data/
+*.db
+*.db-shm
+*.db-wal

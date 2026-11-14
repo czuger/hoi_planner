@@ -7,7 +7,7 @@ use axum::http::header::{CACHE_CONTROL, CONTENT_TYPE, ETAG, IF_NONE_MATCH, LOCAT
 use axum::http::{Request, StatusCode};
 use common::app::{DATABASE_NAME, TestApp};
 use common::{catalog, technologies};
-use hoi4_planner::domain::{Catalog, Catalogs, PlanFields, TechnologyCatalog};
+use hoi4_planner::domain::{Catalog, Catalogs, PlanFields, ProductionLine, TechnologyCatalog};
 use hoi4_planner::service::{save_draft, save_plan};
 use std::collections::BTreeMap;
 
@@ -228,6 +228,7 @@ async fn the_page_loads_the_scripts_of_every_tab() {
         "common.js",
         "technologies.js",
         "staff.js",
+        "production.js",
         "comments.js",
         "app.js",
     ] {
@@ -239,7 +240,7 @@ async fn the_page_loads_the_scripts_of_every_tab() {
 #[tokio::test]
 async fn the_page_draws_one_tab_per_catalog() {
     let body = TestApp::new().await.get("/").await.body;
-    for pane in ["focus", "tech", "staff"] {
+    for pane in ["focus", "tech", "staff", "prod"] {
         assert!(body.contains(&format!("data-pane=\"{pane}\"")));
         assert!(body.contains(&format!("id=\"{pane}-list\"")));
     }
@@ -333,6 +334,7 @@ async fn the_tab_scripts_are_served() {
         "/static/common.js",
         "/static/technologies.js",
         "/static/staff.js",
+        "/static/production.js",
         "/static/comments.js",
     ] {
         assert_eq!(app.get(path).await.status, StatusCode::OK);
@@ -375,4 +377,52 @@ async fn the_designers_are_left_out_of_the_staff_and_handed_to_the_technologies(
 async fn a_member_with_no_portrait_is_drawn_without_one() {
     let body = TestApp::with_staff().await.get("/").await.body;
     assert!(body.contains("<span class=\"noicon\"></span>"));
+}
+
+#[tokio::test]
+async fn health_reports_the_equipment_too() {
+    let body = TestApp::with_production().await.get("/health").await.json();
+    assert_eq!(body["equipment"], 2);
+}
+
+#[tokio::test]
+async fn the_plan_has_a_column_for_production() {
+    let body = TestApp::new().await.get("/").await.body;
+    assert!(
+        body.contains("<span>État-major</span><span>Production</span><span>Commentaires</span>")
+    );
+}
+
+#[tokio::test]
+async fn the_page_lists_the_items_with_their_technology_and_cost() {
+    let body = TestApp::with_production().await.get("/").await.body;
+    let items = body.split_once("id=\"prod-list\"").unwrap().1;
+    assert!(items.contains("data-id=\"Weapons_I\""));
+    assert!(items.contains("data-technology=\"Construction_I\""));
+    assert!(items.contains("coût 0,5"));
+    assert!(items.contains("data-cost=\"500\" data-naval"));
+    assert!(body.contains("<option value=\"Marine\">Marine</option>"));
+}
+
+#[tokio::test]
+async fn the_page_carries_the_production_lines_in_the_draft() {
+    let app = TestApp::with_production().await;
+    let plan = PlanFields {
+        focus_production: BTreeMap::from([(
+            "Rhineland".to_string(),
+            vec![ProductionLine {
+                equipment: "Weapons_I".to_string(),
+                factories: 10,
+                designer: Some("Porsche".to_string()),
+            }],
+        )]),
+        ..fields(&["Rhineland"], "1936-01-01")
+    };
+    save_draft(&app.store, "", &plan).await.unwrap();
+
+    let body = app.get("/").await.body;
+    assert!(body.contains(
+        "&#34;focus_production&#34;:{&#34;Rhineland&#34;:[{&#34;equipment&#34;:&#34;Weapons_I&#34;,\
+         &#34;factories&#34;:10,&#34;designer&#34;:&#34;Porsche&#34;}]}"
+    ));
 }

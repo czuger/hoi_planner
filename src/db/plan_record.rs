@@ -7,7 +7,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::db::store::{PLANS, Store};
 use crate::domain::rules::DEFAULT_START_TEXT;
-use crate::domain::{DRAFT_PLAN_ID, Plan, PlanFields};
+use crate::domain::{DRAFT_PLAN_ID, Plan, PlanFields, ProductionLine};
 use crate::error::AppError;
 
 /// A plan as stored.
@@ -28,6 +28,8 @@ struct PlanDocument {
     focus_comments: Vec<(String, Vec<String>)>,
     #[serde(default)]
     technology_designers: Vec<(String, String)>,
+    #[serde(default)]
+    focus_production: Vec<(String, Vec<ProductionLine>)>,
     created_at: String,
     updated_at: String,
 }
@@ -94,8 +96,9 @@ impl PlanRecord {
     /// `created_at` is kept from an existing plan, as an overwrite is the same plan revised.
     /// `focus_days` is trimmed to the order being stored: a focus dragged out of the plan
     /// takes its term with it, rather than leaving a mark nothing on the page can see or clear.
-    /// `focus_technologies`, `focus_staff` and `focus_comments` are trimmed the same way, as a
-    /// technology or a member has no date without its focus, and a comment no line to sit on.
+    /// `focus_technologies`, `focus_staff`, `focus_comments` and `focus_production` are trimmed
+    /// the same way, as a technology, a member or a production line has no date without its
+    /// focus, and a comment no line to sit on.
     /// A technology keeps its designer only while it is still in the plan.
     ///
     /// # Errors
@@ -125,6 +128,7 @@ impl PlanRecord {
             focus_staff: attached_to_order(&fields.focus_staff, &fields.focus_ids),
             focus_comments: attached_to_order(&fields.focus_comments, &fields.focus_ids),
             technology_designers,
+            focus_production: attached_to_order(&fields.focus_production, &fields.focus_ids),
             created_at: stamp.clone(),
             updated_at: stamp,
         };
@@ -164,12 +168,12 @@ fn replace(database: &Database, mut document: PlanDocument) -> Result<PlanDocume
     Ok(document)
 }
 
-/// What the focuses of `focus_ids` carry (ids, or comments), leaving out the focuses no longer
-/// planned and the empty lists.
-fn attached_to_order(
-    attached: &BTreeMap<String, Vec<String>>,
+/// What the focuses of `focus_ids` carry (ids, comments or production lines), leaving out the
+/// focuses no longer planned and the empty lists.
+fn attached_to_order<T: Clone>(
+    attached: &BTreeMap<String, Vec<T>>,
     focus_ids: &[String],
-) -> Vec<(String, Vec<String>)> {
+) -> Vec<(String, Vec<T>)> {
     attached
         .iter()
         .filter(|(focus_id, ids)| !ids.is_empty() && focus_ids.contains(focus_id))
@@ -205,6 +209,7 @@ fn into_plan(document: PlanDocument) -> Plan {
         focus_staff: document.focus_staff.into_iter().collect(),
         focus_comments: document.focus_comments.into_iter().collect(),
         technology_designers: document.technology_designers.into_iter().collect(),
+        focus_production: document.focus_production.into_iter().collect(),
         created_at: document.created_at,
         updated_at: document.updated_at,
     }

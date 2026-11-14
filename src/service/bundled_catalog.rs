@@ -1,6 +1,6 @@
 use serde::de::DeserializeOwned;
 
-use crate::domain::{Catalog, Catalogs, StaffCatalog, TechnologyCatalog};
+use crate::domain::{Catalog, Catalogs, EquipmentCatalog, StaffCatalog, TechnologyCatalog};
 use crate::error::AppError;
 
 /// A catalog's JSON, compiled into the binary: the app serves it, and needs nothing else.
@@ -30,6 +30,12 @@ const BUNDLED_STAFF: BundledCatalog = BundledCatalog {
     text: include_str!("../../data/staff.json"),
 };
 
+/// The producible items, `data/equipment.json`.
+const BUNDLED_EQUIPMENT: BundledCatalog = BundledCatalog {
+    file: "equipment.json",
+    text: include_str!("../../data/equipment.json"),
+};
+
 impl BundledCatalog {
     /// Reads the entries of the catalog.
     ///
@@ -43,7 +49,7 @@ impl BundledCatalog {
     }
 }
 
-/// The three catalogs compiled into the binary, which is what the app serves.
+/// The catalogs compiled into the binary, which is what the app serves.
 ///
 /// # Errors
 /// Fails when one of them is not a list of what it should hold.
@@ -52,6 +58,7 @@ pub fn bundled_catalogs() -> Result<Catalogs, AppError> {
         focuses: Catalog::new(BUNDLED_FOCUSES.entries()?),
         technologies: TechnologyCatalog::new(BUNDLED_TECHNOLOGIES.entries()?),
         staff: StaffCatalog::new(BUNDLED_STAFF.entries()?),
+        equipment: EquipmentCatalog::new(BUNDLED_EQUIPMENT.entries()?),
     })
 }
 
@@ -65,6 +72,7 @@ mod tests {
         assert!(catalogs.focuses.len() > 100);
         assert!(catalogs.technologies.len() > 100);
         assert!(catalogs.staff.len() > 100);
+        assert!(catalogs.equipment.len() > 50);
     }
 
     #[test]

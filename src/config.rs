@@ -88,6 +88,8 @@ pub struct DataFiles {
     pub technology_pages: Vec<TechnologyPageFile>,
     /// The research tree parsed out of them, committed, which the binary compiles in.
     pub technologies_json: PathBuf,
+    /// What those technologies unlock for production, committed, which the binary compiles in.
+    pub equipment_json: PathBuf,
 }
 
 impl DataFiles {
@@ -108,6 +110,7 @@ impl DataFiles {
                 })
                 .collect(),
             technologies_json: data.join("technologies.json"),
+            equipment_json: data.join("equipment.json"),
         }
     }
 }

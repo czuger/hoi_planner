@@ -19,3 +19,6 @@ pub const DEFAULT_START_TEXT: &str = "1936-01-01";
 pub fn default_start() -> NaiveDate {
     NaiveDate::from_ymd_opt(1936, 1, 1).unwrap_or(NaiveDate::MIN)
 }
+
+/// The most factories a production line takes, which no country comes near.
+pub const MAX_LINE_FACTORIES: i64 = 500;

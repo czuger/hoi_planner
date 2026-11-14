@@ -5,7 +5,7 @@ mod common;
 use std::collections::BTreeMap;
 
 use hoi4_planner::db::{PlanRecord, Store};
-use hoi4_planner::domain::{DRAFT_PLAN_ID, PlanFields};
+use hoi4_planner::domain::{DRAFT_PLAN_ID, PlanFields, ProductionLine};
 use hoi4_planner::error::AppError;
 use hoi4_planner::service::{clear_draft, load_draft, save_draft, save_plan};
 
@@ -457,4 +457,53 @@ async fn ids_holding_dots_and_dollars_are_stored_as_they_are() {
     assert_eq!(stored.focus_days["W.A"], 14);
     assert_eq!(stored.focus_staff["W.A"], ["W._von_Richthofen"]);
     assert_eq!(stored.focus_comments["$B"], ["a.b $c"]);
+}
+
+fn line(equipment: &str, factories: i64, designer: Option<&str>) -> ProductionLine {
+    ProductionLine {
+        equipment: equipment.to_string(),
+        factories,
+        designer: designer.map(ToString::to_string),
+    }
+}
+
+fn producing(focus_ids: &[&str], lines: &[(&str, Vec<ProductionLine>)]) -> PlanFields {
+    PlanFields {
+        focus_production: lines
+            .iter()
+            .map(|(focus_id, lines)| (focus_id.to_string(), lines.clone()))
+            .collect(),
+        ..fields(focus_ids)
+    }
+}
+
+#[tokio::test]
+async fn a_plan_keeps_its_production_lines_in_their_order() {
+    let store = store();
+    let lines = vec![
+        line("Weapons_I", 10, Some("Rheinmetall")),
+        line("Basic_Eq.", 2, None),
+    ];
+    let plan = producing(&["A"], &[("A", lines.clone())]);
+    save_plan(&store, "Rush", &plan).await.unwrap();
+
+    let stored = PlanRecord::find(&store, "rush").await.unwrap().unwrap();
+    assert_eq!(stored.focus_production["A"], lines);
+}
+
+#[tokio::test]
+async fn production_of_a_focus_not_in_the_order_is_not_stored() {
+    let store = store();
+    let plan = producing(
+        &["A"],
+        &[
+            ("A", vec![line("Truck", 3, None)]),
+            ("Gone", vec![line("Truck", 1, None)]),
+            ("B", Vec::new()),
+        ],
+    );
+    let stored = save_draft(&store, "", &plan).await.unwrap();
+
+    assert_eq!(stored.focus_production.len(), 1);
+    assert_eq!(stored.focus_production["A"], [line("Truck", 3, None)]);
 }

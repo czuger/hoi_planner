@@ -4,7 +4,8 @@ use serde::Serialize;
 use serde_json::Value;
 use thiserror::Error;
 
-use crate::domain::rules::DEFAULT_DAYS_PER_FOCUS;
+use crate::domain::ProductionLine;
+use crate::domain::rules::{DEFAULT_DAYS_PER_FOCUS, MAX_LINE_FACTORIES};
 
 /// Why a posted body is not a plan.
 #[derive(Debug, Clone, PartialEq, Eq, Error)]
@@ -59,6 +60,17 @@ pub enum PlanFieldsError {
         "technology_designers doit associer des technologies à des identifiants de concepteur."
     )]
     DesignersNotIds,
+    /// `focus_production` is not an object.
+    #[error("focus_production doit être un objet.")]
+    ProductionNotAnObject,
+    /// A value of `focus_production` is not a list of production lines.
+    #[error(
+        "focus_production doit contenir des listes de lignes de production (equipment, factories, designer)."
+    )]
+    ProductionNotLines,
+    /// A production line takes no factory, or more than any country has.
+    #[error("Une ligne de production prend de 1 à {MAX_LINE_FACTORIES} usines.")]
+    FactoriesOutOfRange,
 }
 
 /// What a plan is made of, whichever way it arrives: a save, the draft, an export, a file.
@@ -80,6 +92,8 @@ pub struct PlanFields {
     pub focus_comments: BTreeMap<String, Vec<String>>,
     /// `{technology id: staff id}`: the designer each tagged technology is meant for.
     pub technology_designers: BTreeMap<String, String>,
+    /// `{focus id: [production lines]}`, in the order they sit next to the focus.
+    pub focus_production: BTreeMap<String, Vec<ProductionLine>>,
 }
 
 impl PlanFields {
@@ -112,6 +126,7 @@ impl PlanFields {
                 PlanFieldsError::CommentsNotLists,
             )?,
             technology_designers: technology_designers(payload.get("technology_designers"))?,
+            focus_production: focus_production(payload.get("focus_production"))?,
         })
     }
 
@@ -126,6 +141,7 @@ impl PlanFields {
             focus_staff: BTreeMap::new(),
             focus_comments: BTreeMap::new(),
             technology_designers: BTreeMap::new(),
+            focus_production: BTreeMap::new(),
         }
     }
 }
@@ -250,6 +266,56 @@ fn technology_designers(
             Ok((technology_id.clone(), designer.to_string()))
         })
         .collect()
+}
+
+fn focus_production(
+    value: Option<&Value>,
+) -> Result<BTreeMap<String, Vec<ProductionLine>>, PlanFieldsError> {
+    if is_blank(value) {
+        return Ok(BTreeMap::new());
+    }
+    let Some(Value::Object(attached)) = value else {
+        return Err(PlanFieldsError::ProductionNotAnObject);
+    };
+    attached
+        .iter()
+        .map(|(focus_id, lines)| {
+            let Value::Array(lines) = lines else {
+                return Err(PlanFieldsError::ProductionNotLines);
+            };
+            let lines = lines
+                .iter()
+                .map(production_line)
+                .collect::<Result<_, _>>()?;
+            Ok((focus_id.clone(), lines))
+        })
+        .collect()
+}
+
+/// `{equipment, factories, designer}`, the designer left out, `null` or empty when none is chosen.
+fn production_line(value: &Value) -> Result<ProductionLine, PlanFieldsError> {
+    let equipment = value
+        .get("equipment")
+        .and_then(Value::as_str)
+        .filter(|id| !id.is_empty())
+        .ok_or(PlanFieldsError::ProductionNotLines)?;
+    let factories = value
+        .get("factories")
+        .and_then(whole_number)
+        .ok_or(PlanFieldsError::ProductionNotLines)?;
+    if !(1..=MAX_LINE_FACTORIES).contains(&factories) {
+        return Err(PlanFieldsError::FactoriesOutOfRange);
+    }
+    let designer = match value.get("designer") {
+        None | Some(Value::Null) => None,
+        Some(Value::String(id)) => Some(id.clone()).filter(|id| !id.is_empty()),
+        Some(_) => return Err(PlanFieldsError::ProductionNotLines),
+    };
+    Ok(ProductionLine {
+        equipment: equipment.to_string(),
+        factories,
+        designer,
+    })
 }
 
 /// A number however the browser or a file wrote it: `35`, `35.0`, `"35"`.
@@ -468,6 +534,55 @@ mod tests {
             read(json!({"technology_designers": {"Heavy_Tank_I": ["Porsche"]}})),
             Err(PlanFieldsError::DesignersNotIds)
         );
+    }
+
+    #[test]
+    fn production_lines_are_read_by_focus_in_their_order() {
+        let fields = read(json!({"focus_production": {"A": [
+            {"equipment": "Weapons_I", "factories": 10, "designer": "Rheinmetall"},
+            {"equipment": "Truck", "factories": "3", "designer": null},
+        ]}}))
+        .unwrap();
+        let lines = &fields.focus_production["A"];
+        assert_eq!(lines[0].equipment, "Weapons_I");
+        assert_eq!(lines[0].factories, 10);
+        assert_eq!(lines[0].designer.as_deref(), Some("Rheinmetall"));
+        assert_eq!(lines[1].factories, 3);
+        assert_eq!(lines[1].designer, None);
+    }
+
+    #[test]
+    fn focus_production_must_be_an_object_of_lists_of_lines() {
+        assert_eq!(
+            read(json!({"focus_production": ["Truck"]})),
+            Err(PlanFieldsError::ProductionNotAnObject)
+        );
+        assert_eq!(
+            read(json!({"focus_production": {"A": ["Truck"]}})),
+            Err(PlanFieldsError::ProductionNotLines)
+        );
+        assert_eq!(
+            read(json!({"focus_production": {"A": [{"factories": 2}]}})),
+            Err(PlanFieldsError::ProductionNotLines)
+        );
+        assert_eq!(
+            read(
+                json!({"focus_production": {"A": [{"equipment": "Truck", "factories": 2, "designer": 7}]}})
+            ),
+            Err(PlanFieldsError::ProductionNotLines)
+        );
+    }
+
+    #[test]
+    fn a_production_line_takes_at_least_one_factory_and_not_too_many() {
+        for factories in [0, -3, MAX_LINE_FACTORIES + 1] {
+            assert_eq!(
+                read(
+                    json!({"focus_production": {"A": [{"equipment": "Truck", "factories": factories}]}})
+                ),
+                Err(PlanFieldsError::FactoriesOutOfRange)
+            );
+        }
     }
 
     #[test]

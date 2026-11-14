@@ -79,11 +79,114 @@ pub fn row(name: &str, year: i64, prerequisites: &str) -> String {
 }
 
 pub fn row_with_anchors(name: &str, anchors: &[&str], year: i64, prerequisites: &str) -> String {
+    row_with_effects(name, anchors, year, prerequisites, "effects")
+}
+
+/// A row whose Effects cell holds `effects`, under its collapsed "Enables".
+pub fn row_with_effects(
+    name: &str,
+    anchors: &[&str],
+    year: i64,
+    prerequisites: &str,
+    effects: &str,
+) -> String {
     format!(
         "<tr>\n{}\n<td>{year}\n</td>\n<td style=\"text-align: center;\">220 days\n</td>\n\
-         <td>{prerequisites}\n</td>\n<td>effects</td></tr>\n",
+         <td>{prerequisites}\n</td>\n<td><div class=\"collapse-template mw-collapsible\">\
+         <center><b>Enables</b></center>{effects}</div></td></tr>\n",
         name_cell(name, anchors)
     )
+}
+
+/// What a box shows: resources, picture, stats with the production cost among them.
+fn box_body(resources: &str, picture: &str, stats: &str, cost: &str) -> String {
+    format!(
+        "<div style=\"z-index: 1;\">{resources}</div>\
+         <div style=\"padding: 8px;\"><a href=\"/File:{picture}.png\" class=\"image\">\
+         <img alt=\"{picture}.png\" src=\"/images/0/08/{picture}.png\"></a></div><hr>\
+         <div style=\"float: left; width:50%;\">{stats}<hr>\
+         <a href=\"/Production\" title=\"Production cost\"><img alt=\"Production cost\" \
+         src=\"/images/4/4b/Production_Cost.png\"></a><a href=\"/Production\" \
+         title=\"Production\">Production cost</a>:<div style=\"float:right;\">{cost}</div></div>"
+    )
+}
+
+fn steel(amount: u32) -> String {
+    format!(
+        "{amount}<a href=\"/Production#Resources\" title=\"Steel\"><img alt=\"Steel\" \
+         src=\"/images/thumb/c/c9/Steel.png/22px-Steel.png\"></a>"
+    )
+}
+
+fn land_box(name: &str, body: &str) -> String {
+    format!(
+        "<div style=\"width:31em;\" class=\"eu4box eu4box-inline\"><div class=\"heading\">\
+         <div style=\"; text-align:left\"><div style=\"font-weight: bold;\" \
+         id=\"{}\">{name}</div></div></div>{body}</div>",
+        name.replace(' ', "_")
+    )
+}
+
+/// An item a factory produces, as a land or air technology shows it.
+pub fn item_box(name: &str, cost: &str) -> String {
+    let picture = name.replace(' ', "_");
+    land_box(
+        name,
+        &box_body(
+            &steel(2),
+            &picture,
+            "Reliability:<div style=\"float:right;\">90%</div>",
+            cost,
+        ),
+    )
+}
+
+/// A module of a design: it takes resources, but changes the stats of what it is fitted to.
+pub fn module_box(name: &str, cost: &str) -> String {
+    let picture = name.replace(' ', "_");
+    let stats = "Reliability:<div style=\"float:right;\"><span style=\"color: red;\">\
+                 <b>-35%</b></span></div>";
+    land_box(name, &box_body(&steel(5), &picture, stats, cost))
+}
+
+/// A unit a technology unlocks: no resources, no cost.
+pub fn unit_box(name: &str) -> String {
+    land_box(
+        name,
+        "<div style=\"padding: 8px;\"><a href=\"/File:Unit.png\" class=\"image\">\
+         <img src=\"/images/1/11/Unit.png\"></a></div>Manpower:<div>1000</div>",
+    )
+}
+
+/// A ship's part as a naval technology shows it, in a collapsed table; a hull has a crew.
+fn naval_table(name: &str, cost: &str, crew: bool) -> String {
+    let file = name.replace(' ', "_");
+    let crew = if crew {
+        "<tr><td><b>Service manpower:</b> <span style=\"float:right;\">325</span></td></tr>"
+    } else {
+        "<tr><td><b>Heavy attack:</b> <span style=\"float:right;\">18.0</span></td></tr>"
+    };
+    format!(
+        "<table class=\"wikitable mw-collapsible innercollapse mw-collapsed\"><tbody>\
+         <tr><th colspan=\"2\"></th></tr>\
+         <tr><td colspan=\"2\"><b>2</b> <a href=\"/Production#Resources\" title=\"Steel\">\
+         <img alt=\"Steel\" src=\"/images/thumb/c/c9/Steel.png/22px-Steel.png\"></a></td></tr>\
+         <tr><td colspan=\"2\"><a href=\"/File:{file}.png\" class=\"image\" title=\"{name}\">\
+         <img alt=\"{name}\" src=\"/images/2/26/{file}.png\"></a> \
+         <a href=\"/Ship_designer#{file}\" title=\"Ship designer\">{name}</a></td></tr>\
+         {crew}<tr><td><b>Production cost:</b> <span style=\"float:right;\">{cost}</span>\
+         </td></tr></tbody></table>"
+    )
+}
+
+/// A hull, which dockyards build.
+pub fn hull_box(name: &str, cost: &str) -> String {
+    naval_table(name, cost, true)
+}
+
+/// A ship's module, which has no crew.
+pub fn battery_box(name: &str, cost: &str) -> String {
+    naval_table(name, cost, false)
 }
 
 /// A row of a secret-tech table.

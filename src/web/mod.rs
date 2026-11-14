@@ -2,6 +2,7 @@
 
 mod api_error;
 mod app_state;
+mod equipment_row;
 mod error_page;
 mod json_body;
 mod main_handlers;
@@ -15,6 +16,7 @@ mod technology_row;
 
 pub use api_error::ApiError;
 pub use app_state::AppState;
+pub use equipment_row::EquipmentRow;
 pub use planner_page::{FocusRow, PlannerData, PlannerPage, SavedPlanOption};
 pub use router::build_router;
 pub use staff_row::StaffRow;

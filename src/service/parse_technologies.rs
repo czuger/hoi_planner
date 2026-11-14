@@ -1,36 +1,55 @@
 use crate::config::DataFiles;
-use crate::domain::Technology;
 use crate::error::AppError;
 use crate::service::data_file::{read_file, write_json};
-use crate::wiki::{TechnologyPageSource, parse_technology_pages};
+use crate::wiki::{TechnologyPageSource, parse_equipment_pages, parse_technology_pages};
 
-/// Reads the saved research pages into `data/technologies.json`, which the binary compiles in.
+/// How many entries the research pages gave.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct ResearchCounts {
+    /// The technologies.
+    pub technologies: usize,
+    /// The producible items they unlock.
+    pub equipment: usize,
+}
+
+/// Reads the saved research pages into `data/technologies.json` and `data/equipment.json`,
+/// which the binary compiles in.
 ///
-/// # Returns
-/// How many technologies were read.
+/// Both are checked before either is written, so pages that lost their tables change nothing.
 ///
 /// # Errors
-/// Fails when a page is missing or unreadable, the pages hold no technology, or the JSON cannot
-/// be written.
-pub fn parse_technologies(files: &DataFiles) -> Result<usize, AppError> {
-    let technologies = read_pages(files)?;
+/// Fails when a page is missing or unreadable, the pages hold no technology or no item, or the
+/// JSON cannot be written.
+pub fn parse_technologies(files: &DataFiles) -> Result<ResearchCounts, AppError> {
+    let pages = read_pages(files)?;
+    let sources: Vec<TechnologyPageSource<'_>> = pages
+        .iter()
+        .map(|(domain, markup)| TechnologyPageSource { domain, markup })
+        .collect();
+    let technologies = parse_technology_pages(&sources);
     if technologies.is_empty() {
         return Err(AppError::NothingParsed {
             what: "Aucune technologie",
         });
     }
+    let equipment = parse_equipment_pages(&sources);
+    if equipment.is_empty() {
+        return Err(AppError::NothingParsed {
+            what: "Aucun équipement",
+        });
+    }
     write_json(&files.technologies_json, &technologies)?;
-    Ok(technologies.len())
+    write_json(&files.equipment_json, &equipment)?;
+    Ok(ResearchCounts {
+        technologies: technologies.len(),
+        equipment: equipment.len(),
+    })
 }
 
-fn read_pages(files: &DataFiles) -> Result<Vec<Technology>, AppError> {
-    let mut pages = Vec::with_capacity(files.technology_pages.len());
-    for page in &files.technology_pages {
-        pages.push((page.domain, read_file(&page.path)?));
-    }
-    let sources: Vec<TechnologyPageSource<'_>> = pages
+fn read_pages(files: &DataFiles) -> Result<Vec<(&'static str, String)>, AppError> {
+    files
+        .technology_pages
         .iter()
-        .map(|(domain, markup)| TechnologyPageSource { domain, markup })
-        .collect();
-    Ok(parse_technology_pages(&sources))
+        .map(|page| Ok((page.domain, read_file(&page.path)?)))
+        .collect()
 }

@@ -73,6 +73,7 @@ fn saved_fields(plan: Plan) -> (String, PlanFields) {
         focus_staff: plan.focus_staff,
         focus_comments: plan.focus_comments,
         technology_designers: plan.technology_designers,
+        focus_production: plan.focus_production,
     };
     (plan.name, fields)
 }
@@ -82,7 +83,8 @@ fn saved_fields(plan: Plan) -> (String, PlanFields) {
 /// It stores nothing: an import is a plan arriving, not a plan kept. `unknown` is the ids this
 /// catalog does not have, handed back with the rest rather than dropped, so that a plan from a
 /// fuller catalog says what is missing instead of quietly coming up short.
-/// `unknown_technologies` and `unknown_staff` do the same for the other two catalogs.
+/// `unknown_technologies`, `unknown_staff` and `unknown_equipment` do the same for the other
+/// catalogs.
 pub async fn import_file(
     State(state): State<AppState>,
     headers: HeaderMap,
@@ -118,6 +120,13 @@ fn imported(plan: &Value, fields: PlanFields, catalogs: &Catalogs) -> Value {
         .flatten()
         .filter(|staff_id| !catalogs.staff.contains(staff_id))
         .collect();
+    let unknown_equipment: Vec<&String> = fields
+        .focus_production
+        .values()
+        .flatten()
+        .map(|line| &line.equipment)
+        .filter(|equipment_id| !catalogs.equipment.contains(equipment_id))
+        .collect();
     json!({
         "plan": {
             "name": posted_name(plan).unwrap_or_default().trim(),
@@ -129,10 +138,12 @@ fn imported(plan: &Value, fields: PlanFields, catalogs: &Catalogs) -> Value {
             "focus_staff": fields.focus_staff,
             "focus_comments": fields.focus_comments,
             "technology_designers": fields.technology_designers,
+            "focus_production": fields.focus_production,
         },
         "unknown": unknown,
         "unknown_technologies": unknown_technologies,
         "unknown_staff": unknown_staff,
+        "unknown_equipment": unknown_equipment,
     })
 }
 
@@ -141,13 +152,7 @@ fn download(
     fields: PlanFields,
     catalogs: &Catalogs,
 ) -> Result<Response, AppError> {
-    let file = PlanDownload::new(
-        name,
-        fields,
-        &catalogs.focuses,
-        &catalogs.technologies,
-        &catalogs.staff,
-    )?;
+    let file = PlanDownload::new(name, fields, catalogs)?;
     let disposition = format!("attachment; filename=\"{}\"", file.filename);
     Ok((
         [
@@ -167,6 +172,7 @@ fn text(name: Option<String>, fields: PlanFields, catalogs: &Catalogs) -> Respon
         &catalogs.focuses,
         &catalogs.technologies,
         &catalogs.staff,
+        &catalogs.equipment,
     );
     (
         [(CONTENT_TYPE, "text/plain; charset=utf-8")],

@@ -1,6 +1,7 @@
 use std::collections::{HashMap, HashSet};
 
-use crate::domain::Technology;
+use crate::domain::{Equipment, Technology};
+use crate::wiki::equipment_box::{EquipmentBox, equipment_boxes};
 use crate::wiki::html_table::{TableRow, table_rows};
 use crate::wiki::html_tree::{HtmlTree, NodeId, ROOT};
 use crate::wiki::mutual_exclusion::make_exclusions_mutual;
@@ -29,11 +30,15 @@ pub struct TechnologyPageSource<'a> {
 ///
 /// Read together because prerequisites cross pages, and resolved once all are read.
 pub fn parse_technology_pages(pages: &[TechnologyPageSource<'_>]) -> Vec<Technology> {
-    let mut reading = Reading::default();
-    for page in pages {
-        reading.read_page(page);
-    }
-    reading.resolve()
+    Reading::of(pages).resolve()
+}
+
+/// What the technologies of the saved pages unlock for production, in page order.
+///
+/// Each item is tied to the first technology showing it, and the sections that want a DLC off
+/// are skipped as for the technologies.
+pub fn parse_equipment_pages(pages: &[TechnologyPageSource<'_>]) -> Vec<Equipment> {
+    Reading::of(pages).equipment
 }
 
 /// What the pages have given so far: `aliases` holds every anchor a technology answers to.
@@ -42,9 +47,19 @@ struct Reading {
     technologies: Vec<Technology>,
     seen: HashSet<String>,
     aliases: HashMap<String, String>,
+    equipment: Vec<Equipment>,
+    seen_equipment: HashSet<String>,
 }
 
 impl Reading {
+    fn of(pages: &[TechnologyPageSource<'_>]) -> Reading {
+        let mut reading = Reading::default();
+        for page in pages {
+            reading.read_page(page);
+        }
+        reading
+    }
+
     /// Walks a page in document order, as a table belongs to the heading and notice before it.
     fn read_page(&mut self, page: &TechnologyPageSource<'_>) {
         let tree = HtmlTree::parse(page.markup);
@@ -91,12 +106,36 @@ impl Reading {
                 self.aliases.entry(anchor).or_insert_with(|| id.clone());
             }
             if self.seen.insert(id.clone()) {
+                if let Some(&effects) = row.get("Effects") {
+                    for found in equipment_boxes(tree, effects) {
+                        self.add_equipment(found, &id, domain);
+                    }
+                }
                 let position = self.technologies.len() as i64;
                 self.technologies.push(new_technology(
                     tree, &row, cell, id, domain, section, position,
                 ));
             }
         }
+    }
+
+    /// Keeps an item the first time a technology shows it.
+    fn add_equipment(&mut self, found: EquipmentBox, technology: &str, domain: &str) {
+        let id = found.name.replace(' ', "_");
+        if !self.seen_equipment.insert(id.clone()) {
+            return;
+        }
+        self.equipment.push(Equipment {
+            id,
+            name: found.name,
+            icon: found.icon.unwrap_or_default(),
+            icon_page: found.icon_page.unwrap_or_default(),
+            technology: technology.to_string(),
+            domain: domain.to_string(),
+            cost: found.cost,
+            naval: found.naval,
+            position: self.equipment.len() as i64,
+        });
     }
 
     /// Turns the links into ids: what the catalog cannot name is dropped, and a group left with

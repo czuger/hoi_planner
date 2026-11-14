@@ -4,17 +4,20 @@ use serde::Serialize;
 use serde_json::{Map, Value};
 use thiserror::Error;
 
-use crate::domain::{Catalog, PlanFields, StaffCatalog, TechnologyCatalog, parse_start, schedule};
+use crate::domain::{
+    Catalog, EquipmentCatalog, PlanFields, ProductionLine, StaffCatalog, TechnologyCatalog,
+    parse_start, schedule,
+};
 
 /// The format name an exported file declares, the only thing telling it from any other JSON.
 pub const FILE_FORMAT: &str = "hoi4-planner-plan";
 
 /// What a future change to these fields would raise, so that an older planner refuses a file
 /// it would misread.
-pub const VERSION: u64 = 5;
+pub const VERSION: u64 = 6;
 
 /// The plan fields of a file; the rest of it is the envelope and the readable echo.
-const PLAN_KEYS: [&str; 9] = [
+const PLAN_KEYS: [&str; 10] = [
     "name",
     "focus_ids",
     "start_date",
@@ -24,6 +27,7 @@ const PLAN_KEYS: [&str; 9] = [
     "focus_staff",
     "focus_comments",
     "technology_designers",
+    "focus_production",
 ];
 
 /// Why a JSON document is not a plan file.
@@ -67,6 +71,26 @@ pub struct EchoRow {
     /// The comments written on its line.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub comments: Vec<String>,
+    /// The production lines set from its date.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub production: Vec<EchoProduction>,
+}
+
+/// One production line as the file spells it out next to its focus.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct EchoProduction {
+    /// The item's id.
+    pub id: String,
+    /// Its name.
+    pub name: String,
+    /// How many factories, or dockyards for a hull, are set on it.
+    pub factories: i64,
+    /// Whether they are dockyards.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub naval: bool,
+    /// The name of the designer running it, when one is chosen.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub designer: Option<String>,
 }
 
 /// One technology as the file spells it out next to its focus.
@@ -121,8 +145,10 @@ pub struct PlanFile {
     pub focus_comments: BTreeMap<String, Vec<String>>,
     /// `{technology id: staff id}`.
     pub technology_designers: BTreeMap<String, String>,
-    /// The readable echo: each focus's name, term, completion date, technologies, staff and
-    /// comments.
+    /// `{focus id: [production lines]}`.
+    pub focus_production: BTreeMap<String, Vec<ProductionLine>>,
+    /// The readable echo: each focus's name, term, completion date, technologies, staff,
+    /// comments and production lines.
     pub focuses: Vec<EchoRow>,
 }
 
@@ -134,6 +160,7 @@ impl PlanFile {
         catalog: &Catalog,
         technologies: &TechnologyCatalog,
         staff: &StaffCatalog,
+        equipment: &EquipmentCatalog,
     ) -> PlanFile {
         let rows = schedule(
             &fields.focus_ids,
@@ -157,6 +184,11 @@ impl PlanFile {
                     .get(&row.focus.id)
                     .cloned()
                     .unwrap_or_default(),
+                production: echo_production(
+                    fields.focus_production.get(&row.focus.id),
+                    equipment,
+                    staff,
+                ),
                 position: row.plan_position,
                 id: row.focus.id,
                 name: row.focus.name,
@@ -176,6 +208,7 @@ impl PlanFile {
             focus_staff: fields.focus_staff,
             focus_comments: fields.focus_comments,
             technology_designers: fields.technology_designers,
+            focus_production: fields.focus_production,
             focuses,
         }
     }
@@ -198,6 +231,30 @@ fn echo_technologies(
             name: technology.name.clone(),
             designer: designers
                 .get(&technology.id)
+                .and_then(|designer| staff.get(designer))
+                .map(|designer| designer.name.clone()),
+        })
+        .collect()
+}
+
+/// A focus's production lines by name, leaving out the items the catalog has lost.
+fn echo_production(
+    lines: Option<&Vec<ProductionLine>>,
+    equipment: &EquipmentCatalog,
+    staff: &StaffCatalog,
+) -> Vec<EchoProduction> {
+    lines
+        .into_iter()
+        .flatten()
+        .filter_map(|line| Some((line, equipment.get(&line.equipment)?)))
+        .map(|(line, item)| EchoProduction {
+            id: item.id.clone(),
+            name: item.name.clone(),
+            factories: line.factories,
+            naval: item.naval,
+            designer: line
+                .designer
+                .as_deref()
                 .and_then(|designer| staff.get(designer))
                 .map(|designer| designer.name.clone()),
         })
@@ -254,7 +311,7 @@ mod tests {
     use serde_json::json;
 
     use super::*;
-    use crate::domain::{Focus, StaffMember, Technology};
+    use crate::domain::{Equipment, Focus, StaffMember, Technology};
 
     fn catalog() -> Catalog {
         let focus = |id: &str, name: &str| Focus {
@@ -306,8 +363,41 @@ mod tests {
         ])
     }
 
+    fn equipment() -> EquipmentCatalog {
+        let item = |id: &str, name: &str, naval: bool| Equipment {
+            id: id.to_string(),
+            name: name.to_string(),
+            icon: String::new(),
+            icon_page: String::new(),
+            technology: "Construction_I".to_string(),
+            domain: "Infanterie".to_string(),
+            cost: 0.5,
+            naval,
+            position: 0,
+        };
+        EquipmentCatalog::new(vec![
+            item("Weapons_I", "Weapons I", false),
+            item("1936_Destroyer", "1936 Destroyer", true),
+        ])
+    }
+
+    fn line(equipment: &str, factories: i64, designer: Option<&str>) -> ProductionLine {
+        ProductionLine {
+            equipment: equipment.to_string(),
+            factories,
+            designer: designer.map(ToString::to_string),
+        }
+    }
+
     fn file_of(name: Option<String>, plan: PlanFields, catalog: &Catalog) -> PlanFile {
-        PlanFile::new(name, plan, catalog, &technology_catalog(), &staff_catalog())
+        PlanFile::new(
+            name,
+            plan,
+            catalog,
+            &technology_catalog(),
+            &staff_catalog(),
+            &equipment(),
+        )
     }
 
     fn fields(focus_ids: &[&str]) -> PlanFields {
@@ -320,6 +410,7 @@ mod tests {
             focus_staff: BTreeMap::new(),
             focus_comments: BTreeMap::new(),
             technology_designers: BTreeMap::new(),
+            focus_production: BTreeMap::new(),
         }
     }
 
@@ -413,7 +504,38 @@ mod tests {
                 "focus_staff": {},
                 "focus_comments": {},
                 "technology_designers": {},
+                "focus_production": {},
             })
+        );
+    }
+
+    #[test]
+    fn the_echo_names_each_focuss_production_lines_and_leaves_out_lost_ones() {
+        let mut plan = fields(&["Rhineland"]);
+        plan.focus_production = BTreeMap::from([(
+            "Rhineland".to_string(),
+            vec![
+                line("Weapons_I", 10, Some("Porsche")),
+                line("Gone", 2, None),
+                line("1936_Destroyer", 3, None),
+            ],
+        )]);
+        let file = serde_json::to_value(file_of(None, plan, &catalog())).unwrap();
+
+        assert_eq!(
+            file["focuses"][0]["production"],
+            json!([
+                {"id": "Weapons_I", "name": "Weapons I", "factories": 10, "designer": "Porsche"},
+                {"id": "1936_Destroyer", "name": "1936 Destroyer", "factories": 3, "naval": true},
+            ])
+        );
+        assert_eq!(
+            file["focus_production"],
+            json!({"Rhineland": [
+                {"equipment": "Weapons_I", "factories": 10, "designer": "Porsche"},
+                {"equipment": "Gone", "factories": 2},
+                {"equipment": "1936_Destroyer", "factories": 3},
+            ]})
         );
     }
 

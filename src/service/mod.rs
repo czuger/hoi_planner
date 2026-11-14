@@ -13,6 +13,6 @@ pub use bundled_catalog::bundled_catalogs;
 pub use draft::{clear_draft, load_draft, save_draft};
 pub use parse_focuses::parse_focuses;
 pub use parse_politics::{PoliticsCounts, parse_politics};
-pub use parse_technologies::parse_technologies;
+pub use parse_technologies::{ResearchCounts, parse_technologies};
 pub use plan_download::PlanDownload;
 pub use save_plan::save_plan;

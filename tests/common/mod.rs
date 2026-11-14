@@ -7,7 +7,7 @@ pub mod technology_markup;
 pub mod temp_store;
 pub mod wiki_markup;
 
-use hoi4_planner::domain::{Focus, StaffMember, Technology};
+use hoi4_planner::domain::{Equipment, Focus, StaffMember, Technology};
 
 pub const FOCUS_ID: &str = "Fortify_the_Vaterland";
 pub const WIKI: &str = "https://hoi4.paradoxwikis.com";
@@ -97,5 +97,32 @@ pub fn staff() -> Vec<StaffMember> {
         staff_member("Krupp", "Krupp", "Industrial concerns", 1),
         halder,
         staff_member("Porsche", "Porsche", "Tank designers", 3),
+    ]
+}
+
+/// One producible item, shaped as the parser hands it over.
+pub fn equipment_item(id: &str, name: &str, technology: &str, position: i64) -> Equipment {
+    Equipment {
+        id: id.to_string(),
+        name: name.to_string(),
+        icon: format!("{WIKI}/images/0/08/{id}.png"),
+        icon_page: format!("{WIKI}/File:{id}.png"),
+        technology: technology.to_string(),
+        domain: "Infanterie".to_string(),
+        cost: 0.5,
+        naval: false,
+        position,
+    }
+}
+
+/// An item of each research catalog technology that unlocks one, and a hull.
+pub fn equipment() -> Vec<Equipment> {
+    let mut destroyer = equipment_item("1936_Destroyer", "1936 Destroyer", "Construction_II", 1);
+    destroyer.domain = "Marine".to_string();
+    destroyer.cost = 500.0;
+    destroyer.naval = true;
+    vec![
+        equipment_item("Weapons_I", "Weapons I", "Construction_I", 0),
+        destroyer,
     ]
 }

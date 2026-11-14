@@ -66,7 +66,7 @@ async fn the_file_is_indented_keeps_its_accents_and_ends_with_a_new_line() {
     let answer = export(&app, json!({"name": "Plan à Zürich"})).await;
 
     assert!(answer.body.starts_with(
-        "{\n  \"format\": \"hoi4-planner-plan\",\n  \"version\": 5,\n  \"name\": \"Plan à Zürich\","
+        "{\n  \"format\": \"hoi4-planner-plan\",\n  \"version\": 6,\n  \"name\": \"Plan à Zürich\","
     ));
     assert!(answer.body.ends_with("}\n"));
 }
@@ -231,6 +231,7 @@ async fn a_plan_survives_the_round_trip() {
                 vec!["avant la Tchécoslovaquie".to_string()],
             )]),
             technology_designers: BTreeMap::new(),
+            focus_production: BTreeMap::new(),
         },
     )
     .await;
@@ -249,6 +250,7 @@ async fn a_plan_survives_the_round_trip() {
             "focus_staff": {"Rhineland": ["Krupp"]},
             "focus_comments": {"Anschluss": ["avant la Tchécoslovaquie"]},
             "technology_designers": {},
+            "focus_production": {},
         })
     );
 }
@@ -263,7 +265,7 @@ async fn the_file_carries_the_comments_on_their_lines() {
     });
     let file = app.post("/api/plans/export", panel).await.json();
 
-    assert_eq!(file["version"], 5);
+    assert_eq!(file["version"], VERSION);
     assert_eq!(
         file["focus_comments"],
         json!({"Rhineland": ["garder 2 PP", "puis l'Autriche"]})
@@ -479,4 +481,77 @@ async fn importing_says_which_staff_this_catalog_has_lost() {
         body["plan"]["focus_staff"],
         json!({"Rhineland": ["Krupp", "Gone"]})
     );
+}
+
+#[tokio::test]
+async fn the_file_carries_the_production_lines_and_names_them() {
+    let app = TestApp::with_production().await;
+    let panel = json!({
+        "focus_ids": ["Rhineland"],
+        "focus_production": {"Rhineland": [
+            {"equipment": "Weapons_I", "factories": 10, "designer": "Porsche"},
+            {"equipment": "1936_Destroyer", "factories": "3"},
+        ]},
+    });
+    let file = export(&app, panel).await.json();
+    assert_eq!(
+        file["focus_production"],
+        json!({"Rhineland": [
+            {"equipment": "Weapons_I", "factories": 10, "designer": "Porsche"},
+            {"equipment": "1936_Destroyer", "factories": 3},
+        ]})
+    );
+    assert_eq!(
+        file["focuses"][0]["production"],
+        json!([
+            {"id": "Weapons_I", "name": "Weapons I", "factories": 10, "designer": "Porsche"},
+            {"id": "1936_Destroyer", "name": "1936 Destroyer", "factories": 3, "naval": true},
+        ])
+    );
+
+    let answer = app.post("/api/plans/import", file).await.json();
+    assert_eq!(
+        answer["plan"]["focus_production"]["Rhineland"][0],
+        json!({"equipment": "Weapons_I", "factories": 10, "designer": "Porsche"})
+    );
+    assert_eq!(answer["unknown_equipment"], json!([]));
+}
+
+#[tokio::test]
+async fn importing_says_which_items_this_catalog_has_lost() {
+    let app = TestApp::with_production().await;
+    let mut file = a_file();
+    file["focus_production"] = json!({"Rhineland": [
+        {"equipment": "Weapons_I", "factories": 2},
+        {"equipment": "Gone", "factories": 1},
+    ]});
+
+    let body = app.post("/api/plans/import", file).await.json();
+    assert_eq!(body["unknown_equipment"], json!(["Gone"]));
+    assert_eq!(
+        body["plan"]["focus_production"]["Rhineland"][1],
+        json!({"equipment": "Gone", "factories": 1})
+    );
+}
+
+#[tokio::test]
+async fn a_file_from_before_production_imports_with_none() {
+    let app = TestApp::with_production().await;
+    let mut file = a_file();
+    file["version"] = json!(5);
+    file["technology_designers"] = json!({});
+
+    let body = app.post("/api/plans/import", file).await.json();
+    assert_eq!(body["plan"]["focus_production"], json!({}));
+}
+
+#[tokio::test]
+async fn a_production_line_with_no_factory_is_refused() {
+    let app = TestApp::with_production().await;
+    let mut file = a_file();
+    file["focus_production"] = json!({"Rhineland": [{"equipment": "Weapons_I", "factories": 0}]});
+
+    let answer = app.post("/api/plans/import", file).await;
+    assert_eq!(answer.status, StatusCode::BAD_REQUEST);
+    assert!(answer.json()["error"].as_str().unwrap().contains("usines"));
 }

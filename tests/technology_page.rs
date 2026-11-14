@@ -4,17 +4,29 @@
 mod common;
 
 use common::technology_markup::{
-    community_notice, dlc_off, dlc_on, excludes, heading, link_on_page, link_to, one_of, row,
-    row_with_anchors, secret_row, secret_table, table, wikitable,
+    battery_box, community_notice, dlc_off, dlc_on, excludes, heading, hull_box, item_box,
+    link_on_page, link_to, module_box, one_of, row, row_with_anchors, row_with_effects, secret_row,
+    secret_table, table, unit_box, wikitable,
 };
-use hoi4_planner::domain::Technology;
-use hoi4_planner::wiki::{TechnologyPageSource, parse_technology_pages};
+use hoi4_planner::domain::{Equipment, Technology};
+use hoi4_planner::wiki::{TechnologyPageSource, parse_equipment_pages, parse_technology_pages};
 
 fn parse(markup: &str) -> Vec<Technology> {
     parse_technology_pages(&[TechnologyPageSource {
         domain: "Industrie",
         markup,
     }])
+}
+
+fn equipment_of(markup: &str) -> Vec<Equipment> {
+    parse_equipment_pages(&[TechnologyPageSource {
+        domain: "Infanterie",
+        markup,
+    }])
+}
+
+fn names(equipment: &[Equipment]) -> Vec<&str> {
+    equipment.iter().map(|item| item.name.as_str()).collect()
 }
 
 fn find<'a>(technologies: &'a [Technology], id: &str) -> &'a Technology {
@@ -302,4 +314,103 @@ fn positions_follow_the_pages() {
     let page = wikitable(&[row("A", 1936, "–"), row("B", 1936, "–")]);
     let positions: Vec<i64> = parse(&page).iter().map(|t| t.position).collect();
     assert_eq!(positions, [0, 1]);
+}
+
+#[test]
+fn an_item_a_technology_enables_is_read_with_its_cost_and_picture() {
+    let page = wikitable(&[row_with_effects(
+        "Infantry Equipment I",
+        &["Infantry_Equipment_I"],
+        1936,
+        "–",
+        &item_box("Weapons I", "0.50"),
+    )]);
+    let equipment = equipment_of(&page);
+
+    let item = &equipment[0];
+    assert_eq!(item.id, "Weapons_I");
+    assert_eq!(item.name, "Weapons I");
+    assert_eq!(item.technology, "Infantry_Equipment_I");
+    assert_eq!(item.domain, "Infanterie");
+    assert_eq!(item.cost, 0.5);
+    assert!(!item.naval);
+    assert_eq!(
+        item.icon,
+        "https://hoi4.paradoxwikis.com/images/0/08/Weapons_I.png"
+    );
+    assert_eq!(
+        item.icon_page,
+        "https://hoi4.paradoxwikis.com/File:Weapons_I.png"
+    );
+}
+
+#[test]
+fn units_and_modules_are_not_items() {
+    let effects = unit_box("Infantry")
+        + &item_box("Super-Heavy Tank Chassis", "50.70")
+        + &module_box("Super-Heavy Cannon", "12.50");
+    let page = wikitable(&[row_with_effects("Tanks", &["Tanks"], 1936, "–", &effects)]);
+    assert_eq!(names(&equipment_of(&page)), ["Super-Heavy Tank Chassis"]);
+}
+
+#[test]
+fn a_hull_is_built_in_dockyards_and_a_ships_module_is_not_an_item() {
+    let effects = hull_box("1936 Destroyer", "500.00") + &battery_box("Heavy Battery II", "1650");
+    let page = wikitable(&[row_with_effects(
+        "1936 Destroyer",
+        &["1936_Destroyer"],
+        1936,
+        "–",
+        &effects,
+    )]);
+    let equipment = equipment_of(&page);
+
+    assert_eq!(names(&equipment), ["1936 Destroyer"]);
+    assert!(equipment[0].naval);
+    assert_eq!(equipment[0].cost, 500.0);
+}
+
+#[test]
+fn an_item_two_technologies_show_belongs_to_the_first() {
+    let page = wikitable(&[
+        row_with_effects(
+            "Artillery",
+            &["Artillery"],
+            1936,
+            "–",
+            &item_box("Rocket", "12"),
+        ),
+        row_with_effects(
+            "Rockets",
+            &["Rockets"],
+            1938,
+            "–",
+            &item_box("Rocket", "12"),
+        ),
+    ]);
+    let equipment = equipment_of(&page);
+    assert_eq!(equipment.len(), 1);
+    assert_eq!(equipment[0].technology, "Artillery");
+}
+
+#[test]
+fn a_section_wanting_a_dlc_off_unlocks_nothing() {
+    let page = heading(2, "Tanks")
+        + &dlc_off("No Step Back")
+        + &wikitable(&[row_with_effects(
+            "Light Tank I",
+            &["Light_Tank_I"],
+            1936,
+            "–",
+            &item_box("L. Tank I", "8"),
+        )])
+        + &heading(2, "Chassis")
+        + &wikitable(&[row_with_effects(
+            "Light Chassis",
+            &["Light_Chassis"],
+            1936,
+            "–",
+            &item_box("Light Chassis", "3.2"),
+        )]);
+    assert_eq!(names(&equipment_of(&page)), ["Light Chassis"]);
 }

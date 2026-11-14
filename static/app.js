@@ -2,9 +2,10 @@
  *
  * The catalogs are already in the page, so nothing here fetches them: filtering hides rows, and
  * clicking one moves its id in or out of the plan. Only the plan travels, as JSON. The plan is
- * one line per focus, and the technologies, the staff and the comments attached to it fill the
- * line's other three columns: those are drawn by `technologies.js`, `staff.js` and `comments.js`,
- * which edit their own maps of `state` and are handed the rest through `ctx`.
+ * one line per focus, and the technologies, the staff, the production lines and the comments
+ * attached to it fill the line's other four columns: those are drawn by `technologies.js`,
+ * `staff.js`, `production.js` and `comments.js`, which edit their own maps of `state` and are
+ * handed the rest through `ctx`.
  *
  * What a focus allows, its term and its completion date are computed here as well as in
  * `src/domain/`. That is on purpose: dragging has to re-date the whole list on every pointer
@@ -42,7 +43,9 @@
     staff: {},          // focus id -> staff ids
     designers: {},      // technology id -> the staff id of the designer it is meant for
     comments: {},       // focus id -> comment ids, which only this page knows
-    commentText: {}     // comment id -> text
+    commentText: {},    // comment id -> text
+    production: {},     // focus id -> production line ids, which only this page knows
+    productionLine: {}  // production line id -> {equipment, factories, designer}
   };
   var catalog = {};     // focus id -> {name, icon}, read off the rendered rows
   var dates = {};       // focus id -> when it completes, as the lines write it
@@ -145,7 +148,7 @@
     $("#focus-count").textContent = shown + "/" + Object.keys(catalog).length;
   }
 
-  /* One line per focus: the focus itself, then two cells the panes fill. Also
+  /* One line per focus: the focus itself, then four cells the panes fill. Also
      dates every focus, for the panes and the total. */
   function renderLines() {
     var days = daysPerFocus();
@@ -187,6 +190,7 @@
         '<button data-act="rm" title="Retirer">✕</button></div>' +
         '<div class="attached techs"></div>' +
         '<div class="attached staff"></div>' +
+        '<div class="attached prod"></div>' +
         '<div class="attached comments"></div></div>';
     }).join("");
 
@@ -219,12 +223,14 @@
     var focuses = renderLines();
     var techs = techPane.render();
     var hired = staffPane.render();
+    var made = productionPane.render();
     var notes = commentPane.render();
-    var broken = focuses.broken + techs.broken + hired.broken;
+    var broken = focuses.broken + techs.broken + hired.broken + made.broken;
     $("#total").textContent = state.plan.length + " focus" +
       (state.plan.length ? " · " + focuses.days + " jours · fin le " + fmt(focuses.end) : "") +
       " · " + plural(techs.count, "technologie", "technologies") +
       " · " + plural(hired.count, "recruté", "recrutés") +
+      (made.count ? " · " + made.total : "") +
       (notes.count ? " · " + plural(notes.count, "commentaire", "commentaires") : "") +
       (broken ? " · " + broken + " dans le désordre" : "");
   }
@@ -234,7 +240,7 @@
   /* A plan from before designers left the staff may hire some on its lines. */
   function withoutDesigners(staff) {
     Object.keys(staff).forEach(function (focusId) {
-      staff[focusId] = staff[focusId].filter(function (id) { return !techPane.isDesigner(id); });
+      staff[focusId] = staff[focusId].filter(function (id) { return !ctx.designers.has(id); });
     });
     return staff;
   }
@@ -249,6 +255,7 @@
     state.staff = withoutDesigners(stored.focus_staff || {});
     state.designers = stored.technology_designers || {};
     commentPane.load(stored.focus_comments || {});
+    productionPane.load(stored.focus_production || {});
     selected = state.plan.length ? state.plan[state.plan.length - 1] : null;
     $("#name").value = stored.name || "";
     $("#start").value = stored.start_date || $("#start").value;
@@ -266,7 +273,8 @@
       focus_technologies: state.technologies,
       focus_staff: state.staff,
       focus_comments: commentPane.stored(),
-      technology_designers: state.designers
+      technology_designers: state.designers,
+      focus_production: productionPane.stored()
     };
   }
 
@@ -283,8 +291,11 @@
     focusName: function (id) { return catalog[id] ? catalog[id].name : null; },
     startYear: function () { return startDate().getFullYear(); }
   };
+  ctx.designers = Planner.designerPicker(ctx);
   var techPane = Planner.technologyPane(ctx);
+  ctx.technologies = techPane;
   var staffPane = Planner.staffPane(ctx);
+  var productionPane = Planner.productionPane(ctx);
   var commentPane = Planner.commentPane(ctx);
 
   /* --- the catalog and the plan panel ------------------------------------ */
@@ -305,22 +316,26 @@
 
   /* A focus taken out of the plan takes its term with it: leaving the mark
      behind would silently re-apply it if the focus were added again. Its
-     technologies, its staff and its comments go too, as they have no date (or no
-     line) without it, and that
-     is said out loud as removing a focus from the catalog takes them unseen. */
+     technologies, its staff, its production lines and its comments go too, as
+     they have no date (or no line) without it, and that is said out loud as
+     removing a focus from the catalog takes them unseen. */
   function drop(i) {
     var id = state.plan[i];
     var lost = [];
     var techs = (state.technologies[id] || []).length;
     var members = (state.staff[id] || []).length;
     var notes = (state.comments[id] || []).length;
+    var made = (state.production[id] || []).length;
     if (techs) lost.push(techs + " technologie(s)");
     if (members) lost.push(members + " membre(s) de l'état-major");
+    if (made) lost.push(made + " ligne(s) de production");
     if (notes) lost.push(notes + " commentaire(s)");
     delete state.terms[id];
     delete state.technologies[id];
     delete state.staff[id];
     delete state.comments[id];
+    (state.production[id] || []).forEach(function (lineId) { delete state.productionLine[lineId]; });
+    delete state.production[id];
     state.plan.splice(i, 1);
     // The selection moves up a line, or to the last one when the first goes.
     if (selected === id) selected = state.plan[Math.max(0, i - 1)] || null;
@@ -376,6 +391,8 @@
     state.designers = {};
     state.comments = {};
     state.commentText = {};
+    state.production = {};
+    state.productionLine = {};
     selected = null;
     currentId = null;
     $("#saved").value = "";
@@ -389,7 +406,7 @@
 
   /* --- dragging ---------------------------------------------------------- */
 
-  /* A line is dragged by its focus cell; the chips of the other three cells have
+  /* A line is dragged by its focus cell; the chips of the other four cells have
      their own drag (`Planner.dragChips`), each kept to its column. */
   var dragId = null, dropId = null, dropAfter = false;
 
@@ -658,6 +675,7 @@
       var unknown = body.unknown || [];
       var unknownTechnologies = body.unknown_technologies || [];
       var unknownStaff = body.unknown_staff || [];
+      var unknownEquipment = body.unknown_equipment || [];
       if (unknown.length) {
         say("Importé — " + unknown.length + " focus absent(s) de ce catalogue : " + names(unknown), false);
       } else if (unknownTechnologies.length) {
@@ -666,6 +684,9 @@
       } else if (unknownStaff.length) {
         say("Importé — " + unknownStaff.length + " membre(s) de l'état-major absent(s) de ce catalogue : " +
             unknownStaff.join(", "), false);
+      } else if (unknownEquipment.length) {
+        say("Importé — " + unknownEquipment.length + " équipement(s) absent(s) de ce catalogue : " +
+            unknownEquipment.join(", "), false);
       } else {
         say(state.plan.length + " focus importés. Enregistrez le plan pour le garder.", true);
       }

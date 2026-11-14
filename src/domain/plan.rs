@@ -2,6 +2,8 @@ use std::collections::BTreeMap;
 
 use serde::Serialize;
 
+use crate::domain::ProductionLine;
+
 /// The id of the plan being built, saved on every edit.
 ///
 /// A slug only ever holds `[a-z0-9-]`, so the tilde keeps a plan someone calls "Draft" from
@@ -35,6 +37,9 @@ pub struct Plan {
     /// `{technology id: staff id}`: the designer a planned technology is meant for, a note of
     /// intent that changes no date.
     pub technology_designers: BTreeMap<String, String>,
+    /// `{focus id: [production lines]}`: what factories are set to produce from the focus's
+    /// date, in their order.
+    pub focus_production: BTreeMap<String, Vec<ProductionLine>>,
     /// When the plan was first stored.
     pub created_at: String,
     /// When it was last stored, which is what the plan list is ordered by.

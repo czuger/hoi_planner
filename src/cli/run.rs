@@ -42,16 +42,24 @@ async fn dispatch(args: impl IntoIterator<Item = String>) -> Result<(), AppError
             println!("{count} focus -> {}", files.focuses_json.display());
             Ok(())
         }
-        Command::ParseTechnologies => {
-            let count = parse_technologies(&files)?;
-            println!(
-                "{count} technologies -> {}",
-                files.technologies_json.display()
-            );
-            Ok(())
-        }
+        Command::ParseTechnologies => run_parse_technologies(&files),
         Command::ParsePolitics => run_parse_politics(&files),
     }
+}
+
+fn run_parse_technologies(files: &DataFiles) -> Result<(), AppError> {
+    let counts = parse_technologies(files)?;
+    println!(
+        "{} technologies -> {}",
+        counts.technologies,
+        files.technologies_json.display()
+    );
+    println!(
+        "{} équipements -> {}",
+        counts.equipment,
+        files.equipment_json.display()
+    );
+    Ok(())
 }
 
 fn run_parse_politics(files: &DataFiles) -> Result<(), AppError> {

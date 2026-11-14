@@ -2,11 +2,14 @@
 
 mod catalog;
 mod catalogs;
+mod equipment;
+mod equipment_catalog;
 mod focus;
 mod plan;
 mod plan_fields;
 mod plan_file;
 mod plan_text;
+mod production_line;
 pub mod rules;
 mod schedule;
 mod slug;
@@ -17,14 +20,17 @@ mod technology_catalog;
 
 pub use catalog::Catalog;
 pub use catalogs::Catalogs;
+pub use equipment::Equipment;
+pub use equipment_catalog::EquipmentCatalog;
 pub use focus::Focus;
 pub use plan::{DRAFT_PLAN_ID, Plan};
 pub use plan_fields::{PlanFields, PlanFieldsError, posted_name};
 pub use plan_file::{
-    EchoRow, EchoStaff, EchoTechnology, FILE_FORMAT, PlanFile, PlanFileError, VERSION,
-    read_plan_file,
+    EchoProduction, EchoRow, EchoStaff, EchoTechnology, FILE_FORMAT, PlanFile, PlanFileError,
+    VERSION, read_plan_file,
 };
 pub use plan_text::plan_text;
+pub use production_line::ProductionLine;
 pub use schedule::{ScheduleRow, completion_date, days_for, parse_start, schedule, total_days};
 pub use slug::slugify;
 pub use staff_catalog::StaffCatalog;

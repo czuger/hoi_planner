@@ -4,6 +4,7 @@ use crate::domain::rules::{DEFAULT_DAYS_PER_FOCUS, DEFAULT_START_TEXT, LONG_DAYS
 use crate::domain::{Focus, Plan, StaffMember};
 use crate::error::AppError;
 use crate::web::app_state::AppState;
+use crate::web::equipment_row::{EquipmentRow, equipment_domains, equipment_rows};
 use crate::web::staff_row::{StaffRow, staff_rows, unique_posts};
 use crate::web::technology_row::{TechnologyRow, technology_rows, unique_domains};
 
@@ -44,8 +45,8 @@ pub struct PlannerData {
     pub draft: Option<Plan>,
 }
 
-/// The one page: the three catalogs on the left, in tabs, and on the right the plan being
-/// built, one line per focus with its technologies and its staff.
+/// The one page: the catalogs on the left, in tabs, and on the right the plan being built,
+/// one line per focus with its technologies, its staff, its production lines and its comments.
 ///
 /// The catalogs are rendered here (rows that never change between requests, which the browser
 /// filters); the plan is edited in the browser and posted as JSON.
@@ -64,8 +65,13 @@ pub struct PlannerPage {
     pub staff_rows: Vec<StaffRow>,
     /// The staff's posts, in page order.
     pub posts: Vec<String>,
-    /// The designers, which a technology is tagged with rather than a line hiring them.
+    /// The designers, which a technology is tagged with and a production line run by, rather
+    /// than a line hiring them.
     pub designer_rows: Vec<StaffRow>,
+    /// The production catalog.
+    pub equipment_rows: Vec<EquipmentRow>,
+    /// The research areas the items come from, in page order.
+    pub equipment_domains: Vec<String>,
     /// The saved plans.
     pub plans: Vec<SavedPlanOption>,
     /// The plan being built as JSON, `{}` when there is none.
@@ -115,6 +121,8 @@ impl PlannerPage {
             posts: unique_posts(&staff),
             staff_rows: staff_rows(staff)?,
             designer_rows: staff_rows(designers)?,
+            equipment_domains: equipment_domains(catalogs.equipment.entries()),
+            equipment_rows: equipment_rows(catalogs.equipment.entries().to_vec()),
             plans: data.plans.into_iter().map(saved_option).collect(),
             draft_json,
             errors,

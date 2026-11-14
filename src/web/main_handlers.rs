@@ -53,6 +53,7 @@ pub async fn health(State(state): State<AppState>) -> Response {
             "focuses": catalogs.focuses.len(),
             "technologies": catalogs.technologies.len(),
             "staff": catalogs.staff.len(),
+            "equipment": catalogs.equipment.len(),
         }))
         .into_response(),
         Err(error) => {

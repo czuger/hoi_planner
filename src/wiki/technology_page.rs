@@ -1,7 +1,7 @@
 use std::collections::{HashMap, HashSet};
 
 use crate::domain::{Equipment, Technology};
-use crate::wiki::equipment_box::{EquipmentBox, equipment_boxes};
+use crate::wiki::equipment_box::{EquipmentBox, equipment_boxes, linked_boxes, listed_boxes};
 use crate::wiki::html_table::{TableRow, table_rows};
 use crate::wiki::html_tree::{HtmlTree, NodeId, ROOT};
 use crate::wiki::mutual_exclusion::make_exclusions_mutual;
@@ -63,6 +63,7 @@ impl Reading {
     /// Walks a page in document order, as a table belongs to the heading and notice before it.
     fn read_page(&mut self, page: &TechnologyPageSource<'_>) {
         let tree = HtmlTree::parse(page.markup);
+        let listed = listed_boxes(&tree);
         let mut main = String::new();
         let mut sub = String::new();
         let mut needs_dlc_off = false;
@@ -85,7 +86,7 @@ impl Reading {
                         needs_dlc_off = dlc_notice(&tree, node).unwrap_or(needs_dlc_off);
                     } else if !needs_dlc_off {
                         let section = if sub.is_empty() { &main } else { &sub };
-                        self.read_table(&tree, node, page.domain, section);
+                        self.read_table(&tree, node, page.domain, section, &listed);
                     }
                 }
                 _ => {}
@@ -93,7 +94,14 @@ impl Reading {
         }
     }
 
-    fn read_table(&mut self, tree: &HtmlTree, table: NodeId, domain: &str, section: &str) {
+    fn read_table(
+        &mut self,
+        tree: &HtmlTree,
+        table: NodeId,
+        domain: &str,
+        section: &str,
+        listed: &HashMap<String, EquipmentBox>,
+    ) {
         for row in table_rows(tree, table) {
             let Some(&cell) = row.get("Technology") else {
                 continue;
@@ -107,7 +115,9 @@ impl Reading {
             }
             if self.seen.insert(id.clone()) {
                 if let Some(&effects) = row.get("Effects") {
-                    for found in equipment_boxes(tree, effects) {
+                    let mut items = equipment_boxes(tree, effects);
+                    items.extend(linked_boxes(tree, effects, listed));
+                    for found in items {
                         self.add_equipment(found, &id, domain);
                     }
                 }

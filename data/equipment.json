@@ -407,6 +407,127 @@
     "position": 36
   },
   {
+    "id": "Towed_Artillery",
+    "name": "Towed Artillery",
+    "icon": "https://hoi4.paradoxwikis.com/images/f/fb/Art_1_comintern.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Art_1_comintern.png",
+    "technology": "Towed_Artillery",
+    "domain": "Artillerie",
+    "cost": 3.5,
+    "naval": false,
+    "position": 37
+  },
+  {
+    "id": "Improved_Artillery",
+    "name": "Improved Artillery",
+    "icon": "https://hoi4.paradoxwikis.com/images/0/0e/Art_2_comintern.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Art_2_comintern.png",
+    "technology": "Improved_Artillery",
+    "domain": "Artillerie",
+    "cost": 4.0,
+    "naval": false,
+    "position": 38
+  },
+  {
+    "id": "Advanced_Artillery",
+    "name": "Advanced Artillery",
+    "icon": "https://hoi4.paradoxwikis.com/images/7/7b/Art_3_comintern.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Art_3_comintern.png",
+    "technology": "Advanced_Artillery",
+    "domain": "Artillerie",
+    "cost": 4.5,
+    "naval": false,
+    "position": 39
+  },
+  {
+    "id": "Towed_Anti-Air",
+    "name": "Towed Anti-Air",
+    "icon": "https://hoi4.paradoxwikis.com/images/6/6f/AA_1_allies.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:AA_1_allies.png",
+    "technology": "Towed_Anti-Air",
+    "domain": "Artillerie",
+    "cost": 4.0,
+    "naval": false,
+    "position": 40
+  },
+  {
+    "id": "Improved_Anti-Air",
+    "name": "Improved Anti-Air",
+    "icon": "https://hoi4.paradoxwikis.com/images/4/42/AA_2_allies.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:AA_2_allies.png",
+    "technology": "Improved_Anti-Air",
+    "domain": "Artillerie",
+    "cost": 5.0,
+    "naval": false,
+    "position": 41
+  },
+  {
+    "id": "Advanced_Anti-Air",
+    "name": "Advanced Anti-Air",
+    "icon": "https://hoi4.paradoxwikis.com/images/b/b8/AA_3_allies.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:AA_3_allies.png",
+    "technology": "Advanced_Anti-Air",
+    "domain": "Artillerie",
+    "cost": 6.0,
+    "naval": false,
+    "position": 42
+  },
+  {
+    "id": "Towed_Anti-Tank",
+    "name": "Towed Anti-Tank",
+    "icon": "https://hoi4.paradoxwikis.com/images/a/ac/AT_1_allies.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:AT_1_allies.png",
+    "technology": "Towed_Anti-Tank",
+    "domain": "Artillerie",
+    "cost": 4.0,
+    "naval": false,
+    "position": 43
+  },
+  {
+    "id": "Improved_Anti-Tank",
+    "name": "Improved Anti-Tank",
+    "icon": "https://hoi4.paradoxwikis.com/images/1/1c/AT_2_allies.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:AT_2_allies.png",
+    "technology": "Improved_Anti-Tank",
+    "domain": "Artillerie",
+    "cost": 5.0,
+    "naval": false,
+    "position": 44
+  },
+  {
+    "id": "Advanced_Anti-Tank",
+    "name": "Advanced Anti-Tank",
+    "icon": "https://hoi4.paradoxwikis.com/images/2/26/AT_3_allies.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:AT_3_allies.png",
+    "technology": "Advanced_Anti-Tank",
+    "domain": "Artillerie",
+    "cost": 6.0,
+    "naval": false,
+    "position": 45
+  },
+  {
+    "id": "Towed_Rocket_Artillery",
+    "name": "Towed Rocket Artillery",
+    "icon": "https://hoi4.paradoxwikis.com/images/5/53/Rocket_Art_1_allies.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Rocket_Art_1_allies.png",
+    "technology": "Towed_Rocket_Artillery",
+    "domain": "Artillerie",
+    "cost": 4.0,
+    "naval": false,
+    "position": 46
+  },
+  {
+    "id": "Advanced_Rocket_Artillery",
+    "name": "Advanced Rocket Artillery",
+    "icon": "https://hoi4.paradoxwikis.com/images/3/38/Rocket_Art_2_allies.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Rocket_Art_2_allies.png",
+    "technology": "Advanced_Rocket_Artillery",
+    "domain": "Artillerie",
+    "cost": 5.0,
+    "naval": false,
+    "position": 47
+  },
+  {
     "id": "Inter-War_Small_Airframe",
     "name": "Inter-War Small Airframe",
     "icon": "https://hoi4.paradoxwikis.com/images/d/d2/Light_plane_4.png",
@@ -415,7 +536,7 @@
     "domain": "Aviation",
     "cost": 16.0,
     "naval": false,
-    "position": 37
+    "position": 48
   },
   {
     "id": "Inter-War_Carrier_Airframe",
@@ -426,7 +547,7 @@
     "domain": "Aviation",
     "cost": 18.0,
     "naval": false,
-    "position": 38
+    "position": 49
   },
   {
     "id": "Basic_Small_Airframe",
@@ -437,7 +558,7 @@
     "domain": "Aviation",
     "cost": 17.0,
     "naval": false,
-    "position": 39
+    "position": 50
   },
   {
     "id": "Basic_Carrier_Airframe",
@@ -448,7 +569,7 @@
     "domain": "Aviation",
     "cost": 20.5,
     "naval": false,
-    "position": 40
+    "position": 51
   },
   {
     "id": "Improved_Small_Airframe",
@@ -459,7 +580,7 @@
     "domain": "Aviation",
     "cost": 18.0,
     "naval": false,
-    "position": 41
+    "position": 52
   },
   {
     "id": "Improved_Carrier_Airframe",
@@ -470,7 +591,7 @@
     "domain": "Aviation",
     "cost": 21.5,
     "naval": false,
-    "position": 42
+    "position": 53
   },
   {
     "id": "Advanced_Small_Airframe",
@@ -481,7 +602,7 @@
     "domain": "Aviation",
     "cost": 19.0,
     "naval": false,
-    "position": 43
+    "position": 54
   },
   {
     "id": "Advanced_Carrier_Airframe",
@@ -492,7 +613,7 @@
     "domain": "Aviation",
     "cost": 23.0,
     "naval": false,
-    "position": 44
+    "position": 55
   },
   {
     "id": "Modern_Small_Airframe",
@@ -503,7 +624,7 @@
     "domain": "Aviation",
     "cost": 22.0,
     "naval": false,
-    "position": 45
+    "position": 56
   },
   {
     "id": "Modern_Carrier_Airframe",
@@ -514,7 +635,7 @@
     "domain": "Aviation",
     "cost": 26.5,
     "naval": false,
-    "position": 46
+    "position": 57
   },
   {
     "id": "Inter-War_Medium_Airframe",
@@ -525,7 +646,7 @@
     "domain": "Aviation",
     "cost": 30.0,
     "naval": false,
-    "position": 47
+    "position": 58
   },
   {
     "id": "Basic_Medium_Airframe",
@@ -536,7 +657,7 @@
     "domain": "Aviation",
     "cost": 32.0,
     "naval": false,
-    "position": 48
+    "position": 59
   },
   {
     "id": "Improved_Medium_Airframe",
@@ -547,7 +668,7 @@
     "domain": "Aviation",
     "cost": 34.0,
     "naval": false,
-    "position": 49
+    "position": 60
   },
   {
     "id": "Advanced_Medium_Airframe",
@@ -558,7 +679,7 @@
     "domain": "Aviation",
     "cost": 37.0,
     "naval": false,
-    "position": 50
+    "position": 61
   },
   {
     "id": "Modern_Medium_Airframe",
@@ -569,7 +690,7 @@
     "domain": "Aviation",
     "cost": 38.0,
     "naval": false,
-    "position": 51
+    "position": 62
   },
   {
     "id": "Inter-War_Large_Airframe",
@@ -580,7 +701,7 @@
     "domain": "Aviation",
     "cost": 64.0,
     "naval": false,
-    "position": 52
+    "position": 63
   },
   {
     "id": "Basic_Large_Airframe",
@@ -591,7 +712,7 @@
     "domain": "Aviation",
     "cost": 66.0,
     "naval": false,
-    "position": 53
+    "position": 64
   },
   {
     "id": "Improved_Large_Airframe",
@@ -602,7 +723,7 @@
     "domain": "Aviation",
     "cost": 68.0,
     "naval": false,
-    "position": 54
+    "position": 65
   },
   {
     "id": "Advanced_Large_Airframe",
@@ -613,7 +734,7 @@
     "domain": "Aviation",
     "cost": 70.0,
     "naval": false,
-    "position": 55
+    "position": 66
   },
   {
     "id": "Modern_Large_Airframe",
@@ -624,7 +745,7 @@
     "domain": "Aviation",
     "cost": 71.0,
     "naval": false,
-    "position": 56
+    "position": 67
   },
   {
     "id": "Transport",
@@ -635,7 +756,7 @@
     "domain": "Aviation",
     "cost": 38.0,
     "naval": false,
-    "position": 57
+    "position": 68
   },
   {
     "id": "Transport_II",
@@ -646,7 +767,7 @@
     "domain": "Aviation",
     "cost": 38.0,
     "naval": false,
-    "position": 58
+    "position": 69
   },
   {
     "id": "Transport_III",
@@ -657,7 +778,7 @@
     "domain": "Aviation",
     "cost": 38.0,
     "naval": false,
-    "position": 59
+    "position": 70
   },
   {
     "id": "Early_Destroyer",
@@ -668,7 +789,7 @@
     "domain": "Marine",
     "cost": 400.0,
     "naval": true,
-    "position": 60
+    "position": 71
   },
   {
     "id": "1936_Destroyer",
@@ -679,7 +800,7 @@
     "domain": "Marine",
     "cost": 500.0,
     "naval": true,
-    "position": 61
+    "position": 72
   },
   {
     "id": "1940_Destroyer",
@@ -690,7 +811,7 @@
     "domain": "Marine",
     "cost": 550.0,
     "naval": true,
-    "position": 62
+    "position": 73
   },
   {
     "id": "1944_Destroyer",
@@ -701,7 +822,7 @@
     "domain": "Marine",
     "cost": 600.0,
     "naval": true,
-    "position": 63
+    "position": 74
   },
   {
     "id": "Early_Cruiser",
@@ -712,7 +833,7 @@
     "domain": "Marine",
     "cost": 1800.0,
     "naval": true,
-    "position": 64
+    "position": 75
   },
   {
     "id": "1936_Cruiser",
@@ -723,7 +844,7 @@
     "domain": "Marine",
     "cost": 1900.0,
     "naval": true,
-    "position": 65
+    "position": 76
   },
   {
     "id": "1940_Cruiser",
@@ -734,7 +855,7 @@
     "domain": "Marine",
     "cost": 2000.0,
     "naval": true,
-    "position": 66
+    "position": 77
   },
   {
     "id": "1944_Cruiser",
@@ -745,7 +866,7 @@
     "domain": "Marine",
     "cost": 2100.0,
     "naval": true,
-    "position": 67
+    "position": 78
   },
   {
     "id": "Early_Heavy_Ship",
@@ -756,7 +877,7 @@
     "domain": "Marine",
     "cost": 2800.0,
     "naval": true,
-    "position": 68
+    "position": 79
   },
   {
     "id": "1936_Heavy_Ship",
@@ -767,7 +888,7 @@
     "domain": "Marine",
     "cost": 3000.0,
     "naval": true,
-    "position": 69
+    "position": 80
   },
   {
     "id": "1940_Heavy_Ship",
@@ -778,7 +899,7 @@
     "domain": "Marine",
     "cost": 3200.0,
     "naval": true,
-    "position": 70
+    "position": 81
   },
   {
     "id": "1944_Heavy_Ship",
@@ -789,7 +910,7 @@
     "domain": "Marine",
     "cost": 3400.0,
     "naval": true,
-    "position": 71
+    "position": 82
   },
   {
     "id": "Converted_Battleship",
@@ -800,7 +921,7 @@
     "domain": "Marine",
     "cost": 2700.0,
     "naval": true,
-    "position": 72
+    "position": 83
   },
   {
     "id": "1936_Carrier",
@@ -811,7 +932,7 @@
     "domain": "Marine",
     "cost": 2094.0,
     "naval": true,
-    "position": 73
+    "position": 84
   },
   {
     "id": "1940_Carrier",
@@ -822,7 +943,7 @@
     "domain": "Marine",
     "cost": 2600.0,
     "naval": true,
-    "position": 74
+    "position": 85
   },
   {
     "id": "1944_Carrier",
@@ -833,7 +954,7 @@
     "domain": "Marine",
     "cost": 3250.0,
     "naval": true,
-    "position": 75
+    "position": 86
   },
   {
     "id": "Early_Submarine",
@@ -844,7 +965,7 @@
     "domain": "Marine",
     "cost": 320.0,
     "naval": true,
-    "position": 76
+    "position": 87
   },
   {
     "id": "1936_Submarine",
@@ -855,7 +976,7 @@
     "domain": "Marine",
     "cost": 350.0,
     "naval": true,
-    "position": 77
+    "position": 88
   },
   {
     "id": "1940_Submarine",
@@ -866,7 +987,7 @@
     "domain": "Marine",
     "cost": 420.0,
     "naval": true,
-    "position": 78
+    "position": 89
   },
   {
     "id": "1944_Submarine",
@@ -877,6 +998,6 @@
     "domain": "Marine",
     "cost": 550.0,
     "naval": true,
-    "position": 79
+    "position": 90
   }
 ]

@@ -5,8 +5,8 @@ mod common;
 
 use common::technology_markup::{
     battery_box, community_notice, dlc_off, dlc_on, excludes, heading, hull_box, item_box,
-    link_on_page, link_to, module_box, one_of, row, row_with_anchors, row_with_effects, secret_row,
-    secret_table, table, unit_box, wikitable,
+    link_on_page, link_to, link_to_listed, listed_item_box, module_box, one_of, row,
+    row_with_anchors, row_with_effects, secret_row, secret_table, table, unit_box, wikitable,
 };
 use hoi4_planner::domain::{Equipment, Technology};
 use hoi4_planner::wiki::{TechnologyPageSource, parse_equipment_pages, parse_technology_pages};
@@ -413,4 +413,51 @@ fn a_section_wanting_a_dlc_off_unlocks_nothing() {
             &item_box("Light Chassis", "3.2"),
         )]);
     assert_eq!(names(&equipment_of(&page)), ["Light Chassis"]);
+}
+
+#[test]
+fn an_item_listed_outside_the_tables_belongs_to_the_technology_linking_to_it() {
+    let page = heading(2, "Artillery")
+        + &wikitable(&[
+            row_with_effects(
+                "Towed Artillery",
+                &["Towed_Artillery"],
+                1934,
+                "–",
+                &link_to_listed("Towed Artillery"),
+            ),
+            row_with_effects(
+                "Inter-War Artillery",
+                &["Inter-War_Artillery"],
+                1936,
+                "–",
+                "effects",
+            ),
+        ])
+        + &heading(2, "Equipment")
+        + &community_notice()
+        + &listed_item_box("Towed Artillery", "3.5")
+        + &listed_item_box("Unlinked Gun", "4");
+    let equipment = equipment_of(&page);
+
+    assert_eq!(names(&equipment), ["Towed Artillery"]);
+    assert_eq!(equipment[0].id, "Towed_Artillery");
+    assert_eq!(equipment[0].technology, "Towed_Artillery");
+    assert_eq!(equipment[0].cost, 3.5);
+}
+
+#[test]
+fn a_link_whose_anchor_leads_nowhere_finds_its_item_by_name() {
+    let page = wikitable(&[row_with_effects(
+        "Advanced Artillery",
+        &["Advanced_Artillery"],
+        1940,
+        "–",
+        "<a href=\"#Advanced_Artillery_(Equipment)\">Advanced Artillery</a>",
+    )]) + &listed_item_box("Advanced Artillery", "4.5")
+        .replace("Advanced_Artillery_(", "Advaced_Artillery_(");
+    let equipment = equipment_of(&page);
+
+    assert_eq!(names(&equipment), ["Advanced Artillery"]);
+    assert_eq!(equipment[0].technology, "Advanced_Artillery");
 }

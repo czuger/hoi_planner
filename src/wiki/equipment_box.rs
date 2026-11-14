@@ -1,4 +1,6 @@
-use crate::wiki::html_tree::{HtmlTree, NodeId};
+use std::collections::HashMap;
+
+use crate::wiki::html_tree::{HtmlTree, NodeId, ROOT};
 use crate::wiki::politics_entry::picture_links;
 use crate::wiki::text::{clean, phrase};
 
@@ -43,11 +45,44 @@ pub fn equipment_boxes(tree: &HtmlTree, cell: NodeId) -> Vec<EquipmentBox> {
         .collect()
 }
 
-fn land_box(tree: &HtmlTree, node: NodeId) -> Option<EquipmentBox> {
-    let heading = tree
-        .find(node, "div")
+/// The items a page lists outside its tables, by the anchor heading each box.
+///
+/// The artillery page draws its items in a section of their own, which its technologies link to
+/// (`#Towed_Artillery_(Equipment)`) instead of showing the box.
+pub fn listed_boxes(tree: &HtmlTree) -> HashMap<String, EquipmentBox> {
+    tree.find(ROOT, "div")
         .into_iter()
-        .find(|div| has_class(tree, *div, "heading"))?;
+        .filter(|div| has_class(tree, *div, LAND_BOX) && !in_table(tree, *div))
+        .filter_map(|div| Some((box_anchor(tree, div)?, land_box(tree, div)?)))
+        .collect()
+}
+
+/// The items an Effects cell links to among those the page lists, in the order it links them.
+///
+/// A link whose anchor leads nowhere is matched on its text: the page misspells two anchors
+/// (`Advaced_Artillery_(Equipment)`), so their links are dead on the wiki itself.
+pub fn linked_boxes(
+    tree: &HtmlTree,
+    cell: NodeId,
+    listed: &HashMap<String, EquipmentBox>,
+) -> Vec<EquipmentBox> {
+    tree.find(cell, "a")
+        .into_iter()
+        .filter_map(|link| {
+            let anchor = tree.attr(link, "href")?.strip_prefix('#')?;
+            listed
+                .get(anchor)
+                .or_else(|| {
+                    let text = clean(&tree.text(link));
+                    listed.values().find(|found| found.name == text)
+                })
+                .cloned()
+        })
+        .collect()
+}
+
+fn land_box(tree: &HtmlTree, node: NodeId) -> Option<EquipmentBox> {
+    let heading = heading_of(tree, node)?;
     let name = clean(&tree.text(heading));
     let text = clean(&tree.text(node));
     if changes_stats(&text) {
@@ -111,6 +146,31 @@ fn production_cost(text: &str) -> Option<f64> {
         return None;
     }
     number.parse().ok()
+}
+
+fn heading_of(tree: &HtmlTree, node: NodeId) -> Option<NodeId> {
+    tree.find(node, "div")
+        .into_iter()
+        .find(|div| has_class(tree, *div, "heading"))
+}
+
+fn box_anchor(tree: &HtmlTree, node: NodeId) -> Option<String> {
+    let heading = heading_of(tree, node)?;
+    tree.descendants(heading)
+        .into_iter()
+        .find_map(|element| tree.attr(element, "id"))
+        .map(str::to_string)
+}
+
+fn in_table(tree: &HtmlTree, node: NodeId) -> bool {
+    let mut current = tree.parent(node);
+    while let Some(parent) = current {
+        if tree.tag(parent) == "table" {
+            return true;
+        }
+        current = tree.parent(parent);
+    }
+    false
 }
 
 /// Whether a box writes a signed value, which only a module does.

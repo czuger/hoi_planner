@@ -119,12 +119,39 @@ fn steel(amount: u32) -> String {
 }
 
 fn land_box(name: &str, body: &str) -> String {
+    anchored_box(name, &name.replace(' ', "_"), body)
+}
+
+fn anchored_box(name: &str, anchor: &str, body: &str) -> String {
     format!(
         "<div style=\"width:31em;\" class=\"eu4box eu4box-inline\"><div class=\"heading\">\
          <div style=\"; text-align:left\"><div style=\"font-weight: bold;\" \
-         id=\"{}\">{name}</div></div></div>{body}</div>",
-        name.replace(' ', "_")
+         id=\"{anchor}\">{name}</div></div></div>{body}</div>"
     )
+}
+
+fn listed_anchor(name: &str) -> String {
+    format!("{}_(Equipment)", name.replace(' ', "_"))
+}
+
+/// An item as the artillery page lists it, in a section of its own outside the tables.
+pub fn listed_item_box(name: &str, cost: &str) -> String {
+    let picture = name.replace(' ', "_");
+    anchored_box(
+        name,
+        &listed_anchor(name),
+        &box_body(
+            &steel(2),
+            &picture,
+            "Reliability:<div style=\"float:right;\">80%</div>",
+            cost,
+        ),
+    )
+}
+
+/// What a row's Effects cell shows instead of a listed item's box: a link down to it.
+pub fn link_to_listed(name: &str) -> String {
+    format!("<a href=\"#{}\">{name}</a>", listed_anchor(name))
 }
 
 /// An item a factory produces, as a land or air technology shows it.

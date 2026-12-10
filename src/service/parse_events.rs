@@ -1,4 +1,4 @@
-use crate::config::DataFiles;
+use crate::data_files::DataFiles;
 use crate::domain::{Catalog, EventKind, Focus};
 use crate::error::AppError;
 use crate::service::data_file::{read_file, write_json};

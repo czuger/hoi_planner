@@ -11,13 +11,13 @@ use crate::domain::{PlanFieldsError, PlanFileError};
 pub enum AppError {
     /// The database failed.
     #[error("Erreur de base de données.")]
-    Database(#[from] polodb_core::Error),
-    /// The database was closed, and answers nothing any more.
+    Database(#[from] sqlx::Error),
+    /// The database's schema could not be brought up to date.
     #[error("Erreur de base de données.")]
-    DatabaseClosed,
-    /// A call to the database did not run to its end.
+    Migration(#[from] sqlx::migrate::MigrateError),
+    /// A stored plan holds a column that is not the JSON it should be.
     #[error("Erreur de base de données.")]
-    DatabaseTask(#[from] tokio::task::JoinError),
+    StoredPlan(#[source] serde_json::Error),
     /// The folder holding the database file could not be created.
     #[error("Impossible de créer le dossier de la base de données.")]
     DatabaseFolder(#[source] std::io::Error),
@@ -97,7 +97,7 @@ impl AppError {
     pub fn is_database(&self) -> bool {
         matches!(
             self,
-            AppError::Database(_) | AppError::DatabaseClosed | AppError::DatabaseTask(_)
+            AppError::Database(_) | AppError::Migration(_) | AppError::StoredPlan(_)
         )
     }
 }

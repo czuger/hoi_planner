@@ -3,6 +3,7 @@
 
 pub mod cli;
 pub mod config;
+pub mod data_files;
 pub mod db;
 pub mod domain;
 pub mod error;

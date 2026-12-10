@@ -43,7 +43,7 @@ impl TestApp {
 
     /// The app serving these catalogs.
     pub async fn serving(catalogs: Catalogs) -> TestApp {
-        let store = TempStore::new();
+        let store = TempStore::new().await;
         let state = AppState {
             store: (*store).clone(),
             database_name: DATABASE_NAME.to_string(),
@@ -97,7 +97,7 @@ impl TestApp {
 
     /// Every call fails from now on, the way a database that cannot be read does.
     pub async fn lose_database(&self) {
-        self.store.close();
+        self.store.close().await;
     }
 
     pub async fn request(&self, method: Method, path: &str, json: Option<Value>) -> Answer {

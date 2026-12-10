@@ -11,9 +11,9 @@ pub struct TempStore {
 }
 
 impl TempStore {
-    pub fn new() -> TempStore {
+    pub async fn new() -> TempStore {
         let folder = tempfile::tempdir().unwrap();
-        let store = Store::open(&folder.path().join("plans.polodb")).unwrap();
+        let store = Store::open(&folder.path().join("plans.db")).await.unwrap();
         TempStore {
             store,
             _folder: folder,

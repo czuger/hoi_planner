@@ -11,8 +11,8 @@ use hoi4_planner::service::{clear_draft, load_draft, save_draft, save_plan};
 
 use common::temp_store::TempStore;
 
-fn store() -> TempStore {
-    TempStore::new()
+async fn store() -> TempStore {
+    TempStore::new().await
 }
 
 fn fields(focus_ids: &[&str]) -> PlanFields {
@@ -44,7 +44,7 @@ async fn saved_ids(store: &Store) -> Vec<String> {
 
 #[tokio::test]
 async fn saving_stores_the_order_under_a_slug() {
-    let store = store();
+    let store = store().await;
     let plan = save_plan(
         &store,
         "Barbarossa rush",
@@ -61,13 +61,15 @@ async fn saving_stores_the_order_under_a_slug() {
 
 #[tokio::test]
 async fn a_name_is_stored_without_the_spaces_around_it() {
-    let plan = save_plan(&store(), "  Rush  ", &fields(&[])).await.unwrap();
+    let plan = save_plan(&*store().await, "  Rush  ", &fields(&[]))
+        .await
+        .unwrap();
     assert_eq!(plan.name, "Rush");
 }
 
 #[tokio::test]
 async fn a_plan_with_no_start_date_starts_when_the_game_does() {
-    let plan = save_plan(&store(), "Rush", &PlanFields::empty())
+    let plan = save_plan(&*store().await, "Rush", &PlanFields::empty())
         .await
         .unwrap();
     assert_eq!(plan.start_date, "1936-01-01");
@@ -76,7 +78,7 @@ async fn a_plan_with_no_start_date_starts_when_the_game_does() {
 #[tokio::test]
 async fn saving_keeps_the_terms_of_the_focuses_it_holds() {
     let plan = marked(&["Rhineland", "Anschluss"], &[("Rhineland", 70)]);
-    let stored = save_plan(&store(), "Marked", &plan).await.unwrap();
+    let stored = save_plan(&*store().await, "Marked", &plan).await.unwrap();
     assert_eq!(
         stored.focus_days,
         BTreeMap::from([("Rhineland".to_string(), 70)])
@@ -86,13 +88,13 @@ async fn saving_keeps_the_terms_of_the_focuses_it_holds() {
 #[tokio::test]
 async fn saving_drops_a_term_for_a_focus_not_in_the_order() {
     let plan = marked(&["Rhineland"], &[("Anschluss", 14)]);
-    let stored = save_plan(&store(), "Marked", &plan).await.unwrap();
+    let stored = save_plan(&*store().await, "Marked", &plan).await.unwrap();
     assert!(stored.focus_days.is_empty());
 }
 
 #[tokio::test]
 async fn saving_the_same_name_revises_one_plan() {
-    let store = store();
+    let store = store().await;
     let first = save_plan(&store, "My plan", &fields(&["Rhineland"]))
         .await
         .unwrap();
@@ -110,7 +112,7 @@ async fn saving_the_same_name_revises_one_plan() {
 
 #[tokio::test]
 async fn a_name_with_nothing_to_slug_is_refused() {
-    let store = store();
+    let store = store().await;
     let refused = save_plan(&store, "!!!", &fields(&["Rhineland"])).await;
     assert!(matches!(refused, Err(AppError::PlanNameUnusable)));
     assert!(saved_ids(&store).await.is_empty());
@@ -118,7 +120,7 @@ async fn a_name_with_nothing_to_slug_is_refused() {
 
 #[tokio::test]
 async fn plans_come_back_most_recently_touched_first() {
-    let store = store();
+    let store = store().await;
     save_plan(&store, "First", &fields(&[])).await.unwrap();
     save_plan(&store, "Second", &fields(&[])).await.unwrap();
     assert_eq!(saved_ids(&store).await, ["second", "first"]);
@@ -129,7 +131,7 @@ async fn plans_come_back_most_recently_touched_first() {
 
 #[tokio::test]
 async fn find_gets_a_plan_by_its_slug_or_nothing() {
-    let store = store();
+    let store = store().await;
     save_plan(&store, "Barbarossa rush", &fields(&["Anschluss"]))
         .await
         .unwrap();
@@ -144,7 +146,7 @@ async fn find_gets_a_plan_by_its_slug_or_nothing() {
 
 #[tokio::test]
 async fn delete_says_whether_there_was_one() {
-    let store = store();
+    let store = store().await;
     save_plan(&store, "Doomed", &fields(&[])).await.unwrap();
 
     assert!(PlanRecord::delete(&store, "doomed").await.unwrap());
@@ -155,7 +157,7 @@ async fn delete_says_whether_there_was_one() {
 #[tokio::test]
 async fn a_plan_may_hold_a_focus_the_catalog_lost() {
     // Nothing joins the two tables: a re-import must not fail a save.
-    let plan = save_plan(&store(), "Stale", &fields(&["gone_focus"]))
+    let plan = save_plan(&*store().await, "Stale", &fields(&["gone_focus"]))
         .await
         .unwrap();
     assert_eq!(plan.focus_ids, ["gone_focus"]);
@@ -163,7 +165,7 @@ async fn a_plan_may_hold_a_focus_the_catalog_lost() {
 
 #[tokio::test]
 async fn the_draft_is_stored_without_a_name_to_slug() {
-    let store = store();
+    let store = store().await;
     let draft = save_draft(&store, "", &fields(&["Rhineland"]))
         .await
         .unwrap();
@@ -177,7 +179,7 @@ async fn the_draft_is_stored_without_a_name_to_slug() {
 
 #[tokio::test]
 async fn the_draft_is_one_plan_however_often_it_is_written() {
-    let store = store();
+    let store = store().await;
     let first = save_draft(&store, "", &fields(&["Rhineland"]))
         .await
         .unwrap();
@@ -195,7 +197,7 @@ async fn the_draft_is_one_plan_however_often_it_is_written() {
 #[tokio::test]
 async fn the_draft_keeps_the_terms_of_the_focuses_it_holds() {
     let plan = marked(&["Rhineland"], &[("Rhineland", 70), ("Gone", 14)]);
-    let draft = save_draft(&store(), "", &plan).await.unwrap();
+    let draft = save_draft(&*store().await, "", &plan).await.unwrap();
     assert_eq!(
         draft.focus_days,
         BTreeMap::from([("Rhineland".to_string(), 70)])
@@ -204,7 +206,7 @@ async fn the_draft_keeps_the_terms_of_the_focuses_it_holds() {
 
 #[tokio::test]
 async fn the_draft_is_not_offered_among_the_saved_plans() {
-    let store = store();
+    let store = store().await;
     save_plan(&store, "Barbarossa rush", &fields(&["Anschluss"]))
         .await
         .unwrap();
@@ -216,7 +218,7 @@ async fn the_draft_is_not_offered_among_the_saved_plans() {
 
 #[tokio::test]
 async fn a_plan_named_draft_is_not_the_draft() {
-    let store = store();
+    let store = store().await;
     save_draft(&store, "", &fields(&["Rhineland"]))
         .await
         .unwrap();
@@ -234,12 +236,12 @@ async fn a_plan_named_draft_is_not_the_draft() {
 
 #[tokio::test]
 async fn there_is_no_draft_before_anything_is_built() {
-    assert!(load_draft(&store()).await.unwrap().is_none());
+    assert!(load_draft(&*store().await).await.unwrap().is_none());
 }
 
 #[tokio::test]
 async fn clearing_the_draft_says_whether_there_was_one() {
-    let store = store();
+    let store = store().await;
     save_draft(&store, "", &fields(&["Rhineland"]))
         .await
         .unwrap();
@@ -251,7 +253,7 @@ async fn clearing_the_draft_says_whether_there_was_one() {
 
 #[tokio::test]
 async fn clearing_the_draft_leaves_the_saved_plans_alone() {
-    let store = store();
+    let store = store().await;
     save_plan(&store, "Barbarossa rush", &fields(&["Anschluss"]))
         .await
         .unwrap();
@@ -264,11 +266,11 @@ async fn clearing_the_draft_leaves_the_saved_plans_alone() {
 }
 
 #[tokio::test]
-async fn a_database_folder_keeps_what_it_holds_and_gets_its_parents_made() {
+async fn a_database_file_keeps_what_it_holds_and_gets_its_folders_made() {
     let dir = tempfile::tempdir().unwrap();
-    let path = dir.path().join("deep/down/plans.polodb");
+    let path = dir.path().join("deep/down/plans.db");
 
-    let store = Store::open(&path).unwrap();
+    let store = Store::open(&path).await.unwrap();
     let kept = save_plan(
         &store,
         "Kept",
@@ -276,20 +278,20 @@ async fn a_database_folder_keeps_what_it_holds_and_gets_its_parents_made() {
     )
     .await
     .unwrap();
-    store.close();
+    store.close().await;
 
-    let reopened = Store::open(&path).unwrap();
+    let reopened = Store::open(&path).await.unwrap();
     assert_eq!(
         PlanRecord::find(&reopened, "kept").await.unwrap(),
         Some(kept)
     );
-    reopened.close();
+    reopened.close().await;
 }
 
 #[tokio::test]
 async fn a_closed_database_fails_as_a_database_error() {
-    let store = store();
-    store.close();
+    let store = store().await;
+    store.close().await;
 
     let error = save_plan(&store, "Rush", &fields(&[])).await.unwrap_err();
     assert!(error.is_database());
@@ -329,7 +331,7 @@ fn commented(focus_ids: &[&str], comments: &[(&str, &[&str])]) -> PlanFields {
 
 #[tokio::test]
 async fn a_plan_keeps_its_comments_by_focus_in_their_order() {
-    let store = store();
+    let store = store().await;
     let plan = commented(&["A"], &[("A", &["puis l'Autriche", "garder 2 PP"])]);
     save_plan(&store, "Rush", &plan).await.unwrap();
 
@@ -342,7 +344,7 @@ async fn a_plan_keeps_its_comments_by_focus_in_their_order() {
 
 #[tokio::test]
 async fn comments_of_a_focus_not_in_the_order_are_not_stored() {
-    let store = store();
+    let store = store().await;
     let plan = commented(&["A"], &[("A", &["note"]), ("Gone", &["lost"]), ("B", &[])]);
     let stored = save_draft(&store, "", &plan).await.unwrap();
 
@@ -352,7 +354,7 @@ async fn comments_of_a_focus_not_in_the_order_are_not_stored() {
 
 #[tokio::test]
 async fn a_plan_keeps_its_technologies_in_their_order() {
-    let store = store();
+    let store = store().await;
     let plan = attached(&["A"], &[("A", &["T2", "T1"])]);
     save_plan(&store, "Rush", &plan).await.unwrap();
 
@@ -362,7 +364,7 @@ async fn a_plan_keeps_its_technologies_in_their_order() {
 
 #[tokio::test]
 async fn technologies_of_a_focus_not_in_the_order_are_not_stored() {
-    let store = store();
+    let store = store().await;
     let plan = attached(&["A"], &[("A", &["T1"]), ("Gone", &["T2"]), ("B", &[])]);
     let stored = save_draft(&store, "", &plan).await.unwrap();
 
@@ -372,7 +374,7 @@ async fn technologies_of_a_focus_not_in_the_order_are_not_stored() {
 
 #[tokio::test]
 async fn a_plan_keeps_its_staff_by_focus_in_their_order() {
-    let store = store();
+    let store = store().await;
     let plan = hired(&["A"], &[("A", &["Krupp", "Heinz_Guderian__Theorists"])]);
     save_plan(&store, "Rush", &plan).await.unwrap();
 
@@ -385,7 +387,7 @@ async fn a_plan_keeps_its_staff_by_focus_in_their_order() {
 
 #[tokio::test]
 async fn staff_of_a_focus_not_in_the_order_are_not_stored() {
-    let store = store();
+    let store = store().await;
     let plan = hired(
         &["A"],
         &[("A", &["Krupp"]), ("Gone", &["Franz_Halder"]), ("B", &[])],
@@ -409,7 +411,7 @@ fn tagged(tags: &[(&str, &str)]) -> PlanFields {
 
 #[tokio::test]
 async fn a_plan_keeps_the_designer_of_each_technology() {
-    let store = store();
+    let store = store().await;
     save_plan(
         &store,
         "Rush",
@@ -425,7 +427,7 @@ async fn a_plan_keeps_the_designer_of_each_technology() {
 
 #[tokio::test]
 async fn a_tag_goes_with_its_technology_and_needs_no_designer_hired() {
-    let store = store();
+    let store = store().await;
     let plan = tagged(&[
         ("T1", "Porsche"),
         ("T2", "Henschel"),
@@ -445,7 +447,7 @@ async fn a_tag_goes_with_its_technology_and_needs_no_designer_hired() {
 
 #[tokio::test]
 async fn ids_holding_dots_and_dollars_are_stored_as_they_are() {
-    let store = store();
+    let store = store().await;
     let plan = PlanFields {
         focus_staff: by_focus(&[("W.A", &["W._von_Richthofen"])]),
         focus_comments: by_focus(&[("$B", &["a.b $c"])]),
@@ -479,7 +481,7 @@ fn producing(focus_ids: &[&str], lines: &[(&str, Vec<ProductionLine>)]) -> PlanF
 
 #[tokio::test]
 async fn a_plan_keeps_its_production_lines_in_their_order() {
-    let store = store();
+    let store = store().await;
     let lines = vec![
         line("Weapons_I", 10, Some("Rheinmetall")),
         line("Basic_Eq.", 2, None),
@@ -493,7 +495,7 @@ async fn a_plan_keeps_its_production_lines_in_their_order() {
 
 #[tokio::test]
 async fn production_of_a_focus_not_in_the_order_is_not_stored() {
-    let store = store();
+    let store = store().await;
     let plan = producing(
         &["A"],
         &[
@@ -510,7 +512,7 @@ async fn production_of_a_focus_not_in_the_order_is_not_stored() {
 
 #[tokio::test]
 async fn a_plan_keeps_its_doctrines_events_and_options_and_drops_what_has_no_focus() {
-    let store = store();
+    let store = store().await;
     let plan = PlanFields {
         focus_doctrines: by_focus(&[("A", &["Wolfpacks", "Mobile_Warfare"]), ("Gone", &["X"])]),
         focus_events: by_focus(&[

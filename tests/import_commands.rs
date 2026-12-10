@@ -11,7 +11,7 @@ use common::politics_markup::{
 };
 use common::technology_markup::{heading, item_box, link_to, row, row_with_effects, wikitable};
 use common::wiki_markup::{plain_row, wiki_heading};
-use hoi4_planner::config::DataFiles;
+use hoi4_planner::data_files::DataFiles;
 use hoi4_planner::error::AppError;
 use hoi4_planner::service::{
     EventCounts, ResearchCounts, parse_doctrines, parse_events, parse_focuses, parse_politics,

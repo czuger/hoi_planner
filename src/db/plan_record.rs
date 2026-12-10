@@ -1,41 +1,42 @@
 use std::collections::BTreeMap;
 
 use chrono::Utc;
-use polodb_core::bson::doc;
-use polodb_core::{CollectionT, Database};
-use serde::{Deserialize, Serialize};
+use serde::Serialize;
+use serde::de::DeserializeOwned;
+use sqlx::FromRow;
 
-use crate::db::store::{PLANS, Store};
+use crate::db::store::Store;
 use crate::domain::rules::DEFAULT_START_TEXT;
-use crate::domain::{DRAFT_PLAN_ID, Plan, PlanFields, ProductionLine};
+use crate::domain::{DRAFT_PLAN_ID, Plan, PlanFields};
 use crate::error::AppError;
 
-/// A plan as stored.
-///
-/// The maps are kept as lists of pairs: their keys are ids, which may hold the dots and dollars
-/// a document's field names cannot.
-#[derive(Serialize, Deserialize)]
-struct PlanDocument {
-    #[serde(rename = "_id")]
-    id: String,
+/// The columns of a plan, in the order `PlanRow` reads them; a macro, as sqlx takes only
+/// SQL known at compile time.
+macro_rules! columns {
+    () => {
+        "slug, name, focus_ids, start_date, days_per_focus, focus_days, focus_technologies, \
+         focus_staff, focus_comments, technology_designers, focus_production, focus_doctrines, \
+         focus_events, event_options, created_at, updated_at"
+    };
+}
+
+/// A plan as stored: its lists and maps as JSON text.
+#[derive(FromRow)]
+struct PlanRow {
+    slug: String,
     name: String,
-    focus_ids: Vec<String>,
+    focus_ids: String,
     start_date: String,
     days_per_focus: i64,
-    focus_days: Vec<(String, i64)>,
-    focus_technologies: Vec<(String, Vec<String>)>,
-    focus_staff: Vec<(String, Vec<String>)>,
-    focus_comments: Vec<(String, Vec<String>)>,
-    #[serde(default)]
-    technology_designers: Vec<(String, String)>,
-    #[serde(default)]
-    focus_production: Vec<(String, Vec<ProductionLine>)>,
-    #[serde(default)]
-    focus_doctrines: Vec<(String, Vec<String>)>,
-    #[serde(default)]
-    focus_events: Vec<(String, Vec<String>)>,
-    #[serde(default)]
-    event_options: Vec<(String, i64)>,
+    focus_days: String,
+    focus_technologies: String,
+    focus_staff: String,
+    focus_comments: String,
+    technology_designers: String,
+    focus_production: String,
+    focus_doctrines: String,
+    focus_events: String,
+    event_options: String,
     created_at: String,
     updated_at: String,
 }
@@ -51,7 +52,7 @@ pub struct NewPlan<'a> {
     pub fields: &'a PlanFields,
 }
 
-/// The `plans` collection: the saved plans, and the draft under its fixed id.
+/// The `plans` table: the saved plans, and the draft under its fixed slug.
 #[derive(Debug, Clone)]
 pub struct PlanRecord;
 
@@ -61,24 +62,15 @@ impl PlanRecord {
     /// # Errors
     /// Fails when the database does or a stored plan cannot be read.
     pub async fn list_saved(store: &Store) -> Result<Vec<Plan>, AppError> {
-        // Filtered here: PoloDB 5.3 answers `$ne` on `_id` with the very documents it excludes.
-        let mut plans: Vec<Plan> = store
-            .run(|database| {
-                database
-                    .collection::<PlanDocument>(PLANS)
-                    .find(doc! {})
-                    .run()?
-                    .map(|document| Ok(into_plan(document?)))
-                    .filter(|plan| !matches!(plan, Ok(plan) if plan.id == DRAFT_PLAN_ID))
-                    .collect()
-            })
-            .await?;
-        plans.sort_by(|a, b| {
-            b.updated_at
-                .cmp(&a.updated_at)
-                .then_with(|| a.id.cmp(&b.id))
-        });
-        Ok(plans)
+        let rows: Vec<PlanRow> = sqlx::query_as(concat!(
+            "SELECT ",
+            columns!(),
+            " FROM plans WHERE slug <> ? ORDER BY updated_at DESC, slug ASC"
+        ))
+        .bind(DRAFT_PLAN_ID)
+        .fetch_all(store.reader())
+        .await?;
+        rows.into_iter().map(into_plan).collect()
     }
 
     /// One plan, or `None` when there is no such id.
@@ -86,15 +78,12 @@ impl PlanRecord {
     /// # Errors
     /// Fails when the database does or the stored plan cannot be read.
     pub async fn find(store: &Store, plan_id: &str) -> Result<Option<Plan>, AppError> {
-        let plan_id = plan_id.to_string();
-        let document = store
-            .run(move |database| {
-                Ok(database
-                    .collection::<PlanDocument>(PLANS)
-                    .find_one(doc! { "_id": plan_id })?)
-            })
-            .await?;
-        Ok(document.map(into_plan))
+        let row: Option<PlanRow> =
+            sqlx::query_as(concat!("SELECT ", columns!(), " FROM plans WHERE slug = ?"))
+                .bind(plan_id)
+                .fetch_optional(store.reader())
+                .await?;
+        row.map(into_plan).transpose()
     }
 
     /// Writes one plan and hands back what was stored.
@@ -109,44 +98,25 @@ impl PlanRecord {
     /// plan.
     ///
     /// # Errors
-    /// Fails when the database does.
+    /// Fails when the database does or the stored plan cannot be read back.
     pub async fn store(store: &Store, plan: NewPlan<'_>) -> Result<Plan, AppError> {
         let fields = plan.fields;
         let stamp = now();
-        let focus_technologies = attached_to_order(&fields.focus_technologies, &fields.focus_ids);
-        let technology_designers = tags_in_plan(&fields.technology_designers, &focus_technologies);
-        let focus_events = attached_to_order(&fields.focus_events, &fields.focus_ids);
-        let event_options = tags_in_plan(&fields.event_options, &focus_events);
-        let document = PlanDocument {
-            id: plan.id.to_string(),
-            name: plan.name.to_string(),
-            focus_ids: fields.focus_ids.clone(),
-            start_date: fields
-                .start_date
-                .clone()
-                .unwrap_or_else(|| DEFAULT_START_TEXT.to_string()),
-            days_per_focus: fields.days_per_focus,
-            focus_days: fields
-                .focus_days
-                .iter()
-                .filter(|(focus_id, _)| fields.focus_ids.contains(focus_id))
-                .map(|(focus_id, days)| (focus_id.clone(), *days))
-                .collect(),
-            focus_technologies,
-            focus_staff: attached_to_order(&fields.focus_staff, &fields.focus_ids),
-            focus_comments: attached_to_order(&fields.focus_comments, &fields.focus_ids),
-            technology_designers,
-            focus_production: attached_to_order(&fields.focus_production, &fields.focus_ids),
-            focus_doctrines: attached_to_order(&fields.focus_doctrines, &fields.focus_ids),
-            focus_events,
-            event_options,
-            created_at: stamp.clone(),
-            updated_at: stamp,
-        };
-        let stored = store
-            .run(move |database| replace(database, document))
+        let mut query = sqlx::query_as::<_, PlanRow>(UPSERT)
+            .bind(plan.id)
+            .bind(plan.name)
+            .bind(to_json(&fields.focus_ids)?)
+            .bind(fields.start_date.as_deref().unwrap_or(DEFAULT_START_TEXT))
+            .bind(fields.days_per_focus);
+        for column in trimmed_columns(fields)? {
+            query = query.bind(column);
+        }
+        let row = query
+            .bind(&stamp)
+            .bind(&stamp)
+            .fetch_one(store.writer())
             .await?;
-        Ok(into_plan(stored))
+        into_plan(row)
     }
 
     /// Throws one plan away, and says whether there was one to throw.
@@ -154,54 +124,94 @@ impl PlanRecord {
     /// # Errors
     /// Fails when the database does.
     pub async fn delete(store: &Store, plan_id: &str) -> Result<bool, AppError> {
-        let plan_id = plan_id.to_string();
-        store
-            .run(move |database| {
-                let result = database
-                    .collection::<PlanDocument>(PLANS)
-                    .delete_one(doc! { "_id": plan_id })?;
-                Ok(result.deleted_count > 0)
-            })
-            .await
+        let result = sqlx::query("DELETE FROM plans WHERE slug = ?")
+            .bind(plan_id)
+            .execute(store.writer())
+            .await?;
+        Ok(result.rows_affected() > 0)
     }
 }
 
-/// Puts `document` in place of the plan with its id, keeping that plan's `created_at`.
-fn replace(database: &Database, mut document: PlanDocument) -> Result<PlanDocument, AppError> {
-    let transaction = database.start_transaction()?;
-    let plans = transaction.collection::<PlanDocument>(PLANS);
-    if let Some(existing) = plans.find_one(doc! { "_id": &document.id })? {
-        document.created_at = existing.created_at;
-        plans.delete_one(doc! { "_id": &document.id })?;
-    }
-    plans.insert_one(&document)?;
-    transaction.commit()?;
-    Ok(document)
+const UPSERT: &str = concat!(
+    "INSERT INTO plans (",
+    columns!(),
+    ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+     ON CONFLICT (slug) DO UPDATE SET
+         name = excluded.name,
+         focus_ids = excluded.focus_ids,
+         start_date = excluded.start_date,
+         days_per_focus = excluded.days_per_focus,
+         focus_days = excluded.focus_days,
+         focus_technologies = excluded.focus_technologies,
+         focus_staff = excluded.focus_staff,
+         focus_comments = excluded.focus_comments,
+         technology_designers = excluded.technology_designers,
+         focus_production = excluded.focus_production,
+         focus_doctrines = excluded.focus_doctrines,
+         focus_events = excluded.focus_events,
+         event_options = excluded.event_options,
+         updated_at = excluded.updated_at
+     RETURNING ",
+    columns!()
+);
+
+/// The maps of a plan, trimmed to its order, as JSON in the order `UPSERT` binds them: from
+/// `focus_days` to `event_options`.
+fn trimmed_columns(fields: &PlanFields) -> Result<[String; 9], AppError> {
+    let order = &fields.focus_ids;
+    let focus_days: BTreeMap<&String, i64> = fields
+        .focus_days
+        .iter()
+        .filter(|(focus_id, _)| order.contains(focus_id))
+        .map(|(focus_id, days)| (focus_id, *days))
+        .collect();
+    let focus_technologies = attached_to_order(&fields.focus_technologies, order);
+    let focus_events = attached_to_order(&fields.focus_events, order);
+    Ok([
+        to_json(&focus_days)?,
+        to_json(&focus_technologies)?,
+        to_json(&attached_to_order(&fields.focus_staff, order))?,
+        to_json(&attached_to_order(&fields.focus_comments, order))?,
+        to_json(&tags_in_plan(
+            &fields.technology_designers,
+            &focus_technologies,
+        ))?,
+        to_json(&attached_to_order(&fields.focus_production, order))?,
+        to_json(&attached_to_order(&fields.focus_doctrines, order))?,
+        to_json(&focus_events)?,
+        to_json(&tags_in_plan(&fields.event_options, &focus_events))?,
+    ])
 }
 
 /// What the focuses of `focus_ids` carry (ids, comments or production lines), leaving out the
 /// focuses no longer planned and the empty lists.
-fn attached_to_order<T: Clone>(
-    attached: &BTreeMap<String, Vec<T>>,
+fn attached_to_order<'a, T>(
+    attached: &'a BTreeMap<String, Vec<T>>,
     focus_ids: &[String],
-) -> Vec<(String, Vec<T>)> {
+) -> BTreeMap<&'a String, &'a Vec<T>> {
     attached
         .iter()
         .filter(|(focus_id, ids)| !ids.is_empty() && focus_ids.contains(focus_id))
-        .map(|(focus_id, ids)| (focus_id.clone(), ids.clone()))
         .collect()
 }
 
 /// The tags (a technology's designer, an event's option) whose id is attached to a focus of
 /// the plan.
-fn tags_in_plan<T: Clone>(
-    tags: &BTreeMap<String, T>,
-    attached: &[(String, Vec<String>)],
-) -> Vec<(String, T)> {
+fn tags_in_plan<'a, T>(
+    tags: &'a BTreeMap<String, T>,
+    attached: &BTreeMap<&String, &Vec<String>>,
+) -> BTreeMap<&'a String, &'a T> {
     tags.iter()
-        .filter(|(id, _)| attached.iter().any(|(_, ids)| ids.contains(id)))
-        .map(|(id, tag)| (id.clone(), tag.clone()))
+        .filter(|(id, _)| attached.values().any(|ids| ids.contains(id)))
         .collect()
+}
+
+fn to_json<T: Serialize + ?Sized>(value: &T) -> Result<String, AppError> {
+    serde_json::to_string(value).map_err(AppError::Json)
+}
+
+fn from_json<T: DeserializeOwned>(text: &str) -> Result<T, AppError> {
+    serde_json::from_str(text).map_err(AppError::StoredPlan)
 }
 
 /// UTC to the microsecond, as text that sorts chronologically.
@@ -209,23 +219,23 @@ fn now() -> String {
     Utc::now().format("%Y-%m-%dT%H:%M:%S%.6fZ").to_string()
 }
 
-fn into_plan(document: PlanDocument) -> Plan {
-    Plan {
-        id: document.id,
-        name: document.name,
-        focus_ids: document.focus_ids,
-        start_date: document.start_date,
-        days_per_focus: document.days_per_focus,
-        focus_days: document.focus_days.into_iter().collect(),
-        focus_technologies: document.focus_technologies.into_iter().collect(),
-        focus_staff: document.focus_staff.into_iter().collect(),
-        focus_comments: document.focus_comments.into_iter().collect(),
-        technology_designers: document.technology_designers.into_iter().collect(),
-        focus_production: document.focus_production.into_iter().collect(),
-        focus_doctrines: document.focus_doctrines.into_iter().collect(),
-        focus_events: document.focus_events.into_iter().collect(),
-        event_options: document.event_options.into_iter().collect(),
-        created_at: document.created_at,
-        updated_at: document.updated_at,
-    }
+fn into_plan(row: PlanRow) -> Result<Plan, AppError> {
+    Ok(Plan {
+        id: row.slug,
+        name: row.name,
+        focus_ids: from_json(&row.focus_ids)?,
+        start_date: row.start_date,
+        days_per_focus: row.days_per_focus,
+        focus_days: from_json(&row.focus_days)?,
+        focus_technologies: from_json(&row.focus_technologies)?,
+        focus_staff: from_json(&row.focus_staff)?,
+        focus_comments: from_json(&row.focus_comments)?,
+        technology_designers: from_json(&row.technology_designers)?,
+        focus_production: from_json(&row.focus_production)?,
+        focus_doctrines: from_json(&row.focus_doctrines)?,
+        focus_events: from_json(&row.focus_events)?,
+        event_options: from_json(&row.event_options)?,
+        created_at: row.created_at,
+        updated_at: row.updated_at,
+    })
 }

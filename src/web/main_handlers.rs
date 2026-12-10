@@ -16,6 +16,9 @@ use crate::web::planner_page::{PlannerData, PlannerPage};
 ///
 /// It still draws when the database fails, catalogs included, saying so. The draft comes down
 /// with the page rather than being fetched after it, or an empty plan would show for a moment.
+///
+/// # Errors
+/// Fails when the page cannot be rendered; a database failure is shown on the page instead.
 pub async fn index(State(state): State<AppState>) -> Result<Response, AppError> {
     let page = match load_page(&state).await {
         Ok(data) => PlannerPage::new(&state, data, Vec::new())?,

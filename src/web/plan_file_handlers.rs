@@ -18,6 +18,9 @@ use crate::web::plan_handlers::found_plan;
 ///
 /// A POST because what is exported is the panel: the draft is written on a timer, so asking
 /// for the stored one could hand back the plan as it was an edit ago.
+///
+/// # Errors
+/// Answers 400 when the body is not a plan.
 pub async fn export_panel(
     State(state): State<AppState>,
     headers: HeaderMap,
@@ -31,6 +34,9 @@ pub async fn export_panel(
 }
 
 /// A saved plan as a file, by id: the same file, without a browser.
+///
+/// # Errors
+/// Answers 404 when there is no such plan, 503 when the database fails.
 pub async fn export_saved(
     State(state): State<AppState>,
     Path(plan_id): Path<String>,
@@ -41,6 +47,9 @@ pub async fn export_saved(
 }
 
 /// The plan on screen as plain text, to be copied and pasted: the Text button.
+///
+/// # Errors
+/// Answers 400 when the body is not a plan.
 pub async fn export_panel_text(
     State(state): State<AppState>,
     headers: HeaderMap,
@@ -53,6 +62,9 @@ pub async fn export_panel_text(
 }
 
 /// A saved plan as plain text, by id.
+///
+/// # Errors
+/// Answers 404 when there is no such plan, 503 when the database fails.
 pub async fn export_saved_text(
     State(state): State<AppState>,
     Path(plan_id): Path<String>,
@@ -88,6 +100,9 @@ fn saved_fields(plan: Plan) -> (String, PlanFields) {
 /// fuller catalog says what is missing instead of quietly coming up short.
 /// `unknown_technologies`, `unknown_staff`, `unknown_equipment`, `unknown_doctrines` and
 /// `unknown_events` do the same for the other catalogs.
+///
+/// # Errors
+/// Answers 400 when the body is not one of our plan files or holds no valid plan.
 pub async fn import_file(
     State(state): State<AppState>,
     headers: HeaderMap,
@@ -106,6 +121,27 @@ fn read_import(data: &Value, catalogs: &Catalogs) -> Result<Value, AppError> {
 }
 
 fn imported(plan: &Value, fields: PlanFields, catalogs: &Catalogs) -> Value {
+    let mut answer = unknown_ids(&fields, catalogs);
+    answer["plan"] = json!({
+        "name": posted_name(plan).unwrap_or_default().trim(),
+        "focus_ids": fields.focus_ids,
+        "start_date": fields.start_date,
+        "days_per_focus": fields.days_per_focus,
+        "focus_days": fields.focus_days,
+        "focus_technologies": fields.focus_technologies,
+        "focus_staff": fields.focus_staff,
+        "focus_comments": fields.focus_comments,
+        "technology_designers": fields.technology_designers,
+        "focus_production": fields.focus_production,
+        "focus_doctrines": fields.focus_doctrines,
+        "focus_events": fields.focus_events,
+        "event_options": fields.event_options,
+    });
+    answer
+}
+
+/// The ids of a plan each catalog does not have, under the `unknown*` keys of an import's answer.
+fn unknown_ids(fields: &PlanFields, catalogs: &Catalogs) -> Value {
     let unknown: Vec<&String> = fields
         .focus_ids
         .iter()
@@ -143,21 +179,6 @@ fn imported(plan: &Value, fields: PlanFields, catalogs: &Catalogs) -> Value {
         .filter(|event_id| !catalogs.events.contains(event_id))
         .collect();
     json!({
-        "plan": {
-            "name": posted_name(plan).unwrap_or_default().trim(),
-            "focus_ids": fields.focus_ids,
-            "start_date": fields.start_date,
-            "days_per_focus": fields.days_per_focus,
-            "focus_days": fields.focus_days,
-            "focus_technologies": fields.focus_technologies,
-            "focus_staff": fields.focus_staff,
-            "focus_comments": fields.focus_comments,
-            "technology_designers": fields.technology_designers,
-            "focus_production": fields.focus_production,
-            "focus_doctrines": fields.focus_doctrines,
-            "focus_events": fields.focus_events,
-            "event_options": fields.event_options,
-        },
         "unknown": unknown,
         "unknown_technologies": unknown_technologies,
         "unknown_staff": unknown_staff,

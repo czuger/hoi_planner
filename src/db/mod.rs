@@ -1,4 +1,4 @@
-//! PoloDB storage: the plans, the only thing the app keeps.
+//! SQLite storage: the plans, the only thing the app keeps.
 
 mod plan_record;
 mod store;

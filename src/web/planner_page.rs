@@ -1,29 +1,15 @@
 use askama::Template;
 
 use crate::domain::rules::{DEFAULT_DAYS_PER_FOCUS, DEFAULT_START_TEXT, LONG_DAYS, SHORT_DAYS};
-use crate::domain::{Focus, Plan, StaffMember};
+use crate::domain::{Plan, StaffMember};
 use crate::error::AppError;
 use crate::web::app_state::AppState;
 use crate::web::doctrine_row::{DoctrineRow, doctrine_folders, doctrine_rows};
 use crate::web::equipment_row::{EquipmentRow, equipment_domains, equipment_rows};
 use crate::web::event_row::{EventRow, event_rows, event_sections};
+use crate::web::focus_row::{FocusRow, focus_rows, unique_sections};
 use crate::web::staff_row::{StaffRow, staff_rows, unique_posts};
 use crate::web::technology_row::{TechnologyRow, technology_rows, unique_domains};
-
-/// One row of the catalog, as the template draws it.
-#[derive(Debug, Clone)]
-pub struct FocusRow {
-    /// The focus.
-    pub focus: Focus,
-    /// Whether a branch heading goes above this row.
-    pub opens_section: bool,
-    /// The name, lowercased, which is what the search box filters on.
-    pub search_name: String,
-    /// `requires` as JSON, read once by `app.js`.
-    pub requires_json: String,
-    /// `excludes` as JSON, read once by `app.js`.
-    pub excludes_json: String,
-}
 
 /// One saved plan, as the dropdown offers it.
 #[derive(Debug, Clone)]
@@ -148,33 +134,6 @@ impl PlannerPage {
             long_days: LONG_DAYS,
         })
     }
-}
-
-fn unique_sections(focuses: &[Focus]) -> Vec<String> {
-    let mut sections: Vec<String> = Vec::new();
-    for focus in focuses {
-        if !sections.contains(&focus.section) {
-            sections.push(focus.section.clone());
-        }
-    }
-    sections
-}
-
-fn focus_rows(focuses: Vec<Focus>) -> Result<Vec<FocusRow>, AppError> {
-    let mut rows: Vec<FocusRow> = Vec::with_capacity(focuses.len());
-    for focus in focuses {
-        let opens_section = rows
-            .last()
-            .is_none_or(|previous| previous.focus.section != focus.section);
-        rows.push(FocusRow {
-            opens_section,
-            search_name: focus.name.to_lowercase(),
-            requires_json: serde_json::to_string(&focus.requires)?,
-            excludes_json: serde_json::to_string(&focus.excludes)?,
-            focus,
-        });
-    }
-    Ok(rows)
 }
 
 fn saved_option(plan: Plan) -> SavedPlanOption {

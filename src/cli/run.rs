@@ -5,7 +5,8 @@ use std::process::ExitCode;
 use crate::cli::Command;
 use crate::cli::healthcheck::healthcheck;
 use crate::cli::serve::serve;
-use crate::config::{AppConfig, DataFiles};
+use crate::config::AppConfig;
+use crate::data_files::DataFiles;
 use crate::error::AppError;
 use crate::service::{
     parse_doctrines, parse_events, parse_focuses, parse_politics, parse_technologies,

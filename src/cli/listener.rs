@@ -21,6 +21,9 @@ use crate::error::AppError;
 const SOCKET_MODE: u32 = 0o666;
 
 /// Serves on the socket when there is one, on TCP otherwise, until SIGTERM or Ctrl-C.
+///
+/// # Errors
+/// Fails when the address or socket cannot be listened on, or serving stops on an error.
 pub async fn listen(router: Router, config: &AppConfig) -> Result<(), AppError> {
     let (address, served) = match &config.socket_path {
         Some(path) => (

@@ -14,6 +14,9 @@ use crate::web::app_state::AppState;
 use crate::web::json_body::posted_object;
 
 /// Every saved plan, most recently touched first.
+///
+/// # Errors
+/// Answers 503 when the database fails.
 pub async fn list(State(state): State<AppState>) -> Result<Response, ApiError> {
     let plans = PlanRecord::list_saved(&state.store)
         .await
@@ -22,6 +25,9 @@ pub async fn list(State(state): State<AppState>) -> Result<Response, ApiError> {
 }
 
 /// One plan, so that the page can load it into the panel.
+///
+/// # Errors
+/// Answers 404 when there is no such plan, 503 when the database fails.
 pub async fn show(
     State(state): State<AppState>,
     Path(plan_id): Path<String>,
@@ -30,11 +36,17 @@ pub async fn show(
 }
 
 /// The plan whose name slugs to `export`.
+///
+/// # Errors
+/// Answers 404 when there is no such plan, 503 when the database fails.
 pub async fn show_export(State(state): State<AppState>) -> Result<Response, ApiError> {
     show_plan(&state, "export").await
 }
 
 /// The plan whose name slugs to `import`.
+///
+/// # Errors
+/// Answers 404 when there is no such plan, 503 when the database fails.
 pub async fn show_import(State(state): State<AppState>) -> Result<Response, ApiError> {
     show_plan(&state, "import").await
 }
@@ -55,6 +67,9 @@ pub(crate) async fn found_plan(state: &AppState, plan_id: &str) -> Result<Plan, 
 /// Creates the plan of that name, or overwrites the one already called that.
 ///
 /// The name is the identity, so this is one route rather than a create and an update.
+///
+/// # Errors
+/// Answers 400 when the body is not a plan or the name is unusable, 503 when the database fails.
 pub async fn save(
     State(state): State<AppState>,
     headers: HeaderMap,
@@ -74,6 +89,9 @@ pub async fn save(
 }
 
 /// Throws one plan away. There is no undo.
+///
+/// # Errors
+/// Answers 404 when there is no such plan, 503 when the database fails.
 pub async fn destroy(
     State(state): State<AppState>,
     Path(plan_id): Path<String>,
@@ -82,11 +100,17 @@ pub async fn destroy(
 }
 
 /// Throws away the plan whose name slugs to `export`.
+///
+/// # Errors
+/// Answers 404 when there is no such plan, 503 when the database fails.
 pub async fn destroy_export(State(state): State<AppState>) -> Result<Response, ApiError> {
     destroy_plan(&state, "export").await
 }
 
 /// Throws away the plan whose name slugs to `import`.
+///
+/// # Errors
+/// Answers 404 when there is no such plan, 503 when the database fails.
 pub async fn destroy_import(State(state): State<AppState>) -> Result<Response, ApiError> {
     destroy_plan(&state, "import").await
 }
@@ -105,6 +129,9 @@ async fn destroy_plan(state: &AppState, plan_id: &str) -> Result<Response, ApiEr
 ///
 /// The browser calls this after every edit, and no name is required: the draft is what is
 /// being built rather than something someone has decided to keep.
+///
+/// # Errors
+/// Answers 400 when the body is not a plan, 503 when the database fails.
 pub async fn write_draft(
     State(state): State<AppState>,
     headers: HeaderMap,
@@ -125,6 +152,9 @@ pub async fn write_draft(
 /// Throws the draft away: the Clear button.
 ///
 /// Clearing a panel that was never saved is not an error, so this answers the same either way.
+///
+/// # Errors
+/// Answers 503 when the database fails.
 pub async fn discard_draft(State(state): State<AppState>) -> Result<Response, ApiError> {
     let cleared = clear_draft(&state.store)
         .await

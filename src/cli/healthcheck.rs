@@ -14,6 +14,9 @@ const TIMEOUT: Duration = Duration::from_secs(3);
 /// prints what it says: the database and how many entries each catalog holds.
 ///
 /// Answered through the socket nginx uses, so this probe does not depend on the proxy.
+///
+/// # Errors
+/// Fails when the server cannot be reached or does not answer 200.
 pub async fn healthcheck(config: &AppConfig) -> Result<(), AppError> {
     let answer = tokio::time::timeout(TIMEOUT, probe(config))
         .await

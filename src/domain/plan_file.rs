@@ -5,8 +5,8 @@ use serde_json::{Map, Value};
 use thiserror::Error;
 
 use crate::domain::{
-    Catalog, EquipmentCatalog, PlanFields, ProductionLine, StaffCatalog, TechnologyCatalog,
-    parse_start, schedule,
+    Catalogs, DoctrineCatalog, EquipmentCatalog, EventKind, GameEventCatalog, PlanFields,
+    ProductionLine, StaffCatalog, TechnologyCatalog, parse_start, schedule,
 };
 
 /// The format name an exported file declares, the only thing telling it from any other JSON.
@@ -14,10 +14,10 @@ pub const FILE_FORMAT: &str = "hoi4-planner-plan";
 
 /// What a future change to these fields would raise, so that an older planner refuses a file
 /// it would misread.
-pub const VERSION: u64 = 6;
+pub const VERSION: u64 = 7;
 
 /// The plan fields of a file; the rest of it is the envelope and the readable echo.
-const PLAN_KEYS: [&str; 10] = [
+const PLAN_KEYS: [&str; 13] = [
     "name",
     "focus_ids",
     "start_date",
@@ -28,6 +28,9 @@ const PLAN_KEYS: [&str; 10] = [
     "focus_comments",
     "technology_designers",
     "focus_production",
+    "focus_doctrines",
+    "focus_events",
+    "event_options",
 ];
 
 /// Why a JSON document is not a plan file.
@@ -74,6 +77,40 @@ pub struct EchoRow {
     /// The production lines set from its date.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub production: Vec<EchoProduction>,
+    /// The doctrines picked from its date.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub doctrines: Vec<EchoDoctrine>,
+    /// The events and decisions meant to come from its date.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub events: Vec<EchoEvent>,
+}
+
+/// One doctrine as the file spells it out next to its focus.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct EchoDoctrine {
+    /// The doctrine id.
+    pub id: String,
+    /// Its name.
+    pub name: String,
+    /// Its folder: `Terre`, `Mer` or `Air`.
+    pub folder: String,
+    /// The track of a subdoctrine; none for a grand doctrine.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub track: Option<String>,
+}
+
+/// One event or decision as the file spells it out next to its focus.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct EchoEvent {
+    /// The event or decision id.
+    pub id: String,
+    /// Its title.
+    pub name: String,
+    /// An event or a decision.
+    pub kind: EventKind,
+    /// The words of the option an event is meant to take, when one is chosen.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub option: Option<String>,
 }
 
 /// One production line as the file spells it out next to its focus.
@@ -147,53 +184,57 @@ pub struct PlanFile {
     pub technology_designers: BTreeMap<String, String>,
     /// `{focus id: [production lines]}`.
     pub focus_production: BTreeMap<String, Vec<ProductionLine>>,
+    /// `{focus id: [doctrine ids]}`.
+    pub focus_doctrines: BTreeMap<String, Vec<String>>,
+    /// `{focus id: [event or decision ids]}`.
+    pub focus_events: BTreeMap<String, Vec<String>>,
+    /// `{event id: option}`.
+    pub event_options: BTreeMap<String, i64>,
     /// The readable echo: each focus's name, term, completion date, technologies, staff,
-    /// comments and production lines.
+    /// comments, production lines, doctrines, events and decisions.
     pub focuses: Vec<EchoRow>,
 }
 
 impl PlanFile {
     /// One plan as the file an export writes; the catalogs only feed the echo.
-    pub fn new(
-        name: Option<String>,
-        fields: PlanFields,
-        catalog: &Catalog,
-        technologies: &TechnologyCatalog,
-        staff: &StaffCatalog,
-        equipment: &EquipmentCatalog,
-    ) -> PlanFile {
+    pub fn new(name: Option<String>, fields: PlanFields, catalogs: &Catalogs) -> PlanFile {
         let rows = schedule(
             &fields.focus_ids,
-            catalog,
+            &catalogs.focuses,
             parse_start(fields.start_date.as_deref()),
             fields.days_per_focus,
             &fields.focus_days,
         );
         let focuses = rows
             .into_iter()
-            .map(|row| EchoRow {
-                technologies: echo_technologies(
-                    fields.focus_technologies.get(&row.focus.id),
-                    &fields.technology_designers,
-                    technologies,
-                    staff,
-                ),
-                staff: echo_staff(fields.focus_staff.get(&row.focus.id), staff),
-                comments: fields
-                    .focus_comments
-                    .get(&row.focus.id)
-                    .cloned()
-                    .unwrap_or_default(),
-                production: echo_production(
-                    fields.focus_production.get(&row.focus.id),
-                    equipment,
-                    staff,
-                ),
-                position: row.plan_position,
-                id: row.focus.id,
-                name: row.focus.name,
-                days: row.days,
-                completes_on: row.completes_on,
+            .map(|row| {
+                let id = &row.focus.id;
+                EchoRow {
+                    technologies: echo_technologies(
+                        fields.focus_technologies.get(id),
+                        &fields.technology_designers,
+                        &catalogs.technologies,
+                        &catalogs.staff,
+                    ),
+                    staff: echo_staff(fields.focus_staff.get(id), &catalogs.staff),
+                    comments: fields.focus_comments.get(id).cloned().unwrap_or_default(),
+                    production: echo_production(
+                        fields.focus_production.get(id),
+                        &catalogs.equipment,
+                        &catalogs.staff,
+                    ),
+                    doctrines: echo_doctrines(fields.focus_doctrines.get(id), &catalogs.doctrines),
+                    events: echo_events(
+                        fields.focus_events.get(id),
+                        &fields.event_options,
+                        &catalogs.events,
+                    ),
+                    position: row.plan_position,
+                    id: row.focus.id,
+                    name: row.focus.name,
+                    days: row.days,
+                    completes_on: row.completes_on,
+                }
             })
             .collect();
         PlanFile {
@@ -209,9 +250,54 @@ impl PlanFile {
             focus_comments: fields.focus_comments,
             technology_designers: fields.technology_designers,
             focus_production: fields.focus_production,
+            focus_doctrines: fields.focus_doctrines,
+            focus_events: fields.focus_events,
+            event_options: fields.event_options,
             focuses,
         }
     }
+}
+
+/// A focus's doctrines by name, leaving out the ids the catalog has lost.
+fn echo_doctrines(
+    attached: Option<&Vec<String>>,
+    doctrines: &DoctrineCatalog,
+) -> Vec<EchoDoctrine> {
+    attached
+        .into_iter()
+        .flatten()
+        .filter_map(|id| doctrines.get(id))
+        .map(|doctrine| EchoDoctrine {
+            id: doctrine.id.clone(),
+            name: doctrine.name.clone(),
+            folder: doctrine.folder.clone(),
+            track: doctrine.track.clone(),
+        })
+        .collect()
+}
+
+/// A focus's events and decisions by name, each event with the words of its chosen option,
+/// leaving out the ids the catalog has lost and an option the event does not have.
+fn echo_events(
+    attached: Option<&Vec<String>>,
+    options: &BTreeMap<String, i64>,
+    events: &GameEventCatalog,
+) -> Vec<EchoEvent> {
+    attached
+        .into_iter()
+        .flatten()
+        .filter_map(|id| events.get(id))
+        .map(|event| EchoEvent {
+            id: event.id.clone(),
+            name: event.name.clone(),
+            kind: event.kind,
+            option: options
+                .get(&event.id)
+                .and_then(|place| usize::try_from(*place).ok())
+                .and_then(|place| event.options.get(place))
+                .cloned(),
+        })
+        .collect()
 }
 
 /// A focus's technologies by name, each with its designer's, leaving out the ids the catalogs
@@ -311,7 +397,7 @@ mod tests {
     use serde_json::json;
 
     use super::*;
-    use crate::domain::{Equipment, Focus, StaffMember, Technology};
+    use crate::domain::{Catalog, Doctrine, Equipment, Focus, GameEvent, StaffMember, Technology};
 
     fn catalog() -> Catalog {
         let focus = |id: &str, name: &str| Focus {
@@ -389,15 +475,50 @@ mod tests {
         }
     }
 
+    fn doctrines() -> DoctrineCatalog {
+        DoctrineCatalog::new(vec![Doctrine {
+            id: "Wolfpacks".to_string(),
+            name: "Wolfpacks".to_string(),
+            icon: String::new(),
+            icon_page: String::new(),
+            folder: "Mer".to_string(),
+            track: Some("Submarines".to_string()),
+            effects: Vec::new(),
+            milestones: Vec::new(),
+            restricted_to: None,
+            starting: false,
+            position: 0,
+        }])
+    }
+
+    fn events() -> GameEventCatalog {
+        let event = |id: &str, name: &str, kind: EventKind, options: &[&str]| GameEvent {
+            id: id.to_string(),
+            name: name.to_string(),
+            kind,
+            section: "S".to_string(),
+            icon: String::new(),
+            options: options.iter().map(ToString::to_string).collect(),
+            cost: None,
+            requires: Vec::new(),
+            position: 0,
+        };
+        GameEventCatalog::new(vec![
+            event("germany.4", "Anschluss", EventKind::Event, &["Yes", "No"]),
+            event("GER_norwegen", "Norwegen", EventKind::Decision, &[]),
+        ])
+    }
+
     fn file_of(name: Option<String>, plan: PlanFields, catalog: &Catalog) -> PlanFile {
-        PlanFile::new(
-            name,
-            plan,
-            catalog,
-            &technology_catalog(),
-            &staff_catalog(),
-            &equipment(),
-        )
+        let catalogs = Catalogs {
+            focuses: catalog.clone(),
+            technologies: technology_catalog(),
+            staff: staff_catalog(),
+            equipment: equipment(),
+            doctrines: doctrines(),
+            events: events(),
+        };
+        PlanFile::new(name, plan, &catalogs)
     }
 
     fn fields(focus_ids: &[&str]) -> PlanFields {
@@ -406,11 +527,7 @@ mod tests {
             start_date: Some("1936-01-01".to_string()),
             days_per_focus: 35,
             focus_days: BTreeMap::from([("Anschluss".to_string(), 70)]),
-            focus_technologies: BTreeMap::new(),
-            focus_staff: BTreeMap::new(),
-            focus_comments: BTreeMap::new(),
-            technology_designers: BTreeMap::new(),
-            focus_production: BTreeMap::new(),
+            ..PlanFields::empty()
         }
     }
 
@@ -505,8 +622,61 @@ mod tests {
                 "focus_comments": {},
                 "technology_designers": {},
                 "focus_production": {},
+                "focus_doctrines": {},
+                "focus_events": {},
+                "event_options": {},
             })
         );
+    }
+
+    #[test]
+    fn the_echo_names_doctrines_events_and_options_and_leaves_out_lost_ones() {
+        let mut plan = fields(&["Rhineland"]);
+        plan.focus_doctrines = BTreeMap::from([(
+            "Rhineland".to_string(),
+            vec!["Gone".to_string(), "Wolfpacks".to_string()],
+        )]);
+        plan.focus_events = BTreeMap::from([(
+            "Rhineland".to_string(),
+            vec![
+                "germany.4".to_string(),
+                "Gone".to_string(),
+                "GER_norwegen".to_string(),
+            ],
+        )]);
+        plan.event_options = BTreeMap::from([
+            ("germany.4".to_string(), 1),
+            ("GER_norwegen".to_string(), 3),
+        ]);
+        let file = serde_json::to_value(file_of(None, plan, &catalog())).unwrap();
+
+        assert_eq!(
+            file["focuses"][0]["doctrines"],
+            json!([{"id": "Wolfpacks", "name": "Wolfpacks", "folder": "Mer", "track": "Submarines"}])
+        );
+        assert_eq!(
+            file["focuses"][0]["events"],
+            json!([
+                {"id": "germany.4", "name": "Anschluss", "kind": "event", "option": "No"},
+                {"id": "GER_norwegen", "name": "Norwegen", "kind": "decision"},
+            ])
+        );
+        assert_eq!(
+            file["event_options"],
+            json!({"germany.4": 1, "GER_norwegen": 3})
+        );
+    }
+
+    #[test]
+    fn a_file_from_before_doctrines_and_events_is_still_read() {
+        let read = read_plan_file(&json!({
+            "format": FILE_FORMAT, "version": 6, "focus_ids": ["Rhineland"],
+            "focus_production": {"Rhineland": [{"equipment": "Truck", "factories": 2}]},
+        }))
+        .unwrap();
+        assert_eq!(read["focus_ids"], json!(["Rhineland"]));
+        assert!(read.get("focus_doctrines").is_none());
+        assert!(read.get("focus_events").is_none());
     }
 
     #[test]

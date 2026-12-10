@@ -1,0 +1,2292 @@
+[
+  {
+    "id": "CZE_sudeten_promise_mission",
+    "name": "The Sudeten Promise",
+    "kind": "decision",
+    "section": "Political Actions",
+    "icon": "https://hoi4.paradoxwikis.com/images/d/df/Decision_CHL_carabineros.png",
+    "requires": [],
+    "position": 0
+  },
+  {
+    "id": "GER_reichskommissariat_norwegen",
+    "name": "Reichskommissariat Norwegen",
+    "kind": "decision",
+    "section": "Reichskommissariat decisions",
+    "icon": "https://hoi4.paradoxwikis.com/images/2/28/Decision_ger_reichskommissariats.png",
+    "cost": 25,
+    "requires": [
+      [
+        "Heed_von_Neurath's_Concerns",
+        "Reorganize_the_Wehrmacht"
+      ]
+    ],
+    "position": 1
+  },
+  {
+    "id": "GER_reichskommissariat_niederlande",
+    "name": "Reichskommissariat Niederlande",
+    "kind": "decision",
+    "section": "Reichskommissariat decisions",
+    "icon": "https://hoi4.paradoxwikis.com/images/2/28/Decision_ger_reichskommissariats.png",
+    "cost": 25,
+    "requires": [
+      [
+        "Heed_von_Neurath's_Concerns",
+        "Reorganize_the_Wehrmacht"
+      ]
+    ],
+    "position": 2
+  },
+  {
+    "id": "GER_reichskommissariat_belgien_nordfrankreich",
+    "name": "Reichskommissariat Belgien-Nordfrankreich",
+    "kind": "decision",
+    "section": "Reichskommissariat decisions",
+    "icon": "https://hoi4.paradoxwikis.com/images/2/28/Decision_ger_reichskommissariats.png",
+    "cost": 25,
+    "requires": [
+      [
+        "Heed_von_Neurath's_Concerns",
+        "Reorganize_the_Wehrmacht"
+      ]
+    ],
+    "position": 3
+  },
+  {
+    "id": "GER_reichskommissariat_ostland",
+    "name": "Reichskommissariat Ostland",
+    "kind": "decision",
+    "section": "Reichskommissariat decisions",
+    "icon": "https://hoi4.paradoxwikis.com/images/2/28/Decision_ger_reichskommissariats.png",
+    "cost": 25,
+    "requires": [
+      [
+        "Heed_von_Neurath's_Concerns",
+        "Reorganize_the_Wehrmacht"
+      ]
+    ],
+    "position": 4
+  },
+  {
+    "id": "GER_reichskommissariat_ukraine",
+    "name": "Reichskommissariat Ukraine",
+    "kind": "decision",
+    "section": "Reichskommissariat decisions",
+    "icon": "https://hoi4.paradoxwikis.com/images/2/28/Decision_ger_reichskommissariats.png",
+    "cost": 25,
+    "requires": [
+      [
+        "Heed_von_Neurath's_Concerns",
+        "Reorganize_the_Wehrmacht"
+      ]
+    ],
+    "position": 5
+  },
+  {
+    "id": "GER_expand_ukraine_adminsitrative_area",
+    "name": "Expand the Ukraine Administrative Area",
+    "kind": "decision",
+    "section": "Reichskommissariat decisions",
+    "icon": "https://hoi4.paradoxwikis.com/images/9/90/Decision_eng_trade_unions_support.png",
+    "cost": 25,
+    "requires": [
+      [
+        "Heed_von_Neurath's_Concerns",
+        "Reorganize_the_Wehrmacht"
+      ]
+    ],
+    "position": 6
+  },
+  {
+    "id": "GER_further_expand_ukraine_adminsitrative_area",
+    "name": "Expand the Ukraine Administrative Area Further",
+    "kind": "decision",
+    "section": "Reichskommissariat decisions",
+    "icon": "https://hoi4.paradoxwikis.com/images/9/90/Decision_eng_trade_unions_support.png",
+    "cost": 25,
+    "requires": [
+      [
+        "Heed_von_Neurath's_Concerns",
+        "Reorganize_the_Wehrmacht"
+      ]
+    ],
+    "position": 7
+  },
+  {
+    "id": "GER_reichskommissariat_kaukasien",
+    "name": "Reichskommissariat Kaukasien",
+    "kind": "decision",
+    "section": "Reichskommissariat decisions",
+    "icon": "https://hoi4.paradoxwikis.com/images/2/28/Decision_ger_reichskommissariats.png",
+    "cost": 25,
+    "requires": [
+      [
+        "Heed_von_Neurath's_Concerns",
+        "Reorganize_the_Wehrmacht"
+      ]
+    ],
+    "position": 8
+  },
+  {
+    "id": "GER_reichskommissariat_turkestan",
+    "name": "Reichskommissariat Turkestan",
+    "kind": "decision",
+    "section": "Reichskommissariat decisions",
+    "icon": "https://hoi4.paradoxwikis.com/images/2/28/Decision_ger_reichskommissariats.png",
+    "cost": 25,
+    "requires": [
+      [
+        "Heed_von_Neurath's_Concerns",
+        "Reorganize_the_Wehrmacht"
+      ]
+    ],
+    "position": 9
+  },
+  {
+    "id": "GER_reichskommissariat_moskowien",
+    "name": "Reichskommissariat Moskowien",
+    "kind": "decision",
+    "section": "Reichskommissariat decisions",
+    "icon": "https://hoi4.paradoxwikis.com/images/2/28/Decision_ger_reichskommissariats.png",
+    "cost": 25,
+    "requires": [
+      [
+        "Heed_von_Neurath's_Concerns",
+        "Reorganize_the_Wehrmacht"
+      ]
+    ],
+    "position": 10
+  },
+  {
+    "id": "GER_the_fate_of_the_volga_german_autonomous_area",
+    "name": "The Fate of the Volga German Colony",
+    "kind": "decision",
+    "section": "Reichskommissariat decisions",
+    "icon": "https://hoi4.paradoxwikis.com/images/9/90/Decision_eng_trade_unions_support.png",
+    "cost": 25,
+    "requires": [],
+    "position": 11
+  },
+  {
+    "id": "GER_send_wehrbauern_to_the_rks",
+    "name": "Send Wehrbauern to the Eastern European Reichskommissariats",
+    "kind": "decision",
+    "section": "Reichskommissariat decisions",
+    "icon": "https://hoi4.paradoxwikis.com/images/d/d9/Decision_eng_blackshirt_march.png",
+    "cost": 30,
+    "requires": [],
+    "position": 12
+  },
+  {
+    "id": "GER_the_fate_of_the_south_ural_area",
+    "name": "The Fate of the South Urals Region",
+    "kind": "decision",
+    "section": "Reichskommissariat decisions",
+    "icon": "https://hoi4.paradoxwikis.com/images/9/90/Decision_eng_trade_unions_support.png",
+    "cost": 20,
+    "requires": [
+      [
+        "Heed_von_Neurath's_Concerns",
+        "Reorganize_the_Wehrmacht"
+      ]
+    ],
+    "position": 13
+  },
+  {
+    "id": "GER_the_fate_of_the_north_ural_area",
+    "name": "The Fate of the South Urals Region",
+    "kind": "decision",
+    "section": "Reichskommissariat decisions",
+    "icon": "https://hoi4.paradoxwikis.com/images/9/90/Decision_eng_trade_unions_support.png",
+    "cost": 20,
+    "requires": [
+      [
+        "Heed_von_Neurath's_Concerns",
+        "Reorganize_the_Wehrmacht"
+      ]
+    ],
+    "position": 14
+  },
+  {
+    "id": "GER_the_fate_of_the_west_yenisei_area",
+    "name": "The Fate of the South Urals Region",
+    "kind": "decision",
+    "section": "Reichskommissariat decisions",
+    "icon": "https://hoi4.paradoxwikis.com/images/9/90/Decision_eng_trade_unions_support.png",
+    "cost": 20,
+    "requires": [
+      [
+        "Heed_von_Neurath's_Concerns",
+        "Reorganize_the_Wehrmacht"
+      ]
+    ],
+    "position": 15
+  },
+  {
+    "id": "germany.4",
+    "name": "Anschluss",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "How can anyone say that Austria is not German?!"
+    ],
+    "requires": [
+      [
+        "Anschluss"
+      ]
+    ],
+    "position": 16
+  },
+  {
+    "id": "germany.5",
+    "name": "Anti-Comintern Pact",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Join.",
+      "Refuse."
+    ],
+    "requires": [
+      [
+        "Anti-Comintern_Pact"
+      ]
+    ],
+    "position": 17
+  },
+  {
+    "id": "germany.6",
+    "name": "The Tripartite Pact",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Join.",
+      "Refuse."
+    ],
+    "requires": [],
+    "position": 18
+  },
+  {
+    "id": "germany.11",
+    "name": "The Molotov-Ribbentrop Pact",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Sign the treaty.",
+      "No deals with the fascists!"
+    ],
+    "requires": [
+      [
+        "Molotov-Ribbentrop_Pact"
+      ]
+    ],
+    "position": 19
+  },
+  {
+    "id": "germany.12",
+    "name": "Moscow Signs the Pact",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Excellent."
+    ],
+    "requires": [
+      [
+        "Molotov-Ribbentrop_Pact"
+      ]
+    ],
+    "position": 20
+  },
+  {
+    "id": "germany.13",
+    "name": "Moscow Rejects the Pact",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Curse them!"
+    ],
+    "requires": [
+      [
+        "Molotov-Ribbentrop_Pact"
+      ]
+    ],
+    "position": 21
+  },
+  {
+    "id": "germany.14",
+    "name": "The Partitioning of Poland",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Yes. Treaty stipulations must be obeyed.",
+      "No! All of Poland belongs to the Vaterland!"
+    ],
+    "requires": [],
+    "position": 22
+  },
+  {
+    "id": "germany.15",
+    "name": "Germany Honors the Pact",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Excellent."
+    ],
+    "requires": [],
+    "position": 23
+  },
+  {
+    "id": "germany.16",
+    "name": "Germany Betrays the Pact",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "We were fools to trust the fascists!"
+    ],
+    "requires": [],
+    "position": 24
+  },
+  {
+    "id": "germany.20",
+    "name": "Second Vienna Award",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Give Hungary Northern Transylvania.",
+      "Transylvania shall remain in Romania.",
+      "Give Hungary all of Transylvania."
+    ],
+    "requires": [],
+    "position": 25
+  },
+  {
+    "id": "germany.21",
+    "name": "Romania Rejects Our Verdict",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "The will of Germany must be obeyed!"
+    ],
+    "requires": [],
+    "position": 26
+  },
+  {
+    "id": "germany.22",
+    "name": "Memel - Lithuania Folds",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Excellent."
+    ],
+    "requires": [],
+    "position": 27
+  },
+  {
+    "id": "germany.23",
+    "name": "Memel - Lithuania Refuses Demand",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Stubborn fools."
+    ],
+    "requires": [],
+    "position": 28
+  },
+  {
+    "id": "germany.24",
+    "name": "German Military Mission to China",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Recall von Falkenhausen.",
+      "No, our advisors will stay.",
+      "No, our advisors will stay, just as we have promised the Chinese."
+    ],
+    "requires": [],
+    "position": 29
+  },
+  {
+    "id": "germany.25",
+    "name": "Military Advisors Recalled",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "We shall put him to work."
+    ],
+    "requires": [],
+    "position": 30
+  },
+  {
+    "id": "germany.26",
+    "name": "China Detains Military Advisors",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Good man!"
+    ],
+    "requires": [],
+    "position": 31
+  },
+  {
+    "id": "germany.27",
+    "name": "Fortifying the Westwall",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "This will hold better than the Siegfried Line."
+    ],
+    "requires": [],
+    "position": 32
+  },
+  {
+    "id": "germany.28",
+    "name": "Germans press for Anschluss",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "We shall join the German Reich!",
+      "No, Austria's destiny lies elsewhere."
+    ],
+    "requires": [
+      [
+        "Anschluss"
+      ]
+    ],
+    "position": 33
+  },
+  {
+    "id": "germany.29",
+    "name": "Austria refuses the Anschluss!",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "We must prepare for a military intervention."
+    ],
+    "requires": [
+      [
+        "Anschluss"
+      ]
+    ],
+    "position": 34
+  },
+  {
+    "id": "germany.40",
+    "name": "The Munich Conference",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "The Czechs are on their own.",
+      "Czechoslovakia must be defended!"
+    ],
+    "requires": [
+      [
+        "Demand_Sudetenland"
+      ]
+    ],
+    "position": 35
+  },
+  {
+    "id": "germany.41",
+    "name": "The Munich Conference",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Leave the Czechs to their fate.",
+      "The British be damned! France supports her friends!"
+    ],
+    "requires": [
+      [
+        "Demand_Sudetenland"
+      ]
+    ],
+    "position": 36
+  },
+  {
+    "id": "germany.42",
+    "name": "The Munich Conference",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "We must prepare!",
+      "France should stay out of this."
+    ],
+    "requires": [
+      [
+        "Demand_Sudetenland"
+      ]
+    ],
+    "position": 37
+  },
+  {
+    "id": "germany.43",
+    "name": "France leaves the Allies",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Fools! [GER.GetLeader] must be appeased!"
+    ],
+    "requires": [
+      [
+        "Demand_Sudetenland"
+      ]
+    ],
+    "position": 38
+  },
+  {
+    "id": "germany.44",
+    "name": "The Munich Conference",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Good! Let them come!"
+    ],
+    "requires": [
+      [
+        "Demand_Sudetenland"
+      ]
+    ],
+    "position": 39
+  },
+  {
+    "id": "germany.45",
+    "name": "The Munich Conference",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Vive la France!"
+    ],
+    "requires": [
+      [
+        "Demand_Sudetenland"
+      ]
+    ],
+    "position": 40
+  },
+  {
+    "id": "germany.46",
+    "name": "The Munich Diktat",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "This is a dark day for Europe.",
+      "We will never surrender!"
+    ],
+    "requires": [
+      [
+        "Demand_Sudetenland"
+      ]
+    ],
+    "position": 41
+  },
+  {
+    "id": "germany.47",
+    "name": "The Munich Conference",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Time to do this the hard way."
+    ],
+    "requires": [
+      [
+        "Demand_Sudetenland"
+      ]
+    ],
+    "position": 42
+  },
+  {
+    "id": "germany.48",
+    "name": "The Munich Conference",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "This may work to our advantage."
+    ],
+    "requires": [
+      [
+        "Demand_Sudetenland"
+      ]
+    ],
+    "position": 43
+  },
+  {
+    "id": "germany.49",
+    "name": "The Munich Conference",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "The Czechs must be destroyed."
+    ],
+    "requires": [
+      [
+        "Demand_Sudetenland"
+      ]
+    ],
+    "position": 44
+  },
+  {
+    "id": "germany.50",
+    "name": "The Munich Conference",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "This is a historic day for Germany."
+    ],
+    "requires": [
+      [
+        "Demand_Sudetenland"
+      ]
+    ],
+    "position": 45
+  },
+  {
+    "id": "germany.51",
+    "name": "First Vienna Award",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "About time!"
+    ],
+    "requires": [],
+    "position": 46
+  },
+  {
+    "id": "germany.52",
+    "name": "The Annexation of Zaolzie",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Zaolzie is ours!"
+    ],
+    "requires": [
+      [
+        "Demand_Sudetenland"
+      ]
+    ],
+    "position": 47
+  },
+  {
+    "id": "germany.53",
+    "name": "The Fate of Czechoslovakia",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Give in to the Germans.",
+      "...yet still we must resist!"
+    ],
+    "requires": [
+      [
+        "Fate_of_Czechoslovakia"
+      ]
+    ],
+    "position": 48
+  },
+  {
+    "id": "germany.54",
+    "name": "The Czechs Resist",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Prague will soon be ours."
+    ],
+    "requires": [
+      [
+        "Fate_of_Czechoslovakia"
+      ]
+    ],
+    "position": 49
+  },
+  {
+    "id": "germany.55",
+    "name": "The Fate of Czechoslovakia",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Set up Slovakia as a puppet state.",
+      "Partition Czechoslovakia with Hungary.",
+      "All of Czechoslovakia belongs to the Reich!",
+      "Honor the promise to Hungary."
+    ],
+    "requires": [
+      [
+        "Fate_of_Czechoslovakia"
+      ]
+    ],
+    "position": 50
+  },
+  {
+    "id": "germany.56",
+    "name": "The Partition of Czechoslovakia",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Of course! Greater Hungary will soon be a reality!",
+      "No, we do not need Slovakia or German friendship."
+    ],
+    "requires": [
+      [
+        "Fate_of_Czechoslovakia"
+      ]
+    ],
+    "position": 51
+  },
+  {
+    "id": "germany.57",
+    "name": "Hungary Rejects Our Offer",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Set up Tiso's puppet government.",
+      "Annex Slovakia into Germany."
+    ],
+    "requires": [
+      [
+        "Fate_of_Czechoslovakia"
+      ]
+    ],
+    "position": 52
+  },
+  {
+    "id": "germany.58",
+    "name": "The Polish Question",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Soon Poland will be no more!"
+    ],
+    "requires": [],
+    "position": 53
+  },
+  {
+    "id": "germany.60",
+    "name": "The Remilitarization of the Rhineland",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "This is an act of war! Rally the British to our side!",
+      "Issue a diplomatic objection."
+    ],
+    "requires": [],
+    "position": 54
+  },
+  {
+    "id": "germany.61",
+    "name": "The Remilitarization of the Rhineland",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "A war is out of the question.",
+      "We must stand by France!"
+    ],
+    "requires": [],
+    "position": 55
+  },
+  {
+    "id": "germany.62",
+    "name": "The Remilitarization of the Rhineland",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "We will issue an objection as well.",
+      "Versailles concerns us no longer."
+    ],
+    "requires": [],
+    "position": 56
+  },
+  {
+    "id": "germany.63",
+    "name": "Britain Refuses War",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Yes! Germany must be dealt with now.",
+      "No, without the British we must back down..."
+    ],
+    "requires": [],
+    "position": 57
+  },
+  {
+    "id": "germany.64",
+    "name": "Britain Supports Us",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Onwards!"
+    ],
+    "requires": [],
+    "position": 58
+  },
+  {
+    "id": "germany.65",
+    "name": "France and Britain Mobilize!",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "We cannot back down! The Reich must be defended!",
+      "We are unprepared for this confrontation. We must back down."
+    ],
+    "requires": [],
+    "position": 59
+  },
+  {
+    "id": "germany.66",
+    "name": "France Mobilizes!",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "We cannot back down! The Reich must be defended!",
+      "We are unprepared for this confrontation. We must back down."
+    ],
+    "requires": [],
+    "position": 60
+  },
+  {
+    "id": "germany.67",
+    "name": "France Backs Down",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "A war now would be madness."
+    ],
+    "requires": [],
+    "position": 61
+  },
+  {
+    "id": "germany.68",
+    "name": "France Refuses to Back Down",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Perhaps it was inevitable."
+    ],
+    "requires": [],
+    "position": 62
+  },
+  {
+    "id": "germany.70",
+    "name": "The Oster Conspiracy",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Protect the Führer at all costs!"
+    ],
+    "requires": [],
+    "position": 63
+  },
+  {
+    "id": "germany.71",
+    "name": "The Führer is Dead",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Herr Himmler will lead us into the future.",
+      "Herr Göring is the logical choice."
+    ],
+    "requires": [],
+    "position": 64
+  },
+  {
+    "id": "germany.72",
+    "name": "The Conspiracy Fails",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Long live the Führer!"
+    ],
+    "requires": [],
+    "position": 65
+  },
+  {
+    "id": "germany.73",
+    "name": "The Conspiracy Succeeds",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Himmler will turn this around!",
+      "Göring is our only hope at this point!",
+      "Death to National Socialism!"
+    ],
+    "requires": [],
+    "position": 66
+  },
+  {
+    "id": "germany.74",
+    "name": "Preparing the Ground",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Austria will be ours!"
+    ],
+    "requires": [],
+    "position": 67
+  },
+  {
+    "id": "germany.75",
+    "name": "German-Soviet Treaty",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "The capitalists are a worse threat to us both.",
+      "We won't give fascists the weapons to crush the proletariat!"
+    ],
+    "requires": [
+      [
+        "Treaty_with_the_USSR"
+      ]
+    ],
+    "position": 68
+  },
+  {
+    "id": "germany.76",
+    "name": "Soviets Accept German-Soviet Treaty",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "This treaty will be a stepping stone to the future."
+    ],
+    "requires": [
+      [
+        "Treaty_with_the_USSR"
+      ]
+    ],
+    "position": 69
+  },
+  {
+    "id": "germany.77",
+    "name": "Soviets Reject German-Soviet Treaty",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "They have hardly diminished the risks of it now."
+    ],
+    "requires": [
+      [
+        "Treaty_with_the_USSR"
+      ]
+    ],
+    "position": 70
+  },
+  {
+    "id": "germany.78",
+    "name": "German Joint Air Research",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Detecting the enemy is the first step."
+    ],
+    "requires": [],
+    "position": 71
+  },
+  {
+    "id": "germany.79",
+    "name": "Ultimatum from Germany",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "If we work with the Germans, we may find the opportunity to reclaim other land.",
+      "We can count on British support, and they can count on us.",
+      "If these despots want to take our home, they have to fight for it."
+    ],
+    "requires": [
+      [
+        "Puppet_Turkey"
+      ]
+    ],
+    "position": 72
+  },
+  {
+    "id": "germany.80",
+    "name": "Danzig for Slovakia",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "This is the best offer we'll get.",
+      "We will not give what is rightfully ours for what they have stolen!"
+    ],
+    "requires": [
+      [
+        "Danzig_for_Slovakia"
+      ]
+    ],
+    "position": 73
+  },
+  {
+    "id": "germany.81",
+    "name": "Danzig Ceded for Slovakia",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Germany is one again."
+    ],
+    "requires": [
+      [
+        "Danzig_for_Slovakia"
+      ]
+    ],
+    "position": 74
+  },
+  {
+    "id": "germany.82",
+    "name": "[From.GetNameDef] Refuses to give up Danzig",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "It may be time to consider other options."
+    ],
+    "requires": [
+      [
+        "Danzig_for_Slovakia"
+      ]
+    ],
+    "position": 75
+  },
+  {
+    "id": "germany.83",
+    "name": "Anti-Soviet Pact",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "We will stand by Germany and its allies against the Soviets.",
+      "Anyone could start another world war with such a pact."
+    ],
+    "requires": [
+      [
+        "Anti-Soviet_Pact"
+      ]
+    ],
+    "position": 76
+  },
+  {
+    "id": "germany.84",
+    "name": "Call Pact Members to War",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Our foresight pays off."
+    ],
+    "requires": [],
+    "position": 77
+  },
+  {
+    "id": "germany.85",
+    "name": "[From.GetName] Calls Pact Members to War",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "[From.GetName] does not stand alone!",
+      "This is not our war."
+    ],
+    "requires": [],
+    "position": 78
+  },
+  {
+    "id": "germany.86",
+    "name": "Danzig or War",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Let's make a deal. Maybe they'll turn elsewhere.",
+      "Danzig will remain Gdansk!"
+    ],
+    "requires": [
+      [
+        "Danzig_or_War"
+      ]
+    ],
+    "position": 79
+  },
+  {
+    "id": "germany.87",
+    "name": "Poland Cedes Danzig",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Poland has avoided war... for now."
+    ],
+    "requires": [
+      [
+        "Danzig_or_War"
+      ]
+    ],
+    "position": 80
+  },
+  {
+    "id": "germany.88",
+    "name": "Poland Refuses to Cede Danzig",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "They know very well what the alternative is."
+    ],
+    "requires": [
+      [
+        "Danzig_or_War"
+      ]
+    ],
+    "position": 81
+  },
+  {
+    "id": "germany.89",
+    "name": "Unholy Alliance",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Let the world tremble!",
+      "No deals with the Fascists!"
+    ],
+    "requires": [
+      [
+        "Alliance_with_the_USSR"
+      ]
+    ],
+    "position": 82
+  },
+  {
+    "id": "germany.90",
+    "name": "Alliance refused",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "If they are not with us they are against us."
+    ],
+    "requires": [
+      [
+        "Alliance_with_the_USSR"
+      ]
+    ],
+    "position": 83
+  },
+  {
+    "id": "germany.91",
+    "name": "France wants to join our faction",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Mehr Soldaten für das Reich.",
+      "Nein!"
+    ],
+    "requires": [],
+    "position": 84
+  },
+  {
+    "id": "germany.92",
+    "name": "Germany Refuses Ultimatum",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "The Versailles Treaty must be enforced."
+    ],
+    "requires": [],
+    "position": 85
+  },
+  {
+    "id": "germany.93",
+    "name": "London Conference",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "We will not be denied."
+    ],
+    "requires": [],
+    "position": 86
+  },
+  {
+    "id": "germany.94",
+    "name": "The London Surrender",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "A Triumph for Germany!"
+    ],
+    "requires": [],
+    "position": 87
+  },
+  {
+    "id": "germany.95",
+    "name": "The Yugoslavs Refuse",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Time to teach them a lesson."
+    ],
+    "requires": [],
+    "position": 88
+  },
+  {
+    "id": "germany.96",
+    "name": "London Conference",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "This war won't last long."
+    ],
+    "requires": [],
+    "position": 89
+  },
+  {
+    "id": "germany.97",
+    "name": "London Conference",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "We will crush them both."
+    ],
+    "requires": [],
+    "position": 90
+  },
+  {
+    "id": "germany.98",
+    "name": "The Fate of Yugoslavia",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Annex all of Yugoslavia.",
+      "Make puppets of both Croatia and Yugoslavia.",
+      "Make a Croatian puppet. Annex the rest."
+    ],
+    "requires": [
+      [
+        "Fate_of_Yugoslavia"
+      ]
+    ],
+    "position": 91
+  },
+  {
+    "id": "germany.99",
+    "name": "Carve up Greece",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Of course they will.",
+      "Stick to getting the trains running on time."
+    ],
+    "requires": [
+      [
+        "Second_Ljubljana_Award"
+      ]
+    ],
+    "position": 92
+  },
+  {
+    "id": "germany.100",
+    "name": "Carve up Greece",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Let us bind Bulgaria to us.",
+      "They need to earn our friendship."
+    ],
+    "requires": [
+      [
+        "Second_Ljubljana_Award"
+      ]
+    ],
+    "position": 93
+  },
+  {
+    "id": "germany.101",
+    "name": "Carve up Greece",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "They must hand over bases to Germany.",
+      "We should play the long game."
+    ],
+    "requires": [
+      [
+        "Second_Ljubljana_Award"
+      ]
+    ],
+    "position": 94
+  },
+  {
+    "id": "germany.102",
+    "name": "Greece Refuses",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "They must have realised the alternative."
+    ],
+    "requires": [],
+    "position": 95
+  },
+  {
+    "id": "germany.103",
+    "name": "Greece Refuses",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "We must force them to see reason."
+    ],
+    "requires": [],
+    "position": 96
+  },
+  {
+    "id": "germany.104",
+    "name": "Italy Demands Vichy Territory",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "They need more than a few thousand dead.",
+      "I suppose they can have Savoy.",
+      "Corsica is all they are worth.",
+      "Let them have Savoy.",
+      "A strong ally leads to a strong Germany."
+    ],
+    "requires": [],
+    "position": 97
+  },
+  {
+    "id": "germany.105",
+    "name": "Italy Leaves [Root.GetFactionName]",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "They never did much fighting anyway."
+    ],
+    "requires": [],
+    "position": 98
+  },
+  {
+    "id": "germany.106",
+    "name": "Treaty of Craiova",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Let them demand Southern Dobrudja.",
+      "We will not back any Bulgarian demands."
+    ],
+    "requires": [],
+    "position": 99
+  },
+  {
+    "id": "germany.107",
+    "name": "The Flight of Rudolf Hess",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Wahnsinn!"
+    ],
+    "requires": [],
+    "position": 100
+  },
+  {
+    "id": "germany.108",
+    "name": "The Death of Rudolf Hess",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "That poor fool."
+    ],
+    "requires": [],
+    "position": 101
+  },
+  {
+    "id": "germany.109",
+    "name": "The Flight of Rudolf Hess",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "That poor fool."
+    ],
+    "requires": [],
+    "position": 102
+  },
+  {
+    "id": "germany.110",
+    "name": "The Death of Rudolf Hess",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "That madman..."
+    ],
+    "requires": [],
+    "position": 103
+  },
+  {
+    "id": "germany.111",
+    "name": "Yugoslavia Refuses",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "They have forced our hand."
+    ],
+    "requires": [],
+    "position": 104
+  },
+  {
+    "id": "germany.112",
+    "name": "(Hidden) Refused To Honor Anti-Soviet Pact",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "(Hidden) Refused To Honor Anti-Soviet Pact"
+    ],
+    "requires": [],
+    "position": 105
+  },
+  {
+    "id": "germany.113",
+    "name": "Germany Officially Requests Danzig",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "[Root.GetName] must take one battle at a time."
+    ],
+    "requires": [
+      [
+        "Danzig_or_War"
+      ]
+    ],
+    "position": 106
+  },
+  {
+    "id": "germany.114",
+    "name": "German Demands for Danzig",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "They will have Danzig, as agreed.",
+      "We will never cede Polish land!"
+    ],
+    "requires": [],
+    "position": 107
+  },
+  {
+    "id": "germany.115",
+    "name": "Poland Cedes Danzig",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "This has proved a beneficial partnership."
+    ],
+    "requires": [],
+    "position": 108
+  },
+  {
+    "id": "germany.116",
+    "name": "Poland Reneges On the Danzig Agreement",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Dishonoring our agreement will cost them dearly.",
+      "We cannot afford this conflict."
+    ],
+    "requires": [],
+    "position": 109
+  },
+  {
+    "id": "germany.117",
+    "name": "The Danzig Agreement",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "This is a [Root.GetAdjective] struggle, too."
+    ],
+    "requires": [
+      [
+        "Danzig_or_War"
+      ]
+    ],
+    "position": 110
+  },
+  {
+    "id": "germany.118",
+    "name": "The Yalta Conference",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "We need a conference on the future of Europe.",
+      "We cannot cooperate with [yalta_partner.GetNameDef]."
+    ],
+    "requires": [],
+    "position": 111
+  },
+  {
+    "id": "germany.119",
+    "name": "The Yalta Conference",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "For the sake of lasting cooperation.",
+      "We will dictate our own peace."
+    ],
+    "requires": [],
+    "position": 112
+  },
+  {
+    "id": "germany.120",
+    "name": "[yalta_partner.GetNameDefCap] Refuses to Participate",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "This is worrisome."
+    ],
+    "requires": [],
+    "position": 113
+  },
+  {
+    "id": "germany.121",
+    "name": "The Division of Germany",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "For Germany..."
+    ],
+    "requires": [],
+    "position": 114
+  },
+  {
+    "id": "germany.122",
+    "name": "[From.GetNameDefCap] Demands the Sudetenland",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "They can have their war, if they dare!",
+      "We cannot afford a war with [From.GetNameDef]."
+    ],
+    "requires": [
+      [
+        "Demand_Sudetenland"
+      ]
+    ],
+    "position": 115
+  },
+  {
+    "id": "germany.123",
+    "name": "[From.GetNameDefCap] Refuses us the Sudetenland\"",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "So be it!"
+    ],
+    "requires": [
+      [
+        "Demand_Sudetenland"
+      ]
+    ],
+    "position": 116
+  },
+  {
+    "id": "germany.124",
+    "name": "[From.GetNameDefCap] Cedes the Sudetenland",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "For [Root.GetNameDef] and all [Root.GetAdjective]s!"
+    ],
+    "requires": [
+      [
+        "Demand_Sudetenland"
+      ]
+    ],
+    "position": 117
+  },
+  {
+    "id": "germany.126",
+    "name": "Anschluss or Destruction",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "We shall join the German Reich!",
+      "No, Austria's destiny lies elsewhere."
+    ],
+    "requires": [
+      [
+        "Anschluss"
+      ]
+    ],
+    "position": 118
+  },
+  {
+    "id": "germany.127",
+    "name": "Formalize the Alliance",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "We shall send envoys.",
+      "We will not have further obligations to them."
+    ],
+    "requires": [],
+    "position": 119
+  },
+  {
+    "id": "germany.128",
+    "name": "The Anti-Soviet Pact",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "This is a great initiative.",
+      "Our fate lies with others."
+    ],
+    "requires": [],
+    "position": 120
+  },
+  {
+    "id": "germany.999",
+    "name": "A tale of two cities",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Let us honor the heroes of the last war!",
+      "What a preposterous suggestion!"
+    ],
+    "requires": [],
+    "position": 121
+  },
+  {
+    "id": "germany.1000",
+    "name": "(Hidden) Rename cities by Soviets",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "(Hidden)"
+    ],
+    "requires": [],
+    "position": 122
+  },
+  {
+    "id": "germany.1001",
+    "name": "(Hidden) Remove MEFO Bills",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "https://hoi4.paradoxwikis.com/images/f/f7/Idea_ger_mefo_bills.png",
+    "options": [
+      "(Hidden)"
+    ],
+    "requires": [],
+    "position": 123
+  },
+  {
+    "id": "germany.1041",
+    "name": "Germany Demands Sudetenland",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "We have no choice.",
+      "The German war machine stops here."
+    ],
+    "requires": [
+      [
+        "Demand_Sudetenland"
+      ]
+    ],
+    "position": 124
+  },
+  {
+    "id": "germany.1042",
+    "name": "[FROM.GetNameDefCap] Submits",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Superb."
+    ],
+    "requires": [
+      [
+        "Demand_Sudetenland"
+      ]
+    ],
+    "position": 125
+  },
+  {
+    "id": "germany.1043",
+    "name": "[FROM.GetNameDefCap] Refuses Demands",
+    "kind": "event",
+    "section": "Événements allemands",
+    "icon": "",
+    "options": [
+      "Drat."
+    ],
+    "requires": [
+      [
+        "Demand_Sudetenland"
+      ]
+    ],
+    "position": 126
+  },
+  {
+    "id": "wtt.germany.1",
+    "name": "Wehrmacht Officers Challenge Hitler",
+    "kind": "event",
+    "section": "Waking the Tiger",
+    "icon": "",
+    "options": [
+      "Purge this Nazi scum from our lands!"
+    ],
+    "requires": [],
+    "position": 127
+  },
+  {
+    "id": "wtt.germany.2",
+    "name": "Nazi Expulsion Takes Heavy Toll on [From.From.GetName]",
+    "kind": "event",
+    "section": "Waking the Tiger",
+    "icon": "",
+    "options": [
+      "A small price to pay to rid our fatherland"
+    ],
+    "requires": [],
+    "position": 128
+  },
+  {
+    "id": "wtt.germany.3",
+    "name": "Hitler Found Dead",
+    "kind": "event",
+    "section": "Waking the Tiger",
+    "icon": "",
+    "options": [
+      "It is the beginning of the end for the Nazis."
+    ],
+    "requires": [],
+    "position": 129
+  },
+  {
+    "id": "wtt_germany.13",
+    "name": "Reunification of Austria-Hungary",
+    "kind": "event",
+    "section": "Waking the Tiger",
+    "icon": "",
+    "options": [
+      "Our old ally has returned to our side.."
+    ],
+    "requires": [],
+    "position": 130
+  },
+  {
+    "id": "wtt_germany.68",
+    "name": "[From.GetName] Proposes Imperial Reintegration",
+    "kind": "event",
+    "section": "Waking the Tiger",
+    "icon": "",
+    "options": [
+      "An excellent idea! We shall accept.",
+      "Join them willingly? Never!"
+    ],
+    "requires": [],
+    "position": 131
+  },
+  {
+    "id": "wtt_germany.69",
+    "name": "[From.GetName] Accepts Integration",
+    "kind": "event",
+    "section": "Waking the Tiger",
+    "icon": "",
+    "options": [
+      "Excellent."
+    ],
+    "requires": [],
+    "position": 132
+  },
+  {
+    "id": "wtt_germany.70",
+    "name": "[From.GetName] Rejects Integration",
+    "kind": "event",
+    "section": "Waking the Tiger",
+    "icon": "",
+    "options": [
+      "Unfortunate."
+    ],
+    "requires": [],
+    "position": 133
+  },
+  {
+    "id": "wtt_germany.71",
+    "name": "The Re-formation of the Austro-Hungarian Empire",
+    "kind": "event",
+    "section": "Waking the Tiger",
+    "icon": "",
+    "options": [
+      "A new era for Austria-Hungary dawns."
+    ],
+    "requires": [],
+    "position": 134
+  },
+  {
+    "id": "mtg_germany.1",
+    "name": "[From.GetName] Demands Compliance",
+    "kind": "event",
+    "section": "Man the Guns",
+    "icon": "",
+    "options": [
+      "Then we shall join them.",
+      "Then we shall face them."
+    ],
+    "requires": [
+      [
+        "Around_Maginot"
+      ]
+    ],
+    "position": 135
+  },
+  {
+    "id": "mtg_germany.2",
+    "name": "[From.GetName] Complies",
+    "kind": "event",
+    "section": "Man the Guns",
+    "icon": "",
+    "options": [
+      "Excellent."
+    ],
+    "requires": [
+      [
+        "Around_Maginot"
+      ]
+    ],
+    "position": 136
+  },
+  {
+    "id": "mtg_germany.3",
+    "name": "[From.GetName] Rejects Compliance",
+    "kind": "event",
+    "section": "Man the Guns",
+    "icon": "",
+    "options": [
+      "Then they have chosen death."
+    ],
+    "requires": [
+      [
+        "Around_Maginot"
+      ]
+    ],
+    "position": 137
+  },
+  {
+    "id": "wuw_GER_military_events.2",
+    "name": "Pilot Spares [USA.GetAdjective] Bomber Crew",
+    "kind": "event",
+    "section": "Götterdämmerung",
+    "icon": "",
+    "requires": [],
+    "position": 138
+  },
+  {
+    "id": "ss_recruitment_event.1",
+    "name": "Recruitment Campaign in Denmark",
+    "kind": "event",
+    "section": "Recrutement SS",
+    "icon": "",
+    "options": [
+      "Compromise on a moderate recruitment campaign.",
+      "Fund a massive recruitment campaign for the SS.",
+      "Allow the OKW to recruit a small number of specialists and support personnel."
+    ],
+    "requires": [],
+    "position": 139
+  },
+  {
+    "id": "ss_recruitment_event.2",
+    "name": "Recruitment Campaign in Norway",
+    "kind": "event",
+    "section": "Recrutement SS",
+    "icon": "",
+    "options": [
+      "Compromise on a moderate recruitment campaign.",
+      "Fund a massive recruitment campaign for the SS.",
+      "Allow the OKW to recruit a small number of specialists and support personnel."
+    ],
+    "requires": [],
+    "position": 140
+  },
+  {
+    "id": "ss_recruitment_event.3",
+    "name": "Recruitment Campaign in the Netherlands",
+    "kind": "event",
+    "section": "Recrutement SS",
+    "icon": "",
+    "options": [
+      "Compromise on a moderate recruitment campaign.",
+      "Fund a massive recruitment campaign for the SS.",
+      "Allow the OKW to recruit a small number of specialists and support personnel."
+    ],
+    "requires": [],
+    "position": 141
+  },
+  {
+    "id": "ss_recruitment_event.4",
+    "name": "Recruitment Campaign in Belgium",
+    "kind": "event",
+    "section": "Recrutement SS",
+    "icon": "",
+    "options": [
+      "Compromise on a moderate recruitment campaign.",
+      "Fund a massive recruitment campaign for the SS.",
+      "Allow the OKW to recruit a small number of specialists and support personnel."
+    ],
+    "requires": [],
+    "position": 142
+  },
+  {
+    "id": "ss_recruitment_event.5",
+    "name": "Recruitment Campaign in France",
+    "kind": "event",
+    "section": "Recrutement SS",
+    "icon": "",
+    "options": [
+      "Compromise on a moderate recruitment campaign.",
+      "Fund a massive recruitment campaign for the SS.",
+      "Allow the OKW to recruit a small number of specialists and support personnel."
+    ],
+    "requires": [],
+    "position": 143
+  },
+  {
+    "id": "ss_recruitment_event.6",
+    "name": "Recruitment Campaign in Estonia",
+    "kind": "event",
+    "section": "Recrutement SS",
+    "icon": "",
+    "options": [
+      "Compromise on a moderate recruitment campaign.",
+      "Fund a massive recruitment campaign for the SS.",
+      "Allow the OKW to recruit a small number of specialists and support personnel."
+    ],
+    "requires": [],
+    "position": 144
+  },
+  {
+    "id": "ss_recruitment_event.7",
+    "name": "Recruitment Campaign in Latvia",
+    "kind": "event",
+    "section": "Recrutement SS",
+    "icon": "",
+    "options": [
+      "Compromise on a moderate recruitment campaign.",
+      "Fund a massive recruitment campaign for the SS.",
+      "Allow the OKW to recruit a small number of specialists and support personnel."
+    ],
+    "requires": [],
+    "position": 145
+  },
+  {
+    "id": "ss_recruitment_event.8",
+    "name": "Recruitment Campaign in Lithuania",
+    "kind": "event",
+    "section": "Recrutement SS",
+    "icon": "",
+    "options": [
+      "Compromise on a moderate recruitment campaign.",
+      "Fund a massive recruitment campaign for the SS.",
+      "Allow the OKW to recruit a small number of specialists and support personnel."
+    ],
+    "requires": [],
+    "position": 146
+  },
+  {
+    "id": "ss_recruitment_event.10",
+    "name": "Generals protest",
+    "kind": "event",
+    "section": "Recrutement SS",
+    "icon": "",
+    "options": [
+      "This interference in political matters is unbecoming of German officers.",
+      "Assure them that the OKW has final command of all SS forces."
+    ],
+    "requires": [],
+    "position": 147
+  },
+  {
+    "id": "ss_recruitment_event.11",
+    "name": "General resigns in protest",
+    "kind": "event",
+    "section": "Recrutement SS",
+    "icon": "",
+    "options": [
+      "Good, he left before he could infect others with his weakness.",
+      "Try to convince him that his duty outweighs all else."
+    ],
+    "requires": [],
+    "position": 148
+  },
+  {
+    "id": "ss_recruitment_event.12",
+    "name": "Rumors of a Wehrmacht Plot",
+    "kind": "event",
+    "section": "Recrutement SS",
+    "icon": "",
+    "options": [
+      "Just a few old soldiers grumbling.",
+      "Lecture the OKW on the importance of loyalty in the struggle for national survival."
+    ],
+    "requires": [],
+    "position": 149
+  },
+  {
+    "id": "ss_recruitment_event.13",
+    "name": "Assassination attempt on [GER.GetLeader]",
+    "kind": "event",
+    "section": "Recrutement SS",
+    "icon": "",
+    "options": [
+      "We can only hope."
+    ],
+    "requires": [],
+    "position": 150
+  },
+  {
+    "id": "ss_recruitment_event.14",
+    "name": "Unternehmen Walküre",
+    "kind": "event",
+    "section": "Recrutement SS",
+    "icon": "",
+    "options": [
+      "Verräter! Versager!"
+    ],
+    "requires": [],
+    "position": 151
+  },
+  {
+    "id": "ss_recruitment_event.15",
+    "name": "[GER.GetLeader] survives assassination attempt",
+    "kind": "event",
+    "section": "Recrutement SS",
+    "icon": "",
+    "options": [
+      "Traitors die a traitor's death.",
+      "Let them redeem themselves through service."
+    ],
+    "requires": [],
+    "position": 152
+  },
+  {
+    "id": "ss_recruitment_event.20",
+    "name": "Himmler Protests",
+    "kind": "event",
+    "section": "Recrutement SS",
+    "icon": "",
+    "options": [
+      "He forgets his place.",
+      "A smaller force ensures that only the best of our people wear this mantle of honor."
+    ],
+    "requires": [],
+    "position": 153
+  },
+  {
+    "id": "ss_recruitment_event.21",
+    "name": "The Knights of the Wewelsburg",
+    "kind": "event",
+    "section": "Recrutement SS",
+    "icon": "",
+    "options": [
+      "What nonsense!",
+      "Remind Himmler who he is supposed to be loyal to."
+    ],
+    "requires": [],
+    "position": 154
+  },
+  {
+    "id": "ss_recruitment_event.22",
+    "name": "SS interferes in the war economy",
+    "kind": "event",
+    "section": "Recrutement SS",
+    "icon": "",
+    "options": [
+      "Surely this was just an accounting error.",
+      "Force Himmler to do a full investigation and report the findings in person."
+    ],
+    "requires": [],
+    "position": 155
+  },
+  {
+    "id": "ss_recruitment_event.23",
+    "name": "The Himmler Plot",
+    "kind": "event",
+    "section": "Recrutement SS",
+    "icon": "",
+    "options": [
+      "We can not challenge the SS.",
+      "He has gone too far this time.",
+      "Force Himmler to do a full investigation and report the findings in person."
+    ],
+    "requires": [],
+    "position": 156
+  },
+  {
+    "id": "ss_recruitment_event.24",
+    "name": "Assassination attempt on [GER.GetLeader]",
+    "kind": "event",
+    "section": "Recrutement SS",
+    "icon": "",
+    "options": [
+      "We can only hope."
+    ],
+    "requires": [],
+    "position": 157
+  },
+  {
+    "id": "ss_recruitment_event.25",
+    "name": "[GER.GetLeader] survives assassination attempt",
+    "kind": "event",
+    "section": "Recrutement SS",
+    "icon": "",
+    "options": [
+      "Should have shot them all years ago, like Stalin did!",
+      "And still, they remain untouchable."
+    ],
+    "requires": [],
+    "position": 158
+  },
+  {
+    "id": "ss_recruitment_event.26",
+    "name": "The Himmler-Putsch",
+    "kind": "event",
+    "section": "Recrutement SS",
+    "icon": "",
+    "options": [
+      "The government will back Himmler.",
+      "The government will back Göring.",
+      "Ask the Wehrmacht to restore order."
+    ],
+    "requires": [],
+    "position": 159
+  },
+  {
+    "id": "ss_recruitment_alternate.1",
+    "name": "Recruitment Campaign in England",
+    "kind": "event",
+    "section": "Recrutement SS",
+    "icon": "",
+    "options": [
+      "Compromise on a moderate recruitment campaign.",
+      "Fund a massive recruitment campaign for the SS.",
+      "Allow the OKW to recruit a small number of specialists and support personnel."
+    ],
+    "requires": [],
+    "position": 160
+  },
+  {
+    "id": "ss_recruitment_alternate.2",
+    "name": "Recruitment Campaign in Scotland",
+    "kind": "event",
+    "section": "Recrutement SS",
+    "icon": "",
+    "options": [
+      "Compromise on a moderate recruitment campaign.",
+      "Fund a massive recruitment campaign for the SS.",
+      "Allow the OKW to recruit a small number of specialists and support personnel."
+    ],
+    "requires": [],
+    "position": 161
+  },
+  {
+    "id": "ss_recruitment_alternate.3",
+    "name": "Recruitment Campaign in Sweden",
+    "kind": "event",
+    "section": "Recrutement SS",
+    "icon": "",
+    "options": [
+      "Compromise on a moderate recruitment campaign.",
+      "Fund a massive recruitment campaign for the SS.",
+      "Allow the OKW to recruit a small number of specialists and support personnel."
+    ],
+    "requires": [],
+    "position": 162
+  }
+]

@@ -6,7 +6,10 @@ use axum::http::header::CONTENT_TYPE;
 use axum::http::{HeaderMap, Method, Request, StatusCode};
 use std::sync::Arc;
 
-use hoi4_planner::domain::{Catalog, Catalogs, EquipmentCatalog, StaffCatalog, TechnologyCatalog};
+use hoi4_planner::domain::{
+    Catalog, Catalogs, DoctrineCatalog, EquipmentCatalog, GameEventCatalog, StaffCatalog,
+    TechnologyCatalog,
+};
 use hoi4_planner::web::{AppState, build_router};
 use serde_json::Value;
 use tower::ServiceExt;
@@ -79,13 +82,15 @@ impl TestApp {
         .await
     }
 
-    /// Every catalog: focuses, research, staff and equipment.
+    /// Every catalog: focuses, research, staff, equipment, doctrines, events and decisions.
     pub async fn with_production() -> TestApp {
         TestApp::serving(Catalogs {
             focuses: Catalog::new(super::catalog()),
             technologies: TechnologyCatalog::new(super::technologies()),
             staff: StaffCatalog::new(super::staff()),
             equipment: EquipmentCatalog::new(super::equipment()),
+            doctrines: DoctrineCatalog::new(super::doctrines()),
+            events: GameEventCatalog::new(super::events()),
         })
         .await
     }

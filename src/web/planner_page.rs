@@ -4,7 +4,9 @@ use crate::domain::rules::{DEFAULT_DAYS_PER_FOCUS, DEFAULT_START_TEXT, LONG_DAYS
 use crate::domain::{Focus, Plan, StaffMember};
 use crate::error::AppError;
 use crate::web::app_state::AppState;
+use crate::web::doctrine_row::{DoctrineRow, doctrine_folders, doctrine_rows};
 use crate::web::equipment_row::{EquipmentRow, equipment_domains, equipment_rows};
+use crate::web::event_row::{EventRow, event_rows, event_sections};
 use crate::web::staff_row::{StaffRow, staff_rows, unique_posts};
 use crate::web::technology_row::{TechnologyRow, technology_rows, unique_domains};
 
@@ -46,7 +48,8 @@ pub struct PlannerData {
 }
 
 /// The one page: the catalogs on the left, in tabs, and on the right the plan being built,
-/// one line per focus with its technologies, its staff, its production lines and its comments.
+/// one line per focus with its technologies, its staff, its production lines, its doctrines,
+/// its events and decisions, and its comments.
 ///
 /// The catalogs are rendered here (rows that never change between requests, which the browser
 /// filters); the plan is edited in the browser and posted as JSON.
@@ -72,6 +75,14 @@ pub struct PlannerPage {
     pub equipment_rows: Vec<EquipmentRow>,
     /// The research areas the items come from, in page order.
     pub equipment_domains: Vec<String>,
+    /// The doctrine catalog.
+    pub doctrine_rows: Vec<DoctrineRow>,
+    /// The doctrine folders, in page order.
+    pub doctrine_folders: Vec<String>,
+    /// The event and decision catalog.
+    pub event_rows: Vec<EventRow>,
+    /// The event pages and decision categories, in page order.
+    pub event_sections: Vec<String>,
     /// The saved plans.
     pub plans: Vec<SavedPlanOption>,
     /// The plan being built as JSON, `{}` when there is none.
@@ -123,6 +134,10 @@ impl PlannerPage {
             designer_rows: staff_rows(designers)?,
             equipment_domains: equipment_domains(catalogs.equipment.entries()),
             equipment_rows: equipment_rows(catalogs.equipment.entries().to_vec()),
+            doctrine_folders: doctrine_folders(catalogs.doctrines.entries()),
+            doctrine_rows: doctrine_rows(catalogs.doctrines.entries().to_vec()),
+            event_sections: event_sections(catalogs.events.entries()),
+            event_rows: event_rows(catalogs.events.entries().to_vec())?,
             plans: data.plans.into_iter().map(saved_option).collect(),
             draft_json,
             errors,

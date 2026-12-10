@@ -1,0 +1,1845 @@
+[
+  {
+    "id": "Mobile_Warfare",
+    "name": "Mobile Warfare",
+    "icon": "https://hoi4.paradoxwikis.com/images/8/80/Mobile_Warfare.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Mobile_Warfare.png",
+    "folder": "Terre",
+    "effects": [
+      "Divisions speed: +10%",
+      "Planning Speed: +20%",
+      "Enables tactic: Unexpected Thrust"
+    ],
+    "starting": true,
+    "position": 0
+  },
+  {
+    "id": "Superior_Firepower",
+    "name": "Superior Firepower",
+    "icon": "https://hoi4.paradoxwikis.com/images/2/2d/Superior_Firepower.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Superior_Firepower.png",
+    "folder": "Terre",
+    "effects": [
+      "Enables tactic: Overwhelming Fire",
+      "Line Artillery: Soft Attack: +10%",
+      "Support Companies: Soft Attack: +5%"
+    ],
+    "starting": false,
+    "position": 1
+  },
+  {
+    "id": "Grand_Battleplan",
+    "name": "Grand Battleplan",
+    "icon": "https://hoi4.paradoxwikis.com/images/7/70/Grand_Battleplan.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Grand_Battleplan.png",
+    "folder": "Terre",
+    "effects": [
+      "Max planning: +10%",
+      "Daily Command Power Gain: +0.25",
+      "Enables tactic: Well-Planned Attack"
+    ],
+    "starting": false,
+    "position": 2
+  },
+  {
+    "id": "Mass_Assault",
+    "name": "Mass Assault",
+    "icon": "https://hoi4.paradoxwikis.com/images/3/32/Mass_Assault.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Mass_Assault.png",
+    "folder": "Terre",
+    "effects": [
+      "Non-Combat Out of Supply Penalties: -15%",
+      "Supply Grace: +48 Hours",
+      "Enables tactic: Relentless Assault"
+    ],
+    "starting": false,
+    "position": 3
+  },
+  {
+    "id": "Mobile_Infantry",
+    "name": "Mobile Infantry",
+    "icon": "https://hoi4.paradoxwikis.com/images/8/8a/Mobile_Infantry.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Mobile_Infantry.png",
+    "folder": "Terre",
+    "track": "Infantry",
+    "effects": [
+      "Enables tactic: Overwhelming Fire",
+      "1x 50% Research bonus for: Truck",
+      "All Infantry & Mot/Mech: Breakthrough: +10%"
+    ],
+    "milestones": [
+      "Modernized Cavalry",
+      "Infiltration",
+      "First Strike Operations",
+      "Delegated Authority",
+      "Maneuver Warfare"
+    ],
+    "starting": false,
+    "position": 4
+  },
+  {
+    "id": "Defensive_Postures",
+    "name": "Defensive Postures",
+    "icon": "https://hoi4.paradoxwikis.com/images/4/43/Defensive_Postures.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Defensive_Postures.png",
+    "folder": "Terre",
+    "track": "Infantry",
+    "effects": [
+      "Mounted Infantry: Supply Use: -0.01",
+      "All Infantry & Mot/Mech: Entrenchment: +20%"
+    ],
+    "milestones": [
+      "Improvised Fighting Positions",
+      "Outpost Line",
+      "Strongpoint Network",
+      "Interlocking Fields of Fire",
+      "Infantry Engineer Training"
+    ],
+    "starting": false,
+    "position": 5
+  },
+  {
+    "id": "Large_Unit_Tactics",
+    "name": "Large Unit Tactics",
+    "icon": "https://hoi4.paradoxwikis.com/images/1/1b/Large_Unit_Tactics.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Large_Unit_Tactics.png",
+    "folder": "Terre",
+    "track": "Infantry",
+    "effects": [
+      "All Infantry & Mot/Mech: Supply Use: -0.01"
+    ],
+    "milestones": [
+      "Overnight Entrenchment",
+      "Flexible Division Structures",
+      "Unit Knowledge Sharing",
+      "Large Front Offensive",
+      "Motorization Initiative"
+    ],
+    "starting": false,
+    "position": 6
+  },
+  {
+    "id": "Assault_Infantry",
+    "name": "Assault Infantry",
+    "icon": "https://hoi4.paradoxwikis.com/images/9/9c/Assault_Infantry.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Assault_Infantry.png",
+    "folder": "Terre",
+    "track": "Infantry",
+    "effects": [
+      "Support Artillery: Soft Attack: +20%"
+    ],
+    "milestones": [
+      "Low Echelon Fire Support",
+      "Infiltration",
+      "Infantry Forward Observer Training",
+      "Recon Pull",
+      "Assault Detachments"
+    ],
+    "starting": false,
+    "position": 7
+  },
+  {
+    "id": "Mounted_Infantry",
+    "name": "Mounted Infantry",
+    "icon": "https://hoi4.paradoxwikis.com/images/1/1d/Mounted_Infantry.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Mounted_Infantry.png",
+    "folder": "Terre",
+    "track": "Infantry",
+    "effects": [
+      "Cavalry Unit Design Cost: -100%",
+      "Mounted Infantry: Soft Attack: +10% Breakthrough: +10%",
+      "This Subdoctrine gains Mastery from a specific set of units: Mounted Infantry All Infantry & Mot/Mech"
+    ],
+    "milestones": [
+      "Dragoon Traditions",
+      "Regimental Scout Troop",
+      "Anti-Mechanized Cavalry Groups",
+      "Beasts of War",
+      "Limbered Combat Support"
+    ],
+    "starting": false,
+    "position": 8
+  },
+  {
+    "id": "Individual_Excellence",
+    "name": "Individual Excellence",
+    "icon": "https://hoi4.paradoxwikis.com/images/1/1e/Individual_Excellence.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Individual_Excellence.png",
+    "folder": "Terre",
+    "track": "Infantry",
+    "effects": [
+      "Enables tactic: Infiltration Assault",
+      "Logistics Company Leg infantry battalions: HP: +5"
+    ],
+    "milestones": [
+      "Isolated Combat Elements",
+      "Dispersed Element Coordination",
+      "Rigorous Training Regime",
+      "Field Intelligence Gathering",
+      "Integrated Assaults"
+    ],
+    "starting": false,
+    "position": 9
+  },
+  {
+    "id": "Irregulars",
+    "name": "Irregulars",
+    "icon": "https://hoi4.paradoxwikis.com/images/a/ad/Irregulars.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Irregulars.png",
+    "folder": "Terre",
+    "track": "Infantry",
+    "effects": [
+      "Irregular Infantry: Defense: +10% Supply Use: -0.05",
+      "Militia: Defense: +10% Supply Use: -0.01"
+    ],
+    "milestones": [
+      "Service By Lot",
+      "Partisan Regiments",
+      "Improvised Officer Groups",
+      "Levée En Masse",
+      "Standardization Efforts"
+    ],
+    "starting": false,
+    "position": 10
+  },
+  {
+    "id": "People's_Militia",
+    "name": "People's Militia",
+    "icon": "https://hoi4.paradoxwikis.com/images/6/62/People%27s_Militia.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:People%27s_Militia.png",
+    "folder": "Terre",
+    "track": "Infantry",
+    "effects": [
+      "Enables tactic: Guerrilla Tactics",
+      "Militia: Soft Attack: +10% Defense: +20%"
+    ],
+    "milestones": [
+      "Revolutionary Base Area",
+      "Destruction over Land Gains",
+      "Quick Decision Offensive Warfare",
+      "People, not Things"
+    ],
+    "restricted_to": "Communism",
+    "starting": false,
+    "position": 11
+  },
+  {
+    "id": "Great_War_Infantry",
+    "name": "Great War Infantry",
+    "icon": "https://hoi4.paradoxwikis.com/images/f/f8/Great_War_Infantry.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Great_War_Infantry.png",
+    "folder": "Terre",
+    "track": "Infantry",
+    "effects": [
+      "Land Fort construction speed: +25%",
+      "Mounted Infantry: Supply Use: -0.02",
+      "Leg Infantry: Defense: +10%"
+    ],
+    "milestones": [
+      "Zig-zag Trenches",
+      "Communication Trenches",
+      "Creeping Barrages",
+      "Overhead Cover",
+      "Redoubt Networks"
+    ],
+    "starting": false,
+    "position": 12
+  },
+  {
+    "id": "Fire_Concentration",
+    "name": "Fire Concentration",
+    "icon": "https://hoi4.paradoxwikis.com/images/d/dc/Fire_Concentration.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Fire_Concentration.png",
+    "folder": "Terre",
+    "track": "Artillery & Combat Support",
+    "effects": [
+      "Enables tactic: Overwhelming Fire",
+      "Line Artillery: Breakthrough: +10% Organization: +10"
+    ],
+    "milestones": [
+      "Predicted Fire",
+      "Prepared Gun Pits",
+      "Battery Local Security",
+      "Centralized Anti-Aircraft Support",
+      "Flanking Fire Emplacement"
+    ],
+    "starting": false,
+    "position": 13
+  },
+  {
+    "id": "Anti-Tank_Frontline",
+    "name": "Anti-Tank Frontline",
+    "icon": "https://hoi4.paradoxwikis.com/images/b/b0/Anti-Tank_Frontline.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Anti-Tank_Frontline.png",
+    "folder": "Terre",
+    "track": "Artillery & Combat Support",
+    "effects": [
+      "Engineer Company: Line Artillery battalions: Entrenchment: +0.20"
+    ],
+    "milestones": [
+      "Pakfront",
+      "Emplacement Rotation",
+      "Weak-point Studies",
+      "Offensive Deployment",
+      "Direct Fire Bunker-Busting"
+    ],
+    "starting": false,
+    "position": 14
+  },
+  {
+    "id": "Flying_Batteries",
+    "name": "Flying Batteries",
+    "icon": "https://hoi4.paradoxwikis.com/images/a/a8/Flying_Batteries.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Flying_Batteries.png",
+    "folder": "Terre",
+    "track": "Artillery & Combat Support",
+    "effects": [
+      "1x 50% Research bonus for: Rocketry technology",
+      "Line Artillery: Soft Attack: +10%"
+    ],
+    "milestones": [
+      "Deployment Drills",
+      "Counter-battery Tasks",
+      "Armored Forward Observer Vehicles",
+      "Fast Unlimbering",
+      "Widely Dispersed Batteries"
+    ],
+    "starting": false,
+    "position": 15
+  },
+  {
+    "id": "Air_Cavalry",
+    "name": "Air Cavalry",
+    "icon": "https://hoi4.paradoxwikis.com/images/9/97/Air_Cavalry.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Air_Cavalry.png",
+    "folder": "Terre",
+    "track": "Artillery & Combat Support",
+    "effects": [
+      "Requires Special project: Helicopter",
+      "2x 50% Research bonus for: Helicopters"
+    ],
+    "milestones": [
+      "Heliborne Observers",
+      "Service & Support",
+      "Rescue Liaisons",
+      "Transport-Assault",
+      "Intervention Units"
+    ],
+    "starting": false,
+    "position": 16
+  },
+  {
+    "id": "Mobile_Recon_&_Assault",
+    "name": "Mobile Recon & Assault",
+    "icon": "https://hoi4.paradoxwikis.com/images/a/a0/Mobile_Recon_%26_Assault.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Mobile_Recon_%26_Assault.png",
+    "folder": "Terre",
+    "track": "Artillery & Combat Support",
+    "effects": [
+      "Armored Car: Organization: +3",
+      "Light Tank: Organization: +5"
+    ],
+    "milestones": [
+      "Organic Motorized Supply",
+      "Long Range Reconnaissance",
+      "Mobile Operational Deployment",
+      "Fire On The Move",
+      "Deep Reconnaissance Focus"
+    ],
+    "starting": false,
+    "position": 17
+  },
+  {
+    "id": "Self-propelled_Support",
+    "name": "Self-propelled Support",
+    "icon": "https://hoi4.paradoxwikis.com/images/0/03/Self-propelled_Support.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Self-propelled_Support.png",
+    "folder": "Terre",
+    "track": "Artillery & Combat Support",
+    "effects": [
+      "Self-Propelled Artillery: Soft Attack: +5%",
+      "Self-Propelled Anti-Air: Air Attack: +5%",
+      "Tank Destroyers: Hard Attack: +5%"
+    ],
+    "milestones": [
+      "Mobile Fire Direction Center",
+      "Time-On-Target Fire Missions",
+      "All-terrain Mobility",
+      "Multi-role Support Vehicles",
+      "Shoot & Scoot"
+    ],
+    "starting": false,
+    "position": 18
+  },
+  {
+    "id": "Siege_Artillery",
+    "name": "Siege Artillery",
+    "icon": "https://hoi4.paradoxwikis.com/images/0/0f/Siege_Artillery_%28doctrine%29.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Siege_Artillery_(doctrine).png",
+    "folder": "Terre",
+    "track": "Artillery & Combat Support",
+    "effects": [
+      "Requires Special project: Super-heavy Howitzer",
+      "Railway Artillery / Super-Heavy Railway Gun: Bombardment: +25%",
+      "Super-Heavy Artillery battalion: Army battalions: Soft Attack: +10% Defense: +10%"
+    ],
+    "milestones": [
+      "Fortress Busters",
+      "Improved Transport Preparation",
+      "Pre-computed Firing Data",
+      "Advanced Fire Correction",
+      "Mobile Artillery Command"
+    ],
+    "starting": false,
+    "position": 19
+  },
+  {
+    "id": "Field_Engineering",
+    "name": "Field Engineering",
+    "icon": "https://hoi4.paradoxwikis.com/images/1/15/Field_Engineering.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Field_Engineering.png",
+    "folder": "Terre",
+    "track": "Artillery & Combat Support",
+    "effects": [
+      "Engineer / Assault Engineer / Pioneer Support Companies: River movement: +20% Forest movement: +20%"
+    ],
+    "milestones": [
+      "Rapid Fire Lane Clearance",
+      "Sapper Fieldcraft",
+      "Engineer-dug Gun Emplacements",
+      "Smoke Projector Training",
+      "Flames & Satchel Charges"
+    ],
+    "starting": false,
+    "position": 20
+  },
+  {
+    "id": "Armored_Spearhead",
+    "name": "Armored Spearhead",
+    "icon": "https://hoi4.paradoxwikis.com/images/a/aa/Armored_Spearhead.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Armored_Spearhead.png",
+    "folder": "Terre",
+    "track": "Armor",
+    "effects": [
+      "Enables tactic: Breakthrough"
+    ],
+    "milestones": [
+      "Point of Main Effort",
+      "Breakthrough Exploitation",
+      "Local Reserves",
+      "Strong Point Bypassing",
+      "Flank Protection"
+    ],
+    "starting": false,
+    "position": 21
+  },
+  {
+    "id": "Armored_Infantry_Support",
+    "name": "Armored Infantry Support",
+    "icon": "https://hoi4.paradoxwikis.com/images/3/33/Armored_Infantry_Support.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Armored_Infantry_Support.png",
+    "folder": "Terre",
+    "track": "Armor",
+    "effects": [
+      "Enables tactic: Blitz",
+      "1x 100% Research bonus for: Heavy Tank models"
+    ],
+    "milestones": [
+      "Assault Overrun",
+      "Armored Cohorts",
+      "Maintenance Routines",
+      "Fuel Rationing",
+      "Mobile Armored Strongpoints"
+    ],
+    "starting": false,
+    "position": 22
+  },
+  {
+    "id": "Streamlined_Deployment",
+    "name": "Streamlined Deployment",
+    "icon": "https://hoi4.paradoxwikis.com/images/b/b0/Streamlined_Deployment.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Streamlined_Deployment.png",
+    "folder": "Terre",
+    "track": "Armor",
+    "effects": [
+      "Tanks & Armor Variants: Soft Attack: +10% Breakthrough: +10%"
+    ],
+    "milestones": [
+      "Army Mechanization Drive",
+      "Mechanized Wave",
+      "Tank Desant",
+      "Austere Logistics",
+      "Continuous Offensives"
+    ],
+    "starting": false,
+    "position": 23
+  },
+  {
+    "id": "Mobile_Defense",
+    "name": "Mobile Defense",
+    "icon": "https://hoi4.paradoxwikis.com/images/7/78/Mobile_Defense.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Mobile_Defense.png",
+    "folder": "Terre",
+    "track": "Armor",
+    "effects": [
+      "Armored Engineer Company: Tanks & Armor Variants battalions: Entrenchment: +0.02",
+      "Tanks & Armor Variants: Defense: +10%"
+    ],
+    "milestones": [
+      "Battle Taxis",
+      "Advance Under Fire",
+      "Tracked Combat Support",
+      "Combined Anti-armor",
+      "Tank-on-Tank Engagement"
+    ],
+    "starting": false,
+    "position": 24
+  },
+  {
+    "id": "Armored_Cavalry",
+    "name": "Armored Cavalry",
+    "icon": "https://hoi4.paradoxwikis.com/images/a/ab/Armored_Cavalry.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Armored_Cavalry.png",
+    "folder": "Terre",
+    "track": "Armor",
+    "effects": [
+      "Armored Car: Defense: +10% Organization: +5",
+      "Mechanized: Defense: +5% Organization: +5"
+    ],
+    "milestones": [
+      "Cruiser Tanks",
+      "Motorized Security Forces",
+      "Speed as Armour",
+      "Fighting Reconnaissance",
+      "External Stowage"
+    ],
+    "starting": false,
+    "position": 25
+  },
+  {
+    "id": "Tank_Destroyer_Force",
+    "name": "Tank Destroyer Force",
+    "icon": "https://hoi4.paradoxwikis.com/images/1/13/Tank_Destroyer_Force.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_Destroyer_Force.png",
+    "folder": "Terre",
+    "track": "Armor",
+    "effects": [
+      "Tanks & Armor Variants: Defense: +10% Hard Attack: +10% Piercing: +10%"
+    ],
+    "milestones": [
+      "Mobile Anti-Tank Reserves",
+      "Organic Combat Engineer Platoons",
+      "Rapid Riposte",
+      "Independent Counterattacks",
+      "Radio-Directed Breakthrough Containment"
+    ],
+    "starting": false,
+    "position": 26
+  },
+  {
+    "id": "Mission-Type_Tactics",
+    "name": "Mission-Type Tactics",
+    "icon": "https://hoi4.paradoxwikis.com/images/a/af/Mission-Type_Tactics.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Mission-Type_Tactics.png",
+    "folder": "Terre",
+    "track": "Operations",
+    "effects": [
+      "Daily Command Power Gain: +0.2",
+      "All Infantry & Mot/Mech: Organization: +15"
+    ],
+    "milestones": [
+      "Low-level Delegation",
+      "Flexible Command",
+      "Combined Arms Battle Groups",
+      "Offensive Posture",
+      "Control Zone Responsibilities"
+    ],
+    "starting": false,
+    "position": 27
+  },
+  {
+    "id": "Desperate_Defense",
+    "name": "Desperate Defense",
+    "icon": "https://hoi4.paradoxwikis.com/images/2/2d/Desperate_Defense.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Desperate_Defense.png",
+    "folder": "Terre",
+    "track": "Operations",
+    "effects": [
+      "Requires one of the following:"
+    ],
+    "milestones": [
+      "Sabotage Groups",
+      "Pocket Consolidation",
+      "Trench-Huddling",
+      "Supply Cache Retrieval",
+      "Final Offensive"
+    ],
+    "starting": false,
+    "position": 28
+  },
+  {
+    "id": "Infiltration_Tactics",
+    "name": "Infiltration Tactics",
+    "icon": "https://hoi4.paradoxwikis.com/images/0/01/Infiltration_Tactics.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Infiltration_Tactics.png",
+    "folder": "Terre",
+    "track": "Operations",
+    "effects": [
+      "Max planning: +10%",
+      "Enables tactic: Infiltration Assault"
+    ],
+    "milestones": [
+      "Infiltration Assault",
+      "Attacks At Night",
+      "Self-sustaining Infiltration Units",
+      "Terrain and Situation Assessment",
+      "Infiltration in Depth"
+    ],
+    "starting": false,
+    "position": 29
+  },
+  {
+    "id": "Grand_Assault",
+    "name": "Grand Assault",
+    "icon": "https://hoi4.paradoxwikis.com/images/b/bd/Grand_Assault.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Grand_Assault.png",
+    "folder": "Terre",
+    "track": "Operations",
+    "effects": [
+      "Max planning: +10%",
+      "Army: Breakthrough: +10% Soft Attack: +5%"
+    ],
+    "milestones": [
+      "Central Planning",
+      "Diversionary Attacks",
+      "Combined Arms Integration",
+      "Forward Command Posts",
+      "C3I"
+    ],
+    "starting": false,
+    "position": 30
+  },
+  {
+    "id": "Deep_Battle",
+    "name": "Deep Battle",
+    "icon": "https://hoi4.paradoxwikis.com/images/b/ba/Deep_Battle.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Deep_Battle.png",
+    "folder": "Terre",
+    "track": "Operations",
+    "effects": [
+      "Enables tactic: Backhand Blow",
+      "Tanks: Organization: +4"
+    ],
+    "milestones": [
+      "Bounding Overwatch",
+      "Operational Reserves",
+      "Strategic Deception",
+      "Breakthrough Priority",
+      "Operational Offensive Momentum"
+    ],
+    "starting": false,
+    "position": 31
+  },
+  {
+    "id": "Guerilla_War",
+    "name": "Guerilla War",
+    "icon": "https://hoi4.paradoxwikis.com/images/7/72/Guerilla_War.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Guerilla_War.png",
+    "folder": "Terre",
+    "track": "Operations",
+    "effects": [
+      "Enables tactic: Guerrilla Tactics",
+      "Irregular Infantry: Defense: +20% Soft Attack: +10%",
+      "Militia: Defense: +20% Soft Attack: +10%"
+    ],
+    "milestones": [
+      "The Enemy Will Supply Us",
+      "Galvanize Support",
+      "Scorched Earth",
+      "Urban Combat Tactics",
+      "Defense of Gained Power"
+    ],
+    "starting": false,
+    "position": 32
+  },
+  {
+    "id": "Rapid_Domination",
+    "name": "Rapid Domination",
+    "icon": "https://hoi4.paradoxwikis.com/images/2/2e/Rapid_Domination.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Rapid_Domination.png",
+    "folder": "Terre",
+    "track": "Operations",
+    "effects": [
+      "Reinforce Rate: +2%",
+      "Enables tactic: Breakthrough",
+      "All Infantry & Mot/Mech: Soft Attack: +10%",
+      "Line Artillery: Soft Attack: +10%"
+    ],
+    "milestones": [
+      "Scouts Out",
+      "Advanced Firebases",
+      "Dynamic Fire Control",
+      "Regimental Combat Teams",
+      "Shock & Awe"
+    ],
+    "starting": false,
+    "position": 33
+  },
+  {
+    "id": "Expeditionary_Warfare",
+    "name": "Expeditionary Warfare",
+    "icon": "https://hoi4.paradoxwikis.com/images/a/a7/Expeditionary_Warfare.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Expeditionary_Warfare.png",
+    "folder": "Terre",
+    "track": "Operations",
+    "effects": [
+      "Send volunteers tension limit: -10%",
+      "Max volunteer force divisions: +25%",
+      "Divisions required for sending volunteer force: -50%"
+    ],
+    "milestones": [
+      "Beachhead Security",
+      "Landing Operations",
+      "Shore Fire Control Parties",
+      "Resupply Emphasis",
+      "Orderly Withdrawal Protocols"
+    ],
+    "starting": false,
+    "position": 34
+  },
+  {
+    "id": "Dispersed_Operations",
+    "name": "Dispersed Operations",
+    "icon": "https://hoi4.paradoxwikis.com/images/8/8a/Dispersed_Operations.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Dispersed_Operations.png",
+    "folder": "Terre",
+    "track": "Operations",
+    "effects": [
+      "Enemy Air Support: -10%",
+      "Reinforce Rate: +5%"
+    ],
+    "milestones": [
+      "Camouflage Discipline",
+      "Hardened Logistics",
+      "Local Air Defense",
+      "Scattered Formations",
+      "Independent Operations"
+    ],
+    "starting": false,
+    "position": 35
+  },
+  {
+    "id": "Fleet_In_Being",
+    "name": "Fleet In Being",
+    "icon": "https://hoi4.paradoxwikis.com/images/2/2c/Fleet_In_Being.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Fleet_In_Being.png",
+    "folder": "Mer",
+    "effects": [
+      "Capital Ship Armor: +10.00%",
+      "Battleship: Organization: +15.0"
+    ],
+    "starting": false,
+    "position": 36
+  },
+  {
+    "id": "Trade_Interdiction",
+    "name": "Trade Interdiction",
+    "icon": "https://hoi4.paradoxwikis.com/images/1/19/Trade_Interdiction.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Trade_Interdiction.png",
+    "folder": "Mer",
+    "effects": [
+      "Convoy Raiding Efficiency: +15.00%",
+      "Submarine: Surface Detection: +10% Organization: +10.0"
+    ],
+    "starting": true,
+    "position": 37
+  },
+  {
+    "id": "Base_Strike",
+    "name": "Base Strike",
+    "icon": "https://hoi4.paradoxwikis.com/images/6/64/Base_Strike.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Base_Strike.png",
+    "folder": "Mer",
+    "effects": [
+      "Port Strikes: +40.0%",
+      "Carrier: Organization: +20.0"
+    ],
+    "starting": false,
+    "position": 38
+  },
+  {
+    "id": "Wolfpacks",
+    "name": "Wolfpacks",
+    "icon": "https://hoi4.paradoxwikis.com/images/6/68/Wolfpacks.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Wolfpacks.png",
+    "folder": "Mer",
+    "track": "Submarines",
+    "effects": [
+      "Retreat Speed after initial stage: +15%",
+      "Submarine: Organization: +10"
+    ],
+    "milestones": [
+      "Rapid Approach",
+      "Pack Search Patterns",
+      "Improvisation Culture",
+      "Rough Weather Procedure",
+      "Centralized Callsign Identification"
+    ],
+    "starting": false,
+    "position": 39
+  },
+  {
+    "id": "Fleet_Operations",
+    "name": "Fleet Operations",
+    "icon": "https://hoi4.paradoxwikis.com/images/8/8f/Fleet_Operations.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Fleet_Operations.png",
+    "folder": "Mer",
+    "track": "Submarines",
+    "effects": [
+      "Torpedo screen penetration: +5%"
+    ],
+    "milestones": [
+      "Long-Range Patrol Schedule",
+      "Sustained Operations",
+      "Ambush Tactics",
+      "Diverse Operations",
+      "Predictive Search Patterns"
+    ],
+    "starting": false,
+    "position": 40
+  },
+  {
+    "id": "Capital_Hunters",
+    "name": "Capital Hunters",
+    "icon": "https://hoi4.paradoxwikis.com/images/e/e1/Capital_Hunters.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Capital_Hunters.png",
+    "folder": "Mer",
+    "track": "Submarines",
+    "effects": [
+      "Torpedo reveal chance: -10%"
+    ],
+    "milestones": [
+      "Fire Protocol Drills",
+      "Battle Line Priority",
+      "Rapid Reloading Drills",
+      "Battleship Chase",
+      "Escape When Empty"
+    ],
+    "starting": false,
+    "position": 41
+  },
+  {
+    "id": "Coastal_Defense",
+    "name": "Coastal Defense",
+    "icon": "https://hoi4.paradoxwikis.com/images/e/ed/Coastal_Defense.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Coastal_Defense.png",
+    "folder": "Mer",
+    "track": "Submarines",
+    "effects": [
+      "Requires Special project: Midget Submarine",
+      "Submarine: Supply Use: -0.02"
+    ],
+    "milestones": [
+      "Miniaturized Systems",
+      "Patrol Vigilance",
+      "Too Close To Miss",
+      "Knowledge From Locals",
+      "Escort Avoidance"
+    ],
+    "starting": false,
+    "position": 42
+  },
+  {
+    "id": "Coastal_Minelaying",
+    "name": "Coastal Minelaying",
+    "icon": "https://hoi4.paradoxwikis.com/images/6/6e/Coastal_Minelaying.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Coastal_Minelaying.png",
+    "folder": "Mer",
+    "track": "Submarines",
+    "effects": [
+      "Naval mines avoidance: +10%"
+    ],
+    "milestones": [
+      "Covert Build-up",
+      "Placement For Effect",
+      "Minefield Patrols",
+      "Anti-Aircraft Crew Drills",
+      "Clearing Procedures"
+    ],
+    "starting": false,
+    "position": 43
+  },
+  {
+    "id": "Long_Range_Submarines",
+    "name": "Long Range Submarines",
+    "icon": "https://hoi4.paradoxwikis.com/images/8/88/Long_Range_Submarines.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Long_Range_Submarines.png",
+    "folder": "Mer",
+    "track": "Submarines",
+    "effects": [
+      "Torpedo hit chance: +10%"
+    ],
+    "milestones": [
+      "Marathon Patrols",
+      "Crash Dive Drills",
+      "Battlefleet Support Tactics",
+      "Stowage Efficiency",
+      "Deep Sea Supremacy"
+    ],
+    "starting": false,
+    "position": 44
+  },
+  {
+    "id": "Convoy_Escort",
+    "name": "Convoy Escort",
+    "icon": "https://hoi4.paradoxwikis.com/images/2/28/Convoy_Escorts.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Convoy_Escorts.png",
+    "folder": "Mer",
+    "track": "Screens",
+    "effects": [
+      "Convoy speed while retreating: +10%",
+      "Escort efficiency: +10%"
+    ],
+    "milestones": [
+      "Pre-Emptive Submarine Detection",
+      "Tenacious Convoy Defense",
+      "Lane Clearance Maps",
+      "Creeping Attack Patterns",
+      "Dual-Purpose Gun Experience"
+    ],
+    "starting": false,
+    "position": 45
+  },
+  {
+    "id": "Integrated_Operations",
+    "name": "Integrated Operations",
+    "icon": "https://hoi4.paradoxwikis.com/images/b/bd/Integrated_Operations.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Integrated_Operations.png",
+    "folder": "Mer",
+    "track": "Screens",
+    "effects": [
+      "Screening Efficiency: +5%"
+    ],
+    "milestones": [
+      "First Line of Defense",
+      "First Line of Attack",
+      "Blue Water Training",
+      "Cohesive Fleet Coordination",
+      "Early Warning Patrols"
+    ],
+    "starting": false,
+    "position": 46
+  },
+  {
+    "id": "Hunter_Killer_Groups",
+    "name": "Hunter Killer Groups",
+    "icon": "https://hoi4.paradoxwikis.com/images/4/40/Hunter_Killer_Groups.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Hunter_Killer_Groups.png",
+    "folder": "Mer",
+    "track": "Screens",
+    "effects": [
+      "Fleet Coordination: +10%"
+    ],
+    "milestones": [
+      "Search and Destroy",
+      "Flotilla Central Control",
+      "Delegated Group Operations",
+      "High Operational Tempo",
+      "Combined Air/Surface Patrols"
+    ],
+    "starting": false,
+    "position": 47
+  },
+  {
+    "id": "Torpedo_Primacy",
+    "name": "Torpedo Primacy",
+    "icon": "https://hoi4.paradoxwikis.com/images/7/7e/Torpedo_Primacy.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Torpedo_Primacy.png",
+    "folder": "Mer",
+    "track": "Screens",
+    "effects": [
+      "Night-time Attack: +25%"
+    ],
+    "milestones": [
+      "Modern Broadsides",
+      "Audacious Attacks",
+      "Flotilla Leaders",
+      "Periscope Spotting",
+      "Task Force Integration"
+    ],
+    "starting": false,
+    "position": 48
+  },
+  {
+    "id": "Anti-Aircraft_Cruisers",
+    "name": "Anti-Aircraft Cruisers",
+    "icon": "https://hoi4.paradoxwikis.com/images/5/53/Anti-Aircraft_Cruisers.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Anti-Aircraft_Cruisers.png",
+    "folder": "Mer",
+    "track": "Screens",
+    "effects": [
+      "Naval AA attack: +10%",
+      "Heavy Cruiser: Armor: +10%"
+    ],
+    "milestones": [
+      "Rapid Target Tracking",
+      "Skillful Range Finding",
+      "Evasive Action Techniques",
+      "Air Interdiction Screening",
+      "Sustained Engagements"
+    ],
+    "starting": false,
+    "position": 49
+  },
+  {
+    "id": "Screen_Support_Focus",
+    "name": "Screen Support Focus",
+    "icon": "https://hoi4.paradoxwikis.com/images/a/ad/Screen_Support_Focus.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Screen_Support_Focus.png",
+    "folder": "Mer",
+    "track": "Screens",
+    "effects": [
+      "Requires Special project: Support Ships",
+      "Naval Max Range Factor: +10%"
+    ],
+    "milestones": [
+      "Close Support Integration",
+      "Self-Sustaining Task Forces",
+      "Naval Forward Replenishment",
+      "Protected Naval Expansion",
+      "Patrol Pattern Improvements"
+    ],
+    "starting": false,
+    "position": 50
+  },
+  {
+    "id": "The_New_School",
+    "name": "The New School",
+    "icon": "https://hoi4.paradoxwikis.com/images/9/97/The_New_School.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:The_New_School.png",
+    "folder": "Mer",
+    "track": "Screens",
+    "effects": [
+      "Convoy Raiding Efficiency: +30%"
+    ],
+    "milestones": [
+      "Commerce Raiding Priority",
+      "Large Torpedo Boats",
+      "Total Economic Warfare",
+      "Sea Scabs",
+      "Autonomous Cruisers"
+    ],
+    "starting": false,
+    "position": 51
+  },
+  {
+    "id": "Patrol_Boats",
+    "name": "Patrol Boats",
+    "icon": "https://hoi4.paradoxwikis.com/images/1/18/Patrol_Boats.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Patrol_Boats.png",
+    "folder": "Mer",
+    "track": "Screens",
+    "effects": [
+      "Retreat chance after initial stage: +25%",
+      "Naval Max Range Factor: -10%",
+      "Destroyer: Supply Use: -0.01 Max Speed: +10% Fuel Usage: -25%"
+    ],
+    "milestones": [
+      "Fire & Disengage",
+      "Small Craft Harassment",
+      "Lie in Wait",
+      "Fast Sortie Turnaround",
+      "Home Waters Defense"
+    ],
+    "starting": false,
+    "position": 52
+  },
+  {
+    "id": "Carrier_Battlegroups",
+    "name": "Carrier Battlegroups",
+    "icon": "https://hoi4.paradoxwikis.com/images/5/5f/Carrier_Battlegroups.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Carrier_Battlegroups.png",
+    "folder": "Mer",
+    "track": "Carriers",
+    "effects": [
+      "Port strikes: +20%"
+    ],
+    "milestones": [
+      "Forward Logistics",
+      "Air Strike Target Acquisition",
+      "Personnel Management",
+      "Meticulous Record Keeping",
+      "Massed Anti-Aircraft Fire"
+    ],
+    "starting": false,
+    "position": 53
+  },
+  {
+    "id": "Floating_Airfields",
+    "name": "Floating Airfields",
+    "icon": "https://hoi4.paradoxwikis.com/images/d/d6/Floating_Airfields.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Floating_Airfields.png",
+    "folder": "Mer",
+    "track": "Carriers",
+    "effects": [
+      "Sortie efficiency: +10%"
+    ],
+    "milestones": [
+      "Air Traffic Coordination",
+      "Staff Operations Management",
+      "Air Group Attack Planning",
+      "Night Operations Training",
+      "Rough Weather Procedures"
+    ],
+    "starting": false,
+    "position": 54
+  },
+  {
+    "id": "Escort_Carrier_Support",
+    "name": "Escort Carrier Support",
+    "icon": "https://hoi4.paradoxwikis.com/images/b/bc/Escort_Carrier_Support.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Escort_Carrier_Support.png",
+    "folder": "Mer",
+    "track": "Carriers",
+    "effects": [
+      "Requires Special project: Escort Carrier",
+      "Escort efficiency: +50%"
+    ],
+    "milestones": [
+      "Evasive Convoy Maneuvers",
+      "Anti-Submarine Escorts",
+      "Civilian Hull Shapes",
+      "Roving Escorts",
+      "Convoy-Carrier Support Groups"
+    ],
+    "starting": false,
+    "position": 55
+  },
+  {
+    "id": "Generalized_Support",
+    "name": "Generalized Support",
+    "icon": "https://hoi4.paradoxwikis.com/images/b/bb/Generalized_Support.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Generalized_Support.png",
+    "folder": "Mer",
+    "track": "Carriers",
+    "effects": [
+      "Requires Special projects: Escort Carrier or Support Ships",
+      "Chance to Receive Critical Hit: -10%"
+    ],
+    "milestones": [
+      "Carrier Maneuvering",
+      "Task Force Concentration",
+      "Organized Support Protocols",
+      "Escort Carrier Self-Sufficiency",
+      "Support Rotation"
+    ],
+    "starting": false,
+    "position": 56
+  },
+  {
+    "id": "Massed_Carrier_Fleet",
+    "name": "Massed Carrier Fleet",
+    "icon": "https://hoi4.paradoxwikis.com/images/a/aa/Massed_Carrier_Fleet.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Massed_Carrier_Fleet.png",
+    "folder": "Mer",
+    "track": "Carriers",
+    "effects": [
+      "Ship Recovery Rate: +5%"
+    ],
+    "milestones": [
+      "Carrier Force Projection",
+      "Carrier Independence",
+      "Crew Shifts",
+      "Efficient Re-arming",
+      "Unceasing Airpower"
+    ],
+    "starting": false,
+    "position": 57
+  },
+  {
+    "id": "Light_Task_Forces",
+    "name": "Light Task Forces",
+    "icon": "https://hoi4.paradoxwikis.com/images/b/bb/Light_Task_Forces.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Light_Task_Forces.png",
+    "folder": "Mer",
+    "track": "Carriers",
+    "effects": [
+      "Retreat Speed after initial stage: +20%",
+      "This Subdoctrine gains Mastery from a specific set of units: Carrier Destroyer"
+    ],
+    "milestones": [
+      "Direct Fire Avoidance",
+      "Littoral Operations",
+      "Screen Raiders",
+      "Effective Surface Screening",
+      "Localized Sea Power"
+    ],
+    "starting": false,
+    "position": 58
+  },
+  {
+    "id": "Line_of_Battle",
+    "name": "Line of Battle",
+    "icon": "https://hoi4.paradoxwikis.com/images/d/d5/Line_of_Battle.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Line_of_Battle.png",
+    "folder": "Mer",
+    "track": "Capital Ships",
+    "effects": [
+      "Navy Fuel Consumption: -5%",
+      "Attack when in combat alongside the Pride of the Fleet: +10%"
+    ],
+    "milestones": [
+      "Flagship Coordination",
+      "Ordnance Handling Training",
+      "Blue Water Logistics",
+      "Enhanced Counterflooding Techniques",
+      "Updated Signals Protocols"
+    ],
+    "starting": false,
+    "position": 59
+  },
+  {
+    "id": "Fast_Battleships",
+    "name": "Fast Battleships",
+    "icon": "https://hoi4.paradoxwikis.com/images/7/74/Fast_Battleships.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Fast_Battleships.png",
+    "folder": "Mer",
+    "track": "Capital Ships",
+    "effects": [
+      "Chance to score Critical Hit: +3%"
+    ],
+    "milestones": [
+      "Ships of the Line",
+      "Rapid Fire Training",
+      "High Seas Patrol Patterns",
+      "Planning at Speed",
+      "Fast Division Principle"
+    ],
+    "starting": false,
+    "position": 60
+  },
+  {
+    "id": "Armored_Raiders",
+    "name": "Armored Raiders",
+    "icon": "https://hoi4.paradoxwikis.com/images/3/32/Capital_Ship_Raiders.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Capital_Ship_Raiders.png",
+    "folder": "Mer",
+    "track": "Capital Ships",
+    "effects": [
+      "Screening bonus when using only capital ships: +10%"
+    ],
+    "milestones": [
+      "Expert Spotting",
+      "Efficient Cruising Speed",
+      "Modernized Search Protocols",
+      "Hit & Run",
+      "Disaster Management"
+    ],
+    "starting": false,
+    "position": 61
+  },
+  {
+    "id": "Coastal_Defense_Fleet",
+    "name": "Coastal Defense Fleet",
+    "icon": "https://hoi4.paradoxwikis.com/images/0/0b/Coastal_Defense_Fleet.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Coastal_Defense_Fleet.png",
+    "folder": "Mer",
+    "track": "Capital Ships",
+    "effects": [
+      "Naval Max Range Factor: -10%",
+      "Naval Supply Consumption: -15%",
+      "Add technology: Coastal Defense Ships."
+    ],
+    "milestones": [
+      "Modernization Drive",
+      "Secondary Armament Modernization",
+      "Maritime Trade Security",
+      "Hail of Fire",
+      "Tried & Tested Design Principles"
+    ],
+    "starting": false,
+    "position": 62
+  },
+  {
+    "id": "Naval_Gunfire_Support",
+    "name": "Naval Gunfire Support",
+    "icon": "https://hoi4.paradoxwikis.com/images/7/7c/Naval_Gunfire_Support.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Naval_Gunfire_Support.png",
+    "folder": "Mer",
+    "track": "Capital Ships",
+    "effects": [
+      "Shore Bombardment Bonus: +25%",
+      "Navy Fuel Consumption: -10%"
+    ],
+    "milestones": [
+      "Landing Lane Clearance",
+      "Inshore AA Screen",
+      "Joint Operations",
+      "Floating Base",
+      "Green Water Operations"
+    ],
+    "starting": false,
+    "position": 63
+  },
+  {
+    "id": "Anti-Aircraft_Battleships",
+    "name": "Anti-Aircraft Battleships",
+    "icon": "https://hoi4.paradoxwikis.com/images/1/1a/Anti-Aircraft_Battleships.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Anti-Aircraft_Battleships.png",
+    "folder": "Mer",
+    "track": "Capital Ships",
+    "effects": [
+      "Naval AA attack: +10%"
+    ],
+    "milestones": [
+      "High Seas AA",
+      "Efficient Navigation",
+      "Air Strike Detection Priority",
+      "Inaccessible Skies",
+      "Capital Screens"
+    ],
+    "starting": false,
+    "position": 64
+  },
+  {
+    "id": "Strategic_Destruction",
+    "name": "Strategic Destruction",
+    "icon": "https://hoi4.paradoxwikis.com/images/5/5c/Strategic_Destruction.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Strategic_Destruction.png",
+    "folder": "Air",
+    "effects": [
+      "Strategic Bombing: +20.0%",
+      "Escort Efficiency: +25%"
+    ],
+    "starting": false,
+    "position": 65
+  },
+  {
+    "id": "Battlefield_Support",
+    "name": "Battlefield Support",
+    "icon": "https://hoi4.paradoxwikis.com/images/4/48/Battlefield_Support.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Battlefield_Support.png",
+    "folder": "Air",
+    "effects": [
+      "Fighter Detection: +15.00%",
+      "Air Support Mission Efficiency: +20%"
+    ],
+    "starting": true,
+    "position": 66
+  },
+  {
+    "id": "Operational_Integrity",
+    "name": "Operational Integrity",
+    "icon": "https://hoi4.paradoxwikis.com/images/6/65/Operational_Integrity.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Operational_Integrity.png",
+    "folder": "Air",
+    "effects": [
+      "Interception Detection: +20.00%",
+      "Air Support Mission Efficiency: +10%"
+    ],
+    "starting": false,
+    "position": 67
+  },
+  {
+    "id": "Homeland_Air_Defense",
+    "name": "Homeland Air Defense",
+    "icon": "https://hoi4.paradoxwikis.com/images/6/62/Homeland_Air_Defense.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Homeland_Air_Defense.png",
+    "folder": "Air",
+    "track": "Fighter Aircraft",
+    "effects": [
+      "Air home defense factor: +10%"
+    ],
+    "milestones": [
+      "Big Wing Tactics",
+      "Air Early Warning System",
+      "Pilot Mentorship",
+      "Kill Board Competition",
+      "Efficient Ground Crews"
+    ],
+    "starting": false,
+    "position": 68
+  },
+  {
+    "id": "Medium-Range_Escort",
+    "name": "Medium-Range Escort",
+    "icon": "https://hoi4.paradoxwikis.com/images/6/61/Medium-Range_Escort.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Medium-Range_Escort.png",
+    "folder": "Air",
+    "track": "Fighter Aircraft",
+    "effects": [
+      "Fighter: Range: +10%"
+    ],
+    "milestones": [
+      "Top Cover",
+      "Offensive Fighter Sweep",
+      "Regular Engine Overhauls",
+      "Enemy Airfield Suppression",
+      "Continuous Air Offensive"
+    ],
+    "starting": false,
+    "position": 69
+  },
+  {
+    "id": "Fighter-Bombers",
+    "name": "Fighter-Bombers",
+    "icon": "https://hoi4.paradoxwikis.com/images/0/0f/Fighter-Bombers.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Fighter-Bombers.png",
+    "folder": "Air",
+    "track": "Fighter Aircraft",
+    "effects": [
+      "Fighter: Ground Attack: +10%"
+    ],
+    "milestones": [
+      "Air-Ground Comms Channels",
+      "Battlefield Loitering",
+      "Extensive Debriefing",
+      "Multi-role Capability",
+      "Night Flying Experience"
+    ],
+    "starting": false,
+    "position": 70
+  },
+  {
+    "id": "Airspace_Dominance",
+    "name": "Airspace Dominance",
+    "icon": "https://hoi4.paradoxwikis.com/images/d/d4/Airspace_Dominance.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Airspace_Dominance.png",
+    "folder": "Air",
+    "track": "Fighter Aircraft",
+    "effects": [
+      "Air Superiority Mission Efficiency: +10%"
+    ],
+    "milestones": [
+      "Loose Formations",
+      "Unpredictable Air Patrol Patterns",
+      "Efficient Search and Rescue Organization",
+      "Boom and Zoom Tactics",
+      "Aerial Elite Mentality"
+    ],
+    "starting": false,
+    "position": 71
+  },
+  {
+    "id": "Knights_of_the_Air",
+    "name": "Knights of the Air",
+    "icon": "https://hoi4.paradoxwikis.com/images/5/5c/Knights_of_the_Air.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Knights_of_the_Air.png",
+    "folder": "Air",
+    "track": "Fighter Aircraft",
+    "effects": [
+      "Ace Generation Chance: +10%"
+    ],
+    "milestones": [
+      "Veteran Instructor Cadre",
+      "Rapid Interception Vectoring",
+      "Dogfight Situational Awareness",
+      "Counter-Air Patrol",
+      "Short Range Sortie Efficiency"
+    ],
+    "starting": false,
+    "position": 72
+  },
+  {
+    "id": "Naval_Aviation",
+    "name": "Naval Aviation",
+    "icon": "https://hoi4.paradoxwikis.com/images/d/da/Naval_Aviation.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Naval_Aviation.png",
+    "folder": "Air",
+    "track": "Fighter Aircraft",
+    "effects": [
+      "Sortie efficiency: +15%"
+    ],
+    "milestones": [
+      "Combat Air Patrol",
+      "Thach Weave",
+      "Naval Aces",
+      "Fighter Escort Target Spotting",
+      "All-Weather Operations"
+    ],
+    "starting": false,
+    "position": 73
+  },
+  {
+    "id": "Flying_Artillery",
+    "name": "Flying Artillery",
+    "icon": "https://hoi4.paradoxwikis.com/images/0/0d/Flying_Artillery.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Flying_Artillery.png",
+    "folder": "Air",
+    "track": "Strike Aircraft",
+    "effects": [
+      "Close Air Support: Air Defense: +15%"
+    ],
+    "milestones": [
+      "Multiple Daily Sorties",
+      "Priority Target Suppression",
+      "Point Target Destruction",
+      "Austere Airfield Experience",
+      "Offensive Interdiction"
+    ],
+    "starting": false,
+    "position": 74
+  },
+  {
+    "id": "Pinpoint_Strikes",
+    "name": "Pinpoint Strikes",
+    "icon": "https://hoi4.paradoxwikis.com/images/d/de/Pinpoint_Strikes.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Pinpoint_Strikes.png",
+    "folder": "Air",
+    "track": "Strike Aircraft",
+    "effects": [
+      "Close Air Support: Ground Attack: +10%"
+    ],
+    "milestones": [
+      "Forward Air Controllers",
+      "Rugged Front Line Support Ethos",
+      "Systematic Aerial Terrorization",
+      "Close Air Support Aces",
+      "Fighter Cooperation"
+    ],
+    "starting": false,
+    "position": 75
+  },
+  {
+    "id": "Ground-Naval_Coordination",
+    "name": "Ground-Naval Coordination",
+    "icon": "https://hoi4.paradoxwikis.com/images/2/2a/Ground-Naval_Coordination.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Ground-Naval_Coordination.png",
+    "folder": "Air",
+    "track": "Strike Aircraft",
+    "effects": [
+      "Naval Targeting: +5%",
+      "Ground attack factor: +5%"
+    ],
+    "milestones": [
+      "Thorough Air Gunner Training",
+      "Anti-Shipping Attacks",
+      "Streamlined Support Request Procedure",
+      "Mission-Capable Airframe Priority",
+      "Aerial Evasion Techniques"
+    ],
+    "starting": false,
+    "position": 76
+  },
+  {
+    "id": "Sea-To-Shore_Air_Power",
+    "name": "Sea-To-Shore Air Power",
+    "icon": "https://hoi4.paradoxwikis.com/images/8/84/Sea-To-Shore_Air_Power.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Sea-To-Shore_Air_Power.png",
+    "folder": "Air",
+    "track": "Strike Aircraft",
+    "effects": [
+      "Carrier Close Air Support: Range: +10%",
+      "Carrier Naval Bombers: Range: +10%"
+    ],
+    "milestones": [
+      "Mass Coordinated Strikes",
+      "Torpedo Target Selection",
+      "Dual-Purpose Munitions",
+      "Well-Trained Catapult Crews",
+      "Hangar Space Optimization"
+    ],
+    "starting": false,
+    "position": 77
+  },
+  {
+    "id": "Precision_Naval_Bombing",
+    "name": "Precision Naval Bombing",
+    "icon": "https://hoi4.paradoxwikis.com/images/2/25/Precision_Naval_Bombing.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Precision_Naval_Bombing.png",
+    "folder": "Air",
+    "track": "Strike Aircraft",
+    "effects": [
+      "Naval Targeting: +10%"
+    ],
+    "milestones": [
+      "Interception Evasion Techniques",
+      "Last Moment Munitions Release",
+      "Naval Strike Aces",
+      "Take-Off and Landing Safety Measures",
+      "Long-Range Sealane Denial"
+    ],
+    "starting": false,
+    "position": 78
+  },
+  {
+    "id": "Torpedo_Swarm_Tactics",
+    "name": "Torpedo Swarm Tactics",
+    "icon": "https://hoi4.paradoxwikis.com/images/a/ae/Torpedo_Swarm_Tactics.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Torpedo_Swarm_Tactics.png",
+    "folder": "Air",
+    "track": "Strike Aircraft",
+    "effects": [
+      "Naval Bombers: Naval Attack: +10%"
+    ],
+    "milestones": [
+      "Shallow-Running Torpedos",
+      "Wavetop Attack Runs",
+      "Extensive Patrolling",
+      "All-Weather Training",
+      "Naval Strike Mastery"
+    ],
+    "starting": false,
+    "position": 79
+  },
+  {
+    "id": "Heavy_Interceptors",
+    "name": "Heavy Interceptors",
+    "icon": "https://hoi4.paradoxwikis.com/images/b/be/Heavy_Interceptors.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Heavy_Interceptors.png",
+    "folder": "Air",
+    "track": "Medium Aircraft",
+    "effects": [
+      "Heavy Fighter: Air Attack: +10%"
+    ],
+    "milestones": [
+      "Night Fighter Training",
+      "Bomber Formation Disruption",
+      "Heavy Fighter Aces",
+      "Turn Fight Avoidance",
+      "Air Spotting Relays"
+    ],
+    "starting": false,
+    "position": 80
+  },
+  {
+    "id": "Long-Range_Escort",
+    "name": "Long-Range Escort",
+    "icon": "https://hoi4.paradoxwikis.com/images/8/85/Long-Range_Escort.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Long-Range_Escort.png",
+    "folder": "Air",
+    "track": "Medium Aircraft",
+    "effects": [
+      "Escort Efficiency: +10%"
+    ],
+    "milestones": [
+      "Widespread Drop Tanks Usage",
+      "All-Around Formation Defense",
+      "Comprehensive Pilot Training",
+      "Fighter Baiting",
+      "Fuel-Saving Expertise"
+    ],
+    "starting": false,
+    "position": 81
+  },
+  {
+    "id": "Operational_Air_Support",
+    "name": "Operational Air Support",
+    "icon": "https://hoi4.paradoxwikis.com/images/0/04/Operational_Air_Support.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Operational_Air_Support.png",
+    "folder": "Air",
+    "track": "Medium Aircraft",
+    "effects": [
+      "Air Mission Efficiency: +5%"
+    ],
+    "milestones": [
+      "Aircrew Survival and Evasion Training",
+      "Cab Rank Bombing",
+      "Enemy Airfield Harassment",
+      "Heavy Fighter-Bombers",
+      "Counter-Interception Techniques"
+    ],
+    "starting": false,
+    "position": 82
+  },
+  {
+    "id": "Tactical_Battlefield_Support",
+    "name": "Tactical Battlefield Support",
+    "icon": "https://hoi4.paradoxwikis.com/images/c/cd/Tactical_Battlefield_Support.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Tactical_Battlefield_Support.png",
+    "folder": "Air",
+    "track": "Medium Aircraft",
+    "effects": [
+      "Tactical Bombers: Ground Attack: +10%"
+    ],
+    "milestones": [
+      "Preparatory Aerial Bombardment",
+      "Logistical Bombing",
+      "Armor-Piercing Bomb Availability",
+      "Short-Range Fuel Economy",
+      "Bomber Aces"
+    ],
+    "starting": false,
+    "position": 83
+  },
+  {
+    "id": "Theater_Interdiction",
+    "name": "Theater Interdiction",
+    "icon": "https://hoi4.paradoxwikis.com/images/d/de/Theater_Interdiction.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Theater_Interdiction.png",
+    "folder": "Air",
+    "track": "Medium Aircraft",
+    "effects": [
+      "Strategic Bombing: +15%"
+    ],
+    "milestones": [
+      "Flightpath Optimization",
+      "Night Bombing",
+      "Deep Penetration Raids",
+      "Dockyard Raids",
+      "Bail Out Drills"
+    ],
+    "starting": false,
+    "position": 84
+  },
+  {
+    "id": "Aerial_Recon",
+    "name": "Aerial Recon",
+    "icon": "https://hoi4.paradoxwikis.com/images/5/5f/Aerial_Recon.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Aerial_Recon.png",
+    "folder": "Air",
+    "track": "Medium Aircraft",
+    "effects": [
+      "Scout Plane: Agility: +10%"
+    ],
+    "milestones": [
+      "Wide Search Patterns",
+      "Photo Analysis Department",
+      "Ship Silhouette Recognition",
+      "Air Intelligence Collation",
+      "Bomb Damage Assessment"
+    ],
+    "starting": false,
+    "position": 85
+  },
+  {
+    "id": "Night_Strategic_Bombing",
+    "name": "Night Strategic Bombing",
+    "icon": "https://hoi4.paradoxwikis.com/images/3/36/Night_Strategic_Bombing.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Night_Strategic_Bombing.png",
+    "folder": "Air",
+    "track": "Heavy Aircraft",
+    "effects": [
+      "Night-time strategic bombing penalty: -25%"
+    ],
+    "milestones": [
+      "Night Flying Training",
+      "Stealthy Approach",
+      "Electronic Navigation Aid Training",
+      "HE/Incendiary Bomb Mix",
+      "Night Fighter Avoidance"
+    ],
+    "starting": false,
+    "position": 86
+  },
+  {
+    "id": "Carpet_Bombing",
+    "name": "Carpet Bombing",
+    "icon": "https://hoi4.paradoxwikis.com/images/4/48/Carpet_Bombing.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Carpet_Bombing.png",
+    "folder": "Air",
+    "track": "Heavy Aircraft",
+    "effects": [
+      "Strategic Bombers: Strat. Bombing: +20%"
+    ],
+    "milestones": [
+      "Veteran Bomber Crews",
+      "Transport Network Disruption",
+      "Aerial Pathfinders",
+      "Secondary Target Designation",
+      "Tight Defensive Formations"
+    ],
+    "starting": false,
+    "position": 87
+  },
+  {
+    "id": "Deep_Air_Raids",
+    "name": "Deep Air Raids",
+    "icon": "https://hoi4.paradoxwikis.com/images/b/bc/Deep_Air_Raids.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Deep_Air_Raids.png",
+    "folder": "Air",
+    "track": "Heavy Aircraft",
+    "effects": [
+      "Strategic Bombers: Range: +10%"
+    ],
+    "milestones": [
+      "Dead Reckoning Bomb Release",
+      "Delayed-Action Bombs",
+      "Crew Rotation",
+      "Escort Cooperation",
+      "Bomb/Fuel Balancing"
+    ],
+    "starting": false,
+    "position": 88
+  },
+  {
+    "id": "Flying_Fortresses",
+    "name": "Flying Fortresses",
+    "icon": "https://hoi4.paradoxwikis.com/images/b/bd/Flying_Fortresses.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Flying_Fortresses.png",
+    "folder": "Air",
+    "track": "Heavy Aircraft",
+    "effects": [
+      "Strategic Bombers: Air Defense: +10%"
+    ],
+    "milestones": [
+      "Combat Box",
+      "Collective Firepower",
+      "Dead Engine Prop Feathering",
+      "Veteran Crew Teamwork",
+      "Mass Production Reliability Improvements"
+    ],
+    "starting": false,
+    "position": 89
+  },
+  {
+    "id": "Coastal_Air_Patrol",
+    "name": "Coastal Air Patrol",
+    "icon": "https://hoi4.paradoxwikis.com/images/6/6e/Coastal_Air_Patrol.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Coastal_Air_Patrol.png",
+    "folder": "Air",
+    "track": "Heavy Aircraft",
+    "effects": [
+      "Maritime Patrol Bombers: Naval Attack: +10%"
+    ],
+    "milestones": [
+      "Coastal Air Minelaying",
+      "Disengagement Tactics",
+      "Patrol Plane Secondary Strike Role",
+      "Rain or Shine Mindset",
+      "Naval Munitions Targeting Experience"
+    ],
+    "starting": false,
+    "position": 90
+  },
+  {
+    "id": "Deep_Ocean_Air_Patrol",
+    "name": "Deep Ocean Air Patrol",
+    "icon": "https://hoi4.paradoxwikis.com/images/b/b6/Deep_Ocean_Air_Patrol.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Deep_Ocean_Air_Patrol.png",
+    "folder": "Air",
+    "track": "Heavy Aircraft",
+    "effects": [
+      "Maritime Patrol Bombers: Range: +15%"
+    ],
+    "milestones": [
+      "Harbor Raids",
+      "Offensive Minefield Lane Clearance",
+      "Escort Independence",
+      "Night Patrols",
+      "One Torpedo - One Hit Spirit"
+    ],
+    "starting": false,
+    "position": 91
+  },
+  {
+    "id": "Multi-Role_Heavy_Aircraft_Focus",
+    "name": "Multi-Role Heavy Aircraft Focus",
+    "icon": "https://hoi4.paradoxwikis.com/images/7/7e/Multi-Role_Heavy_Aircraft_Focus.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Multi-Role_Heavy_Aircraft_Focus.png",
+    "folder": "Air",
+    "track": "Heavy Aircraft",
+    "effects": [
+      "Strategic Bombers Agility: +10%"
+    ],
+    "milestones": [
+      "Bombload Templates",
+      "Mission-Oriented Payloads",
+      "Aircrew Knowledge Transfer",
+      "Continental Reach",
+      "Efficient Fuel Management"
+    ],
+    "starting": false,
+    "position": 92
+  }
+]

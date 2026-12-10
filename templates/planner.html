@@ -8,6 +8,8 @@
       <button class="tab" data-pane="tech" role="tab">Technologies <span class="count" id="tech-count">{{ tech_rows.len() }}</span></button>
       <button class="tab" data-pane="staff" role="tab">État-major <span class="count" id="staff-count">{{ staff_rows.len() }}</span></button>
       <button class="tab" data-pane="prod" role="tab">Production <span class="count" id="prod-count">{{ equipment_rows.len() }}</span></button>
+      <button class="tab" data-pane="doct" role="tab">Doctrines <span class="count" id="doct-count">{{ doctrine_rows.len() }}</span></button>
+      <button class="tab" data-pane="event" role="tab">Événements <span class="count" id="event-count">{{ event_rows.len() }}</span></button>
     </div>
 
     <div class="pane" id="focus-pane">
@@ -152,6 +154,85 @@
         {% endfor %}
       </div>
     </div>
+
+    <div class="pane compact hidden" id="doct-pane">
+      <div class="toolbar">
+        <input type="search" id="doct-q" placeholder="Chercher une doctrine…" autocomplete="off">
+        <select id="doct-folder">
+          <option value="">Terre, mer et air</option>
+          {% for folder in doctrine_folders %}
+            <option value="{{ folder }}">{{ folder }}</option>
+          {% endfor %}
+        </select>
+        <select id="doct-kind">
+          <option value="">Grandes doctrines et sous-doctrines</option>
+          <option value="grand">Grandes doctrines</option>
+          <option value="sub">Sous-doctrines</option>
+        </select>
+        <label class="sub"><input type="checkbox" id="doct-hide"> masquer les planifiées</label>
+        <label class="sub" title="Masquer celles qui occupent déjà leur emplacement à la ligne choisie, dont celles que l'Allemagne a au départ">
+          <input type="checkbox" id="doct-ready" checked> seulement les disponibles</label>
+      </div>
+
+      <div class="list" id="doct-list">
+        {% for row in doctrine_rows %}
+          {% if row.opens_folder %}
+            <div class="domain">{{ row.doctrine.folder }}</div>
+          {% endif %}
+          {% if row.opens_slot %}
+            <div class="section">{{ row.slot }}</div>
+          {% endif %}
+          <div class="row" data-id="{{ row.doctrine.id }}" data-name="{{ row.search_name }}"
+               data-folder="{{ row.doctrine.folder }}" data-slot="{{ row.slot }}"
+               {% if row.doctrine.is_grand() %}data-grand{% endif %}{% if row.doctrine.starting %} data-starting{% endif %}
+               title="{{ row.details }}">
+            {% if row.doctrine.icon.is_empty() %}<span class="noicon"></span>{% else %}<img src="{{ row.doctrine.icon }}" alt="" loading="lazy">{% endif %}
+            <span class="nm">{{ row.doctrine.name }}</span>
+            <span class="facts">{% if row.doctrine.starting %}au départ{% endif %}</span>
+            <span class="add">+</span>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="pane compact hidden" id="event-pane">
+      <div class="toolbar">
+        <input type="search" id="event-q" placeholder="Chercher un événement ou une décision…" autocomplete="off">
+        <select id="event-kind">
+          <option value="">Événements et décisions</option>
+          <option value="event">Événements</option>
+          <option value="decision">Décisions</option>
+        </select>
+        <select id="event-section">
+          <option value="">Toutes les pages</option>
+          {% for section in event_sections %}
+            <option value="{{ section }}">{{ section }}</option>
+          {% endfor %}
+        </select>
+        <label class="sub"><input type="checkbox" id="event-hide"> masquer les planifiés</label>
+        <label class="sub" title="Masquer ceux dont le plan ne prend pas encore le focus qui les déclenche ou qu'ils demandent, à la ligne choisie">
+          <input type="checkbox" id="event-ready"> seulement les disponibles</label>
+      </div>
+
+      <div class="list" id="event-list">
+        {% for row in event_rows %}
+          {% if row.opens_section %}
+            <div class="post">{{ row.event.section }}</div>
+          {% endif %}
+          <div class="row" data-id="{{ row.event.id }}" data-name="{{ row.search_name }}"
+               data-kind="{{ row.kind }}" data-section="{{ row.event.section }}"
+               {% if let Some(cost) = row.event.cost %}data-cost="{{ cost }}"{% endif %}
+               title="{{ row.event.name }}"
+               data-requires="{{ row.requires_json }}"
+               data-options="{{ row.options_json }}">
+            {% if row.event.icon.is_empty() %}<span class="noicon"></span>{% else %}<img src="{{ row.event.icon }}" alt="" loading="lazy">{% endif %}
+            <span class="nm">{{ row.event.name }}</span>
+            <span class="facts"></span>
+            <span class="add">+</span>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
   </div>
 
   <div class="col">
@@ -172,7 +253,7 @@
       <button id="delete">Supprimer</button>
     </div>
 
-    <div class="heads"><span>Focus</span><span>Technologies</span><span>État-major</span><span>Production</span><span>Commentaires</span></div>
+    <div class="heads"><span>Focus</span><span>Technologies</span><span>État-major</span><span>Production</span><span>Doctrines</span><span>Événements</span><span>Commentaires</span></div>
     <div class="plan" id="lines"></div>
 
     <div class="foot">
@@ -207,6 +288,8 @@
 <script src="static/technologies.js"></script>
 <script src="static/staff.js"></script>
 <script src="static/production.js"></script>
+<script src="static/doctrines.js"></script>
+<script src="static/events.js"></script>
 <script src="static/comments.js"></script>
 <script src="static/app.js"
         data-plans-url="api/plans"

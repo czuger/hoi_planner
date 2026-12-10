@@ -229,6 +229,8 @@ async fn the_page_loads_the_scripts_of_every_tab() {
         "technologies.js",
         "staff.js",
         "production.js",
+        "doctrines.js",
+        "events.js",
         "comments.js",
         "app.js",
     ] {
@@ -335,6 +337,8 @@ async fn the_tab_scripts_are_served() {
         "/static/technologies.js",
         "/static/staff.js",
         "/static/production.js",
+        "/static/doctrines.js",
+        "/static/events.js",
         "/static/comments.js",
     ] {
         assert_eq!(app.get(path).await.status, StatusCode::OK);
@@ -386,11 +390,64 @@ async fn health_reports_the_equipment_too() {
 }
 
 #[tokio::test]
-async fn the_plan_has_a_column_for_production() {
+async fn the_plan_has_a_column_for_production_doctrines_and_events() {
     let body = TestApp::new().await.get("/").await.body;
-    assert!(
-        body.contains("<span>État-major</span><span>Production</span><span>Commentaires</span>")
-    );
+    assert!(body.contains(
+        "<span>État-major</span><span>Production</span><span>Doctrines</span>\
+         <span>Événements</span><span>Commentaires</span>"
+    ));
+}
+
+#[tokio::test]
+async fn health_reports_the_doctrines_and_events_too() {
+    let body = TestApp::with_production().await.get("/health").await.json();
+    assert_eq!(body["doctrines"], 3);
+    assert_eq!(body["events"], 2);
+}
+
+#[tokio::test]
+async fn the_page_lists_the_doctrines_under_their_folder_and_slot() {
+    let body = TestApp::with_production().await.get("/").await.body;
+    let doctrines = body.split_once("id=\"doct-list\"").unwrap().1;
+    let doctrines = doctrines.split_once("id=\"event-pane\"").unwrap().0;
+    assert_eq!(doctrines.matches("class=\"domain\"").count(), 2);
+    assert!(doctrines.contains("<div class=\"section\">Grandes doctrines</div>"));
+    assert!(doctrines.contains("<div class=\"section\">Submarines</div>"));
+    assert!(doctrines.contains("data-slot=\"Grandes doctrines\""));
+    assert!(doctrines.contains("data-grand data-starting"));
+    assert!(doctrines.contains("au départ"));
+    assert!(body.contains("<option value=\"Mer\">Mer</option>"));
+    assert!(body.contains("id=\"doct-count\">3<"));
+}
+
+#[tokio::test]
+async fn the_page_lists_the_events_and_decisions_with_what_they_need() {
+    let body = TestApp::with_production().await.get("/").await.body;
+    let events = body.split_once("id=\"event-list\"").unwrap().1;
+    assert!(events.contains("data-id=\"germany.4\""));
+    assert!(events.contains("data-kind=\"event\""));
+    assert!(events.contains("data-requires=\"[[&#34;Anschluss&#34;]]\""));
+    assert!(events.contains("data-options=\"[&#34;Yes&#34;,&#34;No&#34;]\""));
+    assert!(events.contains("data-kind=\"decision\""));
+    assert!(events.contains("data-cost=\"25\""));
+    assert!(body.contains("<option value=\"Reichskommissariat decisions\">"));
+}
+
+#[tokio::test]
+async fn the_page_carries_the_doctrines_events_and_options_in_the_draft() {
+    let app = TestApp::with_production().await;
+    let plan = PlanFields {
+        focus_doctrines: BTreeMap::from([("Rhineland".to_string(), vec!["Wolfpacks".to_string()])]),
+        focus_events: BTreeMap::from([("Rhineland".to_string(), vec!["germany.4".to_string()])]),
+        event_options: BTreeMap::from([("germany.4".to_string(), 1)]),
+        ..fields(&["Rhineland"], "1936-01-01")
+    };
+    save_draft(&app.store, "", &plan).await.unwrap();
+
+    let body = app.get("/").await.body;
+    assert!(body.contains("&#34;focus_doctrines&#34;:{&#34;Rhineland&#34;:[&#34;Wolfpacks&#34;]}"));
+    assert!(body.contains("&#34;focus_events&#34;:{&#34;Rhineland&#34;:[&#34;germany.4&#34;]}"));
+    assert!(body.contains("&#34;event_options&#34;:{&#34;germany.4&#34;:1}"));
 }
 
 #[tokio::test]

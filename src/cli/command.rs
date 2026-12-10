@@ -1,6 +1,6 @@
 use crate::error::AppError;
 
-const USAGE: &str = "Usage : hoi4_planner [serve | healthcheck | parse-focuses | parse-technologies | parse-politics]";
+const USAGE: &str = "Usage : hoi4_planner [serve | healthcheck | parse-focuses | parse-technologies | parse-politics | parse-doctrines | parse-events]";
 
 /// What one run of the binary is asked to do.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -15,6 +15,10 @@ pub enum Command {
     ParseTechnologies,
     /// Reads `data/politics.html` into its two JSON files, the staff catalog among them.
     ParsePolitics,
+    /// Reads `data/doctrines/*.html` into `data/doctrines.json`.
+    ParseDoctrines,
+    /// Reads `data/events/*.html` into `data/events.json`, against `data/focuses.json`.
+    ParseEvents,
 }
 
 impl Command {
@@ -37,6 +41,8 @@ impl Command {
             "parse-focuses" => Ok(Command::ParseFocuses),
             "parse-technologies" => Ok(Command::ParseTechnologies),
             "parse-politics" => Ok(Command::ParsePolitics),
+            "parse-doctrines" => Ok(Command::ParseDoctrines),
+            "parse-events" => Ok(Command::ParseEvents),
             _ => Err(usage()),
         }
     }
@@ -68,6 +74,11 @@ mod tests {
             Command::ParseTechnologies
         );
         assert_eq!(parse(&["parse-politics"]).unwrap(), Command::ParsePolitics);
+        assert_eq!(
+            parse(&["parse-doctrines"]).unwrap(),
+            Command::ParseDoctrines
+        );
+        assert_eq!(parse(&["parse-events"]).unwrap(), Command::ParseEvents);
     }
 
     #[test]

@@ -33,7 +33,8 @@ impl Condition {
         Condition::And(terms)
     }
 
-    fn of_item(tree: &HtmlTree, item: NodeId) -> Condition {
+    /// One item of a list, with the items nested under it.
+    pub fn of_item(tree: &HtmlTree, item: NodeId) -> Condition {
         let text = tree.own_text(item);
         let children = || {
             tree.elements_named(item, "ul")

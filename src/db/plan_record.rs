@@ -30,6 +30,12 @@ struct PlanDocument {
     technology_designers: Vec<(String, String)>,
     #[serde(default)]
     focus_production: Vec<(String, Vec<ProductionLine>)>,
+    #[serde(default)]
+    focus_doctrines: Vec<(String, Vec<String>)>,
+    #[serde(default)]
+    focus_events: Vec<(String, Vec<String>)>,
+    #[serde(default)]
+    event_options: Vec<(String, i64)>,
     created_at: String,
     updated_at: String,
 }
@@ -96,10 +102,11 @@ impl PlanRecord {
     /// `created_at` is kept from an existing plan, as an overwrite is the same plan revised.
     /// `focus_days` is trimmed to the order being stored: a focus dragged out of the plan
     /// takes its term with it, rather than leaving a mark nothing on the page can see or clear.
-    /// `focus_technologies`, `focus_staff`, `focus_comments` and `focus_production` are trimmed
-    /// the same way, as a technology, a member or a production line has no date without its
-    /// focus, and a comment no line to sit on.
-    /// A technology keeps its designer only while it is still in the plan.
+    /// `focus_technologies`, `focus_staff`, `focus_comments`, `focus_production`,
+    /// `focus_doctrines` and `focus_events` are trimmed the same way, as what a focus carries
+    /// has no date without it, and a comment no line to sit on.
+    /// A technology keeps its designer, and an event its option, only while it is still in the
+    /// plan.
     ///
     /// # Errors
     /// Fails when the database does.
@@ -107,8 +114,9 @@ impl PlanRecord {
         let fields = plan.fields;
         let stamp = now();
         let focus_technologies = attached_to_order(&fields.focus_technologies, &fields.focus_ids);
-        let technology_designers =
-            designers_in_plan(&fields.technology_designers, &focus_technologies);
+        let technology_designers = tags_in_plan(&fields.technology_designers, &focus_technologies);
+        let focus_events = attached_to_order(&fields.focus_events, &fields.focus_ids);
+        let event_options = tags_in_plan(&fields.event_options, &focus_events);
         let document = PlanDocument {
             id: plan.id.to_string(),
             name: plan.name.to_string(),
@@ -129,6 +137,9 @@ impl PlanRecord {
             focus_comments: attached_to_order(&fields.focus_comments, &fields.focus_ids),
             technology_designers,
             focus_production: attached_to_order(&fields.focus_production, &fields.focus_ids),
+            focus_doctrines: attached_to_order(&fields.focus_doctrines, &fields.focus_ids),
+            focus_events,
+            event_options,
             created_at: stamp.clone(),
             updated_at: stamp,
         };
@@ -181,14 +192,15 @@ fn attached_to_order<T: Clone>(
         .collect()
 }
 
-/// The tags whose technology is attached to a focus of the plan.
-fn designers_in_plan(
-    tags: &BTreeMap<String, String>,
-    technologies: &[(String, Vec<String>)],
-) -> Vec<(String, String)> {
+/// The tags (a technology's designer, an event's option) whose id is attached to a focus of
+/// the plan.
+fn tags_in_plan<T: Clone>(
+    tags: &BTreeMap<String, T>,
+    attached: &[(String, Vec<String>)],
+) -> Vec<(String, T)> {
     tags.iter()
-        .filter(|(technology, _)| technologies.iter().any(|(_, ids)| ids.contains(technology)))
-        .map(|(technology, designer)| (technology.clone(), designer.clone()))
+        .filter(|(id, _)| attached.iter().any(|(_, ids)| ids.contains(id)))
+        .map(|(id, tag)| (id.clone(), tag.clone()))
         .collect()
 }
 
@@ -210,6 +222,9 @@ fn into_plan(document: PlanDocument) -> Plan {
         focus_comments: document.focus_comments.into_iter().collect(),
         technology_designers: document.technology_designers.into_iter().collect(),
         focus_production: document.focus_production.into_iter().collect(),
+        focus_doctrines: document.focus_doctrines.into_iter().collect(),
+        focus_events: document.focus_events.into_iter().collect(),
+        event_options: document.event_options.into_iter().collect(),
         created_at: document.created_at,
         updated_at: document.updated_at,
     }

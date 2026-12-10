@@ -71,6 +71,24 @@ pub enum PlanFieldsError {
     /// A production line takes no factory, or more than any country has.
     #[error("Une ligne de production prend de 1 à {MAX_LINE_FACTORIES} usines.")]
     FactoriesOutOfRange,
+    /// `focus_doctrines` is not an object.
+    #[error("focus_doctrines doit être un objet.")]
+    DoctrinesNotAnObject,
+    /// A value of `focus_doctrines` is not a list of ids.
+    #[error("focus_doctrines doit contenir des listes d'identifiants de doctrine.")]
+    DoctrinesNotLists,
+    /// `focus_events` is not an object.
+    #[error("focus_events doit être un objet.")]
+    EventsNotAnObject,
+    /// A value of `focus_events` is not a list of ids.
+    #[error("focus_events doit contenir des listes d'identifiants d'événement ou de décision.")]
+    EventsNotLists,
+    /// `event_options` is not an object.
+    #[error("event_options doit être un objet.")]
+    OptionsNotAnObject,
+    /// A value of `event_options` is not the place of an option.
+    #[error("event_options doit associer des événements au rang d'une option, à partir de 0.")]
+    OptionsNotIndexes,
 }
 
 /// What a plan is made of, whichever way it arrives: a save, the draft, an export, a file.
@@ -94,6 +112,12 @@ pub struct PlanFields {
     pub technology_designers: BTreeMap<String, String>,
     /// `{focus id: [production lines]}`, in the order they sit next to the focus.
     pub focus_production: BTreeMap<String, Vec<ProductionLine>>,
+    /// `{focus id: [doctrine ids]}`, in the order they sit next to the focus.
+    pub focus_doctrines: BTreeMap<String, Vec<String>>,
+    /// `{focus id: [event or decision ids]}`, in the order they sit next to the focus.
+    pub focus_events: BTreeMap<String, Vec<String>>,
+    /// `{event id: option}`: the place, from 0, of the option a planned event is meant to take.
+    pub event_options: BTreeMap<String, i64>,
 }
 
 impl PlanFields {
@@ -127,6 +151,17 @@ impl PlanFields {
             )?,
             technology_designers: technology_designers(payload.get("technology_designers"))?,
             focus_production: focus_production(payload.get("focus_production"))?,
+            focus_doctrines: attached_lists(
+                payload.get("focus_doctrines"),
+                PlanFieldsError::DoctrinesNotAnObject,
+                PlanFieldsError::DoctrinesNotLists,
+            )?,
+            focus_events: attached_lists(
+                payload.get("focus_events"),
+                PlanFieldsError::EventsNotAnObject,
+                PlanFieldsError::EventsNotLists,
+            )?,
+            event_options: event_options(payload.get("event_options"))?,
         })
     }
 
@@ -142,6 +177,9 @@ impl PlanFields {
             focus_comments: BTreeMap::new(),
             technology_designers: BTreeMap::new(),
             focus_production: BTreeMap::new(),
+            focus_doctrines: BTreeMap::new(),
+            focus_events: BTreeMap::new(),
+            event_options: BTreeMap::new(),
         }
     }
 }
@@ -288,6 +326,25 @@ fn focus_production(
                 .map(production_line)
                 .collect::<Result<_, _>>()?;
             Ok((focus_id.clone(), lines))
+        })
+        .collect()
+}
+
+/// `{event id: option}`, each option the place of one in the event's list, from 0.
+fn event_options(value: Option<&Value>) -> Result<BTreeMap<String, i64>, PlanFieldsError> {
+    if is_blank(value) {
+        return Ok(BTreeMap::new());
+    }
+    let Some(Value::Object(options)) = value else {
+        return Err(PlanFieldsError::OptionsNotAnObject);
+    };
+    options
+        .iter()
+        .map(|(event_id, option)| {
+            let option = whole_number(option)
+                .filter(|option| *option >= 0)
+                .ok_or(PlanFieldsError::OptionsNotIndexes)?;
+            Ok((event_id.clone(), option))
         })
         .collect()
 }
@@ -581,6 +638,60 @@ mod tests {
                     json!({"focus_production": {"A": [{"equipment": "Truck", "factories": factories}]}})
                 ),
                 Err(PlanFieldsError::FactoriesOutOfRange)
+            );
+        }
+    }
+
+    #[test]
+    fn doctrines_and_events_are_read_by_focus_in_their_order() {
+        let fields = read(json!({
+            "focus_doctrines": {"A": ["Trade_Interdiction", "Wolfpacks"]},
+            "focus_events": {"A": ["germany.4", "GER_reichskommissariat_norwegen"]},
+            "event_options": {"germany.4": 1, "germany.5": "0"},
+        }))
+        .unwrap();
+        assert_eq!(
+            fields.focus_doctrines["A"],
+            ["Trade_Interdiction", "Wolfpacks"]
+        );
+        assert_eq!(
+            fields.focus_events["A"],
+            ["germany.4", "GER_reichskommissariat_norwegen"]
+        );
+        assert_eq!(fields.event_options["germany.4"], 1);
+        assert_eq!(fields.event_options["germany.5"], 0);
+    }
+
+    #[test]
+    fn focus_doctrines_and_focus_events_must_be_objects_of_lists_of_ids() {
+        assert_eq!(
+            read(json!({"focus_doctrines": ["Wolfpacks"]})),
+            Err(PlanFieldsError::DoctrinesNotAnObject)
+        );
+        assert_eq!(
+            read(json!({"focus_doctrines": {"A": [7]}})),
+            Err(PlanFieldsError::DoctrinesNotLists)
+        );
+        assert_eq!(
+            read(json!({"focus_events": "germany.4"})),
+            Err(PlanFieldsError::EventsNotAnObject)
+        );
+        assert_eq!(
+            read(json!({"focus_events": {"A": "germany.4"}})),
+            Err(PlanFieldsError::EventsNotLists)
+        );
+    }
+
+    #[test]
+    fn an_event_option_is_a_place_from_zero() {
+        assert_eq!(
+            read(json!({"event_options": [1]})),
+            Err(PlanFieldsError::OptionsNotAnObject)
+        );
+        for option in [json!(-1), json!("first"), json!([0])] {
+            assert_eq!(
+                read(json!({"event_options": {"germany.4": option}})),
+                Err(PlanFieldsError::OptionsNotIndexes)
             );
         }
     }

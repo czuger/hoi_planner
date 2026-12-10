@@ -2,12 +2,16 @@
 #![allow(dead_code)]
 
 pub mod app;
+pub mod doctrine_markup;
+pub mod event_markup;
 pub mod politics_markup;
 pub mod technology_markup;
 pub mod temp_store;
 pub mod wiki_markup;
 
-use hoi4_planner::domain::{Equipment, Focus, StaffMember, Technology};
+use hoi4_planner::domain::{
+    Doctrine, Equipment, EventKind, Focus, GameEvent, StaffMember, Technology,
+};
 
 pub const FOCUS_ID: &str = "Fortify_the_Vaterland";
 pub const WIKI: &str = "https://hoi4.paradoxwikis.com";
@@ -125,4 +129,63 @@ pub fn equipment() -> Vec<Equipment> {
         equipment_item("Weapons_I", "Weapons I", "Construction_I", 0),
         destroyer,
     ]
+}
+
+/// One doctrine, shaped as the parser hands it over: a subdoctrine when a track is given.
+pub fn doctrine(id: &str, folder: &str, track: Option<&str>, position: i64) -> Doctrine {
+    Doctrine {
+        id: id.to_string(),
+        name: id.replace('_', " "),
+        icon: format!("{WIKI}/images/8/80/{id}.png"),
+        icon_page: format!("{WIKI}/File:{id}.png"),
+        folder: folder.to_string(),
+        track: track.map(ToString::to_string),
+        effects: vec!["Planning Speed: +20%".to_string()],
+        milestones: Vec::new(),
+        restricted_to: None,
+        starting: false,
+        position,
+    }
+}
+
+/// A grand doctrine Germany starts with, another of the same folder, and a subdoctrine.
+pub fn doctrines() -> Vec<Doctrine> {
+    let mut mobile = doctrine("Mobile_Warfare", "Terre", None, 0);
+    mobile.starting = true;
+    vec![
+        mobile,
+        doctrine("Superior_Firepower", "Terre", None, 1),
+        doctrine("Wolfpacks", "Mer", Some("Submarines"), 2),
+    ]
+}
+
+/// One event or decision, shaped as the parser hands it over.
+pub fn game_event(id: &str, name: &str, kind: EventKind, position: i64) -> GameEvent {
+    GameEvent {
+        id: id.to_string(),
+        name: name.to_string(),
+        kind,
+        section: "Événements allemands".to_string(),
+        icon: String::new(),
+        options: Vec::new(),
+        cost: None,
+        requires: Vec::new(),
+        position,
+    }
+}
+
+/// An event fired by a focus, with two options, and a decision.
+pub fn events() -> Vec<GameEvent> {
+    let mut anschluss = game_event("germany.4", "Anschluss", EventKind::Event, 0);
+    anschluss.options = vec!["Yes".to_string(), "No".to_string()];
+    anschluss.requires = vec![vec!["Anschluss".to_string()]];
+    let mut norwegen = game_event(
+        "GER_reichskommissariat_norwegen",
+        "Reichskommissariat Norwegen",
+        EventKind::Decision,
+        1,
+    );
+    norwegen.section = "Reichskommissariat decisions".to_string();
+    norwegen.cost = Some(25);
+    vec![anschluss, norwegen]
 }

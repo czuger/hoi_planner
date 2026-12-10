@@ -7,7 +7,9 @@ use crate::cli::healthcheck::healthcheck;
 use crate::cli::serve::serve;
 use crate::config::{AppConfig, DataFiles};
 use crate::error::AppError;
-use crate::service::{parse_focuses, parse_politics, parse_technologies};
+use crate::service::{
+    parse_doctrines, parse_events, parse_focuses, parse_politics, parse_technologies,
+};
 
 /// Runs what the command line asks, and turns a failure into a message and an exit code.
 pub async fn run(args: impl IntoIterator<Item = String>) -> ExitCode {
@@ -44,6 +46,21 @@ async fn dispatch(args: impl IntoIterator<Item = String>) -> Result<(), AppError
         }
         Command::ParseTechnologies => run_parse_technologies(&files),
         Command::ParsePolitics => run_parse_politics(&files),
+        Command::ParseDoctrines => {
+            let count = parse_doctrines(&files)?;
+            println!("{count} doctrines -> {}", files.doctrines_json.display());
+            Ok(())
+        }
+        Command::ParseEvents => {
+            let counts = parse_events(&files)?;
+            println!(
+                "{} événements et {} décisions -> {}",
+                counts.events,
+                counts.decisions,
+                files.events_json.display()
+            );
+            Ok(())
+        }
     }
 }
 

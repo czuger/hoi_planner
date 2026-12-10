@@ -40,6 +40,13 @@ pub struct Plan {
     /// `{focus id: [production lines]}`: what factories are set to produce from the focus's
     /// date, in their order.
     pub focus_production: BTreeMap<String, Vec<ProductionLine>>,
+    /// `{focus id: [doctrine ids]}`: the doctrines picked from the focus's date, in their order.
+    pub focus_doctrines: BTreeMap<String, Vec<String>>,
+    /// `{focus id: [event or decision ids]}`: what is meant to fire or be taken from the
+    /// focus's date, in their order.
+    pub focus_events: BTreeMap<String, Vec<String>>,
+    /// `{event id: option}`: the place, from 0, of the option a planned event is meant to take.
+    pub event_options: BTreeMap<String, i64>,
     /// When the plan was first stored.
     pub created_at: String,
     /// When it was last stored, which is what the plan list is ordered by.

@@ -1,6 +1,9 @@
 use serde::de::DeserializeOwned;
 
-use crate::domain::{Catalog, Catalogs, EquipmentCatalog, StaffCatalog, TechnologyCatalog};
+use crate::domain::{
+    Catalog, Catalogs, DoctrineCatalog, EquipmentCatalog, GameEventCatalog, StaffCatalog,
+    TechnologyCatalog,
+};
 use crate::error::AppError;
 
 /// A catalog's JSON, compiled into the binary: the app serves it, and needs nothing else.
@@ -36,6 +39,18 @@ const BUNDLED_EQUIPMENT: BundledCatalog = BundledCatalog {
     text: include_str!("../../data/equipment.json"),
 };
 
+/// The doctrines, `data/doctrines.json`.
+const BUNDLED_DOCTRINES: BundledCatalog = BundledCatalog {
+    file: "doctrines.json",
+    text: include_str!("../../data/doctrines.json"),
+};
+
+/// The events and decisions, `data/events.json`.
+const BUNDLED_EVENTS: BundledCatalog = BundledCatalog {
+    file: "events.json",
+    text: include_str!("../../data/events.json"),
+};
+
 impl BundledCatalog {
     /// Reads the entries of the catalog.
     ///
@@ -59,6 +74,8 @@ pub fn bundled_catalogs() -> Result<Catalogs, AppError> {
         technologies: TechnologyCatalog::new(BUNDLED_TECHNOLOGIES.entries()?),
         staff: StaffCatalog::new(BUNDLED_STAFF.entries()?),
         equipment: EquipmentCatalog::new(BUNDLED_EQUIPMENT.entries()?),
+        doctrines: DoctrineCatalog::new(BUNDLED_DOCTRINES.entries()?),
+        events: GameEventCatalog::new(BUNDLED_EVENTS.entries()?),
     })
 }
 
@@ -73,6 +90,8 @@ mod tests {
         assert!(catalogs.technologies.len() > 100);
         assert!(catalogs.staff.len() > 100);
         assert!(catalogs.equipment.len() > 50);
+        assert!(catalogs.doctrines.len() > 80);
+        assert!(catalogs.events.len() > 150);
     }
 
     #[test]

@@ -1,7 +1,9 @@
 //! Reading the catalogs out of the wiki pages saved by hand. Pure: nothing is fetched.
 
 mod condition;
+mod doctrine_page;
 mod equipment_box;
+mod event_page;
 mod focus_link;
 mod focus_page;
 mod html_table;
@@ -15,6 +17,8 @@ mod staff_page;
 mod technology_page;
 pub(crate) mod text;
 
+pub use doctrine_page::{DoctrinePageSource, parse_doctrine_pages};
+pub use event_page::{EventPageSource, parse_event_pages};
 pub use focus_page::parse_wiki_page;
 pub use leaders_page::parse_leaders;
 pub use politics_entry::PoliticsEntry;

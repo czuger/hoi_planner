@@ -1,6 +1,8 @@
 use chrono::{Datelike, NaiveDate};
 
-use crate::domain::{EchoProduction, EchoRow, PlanFile, parse_start};
+use crate::domain::{
+    EchoDoctrine, EchoEvent, EchoProduction, EchoRow, EventKind, PlanFile, parse_start,
+};
 
 /// The months as the page writes them (`MONTHS` in `static/app.js`).
 const MONTHS: [&str; 12] = [
@@ -9,7 +11,8 @@ const MONTHS: [&str; 12] = [
 ];
 
 /// A plan as plain text, to be copied and pasted: one numbered line per focus, its date and
-/// name, then its technologies, staff, production lines and comments on indented lines.
+/// name, then its technologies, staff, production lines, doctrines, events, decisions and
+/// comments on indented lines.
 ///
 /// It is written from the file's readable echo, so the dates are the server's and the ids the
 /// catalog has lost are left out. Nothing reads it back.
@@ -54,12 +57,18 @@ fn focus_block(row: &EchoRow, days_per_focus: i64) -> String {
         .map(|member| format!("{} ({})", member.name, member.post))
         .collect();
     let production: Vec<String> = row.production.iter().map(production_line).collect();
+    let doctrines: Vec<String> = row.doctrines.iter().map(doctrine).collect();
+    let events = of_kind(&row.events, EventKind::Event);
+    let decisions = of_kind(&row.events, EventKind::Decision);
     let comments: Vec<String> = row.comments.iter().map(|c| one_line(c)).collect();
     let indent = " ".repeat(number.chars().count());
     for (label, items) in [
         ("Technologies", technologies.join(", ")),
         ("État-major", staff.join(", ")),
         ("Production", production.join(", ")),
+        ("Doctrines", doctrines.join(", ")),
+        ("Événements", events.join(", ")),
+        ("Décisions", decisions.join(", ")),
         ("Commentaires", comments.join(" ; ")),
     ] {
         if !items.is_empty() {
@@ -82,6 +91,26 @@ fn production_line(line: &EchoProduction) -> String {
         text.push_str(&format!(" ({designer})"));
     }
     text
+}
+
+/// `Wolfpacks (Mer › Submarines)`, or `Mobile Warfare (Terre)` for a grand doctrine.
+fn doctrine(doctrine: &EchoDoctrine) -> String {
+    match &doctrine.track {
+        Some(track) => format!("{} ({} › {track})", doctrine.name, doctrine.folder),
+        None => format!("{} ({})", doctrine.name, doctrine.folder),
+    }
+}
+
+/// The events or the decisions of a line, an event followed by its chosen option.
+fn of_kind(events: &[EchoEvent], kind: EventKind) -> Vec<String> {
+    events
+        .iter()
+        .filter(|event| event.kind == kind)
+        .map(|event| match &event.option {
+            Some(option) => format!("{} → « {option} »", event.name),
+            None => event.name.clone(),
+        })
+        .collect()
 }
 
 /// A comment's line breaks as ` / `, so that a focus stays a block of single lines.
@@ -110,8 +139,9 @@ mod tests {
 
     use super::*;
     use crate::domain::{
-        Catalog, Equipment, EquipmentCatalog, Focus, PlanFields, ProductionLine, StaffCatalog,
-        StaffMember, Technology, TechnologyCatalog,
+        Catalog, Catalogs, Doctrine, DoctrineCatalog, Equipment, EquipmentCatalog, Focus,
+        GameEvent, GameEventCatalog, PlanFields, ProductionLine, StaffCatalog, StaffMember,
+        Technology, TechnologyCatalog,
     };
 
     fn focus(id: &str, name: &str) -> Focus {
@@ -199,24 +229,63 @@ mod tests {
             start_date: Some("1936-01-01".to_string()),
             days_per_focus: 35,
             focus_days: BTreeMap::from([("Anschluss".to_string(), 70)]),
-            focus_technologies: BTreeMap::new(),
-            focus_staff: BTreeMap::new(),
-            focus_comments: BTreeMap::new(),
-            technology_designers: BTreeMap::new(),
-            focus_production: BTreeMap::new(),
+            ..PlanFields::empty()
         }
     }
 
+    fn doctrines() -> DoctrineCatalog {
+        let doctrine = |id: &str, folder: &str, track: Option<&str>| Doctrine {
+            id: id.to_string(),
+            name: id.replace('_', " "),
+            icon: String::new(),
+            icon_page: String::new(),
+            folder: folder.to_string(),
+            track: track.map(ToString::to_string),
+            effects: Vec::new(),
+            milestones: Vec::new(),
+            restricted_to: None,
+            starting: false,
+            position: 0,
+        };
+        DoctrineCatalog::new(vec![
+            doctrine("Mobile_Warfare", "Terre", None),
+            doctrine("Wolfpacks", "Mer", Some("Submarines")),
+        ])
+    }
+
+    fn events() -> GameEventCatalog {
+        let event = |id: &str, name: &str, kind: EventKind, options: &[&str]| GameEvent {
+            id: id.to_string(),
+            name: name.to_string(),
+            kind,
+            section: "S".to_string(),
+            icon: String::new(),
+            options: options.iter().map(ToString::to_string).collect(),
+            cost: None,
+            requires: Vec::new(),
+            position: 0,
+        };
+        GameEventCatalog::new(vec![
+            event("germany.4", "Anschluss", EventKind::Event, &["Yes", "No"]),
+            event("germany.5", "Munich", EventKind::Event, &["Yes"]),
+            event("GER_norwegen", "Norwegen", EventKind::Decision, &[]),
+        ])
+    }
+
     fn text_of(name: Option<&str>, plan: PlanFields, catalog: &Catalog) -> String {
-        let file = PlanFile::new(
+        let catalogs = Catalogs {
+            focuses: catalog.clone(),
+            technologies: technologies(),
+            staff: staff(),
+            equipment: equipment(),
+            doctrines: doctrines(),
+            events: events(),
+        };
+        plan_text(&PlanFile::new(
             name.map(ToString::to_string),
             plan,
-            catalog,
-            &technologies(),
-            &staff(),
-            &equipment(),
-        );
-        plan_text(&file)
+            &catalogs,
+        ))
     }
 
     fn attach(plan: &mut PlanFields, focus_id: &str, comments: &[&str]) {
@@ -314,6 +383,33 @@ mod tests {
             "   État-major : Heinz Guderian (Theorists)\n   \
              Production : 10 usines · Weapons I (Porsche), 1 usine · Weapons I, \
              3 chantiers · 1936 Destroyer\n   \
+             Commentaires : note\n"
+        ));
+    }
+
+    #[test]
+    fn doctrines_events_and_decisions_have_a_line_each_before_the_comments() {
+        let mut plan = fields(&["Rhineland"]);
+        plan.focus_doctrines.insert(
+            "Rhineland".to_string(),
+            vec!["Mobile_Warfare".to_string(), "Wolfpacks".to_string()],
+        );
+        plan.focus_events.insert(
+            "Rhineland".to_string(),
+            vec![
+                "GER_norwegen".to_string(),
+                "germany.4".to_string(),
+                "germany.5".to_string(),
+            ],
+        );
+        plan.event_options.insert("germany.4".to_string(), 1);
+        plan.focus_comments
+            .insert("Rhineland".to_string(), vec!["note".to_string()]);
+        let text = text_of(None, plan, &catalog());
+        assert!(text.contains(
+            "   Doctrines : Mobile Warfare (Terre), Wolfpacks (Mer › Submarines)\n   \
+             Événements : Anschluss → « No », Munich\n   \
+             Décisions : Norwegen\n   \
              Commentaires : note\n"
         ));
     }

@@ -507,3 +507,37 @@ async fn production_of_a_focus_not_in_the_order_is_not_stored() {
     assert_eq!(stored.focus_production.len(), 1);
     assert_eq!(stored.focus_production["A"], [line("Truck", 3, None)]);
 }
+
+#[tokio::test]
+async fn a_plan_keeps_its_doctrines_events_and_options_and_drops_what_has_no_focus() {
+    let store = store();
+    let plan = PlanFields {
+        focus_doctrines: by_focus(&[("A", &["Wolfpacks", "Mobile_Warfare"]), ("Gone", &["X"])]),
+        focus_events: by_focus(&[
+            ("A", &["germany.4"]),
+            ("B", &["GER.norwegen"]),
+            ("Gone", &["germany.5"]),
+        ]),
+        event_options: BTreeMap::from([
+            ("germany.4".to_string(), 1),
+            ("germany.5".to_string(), 0),
+            ("Nowhere".to_string(), 2),
+        ]),
+        ..fields(&["A", "B"])
+    };
+    save_plan(&store, "Rush", &plan).await.unwrap();
+
+    let stored = PlanRecord::find(&store, "rush").await.unwrap().unwrap();
+    assert_eq!(
+        stored.focus_doctrines,
+        by_focus(&[("A", &["Wolfpacks", "Mobile_Warfare"])])
+    );
+    assert_eq!(
+        stored.focus_events,
+        by_focus(&[("A", &["germany.4"]), ("B", &["GER.norwegen"])])
+    );
+    assert_eq!(
+        stored.event_options,
+        BTreeMap::from([("germany.4".to_string(), 1)])
+    );
+}

@@ -66,7 +66,7 @@ async fn the_file_is_indented_keeps_its_accents_and_ends_with_a_new_line() {
     let answer = export(&app, json!({"name": "Plan à Zürich"})).await;
 
     assert!(answer.body.starts_with(
-        "{\n  \"format\": \"hoi4-planner-plan\",\n  \"version\": 6,\n  \"name\": \"Plan à Zürich\","
+        "{\n  \"format\": \"hoi4-planner-plan\",\n  \"version\": 7,\n  \"name\": \"Plan à Zürich\","
     ));
     assert!(answer.body.ends_with("}\n"));
 }
@@ -230,8 +230,16 @@ async fn a_plan_survives_the_round_trip() {
                 "Anschluss".to_string(),
                 vec!["avant la Tchécoslovaquie".to_string()],
             )]),
-            technology_designers: BTreeMap::new(),
-            focus_production: BTreeMap::new(),
+            focus_doctrines: BTreeMap::from([(
+                "Rhineland".to_string(),
+                vec!["Wolfpacks".to_string()],
+            )]),
+            focus_events: BTreeMap::from([(
+                "Anschluss".to_string(),
+                vec!["germany.4".to_string()],
+            )]),
+            event_options: BTreeMap::from([("germany.4".to_string(), 1)]),
+            ..PlanFields::empty()
         },
     )
     .await;
@@ -251,6 +259,9 @@ async fn a_plan_survives_the_round_trip() {
             "focus_comments": {"Anschluss": ["avant la Tchécoslovaquie"]},
             "technology_designers": {},
             "focus_production": {},
+            "focus_doctrines": {"Rhineland": ["Wolfpacks"]},
+            "focus_events": {"Anschluss": ["germany.4"]},
+            "event_options": {"germany.4": 1},
         })
     );
 }
@@ -554,4 +565,82 @@ async fn a_production_line_with_no_factory_is_refused() {
     let answer = app.post("/api/plans/import", file).await;
     assert_eq!(answer.status, StatusCode::BAD_REQUEST);
     assert!(answer.json()["error"].as_str().unwrap().contains("usines"));
+}
+
+#[tokio::test]
+async fn the_file_carries_the_doctrines_events_and_options_and_names_them() {
+    let app = TestApp::with_production().await;
+    let panel = json!({
+        "focus_ids": ["Rhineland"],
+        "focus_doctrines": {"Rhineland": ["Wolfpacks"]},
+        "focus_events": {"Rhineland": ["germany.4", "GER_reichskommissariat_norwegen"]},
+        "event_options": {"germany.4": 0},
+    });
+    let file = export(&app, panel).await.json();
+    assert_eq!(file["focus_doctrines"], json!({"Rhineland": ["Wolfpacks"]}));
+    assert_eq!(file["event_options"], json!({"germany.4": 0}));
+    assert_eq!(
+        file["focuses"][0]["doctrines"],
+        json!([{"id": "Wolfpacks", "name": "Wolfpacks", "folder": "Mer", "track": "Submarines"}])
+    );
+    assert_eq!(
+        file["focuses"][0]["events"],
+        json!([
+            {"id": "germany.4", "name": "Anschluss", "kind": "event", "option": "Yes"},
+            {"id": "GER_reichskommissariat_norwegen", "name": "Reichskommissariat Norwegen",
+             "kind": "decision"},
+        ])
+    );
+
+    let answer = app.post("/api/plans/import", file).await.json();
+    assert_eq!(
+        answer["plan"]["focus_events"],
+        json!({"Rhineland": ["germany.4", "GER_reichskommissariat_norwegen"]})
+    );
+    assert_eq!(answer["plan"]["event_options"], json!({"germany.4": 0}));
+    assert_eq!(answer["unknown_doctrines"], json!([]));
+    assert_eq!(answer["unknown_events"], json!([]));
+}
+
+#[tokio::test]
+async fn importing_says_which_doctrines_and_events_this_catalog_has_lost() {
+    let app = TestApp::with_production().await;
+    let mut file = a_file();
+    file["focus_doctrines"] = json!({"Rhineland": ["Wolfpacks", "Gone"]});
+    file["focus_events"] = json!({"Rhineland": ["Lost", "germany.4"]});
+
+    let body = app.post("/api/plans/import", file).await.json();
+    assert_eq!(body["unknown_doctrines"], json!(["Gone"]));
+    assert_eq!(body["unknown_events"], json!(["Lost"]));
+    assert_eq!(
+        body["plan"]["focus_doctrines"],
+        json!({"Rhineland": ["Wolfpacks", "Gone"]})
+    );
+}
+
+#[tokio::test]
+async fn a_file_from_before_doctrines_and_events_imports_with_none() {
+    let app = TestApp::with_production().await;
+    let mut file = a_file();
+    file["version"] = json!(6);
+
+    let body = app.post("/api/plans/import", file).await.json();
+    assert_eq!(body["plan"]["focus_doctrines"], json!({}));
+    assert_eq!(body["plan"]["focus_events"], json!({}));
+    assert_eq!(body["plan"]["event_options"], json!({}));
+}
+
+#[tokio::test]
+async fn the_text_names_the_doctrines_events_and_decisions() {
+    let app = TestApp::with_production().await;
+    let panel = json!({
+        "focus_ids": ["Rhineland"],
+        "focus_doctrines": {"Rhineland": ["Superior_Firepower"]},
+        "focus_events": {"Rhineland": ["germany.4", "GER_reichskommissariat_norwegen"]},
+        "event_options": {"germany.4": 1},
+    });
+    let text = app.post("/api/plans/export/text", panel).await.body;
+    assert!(text.contains("Doctrines : Superior Firepower (Terre)\n"));
+    assert!(text.contains("Événements : Anschluss → « No »\n"));
+    assert!(text.contains("Décisions : Reichskommissariat Norwegen\n"));
 }

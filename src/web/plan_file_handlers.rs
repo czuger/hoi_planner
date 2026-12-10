@@ -74,6 +74,9 @@ fn saved_fields(plan: Plan) -> (String, PlanFields) {
         focus_comments: plan.focus_comments,
         technology_designers: plan.technology_designers,
         focus_production: plan.focus_production,
+        focus_doctrines: plan.focus_doctrines,
+        focus_events: plan.focus_events,
+        event_options: plan.event_options,
     };
     (plan.name, fields)
 }
@@ -83,8 +86,8 @@ fn saved_fields(plan: Plan) -> (String, PlanFields) {
 /// It stores nothing: an import is a plan arriving, not a plan kept. `unknown` is the ids this
 /// catalog does not have, handed back with the rest rather than dropped, so that a plan from a
 /// fuller catalog says what is missing instead of quietly coming up short.
-/// `unknown_technologies`, `unknown_staff` and `unknown_equipment` do the same for the other
-/// catalogs.
+/// `unknown_technologies`, `unknown_staff`, `unknown_equipment`, `unknown_doctrines` and
+/// `unknown_events` do the same for the other catalogs.
 pub async fn import_file(
     State(state): State<AppState>,
     headers: HeaderMap,
@@ -127,6 +130,18 @@ fn imported(plan: &Value, fields: PlanFields, catalogs: &Catalogs) -> Value {
         .map(|line| &line.equipment)
         .filter(|equipment_id| !catalogs.equipment.contains(equipment_id))
         .collect();
+    let unknown_doctrines: Vec<&String> = fields
+        .focus_doctrines
+        .values()
+        .flatten()
+        .filter(|doctrine_id| !catalogs.doctrines.contains(doctrine_id))
+        .collect();
+    let unknown_events: Vec<&String> = fields
+        .focus_events
+        .values()
+        .flatten()
+        .filter(|event_id| !catalogs.events.contains(event_id))
+        .collect();
     json!({
         "plan": {
             "name": posted_name(plan).unwrap_or_default().trim(),
@@ -139,11 +154,16 @@ fn imported(plan: &Value, fields: PlanFields, catalogs: &Catalogs) -> Value {
             "focus_comments": fields.focus_comments,
             "technology_designers": fields.technology_designers,
             "focus_production": fields.focus_production,
+            "focus_doctrines": fields.focus_doctrines,
+            "focus_events": fields.focus_events,
+            "event_options": fields.event_options,
         },
         "unknown": unknown,
         "unknown_technologies": unknown_technologies,
         "unknown_staff": unknown_staff,
         "unknown_equipment": unknown_equipment,
+        "unknown_doctrines": unknown_doctrines,
+        "unknown_events": unknown_events,
     })
 }
 
@@ -166,14 +186,7 @@ fn download(
 
 /// The plan as text, shown rather than downloaded: nothing to save, only to copy.
 fn text(name: Option<String>, fields: PlanFields, catalogs: &Catalogs) -> Response {
-    let file = PlanFile::new(
-        name,
-        fields,
-        &catalogs.focuses,
-        &catalogs.technologies,
-        &catalogs.staff,
-        &catalogs.equipment,
-    );
+    let file = PlanFile::new(name, fields, catalogs);
     (
         [(CONTENT_TYPE, "text/plain; charset=utf-8")],
         plan_text(&file),

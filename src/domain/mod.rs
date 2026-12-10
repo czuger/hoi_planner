@@ -2,9 +2,13 @@
 
 mod catalog;
 mod catalogs;
+mod doctrine;
+mod doctrine_catalog;
 mod equipment;
 mod equipment_catalog;
 mod focus;
+mod game_event;
+mod game_event_catalog;
 mod plan;
 mod plan_fields;
 mod plan_file;
@@ -20,14 +24,18 @@ mod technology_catalog;
 
 pub use catalog::Catalog;
 pub use catalogs::Catalogs;
+pub use doctrine::Doctrine;
+pub use doctrine_catalog::DoctrineCatalog;
 pub use equipment::Equipment;
 pub use equipment_catalog::EquipmentCatalog;
 pub use focus::Focus;
+pub use game_event::{EventKind, GameEvent};
+pub use game_event_catalog::GameEventCatalog;
 pub use plan::{DRAFT_PLAN_ID, Plan};
 pub use plan_fields::{PlanFields, PlanFieldsError, posted_name};
 pub use plan_file::{
-    EchoProduction, EchoRow, EchoStaff, EchoTechnology, FILE_FORMAT, PlanFile, PlanFileError,
-    VERSION, read_plan_file,
+    EchoDoctrine, EchoEvent, EchoProduction, EchoRow, EchoStaff, EchoTechnology, FILE_FORMAT,
+    PlanFile, PlanFileError, VERSION, read_plan_file,
 };
 pub use plan_text::plan_text;
 pub use production_line::ProductionLine;

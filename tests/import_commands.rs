@@ -4,6 +4,8 @@ mod common;
 
 use std::fs;
 
+use common::doctrine_markup::{doctrine_cell, grand_table};
+use common::event_markup::{cost, event_box, focus_trigger, listed, option};
 use common::politics_markup::{
     country_leaders, default_leader, named_staff, staff_section, staff_table,
 };
@@ -11,7 +13,10 @@ use common::technology_markup::{heading, item_box, link_to, row, row_with_effect
 use common::wiki_markup::{plain_row, wiki_heading};
 use hoi4_planner::config::DataFiles;
 use hoi4_planner::error::AppError;
-use hoi4_planner::service::{ResearchCounts, parse_focuses, parse_politics, parse_technologies};
+use hoi4_planner::service::{
+    EventCounts, ResearchCounts, parse_doctrines, parse_events, parse_focuses, parse_politics,
+    parse_technologies,
+};
 use serde_json::Value;
 use tempfile::TempDir;
 
@@ -174,4 +179,107 @@ fn a_missing_research_page_is_an_error() {
     let workspace = workspace();
     let error = parse_technologies(&workspace.files).unwrap_err();
     assert!(matches!(error, AppError::FileRead { .. }));
+}
+
+/// Every doctrine page saved, the first holding `first` and the rest nothing to read.
+fn save_doctrine_pages(workspace: &Workspace, first: &str) {
+    fs::create_dir(workspace.dir.path().join("data/doctrines")).unwrap();
+    for (index, page) in workspace.files.doctrine_pages.iter().enumerate() {
+        fs::write(&page.path, if index == 0 { first } else { "" }).unwrap();
+    }
+}
+
+#[test]
+fn the_doctrine_pages_become_the_json() {
+    let workspace = workspace();
+    let page = heading(2, "Grand Doctrines")
+        + &grand_table(&[doctrine_cell(
+            "Mobile Warfare",
+            &["Planning Speed: +20%"],
+            "",
+        )]);
+    save_doctrine_pages(&workspace, &page);
+
+    assert_eq!(parse_doctrines(&workspace.files).unwrap(), 1);
+    let json = read_json(&workspace.files.doctrines_json);
+    assert_eq!(json[0]["id"], "Mobile_Warfare");
+    assert_eq!(json[0]["folder"], "Terre");
+}
+
+#[test]
+fn doctrine_pages_with_no_doctrine_change_nothing() {
+    let workspace = workspace();
+    save_doctrine_pages(&workspace, "<p>nothing</p>");
+    let error = parse_doctrines(&workspace.files).unwrap_err();
+    assert!(matches!(error, AppError::NothingParsed { .. }));
+    assert!(!workspace.files.doctrines_json.exists());
+}
+
+/// The decision page and the first event page saved, the others with nothing to read, and a
+/// focus catalog holding `Anschluss`.
+fn save_event_pages(workspace: &Workspace, decisions: &str, events: &str) {
+    fs::create_dir(workspace.dir.path().join("data/events")).unwrap();
+    for (index, page) in workspace.files.event_pages.iter().enumerate() {
+        let markup = match index {
+            0 => decisions,
+            1 => events,
+            _ => "",
+        };
+        fs::write(&page.path, markup).unwrap();
+    }
+    let focuses = vec![common::focus("Anschluss", "Anschluss", "S", 0)];
+    fs::write(
+        &workspace.files.focuses_json,
+        serde_json::to_string(&focuses).unwrap(),
+    )
+    .unwrap();
+}
+
+fn an_event() -> String {
+    event_box(
+        Some("germany.4"),
+        "Anschluss",
+        &(listed("Is triggered only by", &[focus_trigger("Anschluss")]) + &option("Yes")),
+    )
+}
+
+fn a_decision() -> String {
+    event_box(Some("GER_norwegen"), "Norwegen", &cost(25))
+}
+
+#[test]
+fn the_event_and_decision_pages_become_the_json() {
+    let workspace = workspace();
+    save_event_pages(&workspace, &a_decision(), &an_event());
+
+    assert_eq!(
+        parse_events(&workspace.files).unwrap(),
+        EventCounts {
+            events: 1,
+            decisions: 1
+        }
+    );
+    let json = read_json(&workspace.files.events_json);
+    assert_eq!(json[0]["id"], "GER_norwegen");
+    assert_eq!(json[0]["kind"], "decision");
+    assert_eq!(json[1]["requires"], serde_json::json!([["Anschluss"]]));
+    assert_eq!(json[1]["section"], "Événements allemands");
+}
+
+#[test]
+fn event_pages_with_no_decision_change_nothing() {
+    let workspace = workspace();
+    save_event_pages(&workspace, "<p>nothing</p>", &an_event());
+    let error = parse_events(&workspace.files).unwrap_err();
+    assert!(matches!(error, AppError::NothingParsed { .. }));
+    assert!(!workspace.files.events_json.exists());
+}
+
+#[test]
+fn events_need_the_focus_catalog_first() {
+    let workspace = workspace();
+    save_event_pages(&workspace, &a_decision(), &an_event());
+    fs::remove_file(&workspace.files.focuses_json).unwrap();
+    let error = parse_events(&workspace.files).unwrap_err();
+    assert!(error.to_string().contains("focuses.json"));
 }

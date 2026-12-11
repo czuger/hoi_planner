@@ -4,14 +4,16 @@ use serde::Serialize;
 use serde_json::{Map, Value};
 use thiserror::Error;
 
-use crate::domain::{Catalogs, EchoRow, PlanFields, ProductionLine, parse_start, schedule};
+use crate::domain::{
+    Catalogs, EchoRow, PlanFields, ProductionLine, parse_start, production_changes, schedule,
+};
 
 /// The format name an exported file declares, the only thing telling it from any other JSON.
 pub const FILE_FORMAT: &str = "hoi4-planner-plan";
 
 /// What a future change to these fields would raise, so that an older planner refuses a file
 /// it would misread.
-pub const VERSION: u64 = 7;
+pub const VERSION: u64 = 8;
 
 /// The plan fields of a file; the rest of it is the envelope and the readable echo.
 const PLAN_KEYS: [&str; 13] = [
@@ -78,7 +80,7 @@ pub struct PlanFile {
     pub focus_comments: BTreeMap<String, Vec<String>>,
     /// `{technology id: staff id}`.
     pub technology_designers: BTreeMap<String, String>,
-    /// `{focus id: [production lines]}`.
+    /// `{focus id: [production lines]}`, each as it stands from the focus's date.
     pub focus_production: BTreeMap<String, Vec<ProductionLine>>,
     /// `{focus id: [doctrine ids]}`.
     pub focus_doctrines: BTreeMap<String, Vec<String>>,
@@ -101,9 +103,13 @@ impl PlanFile {
             fields.days_per_focus,
             &fields.focus_days,
         );
+        let changes = production_changes(&fields.focus_ids, &fields.focus_production);
         let focuses = rows
             .into_iter()
-            .map(|row| EchoRow::new(row, &fields, catalogs))
+            .map(|row| {
+                let production = changes.get(&row.focus.id).map_or(&[][..], Vec::as_slice);
+                EchoRow::new(row, &fields, production, catalogs)
+            })
             .collect();
         PlanFile {
             format: FILE_FORMAT,
@@ -195,6 +201,7 @@ mod tests {
             base_days: Some(220),
             requires: Vec::new(),
             excludes: Vec::new(),
+            starting: Vec::new(),
         }])
     }
 
@@ -233,8 +240,9 @@ mod tests {
         ])
     }
 
-    fn line(equipment: &str, factories: i64, designer: Option<&str>) -> ProductionLine {
+    fn line(id: &str, equipment: &str, factories: i64, designer: Option<&str>) -> ProductionLine {
         ProductionLine {
+            line: id.to_string(),
             equipment: equipment.to_string(),
             factories,
             designer: designer.map(ToString::to_string),
@@ -451,9 +459,9 @@ mod tests {
         plan.focus_production = BTreeMap::from([(
             "Rhineland".to_string(),
             vec![
-                line("Weapons_I", 10, Some("Porsche")),
-                line("Gone", 2, None),
-                line("1936_Destroyer", 3, None),
+                line("l1", "Weapons_I", 10, Some("Porsche")),
+                line("l2", "Gone", 2, None),
+                line("l3", "1936_Destroyer", 3, None),
             ],
         )]);
         let file = serde_json::to_value(file_of(None, plan, &catalog())).unwrap();
@@ -461,17 +469,59 @@ mod tests {
         assert_eq!(
             file["focuses"][0]["production"],
             json!([
-                {"id": "Weapons_I", "name": "Weapons I", "factories": 10, "designer": "Porsche"},
-                {"id": "1936_Destroyer", "name": "1936 Destroyer", "factories": 3, "naval": true},
+                {"line": "l1", "change": "new", "id": "Weapons_I", "name": "Weapons I",
+                 "factories": 10, "designer": "Porsche"},
+                {"line": "l3", "change": "new", "id": "1936_Destroyer", "name": "1936 Destroyer",
+                 "factories": 3, "naval": true},
             ])
         );
         assert_eq!(
             file["focus_production"],
             json!({"Rhineland": [
-                {"equipment": "Weapons_I", "factories": 10, "designer": "Porsche"},
-                {"equipment": "Gone", "factories": 2},
-                {"equipment": "1936_Destroyer", "factories": 3},
+                {"line": "l1", "equipment": "Weapons_I", "factories": 10, "designer": "Porsche"},
+                {"line": "l2", "equipment": "Gone", "factories": 2},
+                {"line": "l3", "equipment": "1936_Destroyer", "factories": 3},
             ]})
+        );
+    }
+
+    #[test]
+    fn the_echo_says_what_a_later_focus_changes_on_a_line() {
+        let mut plan = fields(&["Rhineland", "Anschluss"]);
+        plan.focus_production = BTreeMap::from([
+            (
+                "Rhineland".to_string(),
+                vec![line("l1", "Weapons_I", 5, None)],
+            ),
+            (
+                "Anschluss".to_string(),
+                vec![line("l1", "Weapons_I", 10, Some("Porsche"))],
+            ),
+        ]);
+        let file = serde_json::to_value(file_of(None, plan, &catalog())).unwrap();
+
+        assert_eq!(
+            file["focuses"][1]["production"],
+            json!([{"line": "l1", "change": "changed", "id": "Weapons_I", "name": "Weapons I",
+                    "factories": 10, "designer": "Porsche", "factories_before": 5,
+                    "designer_changed": true}])
+        );
+    }
+
+    #[test]
+    fn a_file_from_before_lines_could_change_numbers_them() {
+        let read = read_plan_file(&json!({
+            "format": FILE_FORMAT, "version": 7, "focus_ids": ["Rhineland"],
+            "focus_production": {"Rhineland": [
+                {"equipment": "Truck", "factories": 2}, {"equipment": "Truck", "factories": 1},
+            ]},
+        }))
+        .unwrap();
+        let fields = PlanFields::from_json(&read).unwrap();
+        let lines = &fields.focus_production["Rhineland"];
+        assert_eq!(
+            (lines[0].line.as_str(), lines[1].line.as_str()),
+            ("l1", "l2")
         );
     }
 

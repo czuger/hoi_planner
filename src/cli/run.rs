@@ -77,6 +77,16 @@ fn run_parse_technologies(files: &DataFiles) -> Result<(), AppError> {
         counts.equipment,
         files.equipment_json.display()
     );
+    for (year, count) in &counts.starting {
+        println!("{count} technologies de base en {year}");
+    }
+    if !counts.unknown_starting.is_empty() {
+        println!(
+            "{} nom(s) de la recherche de départ sans technologie : {}",
+            counts.unknown_starting.len(),
+            counts.unknown_starting.join(", ")
+        );
+    }
     Ok(())
 }
 

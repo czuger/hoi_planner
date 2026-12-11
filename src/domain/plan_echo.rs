@@ -6,7 +6,7 @@ use serde::Serialize;
 
 use crate::domain::{
     Catalogs, DoctrineCatalog, EquipmentCatalog, EventKind, GameEventCatalog, PlanFields,
-    ProductionLine, ScheduleRow, StaffCatalog, TechnologyCatalog,
+    ProductionChange, ScheduleRow, StaffCatalog, TechnologyCatalog,
 };
 
 /// One focus as the file spells it out for whoever opens it.
@@ -31,7 +31,7 @@ pub struct EchoRow {
     /// The comments written on its line.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub comments: Vec<String>,
-    /// The production lines set from its date.
+    /// What it does to the production lines: those it starts, changes or stops.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub production: Vec<EchoProduction>,
     /// The doctrines picked from its date.
@@ -43,8 +43,14 @@ pub struct EchoRow {
 }
 
 impl EchoRow {
-    /// One dated focus of the plan, with what the plan attaches to it named from the catalogs.
-    pub(crate) fn new(row: ScheduleRow, fields: &PlanFields, catalogs: &Catalogs) -> EchoRow {
+    /// One dated focus of the plan, with what the plan attaches to it named from the catalogs;
+    /// `production` is what the focus does to the lines, from `production_changes`.
+    pub(crate) fn new(
+        row: ScheduleRow,
+        fields: &PlanFields,
+        production: &[ProductionChange],
+        catalogs: &Catalogs,
+    ) -> EchoRow {
         let id = &row.focus.id;
         EchoRow {
             technologies: echo_technologies(
@@ -55,11 +61,7 @@ impl EchoRow {
             ),
             staff: echo_staff(fields.focus_staff.get(id), &catalogs.staff),
             comments: fields.focus_comments.get(id).cloned().unwrap_or_default(),
-            production: echo_production(
-                fields.focus_production.get(id),
-                &catalogs.equipment,
-                &catalogs.staff,
-            ),
+            production: echo_production(production, &catalogs.equipment, &catalogs.staff),
             doctrines: echo_doctrines(fields.focus_doctrines.get(id), &catalogs.doctrines),
             events: echo_events(
                 fields.focus_events.get(id),
@@ -103,14 +105,31 @@ pub struct EchoEvent {
     pub option: Option<String>,
 }
 
-/// One production line as the file spells it out next to its focus.
+/// What a focus does to a production line.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "lowercase")]
+pub enum EchoChange {
+    /// The focus starts the line.
+    New,
+    /// The focus changes its item, its factories or its designer.
+    Changed,
+    /// The focus stops it.
+    Stopped,
+}
+
+/// One production line as the file spells it out next to a focus that starts, changes or
+/// stops it; what it was before is only said where it differs.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct EchoProduction {
+    /// The line's id in the plan.
+    pub line: String,
+    /// What the focus does to it.
+    pub change: EchoChange,
     /// The item's id.
     pub id: String,
     /// Its name.
     pub name: String,
-    /// How many factories, or dockyards for a hull, are set on it.
+    /// How many factories, or dockyards for a hull, are set on it; none once stopped.
     pub factories: i64,
     /// Whether they are dockyards.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
@@ -118,6 +137,15 @@ pub struct EchoProduction {
     /// The name of the designer running it, when one is chosen.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub designer: Option<String>,
+    /// The name of the item it produced before, when the focus switches it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name_before: Option<String>,
+    /// How many factories it had before, when the focus changes them.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub factories_before: Option<i64>,
+    /// Whether the focus changes its designer; `designer` then says to whom, or that it has none.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub designer_changed: bool,
 }
 
 /// One technology as the file spells it out next to its focus.
@@ -208,28 +236,53 @@ fn echo_technologies(
         .collect()
 }
 
-/// A focus's production lines by name, leaving out the items the catalog has lost.
+/// What a focus does to the production lines, by name, leaving out the lines whose item the
+/// catalog has lost.
 fn echo_production(
-    lines: Option<&Vec<ProductionLine>>,
+    changes: &[ProductionChange],
     equipment: &EquipmentCatalog,
     staff: &StaffCatalog,
 ) -> Vec<EchoProduction> {
-    lines
-        .into_iter()
-        .flatten()
-        .filter_map(|line| Some((line, equipment.get(&line.equipment)?)))
-        .map(|(line, item)| EchoProduction {
-            id: item.id.clone(),
-            name: item.name.clone(),
-            factories: line.factories,
-            naval: item.naval,
-            designer: line
-                .designer
-                .as_deref()
-                .and_then(|designer| staff.get(designer))
-                .map(|designer| designer.name.clone()),
+    let designer_name = |id: Option<&str>| Some(staff.get(id?)?.name.clone());
+    changes
+        .iter()
+        .filter_map(|change| Some((change, equipment.get(&change.now.equipment)?)))
+        .map(|(change, item)| {
+            let now = &change.now;
+            let before = change.before.as_ref();
+            let kind = match before {
+                None => EchoChange::New,
+                Some(_) if change.stops() => EchoChange::Stopped,
+                Some(_) => EchoChange::Changed,
+            };
+            let changed = kind == EchoChange::Changed;
+            EchoProduction {
+                line: now.line.clone(),
+                change: kind,
+                id: item.id.clone(),
+                name: item.name.clone(),
+                factories: now.factories,
+                naval: item.naval,
+                designer: designer_name(now.designer.as_deref()),
+                name_before: before
+                    .filter(|before| changed && before.equipment != now.equipment)
+                    .map(|before| item_name(&before.equipment, equipment)),
+                factories_before: before
+                    .filter(|before| changed && before.factories != now.factories)
+                    .map(|before| before.factories),
+                designer_changed: before
+                    .is_some_and(|before| changed && before.designer != now.designer),
+            }
         })
         .collect()
+}
+
+/// An item's name, or its id spelled out when the catalog has lost it.
+fn item_name(id: &str, equipment: &EquipmentCatalog) -> String {
+    equipment
+        .get(id)
+        .map(|item| item.name.clone())
+        .unwrap_or_else(|| id.replace('_', " "))
 }
 
 /// A focus's staff by name and post, leaving out the ids the catalog has lost and the designers

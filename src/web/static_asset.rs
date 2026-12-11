@@ -34,11 +34,13 @@ macro_rules! asset {
     }};
 }
 
-const ASSETS: [StaticAsset; 10] = [
+const ASSETS: [StaticAsset; 12] = [
     asset!("app.css", CSS),
     asset!("common.js", JAVASCRIPT),
+    asset!("technology_screen.js", JAVASCRIPT),
     asset!("technologies.js", JAVASCRIPT),
     asset!("staff.js", JAVASCRIPT),
+    asset!("production_screen.js", JAVASCRIPT),
     asset!("production.js", JAVASCRIPT),
     asset!("doctrines.js", JAVASCRIPT),
     asset!("events.js", JAVASCRIPT),

@@ -183,10 +183,11 @@ window.Planner = (function () {
      nothing, and only warns while the line does not meet the designer's own
      focus requirements, or the plan takes a focus that excludes it. */
   function designerPicker(ctx) {
-    var catalog = {};  // staff id -> {name, post, requires, excludes}, in page order
+    var catalog = {};  // staff id -> {name, icon, post, requires, excludes}, in page order
     document.querySelectorAll("#designer-list .row").forEach(function (row) {
       catalog[row.dataset.id] = {
         name: row.querySelector(".nm").textContent,
+        icon: row.dataset.icon || "",
         post: row.dataset.post,
         requires: JSON.parse(row.dataset.requires || "[]"),
         excludes: JSON.parse(row.dataset.excludes || "[]")
@@ -197,7 +198,7 @@ window.Planner = (function () {
     function of(designerId) {
       if (!designerId) return null;
       return catalog[designerId] ||
-        { name: designerId.replace(/_/g, " "), requires: [], excludes: [] };
+        { name: designerId.replace(/_/g, " "), icon: "", requires: [], excludes: [] };
     }
 
     /* Most designer requirements run through branches the focus catalog does
@@ -223,12 +224,17 @@ window.Planner = (function () {
       return reasons.join(". ");
     }
 
-    /* A small button until there is a designer, then its name. */
-    function slot(designer) {
+    /* A small button until there is a designer, then its logo and name; `empty`
+       is what the button says until then, 🏭 by default. */
+    function slot(designer, empty) {
+      var logo = designer && designer.icon
+        ? '<img class="mio-icon" src="' + esc(designer.icon) + '" alt="" loading="lazy">'
+        : "";
       return designer
         ? '<button class="mio on" data-act="designer" title="Concepteur : ' + esc(designer.name) +
-          ' (cliquer pour changer)">🏭 ' + esc(designer.name) + "</button>"
-        : '<button class="mio" data-act="designer" title="Associer à un concepteur">🏭</button>';
+          ' (cliquer pour changer)">' + logo + esc(designer.name) + "</button>"
+        : '<button class="mio" data-act="designer" title="Associer à un concepteur">' +
+          esc(empty || "🏭") + "</button>";
     }
 
     /* Every designer, grouped by post, the posts of `first` at the top; one this
@@ -254,14 +260,15 @@ window.Planner = (function () {
       }).join("");
     }
 
-    /* Puts the list of designers in place of a chip's slot. Picking one calls
-       `pick` with its id, or null for none; Escape or leaving the list changes
-       nothing. */
-    function open(slotEl, current, pick, first) {
-      var chip = slotEl.closest(".chip");
+    /* Puts the list of designers in place of a chip's slot, a production card's
+       or a research box's, checked against `focusId` or else the chip's line. Picking one
+       calls `pick` with its id, or null for none; Escape or leaving the list
+       changes nothing. */
+    function open(slotEl, current, pick, first, focusId) {
+      var chip = slotEl.closest(".chip, .ps-card, .ts-tech");
       var box = document.createElement("select");
       box.className = "mio-editor";
-      box.innerHTML = options(current, chip.closest(".line").dataset.focus, first);
+      box.innerHTML = options(current, focusId || chip.closest(".line").dataset.focus, first);
       // A list inside something draggable does not open in every browser.
       chip.draggable = false;
       slotEl.replaceWith(box);

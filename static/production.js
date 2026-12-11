@@ -1,40 +1,34 @@
-/* Production: its tab of the catalog, and its column of the plan.
+/* Production: the plan's column, and what it is made of.
  *
- * `app.js` owns the plan and calls `Planner.productionPane(ctx)` once. A production line is an
- * item, how many factories are set on it (dockyards for a hull), and the designer running it if
- * one is chosen; it starts on the date of the focus it is written on and nothing is computed from
- * it but the factories committed down the plan. An item can be produced on several lines, so,
- * as for comments, each line gets an id of its own on the page (`ctx.state.production`,
- * {focus id: [line ids]}, and `ctx.state.productionLine`, {line id: {equipment, factories,
- * designer}}); `load` makes them out of a stored plan and `stored` turns them back.
+ * `app.js` owns the plan and calls `Planner.productionPane(ctx)` once. A plan keeps, on each focus
+ * that changes production, a snapshot of every line it changes as the line stands from its date
+ * (`ctx.state.production`, {focus id: [{line, equipment, factories, designer}]}): the first
+ * snapshot of a line down the plan starts it, each later one replaces it, and one with no factory
+ * stops it. So what runs at a focus is a walk down the plan to it (`running`), made here and in
+ * `src/domain/production_change.rs`, the server's copy for the exported file and its text:
+ * change the rule in one and change it in the other.
  *
- * An item is available on a line once the technology unlocking it is researched by then (planned
- * on that line or an earlier one, or counted as owned from the start: `ctx.technologies`). These
- * rules live only here.
+ * The column holds a 🔧 on the focuses that change something, which opens the production screen
+ * (`production_screen.js`) at that date; a faint one shows on the others when hovered. An item
+ * can be produced on a line once the technology unlocking it is researched by then (planned on
+ * that line or an earlier one, or counted as owned from the start: `ctx.technologies`).
  */
 
 window.Planner.productionPane = function (ctx) {
   "use strict";
 
   var esc = Planner.esc;
-  var $ = function (sel) { return document.querySelector(sel); };
-  var listEl = $("#prod-list");
-  var linesEl = $("#lines");
+  var linesEl = document.querySelector("#lines");
   var picker = ctx.designers;
   var MAX_FACTORIES = 500;
-  var catalog = {};  // item id -> {name, icon, technology, domain, cost, naval}
-  var counter = 0;
+  var FIELDS = ["equipment", "factories", "designer"];
+  var catalog = {};  // item id -> {id, name, icon, technology, domain, cost, naval}
+  var order = [];    // item ids, in page order
 
-  /* The designers' table a line of this research area is offered first. */
-  var DESIGNERS_FOR = {
-    "Blindés": "Tank designers",
-    "Aviation": "Aircraft designers",
-    "Marine": "Ship designers"
-  };
-
-  listEl.querySelectorAll(".row").forEach(function (row) {
+  document.querySelectorAll("#prod-list .row").forEach(function (row) {
     var image = row.querySelector("img");
     catalog[row.dataset.id] = {
+      id: row.dataset.id,
       name: row.querySelector(".nm").textContent,
       icon: image ? image.getAttribute("src") : "",
       technology: row.dataset.technology,
@@ -42,229 +36,357 @@ window.Planner.productionPane = function (ctx) {
       cost: row.dataset.cost,
       naval: row.hasAttribute("data-naval")
     };
+    order.push(row.dataset.id);
   });
 
   function attached() { return ctx.state.production; }
-  function lineOf(id) { return ctx.state.productionLine[id]; }
-
-  /* Gives a production line an id and remembers it. */
-  function remember(line) {
-    var id = "p" + (++counter);
-    ctx.state.productionLine[id] = line;
-    return id;
-  }
 
   /* An item a lost catalog entry still names. */
   function itemOf(id) {
     return catalog[id] ||
-      { name: id.replace(/_/g, " "), icon: "", technology: null, domain: "", cost: "", naval: false };
+      { id: id, name: id.replace(/_/g, " "), icon: "", technology: null, domain: "", cost: "", naval: false };
   }
 
-  /* Why an item cannot be produced on a line yet, in words; empty when it can. */
-  function why(item, researched) {
+  /* Why an item cannot be produced at a focus yet, in words; empty when it can. */
+  function itemWhy(item, researched) {
     if (!item.technology || researched[item.technology]) return "";
     return "Nécessite " + ctx.technologies.nameOf(item.technology);
   }
 
+  function copy(line) {
+    return { line: line.line, equipment: line.equipment, factories: line.factories, designer: line.designer || null };
+  }
+
+  function same(a, b) {
+    return !!a && !!b && FIELDS.every(function (f) { return (a[f] || null) === (b[f] || null); });
+  }
+
   function plural(n, one, many) { return n + " " + (n > 1 ? many : one); }
+
+  function factoriesText(n, naval) {
+    return naval ? plural(n, "chantier", "chantiers") : plural(n, "usine", "usines");
+  }
 
   function total(factories, dockyards) {
     var parts = [];
-    if (factories) parts.push(plural(factories, "usine", "usines"));
-    if (dockyards) parts.push(plural(dockyards, "chantier", "chantiers"));
+    if (factories) parts.push(factoriesText(factories, false));
+    if (dockyards) parts.push(factoriesText(dockyards, true));
     return parts.join(" · ");
   }
 
-  /* --- drawing ----------------------------------------------------------- */
+  /* --- the walk down the plan ------------------------------------------------ */
 
-  function renderList() {
-    var q = $("#prod-q").value.trim().toLowerCase();
-    var domain = $("#prod-domain").value;
-    var onlyReady = $("#prod-ready").checked;
-    var researched = ctx.technologies.researchedThrough(ctx.selectedFocus());
-    var shown = 0;
-
-    listEl.querySelectorAll(".row").forEach(function (row) {
-      var item = catalog[row.dataset.id];
-      var reason = why(item, researched);
-      var match = (!q || row.dataset.name.indexOf(q) !== -1) &&
-                  (!domain || item.domain === domain) &&
-                  !(onlyReady && reason);
-      row.classList.toggle("hidden", !match);
-      row.classList.toggle("locked", !!reason);
-      row.title = reason || item.name + " — " + (item.naval ? "chantiers navals" : "usines militaires");
-      row.querySelector(".add").textContent = reason ? "🔒" : "+";
-      if (match) shown++;
+  /* What runs once `focusId` is done, or at the end of the plan when it is null:
+     `lines`, the lines running, in the order they started, each
+     {now, before, born, here}; `stopped`, the lines this focus stops, each
+     {now, before}. `before` is the line just before this focus (null when it
+     starts here), `born` the focus that started it, `here` whether this focus
+     changes it. */
+  function running(focusId) {
+    var state = {}, born = {}, first = [];
+    var plan = ctx.state.plan;
+    var last = focusId === null ? plan.length - 1 : plan.indexOf(focusId);
+    var result = { lines: [], stopped: [] };
+    for (var i = 0; i <= last; i++) {
+      var id = plan[i];
+      var here = i === last && focusId !== null;
+      var before = here ? copyAll(state) : null;
+      (attached()[id] || []).forEach(function (line) {
+        var was = state[line.line] || null;
+        if (same(was, line) || (!was && !line.factories)) return;
+        if (!line.factories) {
+          delete state[line.line];
+          if (here) result.stopped.push({ now: copy(line), before: was });
+          return;
+        }
+        if (!was) {
+          born[line.line] = id;
+          if (first.indexOf(line.line) === -1) first.push(line.line);
+        }
+        state[line.line] = copy(line);
+      });
+      if (here) result.before = before;
+    }
+    first.forEach(function (lineId) {
+      if (!state[lineId]) return;
+      var before = result.before ? result.before[lineId] || null : null;
+      result.lines.push({
+        now: state[lineId],
+        before: before,
+        born: born[lineId],
+        here: focusId !== null && !same(before, state[lineId])
+      });
     });
-
-    // A heading with nothing left under it is noise.
-    var head = null, used = false;
-    function close() { if (head) head.classList.toggle("hidden", !used); used = false; }
-    Array.prototype.forEach.call(listEl.children, function (el) {
-      if (el.classList.contains("domain")) { close(); head = el; }
-      else if (!el.classList.contains("hidden")) used = true;
-    });
-    close();
-
-    $("#prod-count").textContent = shown + "/" + Object.keys(catalog).length;
+    return result;
   }
 
-  function chip(id, reason) {
-    var line = lineOf(id);
-    var item = itemOf(line.equipment);
-    var designer = picker.of(line.designer);
-    var kind = item.naval ? "chantier(s) naval(s)" : "usine(s) militaire(s)";
-    // No picture and the cost in the tooltip: the column is narrow, and the name
-    // is what has to be read.
-    var title = item.name + (item.cost ? " — coût " + item.cost + " par unité" : "");
-    return '<div class="chip' + (reason ? " broken" : "") +
-      '" draggable="true" data-id="' + esc(id) + '">' +
-      '<button class="factories" data-act="factories" title="' + line.factories + " " + kind +
-      ' (cliquer pour changer)">' + line.factories + (item.naval ? " ⚓" : " ⚙") + "</button>" +
-      '<span class="nm" title="' + esc(title) + '">' + esc(item.name) + "</span>" +
-      (reason ? '<span class="warn" title="' + esc(reason) + '">⚠</span>' : "") +
-      picker.slot(designer) +
-      '<button data-act="rm" title="Retirer">✕</button></div>';
+  function copyAll(state) {
+    var out = {};
+    Object.keys(state).forEach(function (k) { out[k] = copy(state[k]); });
+    return out;
   }
 
-  /* Fills the production cell of every line, with the factories committed so
-     far under it; says how many lines there are and what they take in all. */
-  function renderCells() {
-    var count = 0, broken = 0, factories = 0, dockyards = 0;
+  /* The line as it stands just before `focusId`, or null if it is not running then. */
+  function before(focusId, lineId) {
+    var plan = ctx.state.plan, was = null;
+    for (var i = 0; i < plan.indexOf(focusId); i++) {
+      (attached()[plan[i]] || []).forEach(function (line) {
+        if (line.line === lineId) was = line.factories ? copy(line) : null;
+      });
+    }
+    return was;
+  }
 
-    linesEl.querySelectorAll(".line").forEach(function (lineEl) {
-      var focusId = lineEl.dataset.focus;
-      var researched = ctx.technologies.researchedThrough(focusId);
-      var ids = attached()[focusId] || [];
-      var chips = ids.map(function (id) {
-        var line = lineOf(id);
-        var item = itemOf(line.equipment);
-        var reason = [why(item, researched), picker.why(picker.of(line.designer), focusId)]
-          .filter(Boolean).join(". ");
-        count++;
-        if (reason) broken++;
-        if (item.naval) dockyards += line.factories; else factories += line.factories;
-        return chip(id, reason);
-      }).join("");
-      var sum = ids.length ? '<div class="prod-total" title="Engagés jusqu\'à cette ligne">Σ ' +
-        total(factories, dockyards) + "</div>" : "";
-      lineEl.querySelector(".prod").innerHTML = chips + sum;
+  /* Drops the snapshots that change nothing, which an edit further up can leave. */
+  function prune() {
+    var state = {};
+    ctx.state.plan.forEach(function (focusId) {
+      var kept = (attached()[focusId] || []).filter(function (line) {
+        var was = state[line.line] || null;
+        if (same(was, line) || (!was && !line.factories)) return false;
+        if (line.factories) state[line.line] = copy(line); else delete state[line.line];
+        return true;
+      });
+      if (kept.length) attached()[focusId] = kept; else delete attached()[focusId];
     });
-
-    return { count: count, broken: broken, total: total(factories, dockyards) };
   }
 
   /* --- editing ----------------------------------------------------------- */
 
-  /* Puts a number box in place of a chip's factory count. Enter or leaving the
-     box keeps it, Escape gives up. */
-  function openFactories(button) {
-    var chipEl = button.closest(".chip");
-    var line = lineOf(chipEl.dataset.id);
-    var box = document.createElement("input");
-    box.type = "number";
-    box.min = "1";
-    box.max = String(MAX_FACTORIES);
-    box.step = "1";
-    box.className = "factories-editor";
-    box.value = line.factories;
-    chipEl.draggable = false;
-    button.replaceWith(box);
-    box.focus();
-    box.select();
-
-    var closed = false;
-    function close(keep) {
-      if (closed) return;
-      closed = true;
-      var n = parseInt(box.value, 10);
-      if (keep && n >= 1) line.factories = Math.min(n, MAX_FACTORIES);
-      ctx.edited();
-    }
-    box.addEventListener("keydown", function (e) {
-      if (e.key === "Enter") { e.preventDefault(); close(true); }
-      else if (e.key === "Escape") { e.preventDefault(); close(false); }
-    });
-    box.addEventListener("blur", function () { close(true); });
+  function entryAt(focusId, lineId) {
+    return (attached()[focusId] || []).filter(function (line) { return line.line === lineId; })[0] || null;
   }
 
-  /* --- the catalog and the column ------------------------------------------ */
+  /* Changes a line from `focusId` on. What the edit changes is carried down to
+     the later snapshots that still held the old value, so a later change of
+     factories does not undo an item switched here. */
+  function set(focusId, lineId, patch) {
+    var was = before(focusId, lineId);
+    var current = entryAt(focusId, lineId) || was;
+    if (!current) return;
+    var next = copy(current);
+    Object.keys(patch).forEach(function (f) { next[f] = patch[f]; });
+    if (next.factories) next.factories = Math.max(0, Math.min(MAX_FACTORIES, next.factories));
 
-  listEl.addEventListener("click", function (e) {
-    var row = e.target.closest(".row");
-    if (!row) return;
-    var focusId = ctx.selectedFocus();
-    if (focusId === null) {
-      ctx.say("Planifiez d'abord un focus : une ligne de production commence à sa date.", false);
-      return;
-    }
-    var id = remember({ equipment: row.dataset.id, factories: 1, designer: null });
-    attached()[focusId] = (attached()[focusId] || []).concat([id]);
+    var list = (attached()[focusId] || []).filter(function (line) { return line.line !== lineId; });
+    if (!same(next, was)) list.push(next);
+    attached()[focusId] = list;
+    carry(focusId, lineId, current, next);
+    prune();
     ctx.edited();
-  });
+  }
+
+  function carry(focusId, lineId, from, to) {
+    var plan = ctx.state.plan;
+    FIELDS.forEach(function (f) {
+      if ((from[f] || null) === (to[f] || null)) return;
+      // A stop is not a number of factories to hand down.
+      if (f === "factories" && (!from.factories || !to.factories)) return;
+      for (var i = plan.indexOf(focusId) + 1; i < plan.length; i++) {
+        var later = entryAt(plan[i], lineId);
+        if (!later) continue;
+        if ((later[f] || null) !== (from[f] || null)) break;
+        later[f] = to[f];
+      }
+    });
+  }
+
+  function nextLineId() {
+    var top = 0;
+    Object.keys(attached()).forEach(function (focusId) {
+      attached()[focusId].forEach(function (line) {
+        var n = /^l(\d+)$/.exec(line.line);
+        if (n) top = Math.max(top, parseInt(n[1], 10));
+      });
+    });
+    return "l" + (top + 1);
+  }
+
+  /* Starts a line on `focusId`; returns its id. */
+  function add(focusId, equipment) {
+    var id = nextLineId();
+    attached()[focusId] = (attached()[focusId] || []).concat([
+      { line: id, equipment: equipment, factories: 1, designer: null }
+    ]);
+    ctx.edited();
+    return id;
+  }
+
+  /* Takes this focus's change of a line back. */
+  function undo(focusId, lineId) {
+    attached()[focusId] = (attached()[focusId] || []).filter(function (line) { return line.line !== lineId; });
+    if (!attached()[focusId].length) delete attached()[focusId];
+    prune();
+    ctx.edited();
+  }
+
+  /* Takes a line out of the plan, every snapshot of it; says how many focuses
+     further down had changed it. */
+  function remove(lineId) {
+    var others = 0;
+    Object.keys(attached()).forEach(function (focusId) {
+      var kept = attached()[focusId].filter(function (line) { return line.line !== lineId; });
+      others += attached()[focusId].length - kept.length;
+      if (kept.length) attached()[focusId] = kept; else delete attached()[focusId];
+    });
+    if (others > 1) ctx.say("Ligne retirée, avec ses " + (others - 1) + " modification(s) plus bas.", true);
+    ctx.edited();
+  }
+
+  /* --- what a focus changes, in words ---------------------------------------- */
+
+  /* Why a line set or changed at `focusId` warns; empty when it does not. */
+  function lineWhy(line, was, focusId, researched) {
+    var reasons = [];
+    if (!was || was.equipment !== line.equipment) reasons.push(itemWhy(itemOf(line.equipment), researched));
+    if (line.designer && (!was || was.designer !== line.designer)) {
+      reasons.push(picker.why(picker.of(line.designer), focusId));
+    }
+    return reasons.filter(Boolean).join(". ");
+  }
+
+  function describe(now, was) {
+    var item = itemOf(now.equipment);
+    if (!was) {
+      var who = now.designer ? " (" + picker.of(now.designer).name + ")" : "";
+      return "+ " + item.name + " : " + factoriesText(now.factories, item.naval) + who;
+    }
+    if (!now.factories) return "⏹ " + itemOf(was.equipment).name + " arrêtée";
+    var text = was.equipment !== now.equipment
+      ? itemOf(was.equipment).name + " → " + item.name : item.name;
+    var parts = [];
+    if (was.factories !== now.factories) parts.push(was.factories + " → " + factoriesText(now.factories, item.naval));
+    if ((was.designer || null) !== (now.designer || null)) {
+      parts.push(now.designer ? "concepteur " + picker.of(now.designer).name : "sans concepteur");
+    }
+    return text + (parts.length ? " : " + parts.join(", ") : "");
+  }
+
+  /* What a focus changes: [{text, reason}]. */
+  function changesAt(focusId) {
+    if (!(attached()[focusId] || []).length) return [];
+    var researched = ctx.technologies.researchedThrough(focusId);
+    var walk = running(focusId);
+    var out = [];
+    walk.lines.forEach(function (entry) {
+      if (!entry.here) return;
+      out.push({
+        text: describe(entry.now, entry.before),
+        reason: lineWhy(entry.now, entry.before, focusId, researched)
+      });
+    });
+    walk.stopped.forEach(function (entry) {
+      out.push({ text: describe(entry.now, entry.before), reason: "" });
+    });
+    return out;
+  }
+
+  /* --- the column -------------------------------------------------------- */
+
+  function renderCells() {
+    var count = 0, broken = 0;
+    linesEl.querySelectorAll(".line").forEach(function (lineEl) {
+      var focusId = lineEl.dataset.focus;
+      var changes = changesAt(focusId);
+      var reasons = changes.filter(function (c) { return c.reason; });
+      count += changes.length;
+      broken += reasons.length;
+      var title = changes.length
+        ? "Production à cette date :\n" + changes.map(function (c) {
+            return c.text + (c.reason ? " ⚠ " + c.reason : "");
+          }).join("\n") + "\n(cliquer pour ouvrir)"
+        : "Ouvrir la production à cette date";
+      lineEl.querySelector(".prod").innerHTML =
+        '<button class="opener' + (changes.length ? " on" : "") + (reasons.length ? " broken" : "") +
+        '" data-act="production" title="' + esc(title) + '">🔧' +
+        (changes.length > 1 ? '<span class="n">' + changes.length + "</span>" : "") + "</button>";
+    });
+
+    var end = running(null), factories = 0, dockyards = 0;
+    end.lines.forEach(function (entry) {
+      if (itemOf(entry.now.equipment).naval) dockyards += entry.now.factories;
+      else factories += entry.now.factories;
+    });
+    return { count: count, broken: broken, total: total(factories, dockyards) };
+  }
+
+  var model = {
+    catalog: catalog,
+    order: order,
+    itemOf: itemOf,
+    itemWhy: itemWhy,
+    lineWhy: lineWhy,
+    running: running,
+    set: set,
+    add: add,
+    undo: undo,
+    remove: remove,
+    total: total,
+    factoriesText: factoriesText,
+    maxFactories: MAX_FACTORIES
+  };
+  var screen = Planner.productionScreen(ctx, model);
 
   linesEl.addEventListener("click", function (e) {
-    var button = e.target.closest(".prod .chip button");
-    if (!button) return;
-    var id = button.closest(".chip").dataset.id;
-    if (button.dataset.act === "factories") {
-      openFactories(button);
-    } else if (button.dataset.act === "designer") {
-      var line = lineOf(id);
-      var post = DESIGNERS_FOR[itemOf(line.equipment).domain] || "Materiel designers";
-      picker.open(button, line.designer, function (designerId) {
-        line.designer = designerId;
-      }, [post]);
-    } else if (button.dataset.act === "rm") {
-      Planner.detach(attached(), id);
-      delete ctx.state.productionLine[id];
-      ctx.edited();
-    }
-  });
-  Planner.dragChips(linesEl, ".prod", attached, ctx.edited);
-
-  ["#prod-q", "#prod-domain", "#prod-ready"].forEach(function (sel) {
-    $(sel).addEventListener(sel === "#prod-q" ? "input" : "change", renderList);
+    var button = e.target.closest(".prod .opener");
+    if (button) screen.open(button.closest(".line").dataset.focus);
   });
 
   return {
-    /* Redraws the tab and the column; returns what the plan's total says. */
+    /* Redraws the column, and the screen when it is open; returns what the
+       plan's total says. */
     render: function () {
-      renderList();
-      return renderCells();
+      var made = renderCells();
+      screen.render();
+      return made;
     },
 
-    /* The production lines of a stored plan, {focus id: [line]}, given their
-       page ids. */
+    /* The production of a stored plan, {focus id: [line]}, every line given an
+       id: a plan from before lines could change has none, and each of its
+       lines is one of its own. */
     load: function (byFocus) {
-      ctx.state.production = {};
-      ctx.state.productionLine = {};
-      Object.keys(byFocus || {}).forEach(function (focusId) {
-        var ids = (byFocus[focusId] || []).filter(function (line) {
+      var production = {}, used = {}, n = 0;
+      Object.keys(byFocus || {}).sort().forEach(function (focusId) {
+        var lines = (byFocus[focusId] || []).filter(function (line) {
           return line && typeof line.equipment === "string";
         }).map(function (line) {
-          return remember({
+          var stored = {
+            line: typeof line.line === "string" ? line.line : "",
             equipment: line.equipment,
-            factories: Math.max(1, parseInt(line.factories, 10) || 1),
+            factories: Math.max(0, Math.min(MAX_FACTORIES, parseInt(line.factories, 10) || 0)),
             designer: line.designer || null
-          });
+          };
+          if (stored.line) used[stored.line] = true;
+          return stored;
         });
-        if (ids.length) ctx.state.production[focusId] = ids;
+        if (lines.length) production[focusId] = lines;
       });
+      Object.keys(production).sort().forEach(function (focusId) {
+        production[focusId].forEach(function (line) {
+          while (!line.line) {
+            var id = "l" + (++n);
+            if (!used[id]) { line.line = id; used[id] = true; }
+          }
+        });
+      });
+      ctx.state.production = production;
     },
 
-    /* The production lines as the plan stores them, {focus id: [line]}. */
+    /* The production as the plan stores it, {focus id: [line]}. */
     stored: function () {
       var byFocus = {};
       Object.keys(attached()).forEach(function (focusId) {
-        var lines = attached()[focusId].map(lineOf).filter(Boolean).map(function (line) {
-          var stored = { equipment: line.equipment, factories: line.factories };
+        var lines = attached()[focusId].map(function (line) {
+          var stored = { line: line.line, equipment: line.equipment, factories: line.factories };
           if (line.designer) stored.designer = line.designer;
           return stored;
         });
         if (lines.length) byFocus[focusId] = lines;
       });
       return byFocus;
-    }
+    },
+
+    /* How many changes a focus carries, which removing it takes along. */
+    changesOn: function (focusId) { return (attached()[focusId] || []).length; }
   };
 };

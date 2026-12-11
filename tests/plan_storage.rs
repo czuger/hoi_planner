@@ -461,8 +461,9 @@ async fn ids_holding_dots_and_dollars_are_stored_as_they_are() {
     assert_eq!(stored.focus_comments["$B"], ["a.b $c"]);
 }
 
-fn line(equipment: &str, factories: i64, designer: Option<&str>) -> ProductionLine {
+fn line(id: &str, equipment: &str, factories: i64, designer: Option<&str>) -> ProductionLine {
     ProductionLine {
+        line: id.to_string(),
         equipment: equipment.to_string(),
         factories,
         designer: designer.map(ToString::to_string),
@@ -483,8 +484,8 @@ fn producing(focus_ids: &[&str], lines: &[(&str, Vec<ProductionLine>)]) -> PlanF
 async fn a_plan_keeps_its_production_lines_in_their_order() {
     let store = store().await;
     let lines = vec![
-        line("Weapons_I", 10, Some("Rheinmetall")),
-        line("Basic_Eq.", 2, None),
+        line("l1", "Weapons_I", 10, Some("Rheinmetall")),
+        line("l2", "Basic_Eq.", 2, None),
     ];
     let plan = producing(&["A"], &[("A", lines.clone())]);
     save_plan(&store, "Rush", &plan).await.unwrap();
@@ -499,15 +500,35 @@ async fn production_of_a_focus_not_in_the_order_is_not_stored() {
     let plan = producing(
         &["A"],
         &[
-            ("A", vec![line("Truck", 3, None)]),
-            ("Gone", vec![line("Truck", 1, None)]),
+            ("A", vec![line("l1", "Truck", 3, None)]),
+            ("Gone", vec![line("l2", "Truck", 1, None)]),
             ("B", Vec::new()),
         ],
     );
     let stored = save_draft(&store, "", &plan).await.unwrap();
 
     assert_eq!(stored.focus_production.len(), 1);
-    assert_eq!(stored.focus_production["A"], [line("Truck", 3, None)]);
+    assert_eq!(stored.focus_production["A"], [line("l1", "Truck", 3, None)]);
+}
+
+#[tokio::test]
+async fn a_line_stored_with_no_id_reads_back_numbered() {
+    let store = store().await;
+    let plan = producing(
+        &["A", "B"],
+        &[
+            ("A", vec![line("", "Truck", 3, None)]),
+            (
+                "B",
+                vec![line("l1", "Truck", 0, None), line("", "Truck", 2, None)],
+            ),
+        ],
+    );
+    let stored = save_draft(&store, "", &plan).await.unwrap();
+
+    assert_eq!(stored.focus_production["A"][0].line, "l2");
+    assert_eq!(stored.focus_production["B"][0].line, "l1");
+    assert_eq!(stored.focus_production["B"][1].line, "l3");
 }
 
 #[tokio::test]

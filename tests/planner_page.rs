@@ -226,8 +226,10 @@ async fn the_page_loads_the_scripts_of_every_tab() {
     let body = TestApp::new().await.get("/").await.body;
     for script in [
         "common.js",
+        "technology_screen.js",
         "technologies.js",
         "staff.js",
+        "production_screen.js",
         "production.js",
         "doctrines.js",
         "events.js",
@@ -242,7 +244,7 @@ async fn the_page_loads_the_scripts_of_every_tab() {
 #[tokio::test]
 async fn the_page_draws_one_tab_per_catalog() {
     let body = TestApp::new().await.get("/").await.body;
-    for pane in ["focus", "tech", "staff", "prod"] {
+    for pane in ["focus", "staff", "doct", "event"] {
         assert!(body.contains(&format!("data-pane=\"{pane}\"")));
         assert!(body.contains(&format!("id=\"{pane}-list\"")));
     }
@@ -259,11 +261,38 @@ async fn the_page_lists_the_research_catalog_by_domain_with_what_each_needs() {
     .await;
 
     let body = app.get("/").await.body;
-    assert!(body.contains("Construction II"));
-    assert_eq!(body.matches("class=\"domain\"").count(), 1);
-    assert!(body.contains("data-requires=\"[[&#34;Construction_I&#34;]]\""));
-    assert!(body.contains("data-year=\"1937\""));
-    assert!(body.contains("220 j"));
+    let screen = body.split_once("<dialog id=\"tech-screen\"").unwrap().1;
+    let screen = screen.split_once("</dialog>").unwrap().0;
+    assert!(screen.contains("Construction II"));
+    assert_eq!(screen.matches(" data-tab=").count(), 1);
+    assert!(screen.contains("data-requires=\"[[&#34;Construction_I&#34;]]\""));
+    assert!(screen.contains("data-year=\"1937\""));
+    assert!(screen.contains("data-days=\"220\""));
+}
+
+#[tokio::test]
+async fn the_research_screen_knows_what_germany_starts_with() {
+    let mut listed = technologies();
+    listed[0].starting = vec![1936, 1939];
+    let app = TestApp::serving(Catalogs {
+        technologies: TechnologyCatalog::new(listed),
+        ..Catalogs::default()
+    })
+    .await;
+
+    let body = app.get("/").await.body;
+    assert!(body.contains("data-starting=\"1936 1939\""));
+    assert!(body.contains("data-starting=\"\""));
+}
+
+#[tokio::test]
+async fn technologies_are_no_longer_a_tab_of_the_catalog() {
+    let body = TestApp::with_technologies().await.get("/").await.body;
+    assert!(!body.contains("data-pane=\"tech\""));
+    assert!(!body.contains("id=\"tech-pane\""));
+    assert!(
+        body.contains("<span title=\"Technologies : 🔬 là où un focus en recherche\">Tech.</span>")
+    );
 }
 
 #[tokio::test]
@@ -334,8 +363,10 @@ async fn the_tab_scripts_are_served() {
     let app = TestApp::new().await;
     for path in [
         "/static/common.js",
+        "/static/technology_screen.js",
         "/static/technologies.js",
         "/static/staff.js",
+        "/static/production_screen.js",
         "/static/production.js",
         "/static/doctrines.js",
         "/static/events.js",
@@ -368,8 +399,10 @@ async fn the_page_lists_the_staff_under_their_posts_with_what_each_needs() {
 #[tokio::test]
 async fn the_designers_are_left_out_of_the_staff_and_handed_to_the_technologies() {
     let body = TestApp::with_staff().await.get("/").await.body;
-    let (before_staff, staff) = body.split_once("id=\"staff-pane\"").unwrap();
-    let designers = before_staff.split_once("id=\"designer-list\"").unwrap().1;
+    let staff = body.split_once("id=\"staff-pane\"").unwrap().1;
+    let staff = staff.split_once("id=\"designer-list\"").unwrap().0;
+    let designers = body.split_once("id=\"designer-list\"").unwrap().1;
+    let designers = designers.split_once("<dialog").unwrap().0;
 
     assert!(designers.contains("data-id=\"Porsche\" data-post=\"Tank designers\""));
     assert!(!designers.contains("Krupp"));
@@ -393,8 +426,8 @@ async fn health_reports_the_equipment_too() {
 async fn the_plan_has_a_column_for_production_doctrines_and_events() {
     let body = TestApp::new().await.get("/").await.body;
     assert!(body.contains(
-        "<span>État-major</span><span>Production</span><span>Doctrines</span>\
-         <span>Événements</span><span>Commentaires</span>"
+        "<span>État-major</span><span title=\"Production : 🔧 là où un focus la modifie\">Prod.</span>\
+         <span>Doctrines</span><span>Événements</span><span>Commentaires</span>"
     ));
 }
 
@@ -451,14 +484,24 @@ async fn the_page_carries_the_doctrines_events_and_options_in_the_draft() {
 }
 
 #[tokio::test]
-async fn the_page_lists_the_items_with_their_technology_and_cost() {
+async fn the_production_screen_lists_the_items_with_their_technology_and_cost() {
     let body = TestApp::with_production().await.get("/").await.body;
-    let items = body.split_once("id=\"prod-list\"").unwrap().1;
+    let screen = body.split_once("<dialog id=\"prod-screen\"").unwrap().1;
+    let items = screen.split_once("id=\"prod-list\"").unwrap().1;
     assert!(items.contains("data-id=\"Weapons_I\""));
     assert!(items.contains("data-technology=\"Construction_I\""));
     assert!(items.contains("coût 0,5"));
     assert!(items.contains("data-cost=\"500\" data-naval"));
-    assert!(body.contains("<option value=\"Marine\">Marine</option>"));
+    for tab in ["land", "armor", "air", "naval"] {
+        assert!(screen.contains(&format!("data-tab=\"{tab}\"")));
+    }
+}
+
+#[tokio::test]
+async fn production_is_no_longer_a_tab_of_the_catalog() {
+    let body = TestApp::with_production().await.get("/").await.body;
+    assert!(!body.contains("data-pane=\"prod\""));
+    assert!(!body.contains("id=\"prod-pane\""));
 }
 
 #[tokio::test]
@@ -468,6 +511,7 @@ async fn the_page_carries_the_production_lines_in_the_draft() {
         focus_production: BTreeMap::from([(
             "Rhineland".to_string(),
             vec![ProductionLine {
+                line: "l1".to_string(),
                 equipment: "Weapons_I".to_string(),
                 factories: 10,
                 designer: Some("Porsche".to_string()),
@@ -479,7 +523,7 @@ async fn the_page_carries_the_production_lines_in_the_draft() {
 
     let body = app.get("/").await.body;
     assert!(body.contains(
-        "&#34;focus_production&#34;:{&#34;Rhineland&#34;:[{&#34;equipment&#34;:&#34;Weapons_I&#34;,\
-         &#34;factories&#34;:10,&#34;designer&#34;:&#34;Porsche&#34;}]}"
+        "&#34;focus_production&#34;:{&#34;Rhineland&#34;:[{&#34;line&#34;:&#34;l1&#34;,\
+         &#34;equipment&#34;:&#34;Weapons_I&#34;,&#34;factories&#34;:10,&#34;designer&#34;:&#34;Porsche&#34;}]}"
     ));
 }

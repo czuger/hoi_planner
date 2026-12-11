@@ -58,6 +58,7 @@ pub fn technology(id: &str, name: &str, year: Option<i64>, position: i64) -> Tec
         base_days: year.map(|_| 220),
         requires: Vec::new(),
         excludes: Vec::new(),
+        starting: Vec::new(),
     }
 }
 

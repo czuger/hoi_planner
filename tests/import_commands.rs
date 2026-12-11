@@ -7,7 +7,8 @@ use std::fs;
 use common::doctrine_markup::{doctrine_cell, grand_table};
 use common::event_markup::{cost, event_box, focus_trigger, listed, option};
 use common::politics_markup::{
-    country_leaders, default_leader, named_staff, staff_section, staff_table,
+    country_leaders, default_leader, named_staff, research_section, research_tab, staff_section,
+    staff_table,
 };
 use common::technology_markup::{heading, item_box, link_to, row, row_with_effects, wikitable};
 use common::wiki_markup::{plain_row, wiki_heading};
@@ -110,12 +111,22 @@ fn a_page_with_nothing_to_read_writes_nothing() {
     assert!(!work.files.leaders_json.exists());
 }
 
-/// Every research page saved, the first holding `first` and the rest nothing to read.
+/// Every research page saved, the first holding `first` and the rest nothing to read, and a
+/// country page starting 1936 with Construction I and a name no technology has.
 fn save_research_pages(workspace: &Workspace, first: &str) {
     fs::create_dir(workspace.dir.path().join("data/technologies")).unwrap();
     for (index, page) in workspace.files.technology_pages.iter().enumerate() {
         fs::write(&page.path, if index == 0 { first } else { "" }).unwrap();
     }
+    fs::write(
+        &workspace.files.politics_page,
+        research_section(&[research_tab(
+            1936,
+            &["Construction I", "Midget Submarine"],
+            &[],
+        )]),
+    )
+    .unwrap();
 }
 
 fn a_research_page() -> String {
@@ -141,13 +152,17 @@ fn the_research_pages_become_the_json() {
         parse_technologies(&workspace.files).unwrap(),
         ResearchCounts {
             technologies: 2,
-            equipment: 1
+            equipment: 1,
+            starting: vec![(1936, 1)],
+            unknown_starting: vec!["Midget Submarine".to_string()],
         }
     );
     let json = read_json(&workspace.files.technologies_json);
     assert_eq!(json[0]["id"], "Construction_I");
     assert_eq!(json[0]["domain"], "Infanterie");
     assert_eq!(json[1]["requires"][0][0], "Construction_I");
+    assert_eq!(json[0]["starting"][0], 1936);
+    assert!(json[1].get("starting").is_none());
     let equipment = read_json(&workspace.files.equipment_json);
     assert_eq!(equipment[0]["id"], "Weapons_I");
     assert_eq!(equipment[0]["technology"], "Construction_I");
@@ -172,6 +187,16 @@ fn pages_that_unlock_nothing_to_produce_change_nothing() {
     assert!(matches!(error, AppError::NothingParsed { .. }));
     assert!(!workspace.files.technologies_json.exists());
     assert!(!workspace.files.equipment_json.exists());
+}
+
+#[test]
+fn a_country_page_with_no_starting_research_changes_nothing() {
+    let workspace = workspace();
+    save_research_pages(&workspace, &a_research_page());
+    fs::write(&workspace.files.politics_page, "<p>no research here</p>").unwrap();
+    let error = parse_technologies(&workspace.files).unwrap_err();
+    assert!(matches!(error, AppError::NothingParsed { .. }));
+    assert!(!workspace.files.technologies_json.exists());
 }
 
 #[test]

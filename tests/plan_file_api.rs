@@ -66,7 +66,7 @@ async fn the_file_is_indented_keeps_its_accents_and_ends_with_a_new_line() {
     let answer = export(&app, json!({"name": "Plan à Zürich"})).await;
 
     assert!(answer.body.starts_with(
-        "{\n  \"format\": \"hoi4-planner-plan\",\n  \"version\": 7,\n  \"name\": \"Plan à Zürich\","
+        "{\n  \"format\": \"hoi4-planner-plan\",\n  \"version\": 8,\n  \"name\": \"Plan à Zürich\","
     ));
     assert!(answer.body.ends_with("}\n"));
 }
@@ -500,30 +500,32 @@ async fn the_file_carries_the_production_lines_and_names_them() {
     let panel = json!({
         "focus_ids": ["Rhineland"],
         "focus_production": {"Rhineland": [
-            {"equipment": "Weapons_I", "factories": 10, "designer": "Porsche"},
-            {"equipment": "1936_Destroyer", "factories": "3"},
+            {"line": "l1", "equipment": "Weapons_I", "factories": 10, "designer": "Porsche"},
+            {"line": "l2", "equipment": "1936_Destroyer", "factories": "3"},
         ]},
     });
     let file = export(&app, panel).await.json();
     assert_eq!(
         file["focus_production"],
         json!({"Rhineland": [
-            {"equipment": "Weapons_I", "factories": 10, "designer": "Porsche"},
-            {"equipment": "1936_Destroyer", "factories": 3},
+            {"line": "l1", "equipment": "Weapons_I", "factories": 10, "designer": "Porsche"},
+            {"line": "l2", "equipment": "1936_Destroyer", "factories": 3},
         ]})
     );
     assert_eq!(
         file["focuses"][0]["production"],
         json!([
-            {"id": "Weapons_I", "name": "Weapons I", "factories": 10, "designer": "Porsche"},
-            {"id": "1936_Destroyer", "name": "1936 Destroyer", "factories": 3, "naval": true},
+            {"line": "l1", "change": "new", "id": "Weapons_I", "name": "Weapons I",
+             "factories": 10, "designer": "Porsche"},
+            {"line": "l2", "change": "new", "id": "1936_Destroyer", "name": "1936 Destroyer",
+             "factories": 3, "naval": true},
         ])
     );
 
     let answer = app.post("/api/plans/import", file).await.json();
     assert_eq!(
         answer["plan"]["focus_production"]["Rhineland"][0],
-        json!({"equipment": "Weapons_I", "factories": 10, "designer": "Porsche"})
+        json!({"line": "l1", "equipment": "Weapons_I", "factories": 10, "designer": "Porsche"})
     );
     assert_eq!(answer["unknown_equipment"], json!([]));
 }
@@ -541,7 +543,7 @@ async fn importing_says_which_items_this_catalog_has_lost() {
     assert_eq!(body["unknown_equipment"], json!(["Gone"]));
     assert_eq!(
         body["plan"]["focus_production"]["Rhineland"][1],
-        json!({"equipment": "Gone", "factories": 1})
+        json!({"line": "l2", "equipment": "Gone", "factories": 1})
     );
 }
 
@@ -557,10 +559,24 @@ async fn a_file_from_before_production_imports_with_none() {
 }
 
 #[tokio::test]
-async fn a_production_line_with_no_factory_is_refused() {
+async fn a_line_stopped_by_a_later_focus_is_said_so() {
+    let app = TestApp::with_production().await;
+    let panel = json!({
+        "focus_ids": ["Rhineland", "Anschluss"],
+        "focus_production": {
+            "Rhineland": [{"line": "l1", "equipment": "Weapons_I", "factories": 4}],
+            "Anschluss": [{"line": "l1", "equipment": "Weapons_I", "factories": 0}],
+        },
+    });
+    let file = export(&app, panel).await.json();
+    assert_eq!(file["focuses"][1]["production"][0]["change"], "stopped");
+}
+
+#[tokio::test]
+async fn a_production_line_with_fewer_than_no_factory_is_refused() {
     let app = TestApp::with_production().await;
     let mut file = a_file();
-    file["focus_production"] = json!({"Rhineland": [{"equipment": "Weapons_I", "factories": 0}]});
+    file["focus_production"] = json!({"Rhineland": [{"equipment": "Weapons_I", "factories": -1}]});
 
     let answer = app.post("/api/plans/import", file).await;
     assert_eq!(answer.status, StatusCode::BAD_REQUEST);

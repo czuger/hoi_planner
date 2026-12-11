@@ -5,11 +5,13 @@ mod common;
 use common::WIKI;
 use common::politics_markup::{
     all_of, completed, conditions, country_leaders, default_leader, halder, leader_row,
-    leader_trait, named_staff, not_completed, one_of, other, portrait, staff_row, staff_section,
-    staff_table, staff_trait, via_focus,
+    leader_trait, named_staff, not_completed, one_of, other, portrait, research_section,
+    research_tab, staff_row, staff_section, staff_table, staff_trait, via_focus,
 };
 use common::wiki_markup::wiki_link;
-use hoi4_planner::wiki::{PoliticsEntry, parse_leaders, parse_staff};
+use hoi4_planner::wiki::{
+    PoliticsEntry, StartingResearch, parse_leaders, parse_staff, parse_starting_research,
+};
 
 type Groups = Vec<Vec<String>>;
 
@@ -259,4 +261,63 @@ fn ids_tell_apart_one_person_in_two_tables_and_twice_in_one() {
             "Hermann_Göring__Chief_of_Airforce",
         ]
     );
+}
+
+fn names(names: &[&str]) -> Vec<String> {
+    names.iter().map(|name| name.to_string()).collect()
+}
+
+#[test]
+fn the_starting_research_is_read_per_start_date() {
+    let page = research_section(&[
+        research_tab(1936, &["Infantry Equipment I", "Truck"], &[]),
+        research_tab(1939, &["Infantry Equipment II"], &[]),
+    ]);
+    assert_eq!(
+        parse_starting_research(&page),
+        vec![
+            StartingResearch {
+                year: 1936,
+                names: names(&["Infantry Equipment I", "Truck"]),
+            },
+            StartingResearch {
+                year: 1939,
+                names: names(&["Infantry Equipment II"]),
+            },
+        ]
+    );
+}
+
+#[test]
+fn the_starting_research_skips_the_lists_for_a_dlc_turned_off_and_the_doctrines() {
+    let page = research_section(&[research_tab(
+        1936,
+        &["Improved Light Tank"],
+        &["Light Tank II"],
+    )]);
+    assert_eq!(
+        parse_starting_research(&page)[0].names,
+        names(&["Improved Light Tank"])
+    );
+}
+
+#[test]
+fn the_starting_research_keeps_only_the_names_of_a_line() {
+    let page = research_section(&[research_tab(
+        1936,
+        &[
+            "Inter-War Armored Car <a href=\"/La_R%C3%A9sistance\"><img alt=\"La Résistance\"></a>",
+            "<span class=\"tooltip\" title=\"This is special tech.\">Panzerschiff</span>",
+        ],
+        &[],
+    )]);
+    assert_eq!(
+        parse_starting_research(&page)[0].names,
+        names(&["Inter-War Armored Car", "Panzerschiff"])
+    );
+}
+
+#[test]
+fn a_page_without_a_research_section_starts_with_nothing() {
+    assert!(parse_starting_research("<p>nothing</p>").is_empty());
 }

@@ -37,8 +37,8 @@ pub struct Plan {
     /// `{technology id: staff id}`: the designer a planned technology is meant for, a note of
     /// intent that changes no date.
     pub technology_designers: BTreeMap<String, String>,
-    /// `{focus id: [production lines]}`: what factories are set to produce from the focus's
-    /// date, in their order.
+    /// `{focus id: [production lines]}`: the lines each focus starts, changes or stops, as
+    /// they stand from its date, in their order.
     pub focus_production: BTreeMap<String, Vec<ProductionLine>>,
     /// `{focus id: [doctrine ids]}`: the doctrines picked from the focus's date, in their order.
     pub focus_doctrines: BTreeMap<String, Vec<String>>,

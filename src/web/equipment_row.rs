@@ -13,17 +13,6 @@ pub struct EquipmentRow {
     pub cost_text: String,
 }
 
-/// The research areas the items come from, in page order.
-pub(crate) fn equipment_domains(equipment: &[Equipment]) -> Vec<String> {
-    let mut domains: Vec<String> = Vec::new();
-    for item in equipment {
-        if !domains.contains(&item.domain) {
-            domains.push(item.domain.clone());
-        }
-    }
-    domains
-}
-
 /// The catalog as rows, each knowing whether a heading goes above it.
 pub(crate) fn equipment_rows(equipment: Vec<Equipment>) -> Vec<EquipmentRow> {
     let mut rows: Vec<EquipmentRow> = Vec::with_capacity(equipment.len());

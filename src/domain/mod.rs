@@ -14,6 +14,7 @@ mod plan_echo;
 mod plan_fields;
 mod plan_file;
 mod plan_text;
+mod production_change;
 mod production_line;
 pub mod rules;
 mod schedule;
@@ -33,10 +34,13 @@ pub use focus::Focus;
 pub use game_event::{EventKind, GameEvent};
 pub use game_event_catalog::GameEventCatalog;
 pub use plan::{DRAFT_PLAN_ID, Plan};
-pub use plan_echo::{EchoDoctrine, EchoEvent, EchoProduction, EchoRow, EchoStaff, EchoTechnology};
+pub use plan_echo::{
+    EchoChange, EchoDoctrine, EchoEvent, EchoProduction, EchoRow, EchoStaff, EchoTechnology,
+};
 pub use plan_fields::{PlanFields, PlanFieldsError, posted_name};
 pub use plan_file::{FILE_FORMAT, PlanFile, PlanFileError, VERSION, read_plan_file};
 pub use plan_text::plan_text;
+pub use production_change::{ProductionChange, assign_line_ids, production_changes};
 pub use production_line::ProductionLine;
 pub use schedule::{ScheduleRow, completion_date, days_for, parse_start, schedule, total_days};
 pub use slug::slugify;

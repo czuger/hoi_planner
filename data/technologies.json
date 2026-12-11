@@ -10,7 +10,11 @@
     "year": 1918,
     "base_days": 165,
     "requires": [],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Infantry_Equipment_I",
@@ -27,7 +31,11 @@
         "Basic_Infantry_equipment"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Improved_Infantry_Equipment_I",
@@ -44,7 +52,10 @@
         "Infantry_Equipment_I"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1939
+    ]
   },
   {
     "id": "Infantry_Equipment_II",
@@ -61,7 +72,10 @@
         "Improved_Infantry_Equipment_I"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1939
+    ]
   },
   {
     "id": "Improved_Infantry_Equipment_II",
@@ -159,7 +173,10 @@
     "year": 1918,
     "base_days": 165,
     "requires": [],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1939
+    ]
   },
   {
     "id": "Support_Weapons_II",
@@ -176,7 +193,10 @@
         "Support_Weapons_I"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1939
+    ]
   },
   {
     "id": "Support_Weapons_III",
@@ -253,7 +273,11 @@
     "year": 1936,
     "base_days": 165,
     "requires": [],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Truck",
@@ -270,7 +294,11 @@
         "Early_Truck"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Motorized_Rocket_Artillery",
@@ -389,7 +417,11 @@
         "Early_Truck"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Basic_Armored_Car",
@@ -500,7 +532,11 @@
     "year": 1936,
     "base_days": 220,
     "requires": [],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Mountain_Infantry_II",
@@ -547,7 +583,10 @@
     "year": 1936,
     "base_days": 220,
     "requires": [],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1939
+    ]
   },
   {
     "id": "Paratroopers_II",
@@ -1153,7 +1192,11 @@
     "year": 1918,
     "base_days": 110,
     "requires": [],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Engineer_Company_I",
@@ -1170,7 +1213,11 @@
         "Support_Equipment"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Armored_Engineer_Company",
@@ -1255,7 +1302,11 @@
         "Support_Equipment"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Helicopter_Recon_Company",
@@ -1773,7 +1824,11 @@
     "year": 1910,
     "base_days": 165,
     "requires": [],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Armored_Train",
@@ -1902,7 +1957,11 @@
     "year": 1918,
     "base_days": 220,
     "requires": [],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Basic_Light_Tank_Chassis",
@@ -1919,7 +1978,11 @@
         "Inter-War_Tank_Development"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Improved_Light_Tank_Chassis",
@@ -1936,7 +1999,11 @@
         "Basic_Light_Tank_Chassis"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Advanced_Light_Tank_Chassis",
@@ -2000,7 +2067,10 @@
         "Inter-War_Tank_Development"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1939
+    ]
   },
   {
     "id": "Improved_Medium_Tank_Chassis",
@@ -2069,7 +2139,11 @@
         "Inter-War_Tank_Development"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Improved_Heavy_Tank_Chassis",
@@ -2197,7 +2271,11 @@
     "year": 1935,
     "base_days": 110,
     "requires": [],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Improved_Engine",
@@ -2417,7 +2495,11 @@
     "year": 1934,
     "base_days": 165,
     "requires": [],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Inter-War_Artillery",
@@ -2434,7 +2516,10 @@
         "Towed_Artillery"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1939
+    ]
   },
   {
     "id": "Improved_Artillery",
@@ -2573,7 +2658,11 @@
         "Towed_Artillery"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Anti-Air_Upgrade",
@@ -2709,7 +2798,10 @@
         "Towed_Artillery"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1939
+    ]
   },
   {
     "id": "Anti-Tank_Upgrade",
@@ -2914,7 +3006,10 @@
     "year": 1936,
     "base_days": 110,
     "requires": [],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1939
+    ]
   },
   {
     "id": "Radio",
@@ -2931,7 +3026,10 @@
         "Electronic_mechanical_engineering"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1939
+    ]
   },
   {
     "id": "Improved_Radio",
@@ -2978,7 +3076,10 @@
     "year": 1938,
     "base_days": 137,
     "requires": [],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1939
+    ]
   },
   {
     "id": "Centimetric_Radar",
@@ -3046,7 +3147,10 @@
         "Electronic_mechanical_engineering"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1939
+    ]
   },
   {
     "id": "Computing_Machine",
@@ -3063,7 +3167,10 @@
         "Mechanical_Computing"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1939
+    ]
   },
   {
     "id": "Improved_Computing_Machine",
@@ -3161,7 +3268,10 @@
     "year": 1936,
     "base_days": 165,
     "requires": [],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1939
+    ]
   },
   {
     "id": "Improved_Land_Forts",
@@ -3418,7 +3528,10 @@
     "year": 1936,
     "base_days": 165,
     "requires": [],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1939
+    ]
   },
   {
     "id": "Improved_machine_tools",
@@ -3435,7 +3548,10 @@
         "Basic_machine_tools"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1939
+    ]
   },
   {
     "id": "Advanced_machine_tools",
@@ -3452,7 +3568,10 @@
         "Improved_machine_tools"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1939
+    ]
   },
   {
     "id": "Assembly_line_production",
@@ -3647,6 +3766,9 @@
     ],
     "excludes": [
       "Concentrated_industry_I"
+    ],
+    "starting": [
+      1939
     ]
   },
   {
@@ -3664,7 +3786,10 @@
         "Dispersed_industry_I"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1939
+    ]
   },
   {
     "id": "Dispersed_industry_III",
@@ -3681,7 +3806,10 @@
         "Dispersed_industry_II"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1939
+    ]
   },
   {
     "id": "Dispersed_industry_IV",
@@ -3698,7 +3826,10 @@
         "Dispersed_industry_III"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1939
+    ]
   },
   {
     "id": "Dispersed_industry_V",
@@ -3728,7 +3859,10 @@
     "year": 1936,
     "base_days": 220,
     "requires": [],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1939
+    ]
   },
   {
     "id": "Construction_II",
@@ -3745,7 +3879,10 @@
         "Construction_I"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1939
+    ]
   },
   {
     "id": "Construction_III",
@@ -3762,7 +3899,10 @@
         "Construction_II"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1939
+    ]
   },
   {
     "id": "Construction_IV",
@@ -3779,7 +3919,10 @@
         "Construction_III"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1939
+    ]
   },
   {
     "id": "Construction_V",
@@ -3894,7 +4037,11 @@
     "year": 1936,
     "base_days": 110,
     "requires": [],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Fuel_refining_I",
@@ -3911,7 +4058,11 @@
         "Fuel_storage"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Fuel_refining_II",
@@ -3928,7 +4079,10 @@
         "Fuel_refining_I"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1939
+    ]
   },
   {
     "id": "Fuel_refining_III",
@@ -3996,7 +4150,11 @@
         "Fuel_storage"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Oil_processing",
@@ -4013,7 +4171,10 @@
         "Synthetic_oil_experiments"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1939
+    ]
   },
   {
     "id": "Improved_oil_processing",
@@ -4145,7 +4306,11 @@
     "year": 1933,
     "base_days": 220,
     "requires": [],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Basic_Small_Airframe",
@@ -4162,7 +4327,11 @@
         "Inter-War_Small_Airframe"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Improved_Small_Airframe",
@@ -4226,7 +4395,11 @@
     "year": 1933,
     "base_days": 220,
     "requires": [],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Basic_Medium_Airframe",
@@ -4243,7 +4416,11 @@
         "Inter-War_Medium_Airframe"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Improved_Medium_Airframe",
@@ -4307,7 +4484,11 @@
     "year": 1933,
     "base_days": 220,
     "requires": [],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Basic_Large_Airframe",
@@ -4439,7 +4620,11 @@
     "year": 1933,
     "base_days": 220,
     "requires": [],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Improved_Transport_Plane",
@@ -4486,7 +4671,11 @@
     "year": 1933,
     "base_days": 110,
     "requires": [],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Armor_Piercing_Bombs",
@@ -4533,7 +4722,11 @@
     "year": 1933,
     "base_days": 110,
     "requires": [],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Survivability_Studies",
@@ -4584,7 +4777,11 @@
         "Light_MG"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Large_Cannons",
@@ -4631,7 +4828,11 @@
     "year": 1933,
     "base_days": 110,
     "requires": [],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Air_Launched_Torpedoes",
@@ -4644,7 +4845,11 @@
     "year": 1933,
     "base_days": 110,
     "requires": [],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Improved_Air_Launched_Torpedoes",
@@ -4691,7 +4896,11 @@
     "year": 1933,
     "base_days": 110,
     "requires": [],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Aircraft_Construction",
@@ -4708,7 +4917,11 @@
         "Engines_I"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Range_Improvements",
@@ -4742,7 +4955,11 @@
         "Engines_I"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Engines_III",
@@ -4815,7 +5032,11 @@
     "year": 1922,
     "base_days": 165,
     "requires": [],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "1936_Destroyer",
@@ -4832,7 +5053,11 @@
         "Early_Destroyer"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "1940_Destroyer",
@@ -4883,7 +5108,11 @@
         "Early_Destroyer"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Depth_Charge_Thrower",
@@ -4968,7 +5197,11 @@
         "Early_Destroyer"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Active_Sonar",
@@ -4998,7 +5231,11 @@
     "year": 1922,
     "base_days": 165,
     "requires": [],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "1936_Cruiser",
@@ -5015,7 +5252,11 @@
         "Early_Cruiser"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "1940_Cruiser",
@@ -5032,7 +5273,10 @@
         "1936_Cruiser"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1939
+    ]
   },
   {
     "id": "1944_Cruiser",
@@ -5079,7 +5323,11 @@
     "year": 1936,
     "base_days": 55,
     "requires": [],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Inclined_Belt_Armor_Scheme",
@@ -5096,7 +5344,10 @@
         "Basic_Cruiser_Armor_Scheme"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1939
+    ]
   },
   {
     "id": "All-or-Nothing_Armor_Scheme",
@@ -5126,7 +5377,11 @@
     "year": 1922,
     "base_days": 192,
     "requires": [],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "1936_Heavy_Ship",
@@ -5143,7 +5398,11 @@
         "Early_Heavy_Ship"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "1940_Heavy_Ship",
@@ -5190,7 +5449,10 @@
     "year": 1922,
     "base_days": 192,
     "requires": [],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1939
+    ]
   },
   {
     "id": "1936_Carrier",
@@ -5207,7 +5469,10 @@
         "Deck_Conversions"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1939
+    ]
   },
   {
     "id": "1940_Carrier",
@@ -5288,7 +5553,11 @@
         "Basic_Torpedo"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "1936_Submarine",
@@ -5305,7 +5574,11 @@
         "Early_Submarine"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "1940_Submarine",
@@ -5416,7 +5689,11 @@
     "year": null,
     "base_days": null,
     "requires": [],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Pre-Dreadnought_Ships",
@@ -5429,7 +5706,11 @@
     "year": null,
     "base_days": null,
     "requires": [],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Coastal_Defense_Ships",
@@ -5455,7 +5736,11 @@
     "year": 1922,
     "base_days": 110,
     "requires": [],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Basic_Light_Battery",
@@ -5472,7 +5757,11 @@
         "Naval_Gunnery"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Basic_Medium_Battery",
@@ -5506,7 +5795,11 @@
         "Naval_Gunnery"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Improved_Light_Battery",
@@ -5557,7 +5850,10 @@
         "Armor-Piercing_Capped_Shell"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1939
+    ]
   },
   {
     "id": "Advanced_Light_Battery",
@@ -5693,7 +5989,10 @@
         "Basic_Heavy_Battery"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1939
+    ]
   },
   {
     "id": "Super-Heavy_Armor_Piercing_Shell",
@@ -5791,7 +6090,11 @@
     "year": 1922,
     "base_days": 220,
     "requires": [],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Improved_Ship_Torpedo_Launcher",
@@ -5808,7 +6111,11 @@
         "Basic_Torpedo"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Advanced_Ship_Torpedo_Launcher",
@@ -6000,7 +6307,11 @@
     "year": 1922,
     "base_days": 165,
     "requires": [],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Landing_Craft",
@@ -6081,7 +6392,11 @@
     "year": 1922,
     "base_days": 220,
     "requires": [],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Magnetic_Mine",
@@ -6200,7 +6515,11 @@
         "Contact_Mine"
       ]
     ],
-    "excludes": []
+    "excludes": [],
+    "starting": [
+      1936,
+      1939
+    ]
   },
   {
     "id": "Torpedo-tube_Mine_Deployment",

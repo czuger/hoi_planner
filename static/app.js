@@ -44,15 +44,14 @@
     designers: {},      // technology id -> the staff id of the designer it is meant for
     comments: {},       // focus id -> comment ids, which only this page knows
     commentText: {},    // comment id -> text
-    production: {},     // focus id -> production line ids, which only this page knows
-    productionLine: {}, // production line id -> {equipment, factories, designer}
+    production: {},     // focus id -> [{line, equipment, factories, designer}], what it changes
     doctrines: {},      // focus id -> doctrine ids
     events: {},         // focus id -> event and decision ids
     eventOptions: {}    // event id -> the place, from 0, of the option it is meant to take
   };
   var catalog = {};     // focus id -> {name, icon}, read off the rendered rows
   var dates = {};       // focus id -> when it completes, as the lines write it
-  var selected = null;  // the line the technology and staff tabs attach to
+  var selected = null;  // the line the staff, doctrine and event tabs attach to
   var currentId = null; // the saved plan being edited, if any
   var listEl = $("#focus-list");
   var linesEl = $("#lines");
@@ -303,6 +302,7 @@
     say: say,
     edited: edited,
     selectedFocus: function () { return selected; },
+    select: function (id) { selected = id; render(); },
     dateOf: function (id) { return dates[id] || null; },
     focusName: function (id) { return catalog[id] ? catalog[id].name : null; },
     startYear: function () { return startDate().getFullYear(); }
@@ -324,7 +324,7 @@
     var i = state.plan.indexOf(row.dataset.id);
     if (i === -1) {
       state.plan.push(row.dataset.id);
-      // A focus just added is the one its technologies and staff are picked for.
+      // A focus just added is the one its staff, doctrines and events are picked for.
       selected = row.dataset.id;
     } else {
       drop(i);
@@ -344,12 +344,12 @@
     var techs = (state.technologies[id] || []).length;
     var members = (state.staff[id] || []).length;
     var notes = (state.comments[id] || []).length;
-    var made = (state.production[id] || []).length;
+    var made = productionPane.changesOn(id);
     var doctrines = (state.doctrines[id] || []).length;
     var happenings = (state.events[id] || []).length;
     if (techs) lost.push(techs + " technologie(s)");
     if (members) lost.push(members + " membre(s) de l'état-major");
-    if (made) lost.push(made + " ligne(s) de production");
+    if (made) lost.push(made + " modification(s) de production");
     if (doctrines) lost.push(doctrines + " doctrine(s)");
     if (happenings) lost.push(happenings + " événement(s) ou décision(s)");
     if (notes) lost.push(notes + " commentaire(s)");
@@ -357,7 +357,6 @@
     delete state.technologies[id];
     delete state.staff[id];
     delete state.comments[id];
-    (state.production[id] || []).forEach(function (lineId) { delete state.productionLine[lineId]; });
     delete state.production[id];
     delete state.doctrines[id];
     delete state.events[id];
@@ -417,7 +416,6 @@
     state.comments = {};
     state.commentText = {};
     state.production = {};
-    state.productionLine = {};
     state.doctrines = {};
     state.events = {};
     state.eventOptions = {};

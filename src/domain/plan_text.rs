@@ -1,7 +1,7 @@
 use chrono::{Datelike, NaiveDate};
 
 use crate::domain::{
-    EchoDoctrine, EchoEvent, EchoProduction, EchoRow, EventKind, PlanFile, parse_start,
+    EchoChange, EchoDoctrine, EchoEvent, EchoProduction, EchoRow, EventKind, PlanFile, parse_start,
 };
 
 /// The months as the page writes them (`MONTHS` in `static/app.js`).
@@ -78,19 +78,58 @@ fn focus_block(row: &EchoRow, days_per_focus: i64) -> String {
     block
 }
 
-/// `10 usines · Weapons I (Rheinmetall)`, or `chantiers` for a hull.
+/// What a focus does to a production line: `10 usines · Weapons I (Rheinmetall)` when it
+/// starts it (`chantiers` for a hull), `Weapons I → Weapons II : 5 → 10 usines, concepteur
+/// Rheinmetall` when it changes it, `Weapons I arrêtée` when it stops it.
 fn production_line(line: &EchoProduction) -> String {
-    let kind = match (line.naval, line.factories) {
-        (true, 1) => "chantier",
-        (true, _) => "chantiers",
-        (false, 1) => "usine",
-        (false, _) => "usines",
+    match line.change {
+        EchoChange::New => {
+            let mut text = format!("{} · {}", factories(line.factories, line.naval), line.name);
+            if let Some(designer) = &line.designer {
+                text.push_str(&format!(" ({designer})"));
+            }
+            text
+        }
+        EchoChange::Stopped => format!("{} arrêtée", line.name),
+        EchoChange::Changed => changed_line(line),
+    }
+}
+
+/// `Weapons I → Weapons II : 5 → 10 usines, concepteur Rheinmetall`, each part only when it
+/// changes.
+fn changed_line(line: &EchoProduction) -> String {
+    let mut text = match &line.name_before {
+        Some(before) => format!("{before} → {}", line.name),
+        None => line.name.clone(),
     };
-    let mut text = format!("{} {kind} · {}", line.factories, line.name);
-    if let Some(designer) = &line.designer {
-        text.push_str(&format!(" ({designer})"));
+    let mut parts = Vec::new();
+    if let Some(before) = line.factories_before {
+        parts.push(format!(
+            "{before} → {}",
+            factories(line.factories, line.naval)
+        ));
+    }
+    if line.designer_changed {
+        parts.push(match &line.designer {
+            Some(designer) => format!("concepteur {designer}"),
+            None => "sans concepteur".to_string(),
+        });
+    }
+    if !parts.is_empty() {
+        text.push_str(&format!(" : {}", parts.join(", ")));
     }
     text
+}
+
+/// `10 usines`, `1 chantier`.
+fn factories(count: i64, naval: bool) -> String {
+    let kind = match (naval, count) {
+        (true, 0 | 1) => "chantier",
+        (true, _) => "chantiers",
+        (false, 0 | 1) => "usine",
+        (false, _) => "usines",
+    };
+    format!("{count} {kind}")
 }
 
 /// `Wolfpacks (Mer › Submarines)`, or `Mobile Warfare (Terre)` for a grand doctrine.
@@ -177,6 +216,7 @@ mod tests {
             base_days: Some(220),
             requires: Vec::new(),
             excludes: Vec::new(),
+            starting: Vec::new(),
         }])
     }
 
@@ -215,8 +255,9 @@ mod tests {
         ])
     }
 
-    fn line(equipment: &str, factories: i64, designer: Option<&str>) -> ProductionLine {
+    fn line(id: &str, equipment: &str, factories: i64, designer: Option<&str>) -> ProductionLine {
         ProductionLine {
+            line: id.to_string(),
             equipment: equipment.to_string(),
             factories,
             designer: designer.map(ToString::to_string),
@@ -372,9 +413,9 @@ mod tests {
         plan.focus_production.insert(
             "Rhineland".to_string(),
             vec![
-                line("Weapons_I", 10, Some("Porsche")),
-                line("Weapons_I", 1, None),
-                line("1936_Destroyer", 3, None),
+                line("l1", "Weapons_I", 10, Some("Porsche")),
+                line("l2", "Weapons_I", 1, None),
+                line("l3", "1936_Destroyer", 3, None),
             ],
         );
         attach(&mut plan, "Rhineland", &["note"]);
@@ -384,6 +425,29 @@ mod tests {
              Production : 10 usines · Weapons I (Porsche), 1 usine · Weapons I, \
              3 chantiers · 1936 Destroyer\n   \
              Commentaires : note\n"
+        ));
+    }
+
+    #[test]
+    fn a_later_focus_says_what_it_changes_on_a_line_and_which_it_stops() {
+        let mut plan = fields(&["Rhineland", "Anschluss"]);
+        plan.focus_production.insert(
+            "Rhineland".to_string(),
+            vec![
+                line("l1", "Weapons_I", 5, None),
+                line("l2", "1936_Destroyer", 3, None),
+            ],
+        );
+        plan.focus_production.insert(
+            "Anschluss".to_string(),
+            vec![
+                line("l1", "Weapons_I", 10, Some("Porsche")),
+                line("l2", "1936_Destroyer", 0, None),
+            ],
+        );
+        let text = text_of(None, plan, &catalog());
+        assert!(text.contains(
+            "   Production : Weapons I : 5 → 10 usines, concepteur Porsche, 1936 Destroyer arrêtée\n"
         ));
     }
 

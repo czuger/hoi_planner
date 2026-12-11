@@ -167,3 +167,46 @@ pub fn conditions(items: &[String], visible: &[String]) -> String {
     }
     cell
 }
+
+/// One tab of the *Research* section: the technologies the country starts `year` with, a
+/// list `without` a DLC after them, then the doctrine table, which is not research.
+pub fn research_tab(year: i64, names: &[&str], without: &[&str]) -> String {
+    let items = |names: &[&str]| -> String {
+        names
+            .iter()
+            .map(|name| format!("<li>{name}</li>\n"))
+            .collect()
+    };
+    let dlc_off = if without.is_empty() {
+        String::new()
+    } else {
+        format!(
+            "<hr>\n<p><i>Armor without <a href=\"/No_Step_Back\" title=\"No Step Back\">\
+             No Step Back</a></i>:\n</p>\n<ul>{}</ul>\n",
+            items(without)
+        )
+    };
+    format!(
+        "<article class=\"tabber__panel\" data-title=\"{year}\" id=\"{year}-0\"><table class=\"wikitable\">\n\
+         <tbody><tr>\n<th style=\"width:20em;\">Army Technology\n</th>\n\
+         <th style=\"width:20em;\">Naval Technology\n</th></tr>\n<tr style=\"vertical-align: top;\">\n\
+         <td>\n<ul>{}</ul>\n{dlc_off}</td>\n<td>\n</td></tr></tbody></table>\n\
+         <table class=\"wikitable\">\n<tbody><tr>\n<th style=\"width:20em;\">Army Doctrines\n</th></tr>\n\
+         <tr><td>\n<ul><li><a href=\"/Mobile_Warfare\">Mobile Warfare</a></li></ul>\n</td></tr>\
+         </tbody></table></article>",
+        items(names)
+    )
+}
+
+/// The country page's *Research* section, its tabs inside, and a heading after it.
+pub fn research_section(tabs: &[String]) -> String {
+    format!(
+        "<h2><span class=\"mw-headline\" id=\"Technology\">Technology</span></h2>\n\
+         <h3><span class=\"mw-headline\" id=\"Research\">Research</span></h3>\n\
+         <p>Germany begins with 4 research slots available.</p>\n\
+         <div class=\"tabber tabber--live\"><section class=\"tabber__section\">{}</section></div>\n\
+         <h3><span class=\"mw-headline\" id=\"Cosmetic_names\">Cosmetic names</span></h3>\n\
+         <ul><li>Not research</li></ul>\n",
+        tabs.concat()
+    )
+}

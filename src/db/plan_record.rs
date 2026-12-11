@@ -7,7 +7,7 @@ use sqlx::FromRow;
 
 use crate::db::store::Store;
 use crate::domain::rules::DEFAULT_START_TEXT;
-use crate::domain::{DRAFT_PLAN_ID, Plan, PlanFields};
+use crate::domain::{DRAFT_PLAN_ID, Plan, PlanFields, assign_line_ids};
 use crate::error::AppError;
 
 /// The columns of a plan, in the order `PlanRow` reads them; a macro, as sqlx takes only
@@ -220,6 +220,9 @@ fn now() -> String {
 }
 
 fn into_plan(row: PlanRow) -> Result<Plan, AppError> {
+    // A plan stored before lines could change has none numbered.
+    let mut focus_production = from_json(&row.focus_production)?;
+    assign_line_ids(&mut focus_production);
     Ok(Plan {
         id: row.slug,
         name: row.name,
@@ -231,7 +234,7 @@ fn into_plan(row: PlanRow) -> Result<Plan, AppError> {
         focus_staff: from_json(&row.focus_staff)?,
         focus_comments: from_json(&row.focus_comments)?,
         technology_designers: from_json(&row.technology_designers)?,
-        focus_production: from_json(&row.focus_production)?,
+        focus_production,
         focus_doctrines: from_json(&row.focus_doctrines)?,
         focus_events: from_json(&row.focus_events)?,
         event_options: from_json(&row.event_options)?,

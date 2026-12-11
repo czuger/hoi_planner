@@ -32,4 +32,7 @@ pub struct Technology {
     /// The technologies this one cannot share a plan with; both sides carry the other.
     #[serde(default)]
     pub excludes: Vec<String>,
+    /// The start years (1936, 1939) Germany begins the game with it in, from the country page.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub starting: Vec<i64>,
 }

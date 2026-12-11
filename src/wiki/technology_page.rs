@@ -265,6 +265,7 @@ fn new_technology(
         base_days: number_in(tree, row.get("Base time").copied()),
         requires,
         excludes,
+        starting: Vec::new(),
     }
 }
 

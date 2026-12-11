@@ -4,8 +4,8 @@ use serde::Serialize;
 use serde_json::Value;
 use thiserror::Error;
 
-use crate::domain::ProductionLine;
 use crate::domain::rules::{DEFAULT_DAYS_PER_FOCUS, MAX_LINE_FACTORIES};
+use crate::domain::{ProductionLine, assign_line_ids};
 
 /// Why a posted body is not a plan.
 #[derive(Debug, Clone, PartialEq, Eq, Error)]
@@ -65,11 +65,13 @@ pub enum PlanFieldsError {
     ProductionNotAnObject,
     /// A value of `focus_production` is not a list of production lines.
     #[error(
-        "focus_production doit contenir des listes de lignes de production (equipment, factories, designer)."
+        "focus_production doit contenir des listes de lignes de production (line, equipment, factories, designer)."
     )]
     ProductionNotLines,
-    /// A production line takes no factory, or more than any country has.
-    #[error("Une ligne de production prend de 1 à {MAX_LINE_FACTORIES} usines.")]
+    /// A production line takes fewer factories than none, or more than any country has.
+    #[error(
+        "Une ligne de production prend de 0 à {MAX_LINE_FACTORIES} usines (0 arrête la ligne)."
+    )]
     FactoriesOutOfRange,
     /// `focus_doctrines` is not an object.
     #[error("focus_doctrines doit être un objet.")]
@@ -327,7 +329,11 @@ fn focus_production(
                 .collect::<Result<_, _>>()?;
             Ok((focus_id.clone(), lines))
         })
-        .collect()
+        .collect::<Result<_, _>>()
+        .map(|mut production| {
+            assign_line_ids(&mut production);
+            production
+        })
 }
 
 /// `{event id: option}`, each option the place of one in the event's list, from 0.
@@ -349,8 +355,14 @@ fn event_options(value: Option<&Value>) -> Result<BTreeMap<String, i64>, PlanFie
         .collect()
 }
 
-/// `{equipment, factories, designer}`, the designer left out, `null` or empty when none is chosen.
+/// `{line, equipment, factories, designer}`: the line left out in a plan from before lines
+/// could change, the designer left out, `null` or empty when none is chosen.
 fn production_line(value: &Value) -> Result<ProductionLine, PlanFieldsError> {
+    let line = match value.get("line") {
+        None | Some(Value::Null) => String::new(),
+        Some(Value::String(id)) => id.clone(),
+        Some(_) => return Err(PlanFieldsError::ProductionNotLines),
+    };
     let equipment = value
         .get("equipment")
         .and_then(Value::as_str)
@@ -360,7 +372,7 @@ fn production_line(value: &Value) -> Result<ProductionLine, PlanFieldsError> {
         .get("factories")
         .and_then(whole_number)
         .ok_or(PlanFieldsError::ProductionNotLines)?;
-    if !(1..=MAX_LINE_FACTORIES).contains(&factories) {
+    if !(0..=MAX_LINE_FACTORIES).contains(&factories) {
         return Err(PlanFieldsError::FactoriesOutOfRange);
     }
     let designer = match value.get("designer") {
@@ -369,6 +381,7 @@ fn production_line(value: &Value) -> Result<ProductionLine, PlanFieldsError> {
         Some(_) => return Err(PlanFieldsError::ProductionNotLines),
     };
     Ok(ProductionLine {
+        line,
         equipment: equipment.to_string(),
         factories,
         designer,
@@ -609,6 +622,28 @@ mod tests {
     }
 
     #[test]
+    fn a_line_keeps_its_id_and_one_from_before_ids_gets_one() {
+        let fields = read(json!({"focus_production": {
+            "A": [{"line": "l1", "equipment": "Weapons_I", "factories": 10}],
+            "B": [{"equipment": "Truck", "factories": 3}, {"line": "l1", "equipment": "Weapons_I", "factories": 0}],
+        }}))
+        .unwrap();
+        assert_eq!(fields.focus_production["A"][0].line, "l1");
+        assert_eq!(fields.focus_production["B"][0].line, "l2");
+        assert_eq!(fields.focus_production["B"][1].line, "l1");
+    }
+
+    #[test]
+    fn a_line_id_must_be_text() {
+        assert_eq!(
+            read(
+                json!({"focus_production": {"A": [{"line": 3, "equipment": "Truck", "factories": 2}]}})
+            ),
+            Err(PlanFieldsError::ProductionNotLines)
+        );
+    }
+
+    #[test]
     fn focus_production_must_be_an_object_of_lists_of_lines() {
         assert_eq!(
             read(json!({"focus_production": ["Truck"]})),
@@ -631,8 +666,13 @@ mod tests {
     }
 
     #[test]
-    fn a_production_line_takes_at_least_one_factory_and_not_too_many() {
-        for factories in [0, -3, MAX_LINE_FACTORIES + 1] {
+    fn a_production_line_takes_no_factory_to_stop_but_not_fewer_nor_too_many() {
+        let stopped = read(
+            json!({"focus_production": {"A": [{"line": "l1", "equipment": "Truck", "factories": 0}]}}),
+        )
+        .unwrap();
+        assert_eq!(stopped.focus_production["A"][0].factories, 0);
+        for factories in [-3, MAX_LINE_FACTORIES + 1] {
             assert_eq!(
                 read(
                     json!({"focus_production": {"A": [{"equipment": "Truck", "factories": factories}]}})

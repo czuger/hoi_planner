@@ -5,9 +5,7 @@
   <div class="col">
     <div class="tabs" role="tablist">
       <button class="tab on" data-pane="focus" role="tab">Focus <span class="count" id="focus-count">{{ rows.len() }}</span></button>
-      <button class="tab" data-pane="tech" role="tab">Technologies <span class="count" id="tech-count">{{ tech_rows.len() }}</span></button>
       <button class="tab" data-pane="staff" role="tab">État-major <span class="count" id="staff-count">{{ staff_rows.len() }}</span></button>
-      <button class="tab" data-pane="prod" role="tab">Production <span class="count" id="prod-count">{{ equipment_rows.len() }}</span></button>
       <button class="tab" data-pane="doct" role="tab">Doctrines <span class="count" id="doct-count">{{ doctrine_rows.len() }}</span></button>
       <button class="tab" data-pane="event" role="tab">Événements <span class="count" id="event-count">{{ event_rows.len() }}</span></button>
     </div>
@@ -43,54 +41,6 @@
       </div>
     </div>
 
-    <div class="pane compact hidden" id="tech-pane">
-      <div class="toolbar">
-        <input type="search" id="tech-q" placeholder="Chercher une technologie…" autocomplete="off">
-        <select id="tech-domain">
-          <option value="">Tous les domaines</option>
-          {% for domain in domains %}
-            <option value="{{ domain }}">{{ domain }}</option>
-          {% endfor %}
-        </select>
-        <label class="sub"><input type="checkbox" id="tech-hide"> masquer les planifiées</label>
-        <label class="sub" title="Masquer celles dont le plan ne remplit pas encore les prérequis à la ligne choisie, et celles déjà acquises au début du plan">
-          <input type="checkbox" id="tech-ready" checked> seulement les disponibles</label>
-        <label class="sub" title="Les technologies secrètes et les projets spéciaux, sans année : la plupart viennent du focus d'un autre pays">
-          <input type="checkbox" id="tech-secret"> technologies secrètes</label>
-      </div>
-
-      <div class="list" id="tech-list">
-        {% for row in tech_rows %}
-          {% if row.opens_domain %}
-            <div class="domain" data-domain="{{ row.technology.domain }}">{{ row.technology.domain }}</div>
-          {% endif %}
-          {% if row.opens_section %}
-            <div class="section">{{ row.technology.section }}</div>
-          {% endif %}
-          <div class="row" data-id="{{ row.technology.id }}" data-name="{{ row.search_name }}"
-               data-domain="{{ row.technology.domain }}" data-year="{{ row.year_text }}"
-               title="{{ row.technology.name }}"
-               data-requires="{{ row.requires_json }}"
-               data-excludes="{{ row.excludes_json }}">
-            {% if row.technology.icon.is_empty() %}<span class="noicon"></span>{% else %}<img src="{{ row.technology.icon }}" alt="" loading="lazy">{% endif %}
-            <span class="nm">{{ row.technology.name }}</span>
-            <span class="facts">{{ row.year_text }}{% if let Some(days) = row.technology.base_days %} · {{ days }} j{% endif %}</span>
-            <span class="add">+</span>
-          </div>
-        {% endfor %}
-      </div>
-
-      <div id="designer-list" hidden>
-        {% for row in designer_rows %}
-          <div class="row" data-id="{{ row.member.id }}" data-post="{{ row.member.section }}"
-               data-requires="{{ row.requires_json }}"
-               data-excludes="{{ row.excludes_json }}">
-            <span class="nm">{{ row.member.name }}</span>
-          </div>
-        {% endfor %}
-      </div>
-    </div>
-
     <div class="pane compact hidden" id="staff-pane">
       <div class="toolbar">
         <input type="search" id="staff-q" placeholder="Chercher un nom…" autocomplete="off">
@@ -118,37 +68,6 @@
             {% if row.member.icon.is_empty() %}<span class="noicon"></span>{% else %}<img src="{{ row.member.icon }}" alt="" loading="lazy">{% endif %}
             <span class="nm">{{ row.member.name }}</span>
             <span class="facts"></span>
-            <span class="add">+</span>
-          </div>
-        {% endfor %}
-      </div>
-    </div>
-
-    <div class="pane compact hidden" id="prod-pane">
-      <div class="toolbar">
-        <input type="search" id="prod-q" placeholder="Chercher un équipement…" autocomplete="off">
-        <select id="prod-domain">
-          <option value="">Tous les domaines</option>
-          {% for domain in equipment_domains %}
-            <option value="{{ domain }}">{{ domain }}</option>
-          {% endfor %}
-        </select>
-        <label class="sub" title="Masquer ceux dont la technologie n'est ni acquise au début du plan, ni planifiée à la ligne choisie ou avant">
-          <input type="checkbox" id="prod-ready" checked> seulement les disponibles</label>
-      </div>
-
-      <div class="list" id="prod-list">
-        {% for row in equipment_rows %}
-          {% if row.opens_domain %}
-            <div class="domain">{{ row.item.domain }}</div>
-          {% endif %}
-          <div class="row" data-id="{{ row.item.id }}" data-name="{{ row.search_name }}"
-               data-domain="{{ row.item.domain }}" data-technology="{{ row.item.technology }}"
-               data-cost="{{ row.cost_text }}"{% if row.item.naval %} data-naval{% endif %}
-               title="{{ row.item.name }}">
-            {% if row.item.icon.is_empty() %}<span class="noicon"></span>{% else %}<img src="{{ row.item.icon }}" alt="" loading="lazy">{% endif %}
-            <span class="nm">{{ row.item.name }}</span>
-            <span class="facts">coût {{ row.cost_text }}</span>
             <span class="add">+</span>
           </div>
         {% endfor %}
@@ -253,7 +172,7 @@
       <button id="delete">Supprimer</button>
     </div>
 
-    <div class="heads"><span>Focus</span><span>Technologies</span><span>État-major</span><span>Production</span><span>Doctrines</span><span>Événements</span><span>Commentaires</span></div>
+    <div class="heads"><span>Focus</span><span title="Technologies : 🔬 là où un focus en recherche">Tech.</span><span>État-major</span><span title="Production : 🔧 là où un focus la modifie">Prod.</span><span>Doctrines</span><span>Événements</span><span>Commentaires</span></div>
     <div class="plan" id="lines"></div>
 
     <div class="foot">
@@ -281,12 +200,126 @@
     </div>
   </form>
 </dialog>
+
+<div id="designer-list" hidden>
+  {% for row in designer_rows %}
+    <div class="row" data-id="{{ row.member.id }}" data-post="{{ row.member.section }}"
+         data-requires="{{ row.requires_json }}"
+         data-excludes="{{ row.excludes_json }}"
+         data-icon="{{ row.member.icon }}">
+      <span class="nm">{{ row.member.name }}</span>
+    </div>
+  {% endfor %}
+</div>
+
+<dialog id="tech-screen" aria-labelledby="ts-focus">
+  <div class="ps-head">
+    <button id="ts-prev" title="Focus précédent">◀</button>
+    <img id="ts-icon" alt="" hidden>
+    <div class="ps-title"><strong id="ts-focus"></strong><span id="ts-date" class="sub"></span></div>
+    <button id="ts-next" title="Focus suivant">▶</button>
+    <span class="grow"></span>
+    <span id="ts-total" class="ps-total"></span>
+    <button id="ts-close" title="Fermer (Échap)">✕</button>
+  </div>
+  <div class="ps-tabs ts-tabs" role="tablist">
+    {% for domain in domains %}
+      <button class="ps-tab{% if loop.first %} on{% endif %}" data-tab="{{ domain }}" role="tab">{{ domain }} <span class="count"></span></button>
+    {% endfor %}
+  </div>
+  <div class="ts-bar">
+    <input type="search" id="ts-q" placeholder="Chercher une technologie…" autocomplete="off">
+    <label class="sub" title="Les technologies secrètes et les projets spéciaux, sans année : la plupart viennent du focus d'un autre pays">
+      <input type="checkbox" id="ts-secret"> technologies secrètes</label>
+    <span class="ts-legend sub">
+      <span class="ts-key base">de base</span><span class="ts-key done">acquise</span><span class="ts-key here">ici</span><span class="ts-key later">plus tard</span><span class="ts-key open">disponible</span><span class="ts-key locked">bloquée</span>
+    </span>
+    <span class="grow"></span>
+    <span id="ts-status" class="status ok"></span>
+  </div>
+  <div class="ts-tree" id="ts-tree"></div>
+  <div id="tech-list" hidden>
+    {% for row in tech_rows %}
+      <div class="row" data-id="{{ row.technology.id }}" data-name="{{ row.search_name }}"
+           data-domain="{{ row.technology.domain }}" data-section="{{ row.technology.section }}"
+           data-year="{{ row.year_text }}" data-days="{{ row.days_text }}"
+           data-starting="{{ row.starting_text }}"
+           data-icon="{{ row.technology.icon }}"
+           data-requires="{{ row.requires_json }}"
+           data-excludes="{{ row.excludes_json }}">
+        <span class="nm">{{ row.technology.name }}</span>
+      </div>
+    {% endfor %}
+  </div>
+</dialog>
+
+<dialog id="prod-screen" aria-labelledby="ps-focus">
+  <svg class="ps-symbols" aria-hidden="true">
+    <symbol id="ps-factory" viewBox="0 0 16 16">
+      <path d="M1 15V8l4-3v3l4-3v3l3-2.2V1.5h2.5V15z"/>
+      <path class="lit" d="M3 10.5h2v2H3zm4 0h2v2H7zm4 0h2v2h-2z"/>
+    </symbol>
+    <symbol id="ps-dockyard" viewBox="0 0 16 16">
+      <path d="M2 1h2v9H2zM2 1h12.5v1.8H4z"/>
+      <path class="lit" d="M11.6 2.8h.9v3.4h-.9zM10.9 6.2h2.3v1.3h-2.3z"/>
+      <path d="M.5 10h15l-2 4.8h-11z"/>
+    </symbol>
+  </svg>
+  <div class="ps-head">
+    <button id="ps-prev" title="Focus précédent">◀</button>
+    <img id="ps-icon" alt="" hidden>
+    <div class="ps-title"><strong id="ps-focus"></strong><span id="ps-date" class="sub"></span></div>
+    <button id="ps-next" title="Focus suivant">▶</button>
+    <span class="grow"></span>
+    <span id="ps-total" class="ps-total"></span>
+    <button id="ps-close" title="Fermer (Échap)">✕</button>
+  </div>
+  <div class="ps-tabs" role="tablist">
+    <button class="ps-tab on" data-tab="land" role="tab">Équipement <span class="count"></span></button>
+    <button class="ps-tab" data-tab="armor" role="tab">Blindés <span class="count"></span></button>
+    <button class="ps-tab" data-tab="air" role="tab">Aviation <span class="count"></span></button>
+    <button class="ps-tab" data-tab="naval" role="tab">Marine <span class="count"></span></button>
+  </div>
+  <div class="ps-body">
+    <div class="ps-lines" id="ps-lines"></div>
+    <aside class="ps-picker hidden" id="ps-picker">
+      <div class="ps-picker-head">
+        <strong id="ps-picker-title"></strong>
+        <span class="grow"></span>
+        <button id="ps-picker-close" title="Fermer la liste (Échap)">✕</button>
+      </div>
+      <div class="toolbar">
+        <input type="search" id="prod-q" placeholder="Chercher un équipement…" autocomplete="off">
+        <label class="sub" title="Masquer ceux dont la technologie n'est ni acquise de base, ni planifiée à cette ligne ou avant">
+          <input type="checkbox" id="prod-ready" checked> seulement les disponibles</label>
+      </div>
+      <div class="list compact" id="prod-list">
+        {% for row in equipment_rows %}
+          {% if row.opens_domain %}
+            <div class="domain">{{ row.item.domain }}</div>
+          {% endif %}
+          <div class="row" data-id="{{ row.item.id }}" data-name="{{ row.search_name }}"
+               data-domain="{{ row.item.domain }}" data-technology="{{ row.item.technology }}"
+               data-cost="{{ row.cost_text }}"{% if row.item.naval %} data-naval{% endif %}
+               title="{{ row.item.name }}">
+            {% if row.item.icon.is_empty() %}<span class="noicon"></span>{% else %}<img src="{{ row.item.icon }}" alt="" loading="lazy">{% endif %}
+            <span class="nm">{{ row.item.name }}</span>
+            <span class="facts">coût {{ row.cost_text }}</span>
+            <span class="add">+</span>
+          </div>
+        {% endfor %}
+      </div>
+    </aside>
+  </div>
+</dialog>
 {% endblock %}
 
 {% block scripts %}
 <script src="static/common.js"></script>
+<script src="static/technology_screen.js"></script>
 <script src="static/technologies.js"></script>
 <script src="static/staff.js"></script>
+<script src="static/production_screen.js"></script>
 <script src="static/production.js"></script>
 <script src="static/doctrines.js"></script>
 <script src="static/events.js"></script>

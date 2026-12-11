@@ -5,7 +5,7 @@ use crate::domain::{Plan, StaffMember};
 use crate::error::AppError;
 use crate::web::app_state::AppState;
 use crate::web::doctrine_row::{DoctrineRow, doctrine_folders, doctrine_rows};
-use crate::web::equipment_row::{EquipmentRow, equipment_domains, equipment_rows};
+use crate::web::equipment_row::{EquipmentRow, equipment_rows};
 use crate::web::event_row::{EventRow, event_rows, event_sections};
 use crate::web::focus_row::{FocusRow, focus_rows, unique_sections};
 use crate::web::staff_row::{StaffRow, staff_rows, unique_posts};
@@ -46,21 +46,19 @@ pub struct PlannerPage {
     pub rows: Vec<FocusRow>,
     /// The branches, in page order.
     pub sections: Vec<String>,
-    /// The research catalog.
+    /// The research catalog, which the research screen draws as a tree.
     pub tech_rows: Vec<TechnologyRow>,
-    /// The research areas, in page order.
+    /// The research areas, in page order: the research screen's tabs.
     pub domains: Vec<String>,
     /// The staff catalog, designers left out.
     pub staff_rows: Vec<StaffRow>,
     /// The staff's posts, in page order.
     pub posts: Vec<String>,
     /// The designers, which a technology is tagged with and a production line run by, rather
-    /// than a line hiring them.
+    /// than a line hiring them; handed over in a hidden list of their own.
     pub designer_rows: Vec<StaffRow>,
     /// The production catalog.
     pub equipment_rows: Vec<EquipmentRow>,
-    /// The research areas the items come from, in page order.
-    pub equipment_domains: Vec<String>,
     /// The doctrine catalog.
     pub doctrine_rows: Vec<DoctrineRow>,
     /// The doctrine folders, in page order.
@@ -118,7 +116,6 @@ impl PlannerPage {
             posts: unique_posts(&staff),
             staff_rows: staff_rows(staff)?,
             designer_rows: staff_rows(designers)?,
-            equipment_domains: equipment_domains(catalogs.equipment.entries()),
             equipment_rows: equipment_rows(catalogs.equipment.entries().to_vec()),
             doctrine_folders: doctrine_folders(catalogs.doctrines.entries()),
             doctrine_rows: doctrine_rows(catalogs.doctrines.entries().to_vec()),

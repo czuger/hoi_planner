@@ -65,12 +65,14 @@ button:hover{border-color:var(--accent-dim)}
 .row .add{color:var(--muted);font-size:26px;line-height:1}
 .hidden{display:none}
 
-/* --- the plan: one line per focus, then what is attached to it, one column each --- */
+/* --- the plan: one line per focus, then what is attached to it, one column each; technologies
+       and production only hold a button opening their screen, so their columns are narrow --- */
+:root{--plan-columns:minmax(0,2.4fr) 48px minmax(0,1fr) 48px repeat(3,minmax(0,1fr))}
 .plan{overflow:auto;padding:6px 8px;flex:1}
-.heads{display:grid;grid-template-columns:minmax(0,2.4fr) repeat(6,minmax(0,1fr));gap:10px;
+.heads{display:grid;grid-template-columns:var(--plan-columns);gap:10px;
        padding:8px 20px;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;
        color:var(--muted);border-bottom:1px solid var(--line)}
-.line{display:grid;grid-template-columns:minmax(0,2.4fr) repeat(6,minmax(0,1fr));gap:10px;
+.line{display:grid;grid-template-columns:var(--plan-columns);gap:10px;
       margin-bottom:8px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;
       background:var(--panel-2);cursor:pointer}
 .line:hover{border-color:var(--accent-dim)}
@@ -149,28 +151,18 @@ button:hover{border-color:var(--accent-dim)}
 .chip button{padding:0 8px;background:transparent;border-color:transparent;color:var(--muted)}
 .chip button:hover{color:var(--text);border-color:var(--line)}
 
-/* --- the designer of a technology or a production line: a small button until there is one,
-       then a line of its own, the column being too narrow to share --- */
-.techs .chip,.prod .chip{flex-wrap:wrap;row-gap:0}
+/* --- the option of an event on a chip: a small button until there is one, then a line of its
+       own, the column being too narrow to share --- */
 .chip .mio{flex:none;padding:0 4px;font-size:13px;display:none}
 .chip:hover .mio,.chip .mio.on{display:block}
 .chip .mio.on,.chip .mio-editor{order:1;flex:1 0 100%;min-width:0;margin-left:40px;
                                  text-align:left;overflow:hidden;text-overflow:ellipsis;
                                  white-space:nowrap}
 .chip .mio.on{color:var(--text)}
+.chip .mio-icon{height:16px;width:auto;margin-right:4px;vertical-align:middle}
 .chip .mio-editor{max-width:calc(100% - 40px);font:inherit;font-size:13px;color:var(--text);
                   background:var(--panel);border:1px solid var(--accent-dim);border-radius:5px}
 
-/* --- production: how many factories, which a click changes, and what is committed so far --- */
-.chip .factories{flex:none;padding:0 4px;color:var(--accent);font-variant-numeric:tabular-nums;
-                 border-color:var(--line)}
-.chip .factories-editor{width:64px;flex:none;font:inherit;font-size:14px;color:var(--text);
-                        background:var(--panel);border:1px solid var(--accent-dim);
-                        border-radius:5px;padding:0 4px}
-.prod .chip .mio.on,.prod .chip .mio-editor{margin-left:4px}
-.prod .chip .mio-editor{max-width:calc(100% - 4px)}
-.prod .chip .nm{white-space:normal;overflow-wrap:break-word;line-height:1.2;display:-webkit-box;
-                -webkit-line-clamp:2;-webkit-box-orient:vertical}
 /* --- doctrines, events and decisions: the slot, the option or the cost on a line of its own --- */
 .doct .chip,.events .chip{flex-wrap:wrap;row-gap:0}
 .doct .chip .facts,.events .chip .facts{order:1;flex:0 0 calc(100% - 40px);min-width:0;
@@ -180,7 +172,191 @@ button:hover{border-color:var(--accent-dim)}
 .events .chip .mio-editor{max-width:calc(100% - 4px)}
 .events .chip .nm{white-space:normal;overflow-wrap:break-word;line-height:1.2;display:-webkit-box;
                   -webkit-line-clamp:2;-webkit-box-orient:vertical}
-.prod-total{color:var(--muted);font-size:12px;text-align:right;font-variant-numeric:tabular-nums}
+
+/* --- technologies and production: a button on the focuses that research or change something,
+       faint on the others until hovered, opening their screen --- */
+.techs,.prod{align-items:center}
+.opener{position:relative;padding:2px 6px;font-size:20px;line-height:1;background:transparent;
+        border-color:transparent;opacity:0;filter:grayscale(1)}
+.line:hover .opener:not(.on),.line.selected .opener:not(.on){opacity:.35}
+.opener.on{opacity:1;filter:none;border-color:var(--accent-dim);background:var(--panel)}
+.opener.broken{border-color:var(--danger)}
+.opener .n{position:absolute;right:-6px;top:-6px;min-width:16px;padding:0 3px;border-radius:8px;
+           font-size:10px;line-height:16px;background:var(--accent-dim);color:var(--text)}
+
+/* --- the production screen, drawn after the game's: one dark card per line, the item large on
+       the left, the factories as a row of icons --- */
+#prod-screen,#tech-screen{width:min(1280px,calc(100vw - 32px));height:min(860px,calc(100vh - 32px));
+             max-width:none;max-height:none;padding:0;color:var(--text);background:var(--bg);
+             border:1px solid var(--accent-dim);border-radius:8px}
+#tech-screen{width:min(1500px,calc(100vw - 32px))}
+#prod-screen[open],#tech-screen[open]{display:flex;flex-direction:column}
+#prod-screen::backdrop,#tech-screen::backdrop{background:rgba(0,0,0,.6)}
+.ps-head{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--panel);
+         border-bottom:1px solid var(--line)}
+.ps-head img{width:48px;height:42px;object-fit:contain;image-rendering:pixelated}
+.ps-title{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.ps-title strong{color:var(--accent);font-size:17px;letter-spacing:.4px}
+.ps-total{color:var(--muted);font-variant-numeric:tabular-nums}
+.ps-tabs{display:flex;gap:2px;padding:8px 14px 0;background:var(--panel);
+         border-bottom:1px solid var(--accent-dim)}
+.ps-tab{border-radius:6px 6px 0 0;border-bottom:none;padding:8px 18px;font-size:15px;
+        letter-spacing:1px;text-transform:uppercase;color:var(--muted);background:var(--panel-2)}
+.ps-tab.on{color:var(--accent);background:var(--bg);border-color:var(--accent-dim)}
+.ps-tab .count{margin-left:6px;font-size:12px;color:var(--text);font-variant-numeric:tabular-nums}
+.ps-tab.changed::after{content:"🔧";margin-left:6px;font-size:12px}
+.ps-body{flex:1;display:flex;min-height:0}
+/* The lines as the game lists them, two side by side when the screen is wide enough. */
+.ps-lines{flex:1;overflow:auto;padding:12px 14px;display:grid;align-content:start;align-items:start;gap:10px;
+          grid-template-columns:repeat(auto-fill,minmax(500px,1fr))}
+.ps-empty,.ps-section,.ps-add{grid-column:1 / -1}
+.ps-empty{color:var(--muted);padding:24px;text-align:center}
+.ps-section{margin-top:10px;font-size:13px;letter-spacing:1.4px;text-transform:uppercase;
+            color:var(--muted)}
+/* One line: a bar (name, designer, factories, actions), then its picture, scale and grid. */
+.ps-card{display:flex;flex-direction:column;border:1px solid #3a3f2e;border-radius:4px;
+         background:#191c1f;overflow:hidden;min-width:0}
+.ps-card.naval{border-color:#2e3a4a}
+.ps-card.here{border-color:var(--accent-dim);box-shadow:inset 3px 0 0 var(--accent)}
+.ps-card.broken{border-color:var(--danger)}
+.ps-card.stopped{opacity:.55}
+.ps-top{display:flex;align-items:center;gap:8px;padding:4px 6px 4px 10px;min-width:0;
+        background:linear-gradient(180deg,#3b3f33,#2a2d25);border-bottom:1px solid #12140f}
+.ps-card.naval .ps-top{background:linear-gradient(180deg,#333c48,#252b34)}
+.ps-top .nm{font-size:16px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;
+            white-space:nowrap;text-shadow:0 1px 0 #000}
+.ps-top .warn{color:#e6b0b0;cursor:help}
+.ps-bottom{display:flex;gap:6px;padding:6px;align-items:stretch}
+.ps-item{display:flex;flex-direction:column;align-items:stretch;width:170px;flex:none;padding:0;
+         background:#0e1014;border:1px solid #2b2f36;border-radius:3px;overflow:hidden;text-align:left}
+button.ps-item:hover{border-color:var(--accent)}
+.ps-type{padding:2px 6px;font-size:12px;color:var(--text);background:#2a3a2a;white-space:nowrap;
+         overflow:hidden;text-overflow:ellipsis}
+.ps-card.naval .ps-type{background:#24344a}
+.ps-item img,.ps-item .noicon{flex:1;width:100%;min-height:0;object-fit:contain}
+.ps-cost{padding:0 6px 2px;color:var(--muted);font-size:11px;text-align:right;
+         font-variant-numeric:tabular-nums}
+.badge{font-size:11px;letter-spacing:.6px;padding:1px 7px;border-radius:9px;color:var(--text);
+       background:var(--accent-dim);white-space:nowrap}
+.badge.new{background:#3f5a34}
+.ps-card .mio{padding:1px 8px;font-size:12px;color:var(--muted);flex:none;max-width:150px;
+              overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ps-card .mio.on{color:var(--text)}
+.ps-card .mio-icon{height:16px;width:auto;margin-right:6px;vertical-align:middle}
+.ps-card .mio-editor{font:inherit;font-size:12px;color:var(--text);background:var(--panel);
+                     border:1px solid var(--accent-dim);border-radius:5px;max-width:180px}
+.ps-count{display:flex;align-items:center;flex:none;border:1px solid #12140f;border-radius:12px;
+          overflow:hidden;background:#0e1014}
+.ps-count button{border:none;border-radius:0;padding:0 9px;font-size:16px;line-height:22px;
+                 background:transparent;color:var(--accent)}
+.ps-count button:hover{background:var(--accent-dim);color:var(--text)}
+.ps-n{width:48px;border:none;text-align:center;font:inherit;font-size:15px;color:var(--text);
+      background:transparent;font-variant-numeric:tabular-nums;-moz-appearance:textfield}
+.ps-n::-webkit-inner-spin-button,.ps-n::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+/* How many factories one slot stands for, stacked left of the grid as in the game. */
+.ps-scales{display:flex;flex-direction:column;gap:4px;flex:none}
+.ps-scales button{flex:1;width:40px;padding:0;font-size:14px;font-weight:600;color:var(--muted);
+                  background:#23272c;border-color:#12140f;border-radius:3px}
+.ps-scales button.on{color:var(--text);background:#3b3f33;border-color:var(--accent-dim)}
+.ps-card.naval .ps-scales button.on{background:#333c48}
+/* The factories: a fixed grid of slots, five a row, green military factories, blue dockyards. */
+.ps-symbols{position:absolute;width:0;height:0;overflow:hidden}
+.ps-grid{--g:#7fae45;--g-lit:#e9d37a;position:relative;flex:1;display:grid;
+         grid-template-columns:repeat(5,1fr);grid-auto-rows:30px;align-content:start;gap:2px;
+         padding:3px;min-width:0;
+         background:#0b0d0f;border:1px solid #2b2f36;border-radius:3px}
+.ps-grid.naval{--g:#4f93d6;--g-lit:#d8ecff}
+.ps-grid .g{position:relative;display:flex;align-items:center;justify-content:center;
+            background:#1a1e22;box-shadow:inset 0 0 0 1px #262b31}
+.ps-grid svg{width:22px;height:22px;display:block;fill:var(--g);stroke:rgba(0,0,0,.45);stroke-width:.5}
+.ps-grid svg .lit{fill:var(--g-lit)}
+/* An unused slot keeps a ghost of its icon; one partly used is coloured as far as it is filled. */
+.ps-grid .off svg,.ps-grid .off svg .lit{fill:#262b31;stroke:none}
+.ps-grid .part > svg,.ps-grid .part > svg .lit{fill:#3a414d}
+.ps-grid .fill{position:absolute;left:calc(50% - 11px);top:4px;height:22px;overflow:hidden}
+.ps-more{position:absolute;right:4px;bottom:2px;padding:0 4px;border-radius:3px;font-size:11px;
+         color:var(--text);background:rgba(0,0,0,.75);font-variant-numeric:tabular-nums}
+.ps-actions{display:flex;gap:2px;flex:none}
+.ps-actions button{padding:0 7px;line-height:22px;background:transparent;border-color:transparent;
+                   color:var(--muted)}
+.ps-actions button:hover{color:#f0d5d5;border-color:#7a3b3b;background:#3a1f1f}
+.ps-add{align-self:flex-start;margin-top:4px;padding:8px 16px;border-style:dashed;color:var(--accent);
+        background:transparent}
+.ps-picker{width:min(440px,40%);display:flex;flex-direction:column;border-left:1px solid var(--line);
+           background:var(--panel);min-height:0}
+.ps-picker.hidden{display:none}
+.ps-picker-head{display:flex;align-items:center;gap:8px;padding:10px 12px 0}
+.ps-picker-head strong{color:var(--accent)}
+.ps-picker .list{flex:1;overflow:auto}
+.ps-picker .domain{font-size:18px;margin:14px 12px 4px}
+@media (max-width:800px){
+  .ps-lines{grid-template-columns:1fr}
+  .ps-top{flex-wrap:wrap}
+  .ps-item{width:110px}
+  .ps-picker{position:absolute;inset:auto 0 0 0;width:auto;height:60%}
+}
+
+/* --- the research screen, drawn after the game's: the area's branches side by side, its years
+       down the side, each technology a box joined to what it needs --- */
+.ts-tabs{flex-wrap:wrap}
+.ts-tabs .ps-tab{padding:7px 12px;font-size:13px;letter-spacing:.6px}
+.ts-tabs .ps-tab.changed::after{content:"🔬"}
+.ts-tabs .ps-tab.hit{box-shadow:inset 0 -2px 0 var(--accent)}
+.ts-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 14px;
+        background:var(--panel);border-bottom:1px solid var(--line)}
+.ts-bar input[type=search]{flex:0 1 260px;min-width:150px}
+.ts-legend{display:flex;gap:6px;flex-wrap:wrap}
+.ts-key{padding:0 8px;border:1px solid #2b2f36;border-radius:4px;background:#1a1e22}
+.ts-tree{flex:1;overflow:auto;min-height:0;background:#101317}
+.ts-canvas{position:relative;display:inline-block;min-width:100%;padding:0 14px 14px 0}
+.ts-links{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.ts-links path{fill:none;stroke:#3a414d;stroke-width:1.5}
+.ts-links path.met{stroke:#4d6b3f}
+.ts-links path.alt{stroke-dasharray:5 3}
+.ts-links path.hl{stroke:var(--accent);stroke-width:2.5}
+.ts-grid{position:relative;display:grid;column-gap:22px;align-items:start}
+.ts-corner,.ts-branch{position:sticky;top:0;z-index:2;background:#101317;
+                      border-bottom:1px solid var(--line)}
+.ts-corner{left:0;z-index:3}
+.ts-branch{padding:8px 4px 6px;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;
+           color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ts-year{position:sticky;left:0;z-index:1;align-self:stretch;padding:10px 8px 0 14px;
+         font-size:14px;color:var(--accent);background:#101317;border-top:1px solid #262b31;
+         font-variant-numeric:tabular-nums}
+.ts-cell{display:flex;flex-direction:column;gap:10px;padding:10px 0;align-self:stretch;
+         border-top:1px solid #262b31}
+.ts-tech,.ts-key{color:var(--text)}
+.ts-tech{position:relative;display:flex;align-items:center;gap:6px;min-height:46px;padding:3px 6px;
+         font-size:13px;line-height:1.2;border:1px solid #2b2f36;border-radius:4px;
+         background:#1a1e22;cursor:pointer}
+.ts-tech:hover{border-color:var(--accent)}
+.ts-tech img,.ts-tech .noicon{width:40px;height:36px;object-fit:contain;flex:none}
+.ts-tech .tx{display:flex;flex-direction:column;flex:1;min-width:0}
+.ts-tech .nm{overflow:hidden;overflow-wrap:break-word;display:-webkit-box;-webkit-line-clamp:2;
+             -webkit-box-orient:vertical}
+.ts-note{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ts-tech .warn{flex:none;color:#e6b0b0}
+/* Researched by this date, at the start or on an earlier line: green, as in the game. */
+.ts-tech.done,.ts-key.done{background:#1f2a1c;border-color:#3f5a34}
+/* What Germany has from the beginning: a darker green, the box plain. */
+.ts-tech.base,.ts-key.base{background:#16201a;border-color:#2c4030}
+.ts-tech.base .ts-note{color:#7fae45}
+.ts-tech.base{cursor:default}
+.ts-tech.here,.ts-key.here{background:#2e2816;border-color:var(--accent)}
+.ts-tech.here{box-shadow:inset 3px 0 0 var(--accent)}
+.ts-tech.later,.ts-key.later{border-style:dashed;border-color:#4f6f96}
+/* Dimmed inside an opaque box, so the curves behind it stay hidden. */
+.ts-tech.locked > *,.ts-key.locked{opacity:.45}
+.ts-tech.broken{border-color:var(--danger)}
+.ts-tech.faded{border-color:#1d2126}
+.ts-tech.faded > *{opacity:.15}
+.ts-tech.rel{outline:2px solid var(--accent);outline-offset:1px}
+.ts-tech .mio{align-self:flex-start;max-width:100%;margin-top:2px;padding:0 6px;font-size:11px;
+              color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ts-tech .mio.on{color:var(--text)}
+.ts-tech .mio-icon{height:14px;width:auto;margin-right:4px;vertical-align:middle}
+.ts-tech .mio-editor{max-width:100%;margin-top:2px;font:inherit;font-size:11px;color:var(--text);
+                     background:var(--panel);border:1px solid var(--accent-dim);border-radius:5px}
 
 /* --- comments: free text, read rather than glanced at, so it wraps --- */
 .chip.note .nm{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.3;display:-webkit-box;

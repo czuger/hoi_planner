@@ -4,7 +4,7 @@ use crate::domain::{
     EchoChange, EchoDoctrine, EchoEvent, EchoProduction, EchoRow, EventKind, PlanFile, parse_start,
 };
 
-/// The months as the page writes them (`MONTHS` in `static/app.js`).
+/// The months as the page writes them (`months` in `static/common.js`).
 const MONTHS: [&str; 12] = [
     "janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.",
     "déc.",

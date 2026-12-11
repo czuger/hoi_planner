@@ -237,6 +237,7 @@ async fn the_page_loads_the_scripts_of_every_tab() {
         "event_screen.js",
         "events.js",
         "comments.js",
+        "summary.js",
         "app.js",
     ] {
         assert!(body.contains(&format!("src=\"static/{script}\"")));
@@ -384,9 +385,17 @@ async fn the_tab_scripts_are_served() {
         "/static/event_screen.js",
         "/static/events.js",
         "/static/comments.js",
+        "/static/summary.js",
     ] {
         assert_eq!(app.get(path).await.status, StatusCode::OK);
     }
+}
+
+#[tokio::test]
+async fn the_plan_can_be_shown_as_a_summary_beside_the_text() {
+    let body = TestApp::new().await.get("/").await.body;
+    assert!(body.contains("id=\"summary-button\""));
+    assert!(body.contains("<dialog id=\"summary-dialog\">"));
 }
 
 #[tokio::test]

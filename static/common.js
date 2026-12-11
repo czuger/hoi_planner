@@ -18,6 +18,9 @@ window.Planner = (function () {
     });
   }
 
+  // The months as the page writes its dates (`MONTHS` in `src/domain/plan_text.rs`).
+  var months = ["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+
   function esc(s) {
     return String(s).replace(/[&<>"]/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
@@ -304,6 +307,7 @@ window.Planner = (function () {
   return {
     request: request,
     esc: esc,
+    months: months,
     say: say,
     taken: taken,
     unmet: unmet,

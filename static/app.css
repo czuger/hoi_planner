@@ -85,7 +85,7 @@ button:hover{border-color:var(--accent-dim)}
    separate element — so it cannot disagree with where the drop actually lands. */
 .line.over-before{box-shadow:0 -2px 0 0 var(--accent)}
 .line.over-after{box-shadow:0 2px 0 0 var(--accent)}
-.lfocus{display:flex;align-items:center;gap:8px;font-size:17px;min-width:0;align-self:start;
+.lfocus{display:flex;align-items:center;gap:8px;font-size:17px;min-width:0;align-self:center;
         cursor:grab}
 .lfocus .grip{color:var(--muted);font-size:20px;flex:none;letter-spacing:-2px;user-select:none}
 .lfocus .idx{width:28px;text-align:right;color:var(--accent);flex:none;
@@ -123,6 +123,44 @@ button:hover{border-color:var(--accent-dim)}
            background:var(--panel-2);border:1px solid var(--line);border-radius:4px;padding:10px;
            font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre}
 #text-dialog .actions{display:flex;gap:8px;align-items:center}
+/* --- the plan as a summary, with its icons --- */
+#summary-dialog{width:min(980px,calc(100vw - 32px));max-width:none;padding:0;color:var(--text);
+                background:var(--panel);border:1px solid var(--line);border-radius:8px}
+#summary-dialog::backdrop{background:rgba(0,0,0,.55)}
+#summary-dialog form{display:flex;flex-direction:column;gap:10px;padding:14px}
+#summary-dialog .actions{display:flex;gap:8px;align-items:center}
+#summary{max-height:min(72vh,760px);overflow:auto;display:flex;flex-direction:column;gap:8px;
+         padding-right:4px;outline:none}
+.sum-plan{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:4px}
+.sum-plan h2{margin:0;font-size:22px;color:var(--accent);font-weight:600}
+.sum-plan span{color:var(--muted);font-variant-numeric:tabular-nums}
+.sum-focus{padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel-2)}
+.sum-head{display:flex;align-items:center;gap:10px;font-size:17px}
+.sum-head img,.sum-head .sum-noicon{flex:none;object-fit:contain;image-rendering:pixelated}
+.sum-idx{width:28px;text-align:right;color:var(--accent);flex:none;font-variant-numeric:tabular-nums}
+.sum-title{flex:1;min-width:0}
+.sum-term{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:0 6px}
+.sum-date{color:var(--muted);font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sum-sec{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px;align-items:start;
+         margin:6px 0 0 38px}
+.sum-label{color:var(--muted);font-size:13px;padding-top:6px;white-space:nowrap;overflow:hidden;
+           text-overflow:ellipsis}
+.sum-items{display:flex;flex-wrap:wrap;gap:6px}
+.sum-item{display:inline-flex;align-items:center;gap:6px;padding:2px 8px 2px 3px;font-size:14px;
+          border:1px solid var(--line);border-radius:5px;background:var(--panel)}
+.sum-item img{object-fit:contain;flex:none}
+.sum-extra{color:var(--muted);font-size:13px}
+.sum-extra img{vertical-align:middle}
+.sum-noicon{display:inline-flex;align-items:center;justify-content:center;flex:none;font-size:11px;
+            color:var(--muted);background:var(--panel-2);border-radius:4px}
+.sum-new{color:#7fae45}
+.sum-stop{color:#e6b0b0}
+.sum-note{margin:0;width:100%;white-space:pre-wrap;overflow-wrap:anywhere;padding:4px 8px;
+          border-left:3px solid var(--accent-dim);background:var(--panel)}
+@media (max-width:640px){
+  .sum-sec{grid-template-columns:minmax(0,1fr);gap:4px;margin-left:0}
+  .sum-label{padding-top:0}
+}
 
 .empty{color:var(--muted);padding:36px 20px;text-align:center;font-size:26px}
 .empty a{color:var(--accent)}
@@ -361,7 +399,13 @@ button.ps-item:hover{border-color:var(--accent)}
 /* --- comments: free text, read rather than glanced at, so it wraps --- */
 .chip.note .nm{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.3;display:-webkit-box;
                -webkit-line-clamp:4;-webkit-box-orient:vertical;text-overflow:clip}
-.add-note{align-self:flex-start;padding:0 9px;background:transparent;border-color:transparent;
+/* The "+" sits beside the first comment rather than under the last, so that,
+   hidden, it does not push the comments up from the middle of the line. */
+.attached.comments{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;
+                   column-gap:4px}
+.attached.comments > *{grid-column:1}
+.attached.comments > .add-note:not(:first-child){grid-column:2;grid-row:1}
+.add-note{align-self:center;justify-self:start;padding:0 9px;background:transparent;border-color:transparent;
           color:var(--muted);visibility:hidden}
 .line:hover .add-note,.line.selected .add-note{visibility:visible}
 .add-note:hover{color:var(--text);border-color:var(--line)}

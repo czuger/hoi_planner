@@ -30,7 +30,7 @@
   var DEFAULT_DAYS = parseInt(script.dataset.defaultDays, 10) || 35;
   var SHORT_DAYS = parseInt(script.dataset.shortDays, 10) || 14;
   var LONG_DAYS = parseInt(script.dataset.longDays, 10) || 70;
-  var MONTHS = ["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+  var MONTHS = Planner.months;
 
   var request = Planner.request, esc = Planner.esc, say = Planner.say;
   var taken = Planner.taken, unmet = Planner.unmet, clashes = Planner.clashes;
@@ -614,6 +614,19 @@
         box.scrollTop = 0;
       });
     }).catch(function (error) { say(error.message, false); });
+  });
+
+  /* The plan drawn with its icons, from the exported file, whose echo already names and dates
+     everything the way the text does. */
+  var summary = Planner.summaryDialog();
+  $("#summary-button").addEventListener("click", function () {
+    if (!state.plan.length) { say("Rien à résumer pour l'instant.", false); return; }
+
+    request(EXPORT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(panel())
+    }).then(summary.show).catch(function (error) { say(error.message, false); });
   });
 
   /* The clipboard API wants a secure context, which a proxy serving plain http

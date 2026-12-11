@@ -68,6 +68,7 @@
       <input type="file" id="file" accept=".json,application/json" hidden>
       <button id="export" title="Enregistrer le plan à l'écran dans un fichier">Exporter</button>
       <button id="text" title="Afficher le plan en texte, à copier-coller">Texte</button>
+      <button id="summary-button" title="Afficher le plan mis en forme, avec ses icônes">Résumé</button>
       <button id="clear" title="Vider le plan et oublier le brouillon">Vider</button>
     </div>
   </div>
@@ -81,6 +82,18 @@
       <span id="text-status" class="status"></span>
       <span class="grow"></span>
       <button type="button" id="copy-text">Copier</button>
+      <button value="close">Fermer</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="summary-dialog">
+  <form method="dialog">
+    <div id="summary"></div>
+    <div class="actions">
+      <span id="summary-status" class="status"></span>
+      <span class="grow"></span>
+      <button type="button" id="copy-summary">Copier</button>
       <button value="close">Fermer</button>
     </div>
   </form>
@@ -328,6 +341,7 @@
 <script src="static/event_screen.js"></script>
 <script src="static/events.js"></script>
 <script src="static/comments.js"></script>
+<script src="static/summary.js"></script>
 <script src="static/app.js"
         data-plans-url="api/plans"
         data-draft-url="api/draft"

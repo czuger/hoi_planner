@@ -6,9 +6,7 @@ use crate::error::AppError;
 pub struct EventRow {
     /// The event or decision.
     pub event: GameEvent,
-    /// Whether a section heading goes above this row.
-    pub opens_section: bool,
-    /// `event` or `decision`, which the kind filter reads.
+    /// `event` or `decision`: the event screen's tab.
     pub kind: &'static str,
     /// The name, lowercased, which is what the search box filters on.
     pub search_name: String,
@@ -18,26 +16,11 @@ pub struct EventRow {
     pub options_json: String,
 }
 
-/// The sections (event pages and decision categories), in page order.
-pub(crate) fn event_sections(events: &[GameEvent]) -> Vec<String> {
-    let mut sections: Vec<String> = Vec::new();
-    for event in events {
-        if !sections.contains(&event.section) {
-            sections.push(event.section.clone());
-        }
-    }
-    sections
-}
-
-/// The catalog as rows, each knowing whether a section heading goes above it.
+/// The catalog as rows.
 pub(crate) fn event_rows(events: Vec<GameEvent>) -> Result<Vec<EventRow>, AppError> {
     let mut rows: Vec<EventRow> = Vec::with_capacity(events.len());
     for event in events {
-        let opens_section = rows
-            .last()
-            .is_none_or(|previous| previous.event.section != event.section);
         rows.push(EventRow {
-            opens_section,
             kind: match event.kind {
                 EventKind::Event => "event",
                 EventKind::Decision => "decision",

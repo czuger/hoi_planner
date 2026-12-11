@@ -6,9 +6,9 @@ use crate::error::AppError;
 use crate::web::app_state::AppState;
 use crate::web::doctrine_row::{DoctrineRow, doctrine_folders, doctrine_rows};
 use crate::web::equipment_row::{EquipmentRow, equipment_rows};
-use crate::web::event_row::{EventRow, event_rows, event_sections};
+use crate::web::event_row::{EventRow, event_rows};
 use crate::web::focus_row::{FocusRow, focus_rows, unique_sections};
-use crate::web::staff_row::{StaffRow, staff_rows, unique_posts};
+use crate::web::staff_row::{StaffRow, staff_rows};
 use crate::web::technology_row::{TechnologyRow, technology_rows, unique_domains};
 
 /// One saved plan, as the dropdown offers it.
@@ -50,10 +50,8 @@ pub struct PlannerPage {
     pub tech_rows: Vec<TechnologyRow>,
     /// The research areas, in page order: the research screen's tabs.
     pub domains: Vec<String>,
-    /// The staff catalog, designers left out.
+    /// The staff catalog, designers left out: the recruitment screen's members.
     pub staff_rows: Vec<StaffRow>,
-    /// The staff's posts, in page order.
-    pub posts: Vec<String>,
     /// The designers, which a technology is tagged with and a production line run by, rather
     /// than a line hiring them; handed over in a hidden list of their own.
     pub designer_rows: Vec<StaffRow>,
@@ -61,12 +59,10 @@ pub struct PlannerPage {
     pub equipment_rows: Vec<EquipmentRow>,
     /// The doctrine catalog.
     pub doctrine_rows: Vec<DoctrineRow>,
-    /// The doctrine folders, in page order.
+    /// The doctrine folders, in page order: the doctrine screen's tabs.
     pub doctrine_folders: Vec<String>,
     /// The event and decision catalog.
     pub event_rows: Vec<EventRow>,
-    /// The event pages and decision categories, in page order.
-    pub event_sections: Vec<String>,
     /// The saved plans.
     pub plans: Vec<SavedPlanOption>,
     /// The plan being built as JSON, `{}` when there is none.
@@ -113,13 +109,11 @@ impl PlannerPage {
             rows: focus_rows(focuses.to_vec())?,
             domains: unique_domains(technologies),
             tech_rows: technology_rows(technologies.to_vec())?,
-            posts: unique_posts(&staff),
             staff_rows: staff_rows(staff)?,
             designer_rows: staff_rows(designers)?,
             equipment_rows: equipment_rows(catalogs.equipment.entries().to_vec()),
             doctrine_folders: doctrine_folders(catalogs.doctrines.entries()),
             doctrine_rows: doctrine_rows(catalogs.doctrines.entries().to_vec()),
-            event_sections: event_sections(catalogs.events.entries()),
             event_rows: event_rows(catalogs.events.entries().to_vec())?,
             plans: data.plans.into_iter().map(saved_option).collect(),
             draft_json,

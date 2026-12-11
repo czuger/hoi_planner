@@ -1,4 +1,4 @@
-/* The planner's browser half: the focus tab of the catalog, and the plan.
+/* The planner's browser half: the focus catalog, and the plan.
  *
  * The catalogs are already in the page, so nothing here fetches them: filtering hides rows, and
  * clicking one moves its id in or out of the plan. Only the plan travels, as JSON. The plan is
@@ -51,7 +51,7 @@
   };
   var catalog = {};     // focus id -> {name, icon}, read off the rendered rows
   var dates = {};       // focus id -> when it completes, as the lines write it
-  var selected = null;  // the line the staff, doctrine and event tabs attach to
+  var selected = null;  // the line highlighted: the last one added, clicked or shown on a screen
   var currentId = null; // the saved plan being edited, if any
   var listEl = $("#focus-list");
   var linesEl = $("#lines");
@@ -324,7 +324,6 @@
     var i = state.plan.indexOf(row.dataset.id);
     if (i === -1) {
       state.plan.push(row.dataset.id);
-      // A focus just added is the one its staff, doctrines and events are picked for.
       selected = row.dataset.id;
     } else {
       drop(i);
@@ -488,31 +487,6 @@
       n.classList.remove("dragging");
     });
   });
-
-  /* --- the tabs ---------------------------------------------------------- */
-
-  var TAB_KEY = "hoi4-planner-tab";
-
-  function showTab(name) {
-    document.querySelectorAll(".tab").forEach(function (tab) {
-      tab.classList.toggle("on", tab.dataset.pane === name);
-    });
-    document.querySelectorAll(".pane").forEach(function (pane) {
-      pane.classList.toggle("hidden", pane.id !== name + "-pane");
-    });
-  }
-
-  document.querySelectorAll(".tab").forEach(function (tab) {
-    tab.addEventListener("click", function () {
-      showTab(tab.dataset.pane);
-      try { localStorage.setItem(TAB_KEY, tab.dataset.pane); } catch (error) { /* only a convenience */ }
-    });
-  });
-
-  try {
-    var remembered = localStorage.getItem(TAB_KEY);
-    if (remembered && document.getElementById(remembered + "-pane")) showTab(remembered);
-  } catch (error) { /* the focus tab, then */ }
 
   /* --- saved plans ------------------------------------------------------- */
 

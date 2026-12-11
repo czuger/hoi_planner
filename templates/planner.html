@@ -5,9 +5,6 @@
   <div class="col">
     <div class="tabs" role="tablist">
       <button class="tab on" data-pane="focus" role="tab">Focus <span class="count" id="focus-count">{{ rows.len() }}</span></button>
-      <button class="tab" data-pane="staff" role="tab">État-major <span class="count" id="staff-count">{{ staff_rows.len() }}</span></button>
-      <button class="tab" data-pane="doct" role="tab">Doctrines <span class="count" id="doct-count">{{ doctrine_rows.len() }}</span></button>
-      <button class="tab" data-pane="event" role="tab">Événements <span class="count" id="event-count">{{ event_rows.len() }}</span></button>
     </div>
 
     <div class="pane" id="focus-pane">
@@ -40,118 +37,6 @@
         {% endfor %}
       </div>
     </div>
-
-    <div class="pane compact hidden" id="staff-pane">
-      <div class="toolbar">
-        <input type="search" id="staff-q" placeholder="Chercher un nom…" autocomplete="off">
-        <select id="staff-post">
-          <option value="">Tous les postes</option>
-          {% for post in posts %}
-            <option value="{{ post }}">{{ post }}</option>
-          {% endfor %}
-        </select>
-        <label class="sub"><input type="checkbox" id="staff-hide"> masquer les recrutés</label>
-        <label class="sub" title="Masquer ceux dont le plan ne prend pas encore les focus requis à la ligne choisie, ou prend un focus qui les exclut">
-          <input type="checkbox" id="staff-ready"> seulement les disponibles</label>
-      </div>
-
-      <div class="list" id="staff-list">
-        {% for row in staff_rows %}
-          {% if row.opens_section %}
-            <div class="post">{{ row.member.section }}</div>
-          {% endif %}
-          <div class="row" data-id="{{ row.member.id }}" data-name="{{ row.search_name }}"
-               data-post="{{ row.member.section }}"
-               title="{{ row.member.name }}"
-               data-requires="{{ row.requires_json }}"
-               data-excludes="{{ row.excludes_json }}">
-            {% if row.member.icon.is_empty() %}<span class="noicon"></span>{% else %}<img src="{{ row.member.icon }}" alt="" loading="lazy">{% endif %}
-            <span class="nm">{{ row.member.name }}</span>
-            <span class="facts"></span>
-            <span class="add">+</span>
-          </div>
-        {% endfor %}
-      </div>
-    </div>
-
-    <div class="pane compact hidden" id="doct-pane">
-      <div class="toolbar">
-        <input type="search" id="doct-q" placeholder="Chercher une doctrine…" autocomplete="off">
-        <select id="doct-folder">
-          <option value="">Terre, mer et air</option>
-          {% for folder in doctrine_folders %}
-            <option value="{{ folder }}">{{ folder }}</option>
-          {% endfor %}
-        </select>
-        <select id="doct-kind">
-          <option value="">Grandes doctrines et sous-doctrines</option>
-          <option value="grand">Grandes doctrines</option>
-          <option value="sub">Sous-doctrines</option>
-        </select>
-        <label class="sub"><input type="checkbox" id="doct-hide"> masquer les planifiées</label>
-        <label class="sub" title="Masquer celles qui occupent déjà leur emplacement à la ligne choisie, dont celles que l'Allemagne a au départ">
-          <input type="checkbox" id="doct-ready" checked> seulement les disponibles</label>
-      </div>
-
-      <div class="list" id="doct-list">
-        {% for row in doctrine_rows %}
-          {% if row.opens_folder %}
-            <div class="domain">{{ row.doctrine.folder }}</div>
-          {% endif %}
-          {% if row.opens_slot %}
-            <div class="section">{{ row.slot }}</div>
-          {% endif %}
-          <div class="row" data-id="{{ row.doctrine.id }}" data-name="{{ row.search_name }}"
-               data-folder="{{ row.doctrine.folder }}" data-slot="{{ row.slot }}"
-               {% if row.doctrine.is_grand() %}data-grand{% endif %}{% if row.doctrine.starting %} data-starting{% endif %}
-               title="{{ row.details }}">
-            {% if row.doctrine.icon.is_empty() %}<span class="noicon"></span>{% else %}<img src="{{ row.doctrine.icon }}" alt="" loading="lazy">{% endif %}
-            <span class="nm">{{ row.doctrine.name }}</span>
-            <span class="facts">{% if row.doctrine.starting %}au départ{% endif %}</span>
-            <span class="add">+</span>
-          </div>
-        {% endfor %}
-      </div>
-    </div>
-
-    <div class="pane compact hidden" id="event-pane">
-      <div class="toolbar">
-        <input type="search" id="event-q" placeholder="Chercher un événement ou une décision…" autocomplete="off">
-        <select id="event-kind">
-          <option value="">Événements et décisions</option>
-          <option value="event">Événements</option>
-          <option value="decision">Décisions</option>
-        </select>
-        <select id="event-section">
-          <option value="">Toutes les pages</option>
-          {% for section in event_sections %}
-            <option value="{{ section }}">{{ section }}</option>
-          {% endfor %}
-        </select>
-        <label class="sub"><input type="checkbox" id="event-hide"> masquer les planifiés</label>
-        <label class="sub" title="Masquer ceux dont le plan ne prend pas encore le focus qui les déclenche ou qu'ils demandent, à la ligne choisie">
-          <input type="checkbox" id="event-ready"> seulement les disponibles</label>
-      </div>
-
-      <div class="list" id="event-list">
-        {% for row in event_rows %}
-          {% if row.opens_section %}
-            <div class="post">{{ row.event.section }}</div>
-          {% endif %}
-          <div class="row" data-id="{{ row.event.id }}" data-name="{{ row.search_name }}"
-               data-kind="{{ row.kind }}" data-section="{{ row.event.section }}"
-               {% if let Some(cost) = row.event.cost %}data-cost="{{ cost }}"{% endif %}
-               title="{{ row.event.name }}"
-               data-requires="{{ row.requires_json }}"
-               data-options="{{ row.options_json }}">
-            {% if row.event.icon.is_empty() %}<span class="noicon"></span>{% else %}<img src="{{ row.event.icon }}" alt="" loading="lazy">{% endif %}
-            <span class="nm">{{ row.event.name }}</span>
-            <span class="facts"></span>
-            <span class="add">+</span>
-          </div>
-        {% endfor %}
-      </div>
-    </div>
   </div>
 
   <div class="col">
@@ -172,7 +57,7 @@
       <button id="delete">Supprimer</button>
     </div>
 
-    <div class="heads"><span>Focus</span><span title="Technologies : 🔬 là où un focus en recherche">Tech.</span><span>État-major</span><span title="Production : 🔧 là où un focus la modifie">Prod.</span><span>Doctrines</span><span>Événements</span><span>Commentaires</span></div>
+    <div class="heads"><span>Focus</span><span title="Technologies : 🔬 là où un focus en recherche">Tech.</span><span title="État-major : 🎖️ là où un focus recrute">É.-M.</span><span title="Production : 🔧 là où un focus la modifie">Prod.</span><span title="Doctrines : 📜 là où un focus en prend">Doct.</span><span title="Événements et décisions : 📰 là où un focus en prévoit">Év.</span><span>Commentaires</span></div>
     <div class="plan" id="lines"></div>
 
     <div class="foot">
@@ -212,7 +97,7 @@
   {% endfor %}
 </div>
 
-<dialog id="tech-screen" aria-labelledby="ts-focus">
+<dialog id="tech-screen" class="screen" aria-labelledby="ts-focus">
   <div class="ps-head">
     <button id="ts-prev" title="Focus précédent">◀</button>
     <img id="ts-icon" alt="" hidden>
@@ -253,7 +138,123 @@
   </div>
 </dialog>
 
-<dialog id="prod-screen" aria-labelledby="ps-focus">
+<dialog id="staff-screen" class="screen" aria-labelledby="ss-focus">
+  <div class="ps-head">
+    <button id="ss-prev" title="Focus précédent">◀</button>
+    <img id="ss-icon" alt="" hidden>
+    <div class="ps-title"><strong id="ss-focus"></strong><span id="ss-date" class="sub"></span></div>
+    <button id="ss-next" title="Focus suivant">▶</button>
+    <span class="grow"></span>
+    <span id="ss-total" class="ps-total"></span>
+    <button id="ss-close" title="Fermer (Échap)">✕</button>
+  </div>
+  <div class="ps-tabs ss-tabs" role="tablist">
+    <button class="ps-tab on" data-tab="gov" role="tab">Gouvernement <span class="count"></span></button>
+    <button class="ps-tab" data-tab="command" role="tab">Haut commandement <span class="count"></span></button>
+    <button class="ps-tab" data-tab="leaders" role="tab">Commandants <span class="count"></span></button>
+    <button class="ps-tab" data-tab="industry" role="tab">Industrie <span class="count"></span></button>
+  </div>
+  <div class="ts-bar">
+    <input type="search" id="ss-q" placeholder="Chercher un nom…" autocomplete="off">
+    <label class="sub" title="Masquer ceux dont le plan ne prend pas encore les focus requis à cette ligne, ou prend un focus qui les exclut">
+      <input type="checkbox" id="ss-ready"> seulement les disponibles</label>
+    <span class="ts-legend sub">
+      <span class="ts-key done">en poste</span><span class="ts-key here">recruté ici</span><span class="ts-key later">plus tard</span><span class="ts-key open">disponible</span><span class="ts-key locked">bloqué</span>
+    </span>
+    <span class="grow"></span>
+    <span id="ss-status" class="status ok"></span>
+  </div>
+  <div class="ss-body" id="ss-body"></div>
+  <div id="staff-list" hidden>
+    {% for row in staff_rows %}
+      <div class="row" data-id="{{ row.member.id }}" data-name="{{ row.search_name }}"
+           data-post="{{ row.member.section }}"
+           data-icon="{{ row.member.icon }}"
+           data-requires="{{ row.requires_json }}"
+           data-excludes="{{ row.excludes_json }}">
+        <span class="nm">{{ row.member.name }}</span>
+      </div>
+    {% endfor %}
+  </div>
+</dialog>
+
+<dialog id="doct-screen" class="screen" aria-labelledby="ds-focus">
+  <div class="ps-head">
+    <button id="ds-prev" title="Focus précédent">◀</button>
+    <img id="ds-icon" alt="" hidden>
+    <div class="ps-title"><strong id="ds-focus"></strong><span id="ds-date" class="sub"></span></div>
+    <button id="ds-next" title="Focus suivant">▶</button>
+    <span class="grow"></span>
+    <span id="ds-total" class="ps-total"></span>
+    <button id="ds-close" title="Fermer (Échap)">✕</button>
+  </div>
+  <div class="ps-tabs ds-tabs" role="tablist">
+    {% for folder in doctrine_folders %}
+      <button class="ps-tab{% if loop.first %} on{% endif %}" data-tab="{{ folder }}" role="tab">{{ folder }} <span class="count"></span></button>
+    {% endfor %}
+  </div>
+  <div class="ts-bar">
+    <input type="search" id="ds-q" placeholder="Chercher une doctrine…" autocomplete="off">
+    <span class="ts-legend sub">
+      <span class="ts-key base">au départ</span><span class="ts-key done">en place</span><span class="ts-key here">prise ici</span><span class="ts-key gone">remplacée</span><span class="ts-key later">plus tard</span><span class="ts-key open">disponible</span>
+    </span>
+    <span class="grow"></span>
+    <span id="ds-status" class="status ok"></span>
+  </div>
+  <div class="ss-body" id="ds-body"></div>
+  <div id="doct-list" hidden>
+    {% for row in doctrine_rows %}
+      <div class="row" data-id="{{ row.doctrine.id }}" data-name="{{ row.search_name }}"
+           data-folder="{{ row.doctrine.folder }}" data-slot="{{ row.slot }}"
+           {% if row.doctrine.is_grand() %}data-grand{% endif %}{% if row.doctrine.starting %} data-starting{% endif %}
+           data-icon="{{ row.doctrine.icon }}"
+           title="{{ row.details }}">
+        <span class="nm">{{ row.doctrine.name }}</span>
+      </div>
+    {% endfor %}
+  </div>
+</dialog>
+
+<dialog id="event-screen" class="screen" aria-labelledby="es-focus">
+  <div class="ps-head">
+    <button id="es-prev" title="Focus précédent">◀</button>
+    <img id="es-icon" alt="" hidden>
+    <div class="ps-title"><strong id="es-focus"></strong><span id="es-date" class="sub"></span></div>
+    <button id="es-next" title="Focus suivant">▶</button>
+    <span class="grow"></span>
+    <span id="es-total" class="ps-total"></span>
+    <button id="es-close" title="Fermer (Échap)">✕</button>
+  </div>
+  <div class="ps-tabs es-tabs" role="tablist">
+    <button class="ps-tab on" data-tab="event" role="tab">Événements <span class="count"></span></button>
+    <button class="ps-tab" data-tab="decision" role="tab">Décisions <span class="count"></span></button>
+  </div>
+  <div class="ts-bar">
+    <input type="search" id="es-q" placeholder="Chercher un événement ou une décision…" autocomplete="off">
+    <label class="sub" title="Masquer ceux dont le plan ne prend pas encore le focus qui les déclenche ou qu'ils demandent, à cette ligne">
+      <input type="checkbox" id="es-ready"> seulement les disponibles</label>
+    <span class="ts-legend sub">
+      <span class="ts-key done">plus tôt</span><span class="ts-key here">ici</span><span class="ts-key later">plus tard</span><span class="ts-key open">disponible</span><span class="ts-key locked">bloqué</span>
+    </span>
+    <span class="grow"></span>
+    <span id="es-status" class="status ok"></span>
+  </div>
+  <div class="ss-body" id="es-body"></div>
+  <div id="event-list" hidden>
+    {% for row in event_rows %}
+      <div class="row" data-id="{{ row.event.id }}" data-name="{{ row.search_name }}"
+           data-kind="{{ row.kind }}" data-section="{{ row.event.section }}"
+           {% if let Some(cost) = row.event.cost %}data-cost="{{ cost }}"{% endif %}
+           data-icon="{{ row.event.icon }}"
+           data-requires="{{ row.requires_json }}"
+           data-options="{{ row.options_json }}">
+        <span class="nm">{{ row.event.name }}</span>
+      </div>
+    {% endfor %}
+  </div>
+</dialog>
+
+<dialog id="prod-screen" class="screen" aria-labelledby="ps-focus">
   <svg class="ps-symbols" aria-hidden="true">
     <symbol id="ps-factory" viewBox="0 0 16 16">
       <path d="M1 15V8l4-3v3l4-3v3l3-2.2V1.5h2.5V15z"/>
@@ -318,10 +319,13 @@
 <script src="static/common.js"></script>
 <script src="static/technology_screen.js"></script>
 <script src="static/technologies.js"></script>
+<script src="static/staff_screen.js"></script>
 <script src="static/staff.js"></script>
 <script src="static/production_screen.js"></script>
 <script src="static/production.js"></script>
+<script src="static/doctrine_screen.js"></script>
 <script src="static/doctrines.js"></script>
+<script src="static/event_screen.js"></script>
 <script src="static/events.js"></script>
 <script src="static/comments.js"></script>
 <script src="static/app.js"

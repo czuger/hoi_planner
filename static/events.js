@@ -1,4 +1,4 @@
-/* Events and decisions: their tab of the catalog, and their column of the plan.
+/* Events and decisions: the plan's column, and what it is made of.
  *
  * `app.js` owns the plan and calls `Planner.eventPane(ctx)` once. What is edited here is
  * `ctx.state.events`, {focus id: [event or decision ids]}, what is meant to fire or be taken
@@ -8,7 +8,10 @@
  *
  * What an entry needs is focuses (the one that fires an event, or that a decision names): on a
  * line, it is available once each group is met by a focus on that line or an earlier one,
- * otherwise its chip warns, but it can still be planned. These rules live only here.
+ * otherwise it warns, but it can still be planned. These rules live only here.
+ *
+ * The column holds a 📰 on the focuses that plan an event or a decision, which opens the event
+ * screen (`event_screen.js`) at that date; a faint one shows on the others when hovered.
  */
 
 window.Planner.eventPane = function (ctx) {
@@ -16,31 +19,34 @@ window.Planner.eventPane = function (ctx) {
 
   var esc = Planner.esc;
   var taken = Planner.taken, unmet = Planner.unmet;
-  var $ = function (sel) { return document.querySelector(sel); };
-  var listEl = $("#event-list");
-  var linesEl = $("#lines");
-  var catalog = {};  // id -> {name, icon, kind, section, cost, options, requires}
+  var linesEl = document.querySelector("#lines");
+  var catalog = {};  // id -> {id, name, icon, kind, section, cost, options, requires, search}
+  var order = [];    // ids, in page order
 
-  listEl.querySelectorAll(".row").forEach(function (row) {
-    var image = row.querySelector("img");
+  document.querySelectorAll("#event-list .row").forEach(function (row) {
     catalog[row.dataset.id] = {
+      id: row.dataset.id,
       name: row.querySelector(".nm").textContent,
-      icon: image ? image.getAttribute("src") : "",
+      icon: row.dataset.icon || "",
       kind: row.dataset.kind,
       section: row.dataset.section,
       cost: row.dataset.cost || "",
       options: JSON.parse(row.dataset.options || "[]"),
-      requires: JSON.parse(row.dataset.requires || "[]")
+      requires: JSON.parse(row.dataset.requires || "[]"),
+      search: row.dataset.name
     };
+    order.push(row.dataset.id);
   });
 
   function attached() { return ctx.state.events; }
+  function attachedTo(focusId) { return attached()[focusId] || []; }
   function options() { return ctx.state.eventOptions; }
 
   /* An entry a lost catalog entry still names. */
   function entryOf(id) {
     return catalog[id] ||
-      { name: id.replace(/_/g, " "), icon: "", kind: "event", section: "", cost: "", options: [], requires: [] };
+      { id: id, name: id.replace(/_/g, " "), icon: "", kind: "event", section: "", cost: "",
+        options: [], requires: [], search: "" };
   }
 
   function names(ids) {
@@ -65,8 +71,8 @@ window.Planner.eventPane = function (ctx) {
       missing.join(", et ");
   }
 
-  /* The date of the line where the last group is met, as for the staff; null when nothing is
-     required or the plan never meets it. */
+  /* The date of the line where the last group is met; null when nothing is required or the
+     plan never meets it. */
   function availableOn(entry) {
     var plan = ctx.state.plan;
     if (why(entry, taken(plan))) return null;
@@ -98,194 +104,99 @@ window.Planner.eventPane = function (ctx) {
     });
   }
 
+  /* The option an event is meant to take, as its words; null when none is chosen. */
   function chosen(id) {
     var place = options()[id];
     return place === undefined ? null : entryOf(id).options[place];
   }
 
-  /* --- drawing ----------------------------------------------------------- */
+  /* --- the plan at one focus ---------------------------------------------- */
 
-  function renderList() {
-    var q = $("#event-q").value.trim().toLowerCase();
-    var kind = $("#event-kind").value;
-    var section = $("#event-section").value;
-    var hide = $("#event-hide").checked;
-    var onlyReady = $("#event-ready").checked;
-    var planned = taken(allPlanned());
-    var selected = ctx.selectedFocus();
-    var done = selected === null ? taken([]) : doneThrough(selected);
-    var shown = 0;
-
-    listEl.querySelectorAll(".row").forEach(function (row) {
-      var id = row.dataset.id;
-      var entry = catalog[id];
-      var picked = !!planned[id];
-      // One already planned stays listed even if its line is too early: its chip says so.
-      var reason = picked ? "" : why(entry, done);
-      var on = availableOn(entry);
-      var match = (!q || row.dataset.name.indexOf(q) !== -1) &&
-                  (!kind || entry.kind === kind) &&
-                  (!section || entry.section === section) &&
-                  !(hide && picked) &&
-                  !(onlyReady && reason);
-      row.classList.toggle("hidden", !match);
-      row.classList.toggle("picked", picked);
-      row.classList.toggle("locked", !!reason);
-      row.title = reason || tooltip(entry);
-      row.querySelector(".facts").textContent = facts(entry, on);
-      row.querySelector(".add").textContent = picked ? "✓" : (reason ? "🔒" : "+");
-      if (match) shown++;
+  /* Where everything stands at `focusId`: `lineOf`, the focus each planned entry is on;
+     `done`, the focuses done by the end of this line. */
+  function at(focusId) {
+    var lineOf = Object.create(null);
+    ctx.state.plan.forEach(function (id) {
+      attachedTo(id).forEach(function (entryId) { lineOf[entryId] = id; });
     });
-
-    hideEmptyHeadings();
-    $("#event-count").textContent = shown + "/" + Object.keys(catalog).length;
+    return { lineOf: lineOf, done: doneThrough(focusId) };
   }
 
-  function tooltip(entry) {
-    var lines = [entry.name];
-    entry.options.forEach(function (option, i) { lines.push((i + 1) + ". " + option); });
-    return lines.join("\n");
-  }
-
-  function facts(entry, on) {
-    var parts = [];
-    if (entry.cost) parts.push(entry.cost + " PP");
-    if (on) parts.push("dès le " + on);
-    return parts.join(" · ");
-  }
-
-  /* A section heading with nothing left under it is noise. */
-  function hideEmptyHeadings() {
-    var head = null, used = false;
-    function close() { if (head) head.classList.toggle("hidden", !used); used = false; }
-    Array.prototype.forEach.call(listEl.children, function (el) {
-      if (el.classList.contains("post")) {
-        close();
-        head = el;
-      } else if (!el.classList.contains("hidden")) {
-        used = true;
-      }
+  /* Plans an entry on `focusId`, moving it there if another focus had it, or takes it back if
+     that focus already had it; returns the focus it was on, or null. */
+  function toggle(focusId, id) {
+    var from = null;
+    Object.keys(attached()).forEach(function (other) {
+      if (attachedTo(other).indexOf(id) !== -1) from = other;
     });
-    close();
+    Planner.detach(attached(), id);
+    if (from !== focusId) attached()[focusId] = attachedTo(focusId).concat([id]);
+    ctx.edited();
+    return from;
   }
 
-  /* An event's option: a small button until one is chosen, then its words on a line of
-     their own; a decision has none, only its cost. */
-  function optionSlot(id, entry) {
-    if (entry.kind === "decision") {
-      return '<span class="facts">décision' + (entry.cost ? " · " + esc(entry.cost) + " PP" : "") + "</span>";
-    }
-    if (!entry.options.length) return '<span class="facts">événement</span>';
-    var option = chosen(id);
-    return option
-      ? '<button class="mio on" data-act="option" title="Option choisie : ' + esc(option) +
-        ' (cliquer pour changer)">→ ' + esc(option) + "</button>"
-      : '<button class="mio" data-act="option" title="Choisir l\'option à prendre">▾</button>';
+  /* Chooses the option an event takes, or clears it when it was already the one. */
+  function choose(id, place) {
+    if (options()[id] === place) delete options()[id]; else options()[id] = place;
+    ctx.edited();
   }
 
-  function chip(id, reason) {
-    var entry = entryOf(id);
-    return '<div class="chip' + (reason ? " broken" : "") +
-      '" draggable="true" data-id="' + esc(id) + '">' +
-      (entry.icon ? '<img src="' + esc(entry.icon) + '" alt="" loading="lazy">' : "") +
-      '<span class="nm" title="' + esc(tooltip(entry)) + '">' + esc(entry.name) + "</span>" +
-      (reason ? '<span class="warn" title="' + esc(reason) + '">⚠</span>' : "") +
-      optionSlot(id, entry) +
-      '<button data-act="rm" title="Retirer">✕</button></div>';
-  }
+  /* --- the column -------------------------------------------------------- */
 
   /* Fills the event cell of every line; says how many there are. */
   function renderCells() {
     var count = 0, broken = 0;
-    linesEl.querySelectorAll(".line").forEach(function (line) {
-      var focusId = line.dataset.focus;
+    linesEl.querySelectorAll(".line").forEach(function (lineEl) {
+      var focusId = lineEl.dataset.focus;
       var done = doneThrough(focusId);
-      line.querySelector(".events").innerHTML = (attached()[focusId] || []).map(function (id) {
-        var reason = why(entryOf(id), done);
-        count++;
-        if (reason) broken++;
-        return chip(id, reason);
-      }).join("");
+      var items = attachedTo(focusId).map(function (id) {
+        var entry = entryOf(id);
+        var option = chosen(id);
+        return {
+          text: entry.name + (entry.kind === "decision" ? " (décision)" : "") + (option ? " → " + option : ""),
+          reason: why(entry, done)
+        };
+      });
+      var warned = items.filter(function (item) { return item.reason; }).length;
+      count += items.length;
+      broken += warned;
+      var title = items.length
+        ? "Événements et décisions à cette date :\n" + items.map(function (item) {
+            return item.text + (item.reason ? " ⚠ " + item.reason : "");
+          }).join("\n") + "\n(cliquer pour ouvrir)"
+        : "Ouvrir les événements et décisions à cette date";
+      lineEl.querySelector(".events").innerHTML =
+        '<button class="opener' + (items.length ? " on" : "") + (warned ? " broken" : "") +
+        '" data-act="events" title="' + esc(title) + '">📰' +
+        (items.length > 1 ? '<span class="n">' + items.length + "</span>" : "") + "</button>";
     });
     return { count: count, broken: broken };
   }
 
-  /* --- editing ----------------------------------------------------------- */
-
-  /* Puts the event's options in place of its slot. Picking one keeps it, « — pas encore
-     choisie — » clears it, Escape or leaving the list changes nothing. */
-  function openOptions(button) {
-    var chipEl = button.closest(".chip");
-    var id = chipEl.dataset.id;
-    var box = document.createElement("select");
-    box.className = "mio-editor";
-    box.innerHTML = '<option value="">— pas encore choisie —</option>' +
-      entryOf(id).options.map(function (option, i) {
-        return '<option value="' + i + '"' + (options()[id] === i ? " selected" : "") + ">" +
-          esc(option) + "</option>";
-      }).join("");
-    // A list inside something draggable does not open in every browser.
-    chipEl.draggable = false;
-    button.replaceWith(box);
-    box.focus();
-    try { box.showPicker(); } catch (ignored) { /* focused is enough */ }
-
-    var closed = false;
-    function close() {
-      if (closed) return;
-      closed = true;
-      ctx.edited();
-    }
-    box.addEventListener("change", function () {
-      if (box.value === "") delete options()[id]; else options()[id] = parseInt(box.value, 10);
-      close();
-    });
-    box.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") { e.preventDefault(); close(); }
-    });
-    box.addEventListener("blur", close);
-  }
-
-  /* --- the catalog and the column ------------------------------------------ */
-
-  listEl.addEventListener("click", function (e) {
-    var row = e.target.closest(".row");
-    if (!row) return;
-    var id = row.dataset.id;
-    var selected = ctx.selectedFocus();
-    if (taken(allPlanned())[id]) {
-      Planner.detach(attached(), id);
-    } else if (selected === null) {
-      ctx.say("Planifiez d'abord un focus : un événement ou une décision prend sa date.", false);
-      return;
-    } else {
-      attached()[selected] = (attached()[selected] || []).concat([id]);
-    }
-    ctx.edited();
+  var screen = Planner.eventScreen(ctx, {
+    catalog: catalog,
+    order: order,
+    at: at,
+    why: why,
+    availableOn: availableOn,
+    chosen: chosen,
+    toggle: toggle,
+    choose: choose
   });
 
   linesEl.addEventListener("click", function (e) {
-    var button = e.target.closest(".events .chip button");
-    if (!button) return;
-    if (button.dataset.act === "option") {
-      openOptions(button);
-    } else if (button.dataset.act === "rm") {
-      Planner.detach(attached(), button.closest(".chip").dataset.id);
-      ctx.edited();
-    }
-  });
-  Planner.dragChips(linesEl, ".events", attached, ctx.edited);
-
-  ["#event-q", "#event-kind", "#event-section", "#event-hide", "#event-ready"].forEach(function (sel) {
-    $(sel).addEventListener(sel === "#event-q" ? "input" : "change", renderList);
+    var button = e.target.closest(".events .opener");
+    if (button) screen.open(button.closest(".line").dataset.focus);
   });
 
   return {
-    /* Redraws the tab and the column; returns what the plan's total says. */
+    /* Redraws the column, and the screen when it is open; returns what the plan's total
+       says. */
     render: function () {
       pruneOptions();
-      renderList();
-      return renderCells();
+      var planned = renderCells();
+      screen.render();
+      return planned;
     }
   };
 };

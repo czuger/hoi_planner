@@ -1,9 +1,12 @@
-/* The staff: their tab of the catalog, and their column of the plan.
+/* The staff: the plan's column, and what it is made of.
  *
  * `app.js` owns the plan and calls `Planner.staffPane(ctx)` once. What is edited here is
  * `ctx.state.staff`, {focus id: [staff ids]}: a member is hired with a focus, takes its date,
  * and fills the post of the table it is listed in. A member's requirements are focuses, and
  * these rules live only here. The designers are not staff: `technologies.js` has them.
+ *
+ * The column holds a 🎖️ on the focuses that hire someone, which opens the recruitment screen
+ * (`staff_screen.js`) at that date; a faint one shows on the others when hovered.
  */
 
 window.Planner.staffPane = function (ctx) {
@@ -11,19 +14,21 @@ window.Planner.staffPane = function (ctx) {
 
   var esc = Planner.esc;
   var taken = Planner.taken, unmet = Planner.unmet, clashes = Planner.clashes;
-  var $ = function (sel) { return document.querySelector(sel); };
-  var listEl = $("#staff-list");
-  var catalog = {};  // staff id -> {name, icon, post, requires, excludes}
+  var linesEl = document.querySelector("#lines");
+  var catalog = {};  // staff id -> {id, name, icon, post, search, requires, excludes}
+  var order = [];    // staff ids, in page order
 
-  listEl.querySelectorAll(".row").forEach(function (row) {
-    var image = row.querySelector("img");
+  document.querySelectorAll("#staff-list .row").forEach(function (row) {
     catalog[row.dataset.id] = {
+      id: row.dataset.id,
       name: row.querySelector(".nm").textContent,
-      icon: image ? image.getAttribute("src") : "",
+      icon: row.dataset.icon || "",
       post: row.dataset.post,
+      search: row.dataset.name,
       requires: JSON.parse(row.dataset.requires || "[]"),
       excludes: JSON.parse(row.dataset.excludes || "[]")
     };
+    order.push(row.dataset.id);
   });
 
   /* --- what a member depends on ------------------------------------------- */
@@ -74,133 +79,92 @@ window.Planner.staffPane = function (ctx) {
   function attached() { return ctx.state.staff; }
   function attachedTo(focusId) { return attached()[focusId] || []; }
 
-  function allHired() {
-    return Object.keys(attached()).reduce(function (all, focusId) {
-      return all.concat(attached()[focusId]);
-    }, []);
-  }
+  /* --- the plan at one focus ---------------------------------------------- */
 
-  /* --- drawing ----------------------------------------------------------- */
-
-  function renderList() {
-    var q = $("#staff-q").value.trim().toLowerCase();
-    var post = $("#staff-post").value;
-    var hide = $("#staff-hide").checked;
-    var onlyReady = $("#staff-ready").checked;
-    var hired = taken(allHired());
-    var planned = taken(ctx.state.plan);
-    var selected = ctx.selectedFocus();
-    var done = selected === null ? taken([]) : doneThrough(selected);
-    var shown = 0;
-
-    listEl.querySelectorAll(".row").forEach(function (row) {
-      var id = row.dataset.id;
-      var member = catalog[id];
-      var picked = !!hired[id];
-      // A member already hired stays listed even if the line it sits on is too
-      // early: the warning on its chip is what answers that.
-      var reason = picked ? "" : why(member, done, planned);
-      var on = hirableOn(member, planned);
-      var match = (!q || row.dataset.name.indexOf(q) !== -1) &&
-                  (!post || member.post === post) &&
-                  !(hide && picked) &&
-                  !(onlyReady && reason);
-      row.classList.toggle("hidden", !match);
-      row.classList.toggle("picked", picked);
-      row.classList.toggle("locked", !!reason);
-      row.title = reason || member.name + " — " + member.post;
-      row.querySelector(".facts").textContent = on ? "dès le " + on : "";
-      row.querySelector(".add").textContent = picked ? "✓" : (reason ? "🔒" : "+");
-      if (match) shown++;
+  /* Where everything stands at `focusId`: `lineOf`, the focus each hired member
+     is on; `before`, who is hired on an earlier line; `done`, the focuses done by
+     the end of this line; `planned`, every focus of the plan. */
+  function at(focusId) {
+    var plan = ctx.state.plan;
+    var lineOf = Object.create(null);
+    var before = Object.create(null);
+    var index = plan.indexOf(focusId);
+    plan.forEach(function (id, i) {
+      attachedTo(id).forEach(function (memberId) {
+        lineOf[memberId] = id;
+        if (i < index) before[memberId] = true;
+      });
     });
-
-    hideEmptyHeadings();
-    $("#staff-count").textContent = shown + "/" + Object.keys(catalog).length;
+    return { lineOf: lineOf, before: before, done: doneThrough(focusId), planned: taken(plan) };
   }
 
-  /* A post heading with nothing left under it is noise. */
-  function hideEmptyHeadings() {
-    var head = null, used = false;
-    function close() { if (head) head.classList.toggle("hidden", !used); used = false; }
-    Array.prototype.forEach.call(listEl.children, function (el) {
-      if (el.classList.contains("post")) {
-        close();
-        head = el;
-      } else if (!el.classList.contains("hidden")) {
-        used = true;
-      }
+  /* Why a member hired on `focusId` warns; empty when it does not. */
+  function hiredWhy(id, focusId) {
+    return why(catalog[id], doneThrough(focusId), taken(ctx.state.plan));
+  }
+
+  /* Hires a member on `focusId`, moving them there if another focus had them,
+     or lets them go if that focus already had them; returns the focus they
+     were on, or null. */
+  function toggle(focusId, id) {
+    var from = null;
+    Object.keys(attached()).forEach(function (other) {
+      if (attachedTo(other).indexOf(id) !== -1) from = other;
     });
-    close();
+    Planner.detach(attached(), id);
+    if (from !== focusId) attached()[focusId] = attachedTo(focusId).concat([id]);
+    ctx.edited();
+    return from;
   }
 
-  function chip(id, reason) {
-    var member = catalog[id];
-    return '<div class="chip' + (reason ? " broken" : "") +
-      '" draggable="true" data-id="' + esc(id) + '">' +
-      (member.icon ? '<img src="' + esc(member.icon) + '" alt="" loading="lazy">' : '<span class="noicon"></span>') +
-      '<span class="nm" title="' + esc(member.name) + '">' + esc(member.name) + "</span>" +
-      (reason ? '<span class="warn" title="' + esc(reason) + '">⚠</span>' : "") +
-      '<span class="facts">' + esc(member.post) + "</span>" +
-      '<button data-act="rm" title="Retirer">✕</button></div>';
-  }
+  /* --- the column -------------------------------------------------------- */
 
   /* Fills the staff cell of every line; says how many there are. */
   function renderCells() {
-    var planned = taken(ctx.state.plan);
     var count = 0, broken = 0;
-
-    document.querySelectorAll("#lines .line").forEach(function (line) {
-      var focusId = line.dataset.focus;
-      var done = doneThrough(focusId);
-      var chips = attachedTo(focusId).map(function (id) {
-        if (!catalog[id]) return "";
-        var reason = why(catalog[id], done, planned);
-        count++;
-        if (reason) broken++;
-        return chip(id, reason);
-      }).join("");
-      line.querySelector(".staff").innerHTML = chips;
+    linesEl.querySelectorAll(".line").forEach(function (lineEl) {
+      var focusId = lineEl.dataset.focus;
+      var items = attachedTo(focusId).filter(function (id) { return catalog[id]; }).map(function (id) {
+        return { text: catalog[id].name + " (" + catalog[id].post + ")", reason: hiredWhy(id, focusId) };
+      });
+      var warned = items.filter(function (item) { return item.reason; }).length;
+      count += items.length;
+      broken += warned;
+      var title = items.length
+        ? "Recrute à cette date :\n" + items.map(function (item) {
+            return item.text + (item.reason ? " ⚠ " + item.reason : "");
+          }).join("\n") + "\n(cliquer pour ouvrir)"
+        : "Ouvrir le recrutement à cette date";
+      lineEl.querySelector(".staff").innerHTML =
+        '<button class="opener' + (items.length ? " on" : "") + (warned ? " broken" : "") +
+        '" data-act="recruit" title="' + esc(title) + '">🎖️' +
+        (items.length > 1 ? '<span class="n">' + items.length + "</span>" : "") + "</button>";
     });
-
     return { count: count, broken: broken };
   }
 
-  /* --- the catalog and the column ------------------------------------------ */
-
-  listEl.addEventListener("click", function (e) {
-    var row = e.target.closest(".row");
-    if (!row) return;
-    var id = row.dataset.id;
-    var selected = ctx.selectedFocus();
-    if (taken(allHired())[id]) {
-      Planner.detach(attached(), id);
-    } else if (selected === null) {
-      ctx.say("Planifiez d'abord un focus : un membre de l'état-major prend sa date.", false);
-      return;
-    } else {
-      attached()[selected] = attachedTo(selected).concat([id]);
-    }
-    ctx.edited();
+  var screen = Planner.staffScreen(ctx, {
+    catalog: catalog,
+    order: order,
+    at: at,
+    why: why,
+    hiredWhy: hiredWhy,
+    hirableOn: hirableOn,
+    toggle: toggle
   });
 
-  var linesEl = $("#lines");
   linesEl.addEventListener("click", function (e) {
-    var button = e.target.closest(".staff .chip button");
-    if (!button || button.dataset.act !== "rm") return;
-    Planner.detach(attached(), button.closest(".chip").dataset.id);
-    ctx.edited();
-  });
-  Planner.dragChips(linesEl, ".staff", attached, ctx.edited);
-
-  ["#staff-q", "#staff-post", "#staff-hide", "#staff-ready"].forEach(function (sel) {
-    $(sel).addEventListener(sel === "#staff-q" ? "input" : "change", renderList);
+    var button = e.target.closest(".staff .opener");
+    if (button) screen.open(button.closest(".line").dataset.focus);
   });
 
   return {
-    /* Redraws the tab and the column; returns what the plan's total says. */
+    /* Redraws the column, and the screen when it is open; returns what the
+       plan's total says. */
     render: function () {
-      renderList();
-      return renderCells();
+      var hired = renderCells();
+      screen.render();
+      return hired;
     }
   };
 };

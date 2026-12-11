@@ -228,10 +228,13 @@ async fn the_page_loads_the_scripts_of_every_tab() {
         "common.js",
         "technology_screen.js",
         "technologies.js",
+        "staff_screen.js",
         "staff.js",
         "production_screen.js",
         "production.js",
+        "doctrine_screen.js",
         "doctrines.js",
+        "event_screen.js",
         "events.js",
         "comments.js",
         "app.js",
@@ -242,11 +245,18 @@ async fn the_page_loads_the_scripts_of_every_tab() {
 }
 
 #[tokio::test]
-async fn the_page_draws_one_tab_per_catalog() {
+async fn the_catalog_is_the_focus_list_alone_the_rest_being_screens() {
     let body = TestApp::new().await.get("/").await.body;
-    for pane in ["focus", "staff", "doct", "event"] {
-        assert!(body.contains(&format!("data-pane=\"{pane}\"")));
-        assert!(body.contains(&format!("id=\"{pane}-list\"")));
+    assert_eq!(body.matches("data-pane=").count(), 1);
+    assert!(body.contains("data-pane=\"focus\""));
+    for screen in [
+        "tech-screen",
+        "staff-screen",
+        "prod-screen",
+        "doct-screen",
+        "event-screen",
+    ] {
+        assert!(body.contains(&format!("<dialog id=\"{screen}\" class=\"screen\"")));
     }
 }
 
@@ -365,10 +375,13 @@ async fn the_tab_scripts_are_served() {
         "/static/common.js",
         "/static/technology_screen.js",
         "/static/technologies.js",
+        "/static/staff_screen.js",
         "/static/staff.js",
         "/static/production_screen.js",
         "/static/production.js",
+        "/static/doctrine_screen.js",
         "/static/doctrines.js",
+        "/static/event_screen.js",
         "/static/events.js",
         "/static/comments.js",
     ] {
@@ -382,38 +395,48 @@ async fn health_reports_the_staff_too() {
     assert_eq!(body["staff"], 4);
 }
 
+/// The members the recruitment screen draws, from its hidden list.
+fn staff_list(body: &str) -> &str {
+    let list = body.split_once("id=\"staff-list\"").unwrap().1;
+    list.split_once("</dialog>").unwrap().0
+}
+
 #[tokio::test]
-async fn the_page_lists_the_staff_under_their_posts_with_what_each_needs() {
+async fn the_recruitment_screen_lists_the_staff_with_their_post_and_what_each_needs() {
     let body = TestApp::with_staff().await.get("/").await.body;
-    assert!(body.contains("Heinz Guderian"));
-    assert_eq!(body.matches("class=\"post\"").count(), 3);
-    assert_eq!(
-        body.matches("<option value=\"Industrial concerns\">")
-            .count(),
-        1
-    );
-    assert!(body.contains("data-post=\"Industrial concerns\""));
-    assert!(body.contains("data-requires=\"[[&#34;Rhineland&#34;]]\""));
+    let screen = body.split_once("<dialog id=\"staff-screen\"").unwrap().1;
+    let screen = screen.split_once("</dialog>").unwrap().0;
+    assert_eq!(screen.matches(" data-tab=").count(), 4);
+    let staff = staff_list(&body);
+    assert!(staff.contains("Heinz Guderian"));
+    assert!(staff.contains("data-post=\"Industrial concerns\""));
+    assert!(staff.contains("data-requires=\"[[&#34;Rhineland&#34;]]\""));
+}
+
+#[tokio::test]
+async fn the_staff_are_no_longer_a_tab_of_the_catalog() {
+    let body = TestApp::with_staff().await.get("/").await.body;
+    assert!(!body.contains("data-pane=\"staff\""));
+    assert!(!body.contains("id=\"staff-pane\""));
 }
 
 #[tokio::test]
 async fn the_designers_are_left_out_of_the_staff_and_handed_to_the_technologies() {
     let body = TestApp::with_staff().await.get("/").await.body;
-    let staff = body.split_once("id=\"staff-pane\"").unwrap().1;
-    let staff = staff.split_once("id=\"designer-list\"").unwrap().0;
+    let staff = staff_list(&body);
     let designers = body.split_once("id=\"designer-list\"").unwrap().1;
     let designers = designers.split_once("<dialog").unwrap().0;
 
     assert!(designers.contains("data-id=\"Porsche\" data-post=\"Tank designers\""));
     assert!(!designers.contains("Krupp"));
     assert!(!staff.contains("Tank designers"));
-    assert!(body.contains("id=\"staff-count\">3<"));
+    assert_eq!(staff.matches("class=\"row\"").count(), 3);
 }
 
 #[tokio::test]
-async fn a_member_with_no_portrait_is_drawn_without_one() {
+async fn a_member_with_no_portrait_is_handed_over_without_one() {
     let body = TestApp::with_staff().await.get("/").await.body;
-    assert!(body.contains("<span class=\"noicon\"></span>"));
+    assert!(staff_list(&body).contains("data-icon=\"\""));
 }
 
 #[tokio::test]
@@ -426,8 +449,10 @@ async fn health_reports_the_equipment_too() {
 async fn the_plan_has_a_column_for_production_doctrines_and_events() {
     let body = TestApp::new().await.get("/").await.body;
     assert!(body.contains(
-        "<span>État-major</span><span title=\"Production : 🔧 là où un focus la modifie\">Prod.</span>\
-         <span>Doctrines</span><span>Événements</span><span>Commentaires</span>"
+        "<span title=\"État-major : 🎖️ là où un focus recrute\">É.-M.</span><span title=\"Production : 🔧 là où un focus la modifie\">Prod.</span>\
+         <span title=\"Doctrines : 📜 là où un focus en prend\">Doct.</span>\
+         <span title=\"Événements et décisions : 📰 là où un focus en prévoit\">Év.</span>\
+         <span>Commentaires</span>"
     ));
 }
 
@@ -439,18 +464,17 @@ async fn health_reports_the_doctrines_and_events_too() {
 }
 
 #[tokio::test]
-async fn the_page_lists_the_doctrines_under_their_folder_and_slot() {
+async fn the_doctrine_screen_has_a_tab_per_folder_and_each_doctrine_s_slot() {
     let body = TestApp::with_production().await.get("/").await.body;
-    let doctrines = body.split_once("id=\"doct-list\"").unwrap().1;
-    let doctrines = doctrines.split_once("id=\"event-pane\"").unwrap().0;
-    assert_eq!(doctrines.matches("class=\"domain\"").count(), 2);
-    assert!(doctrines.contains("<div class=\"section\">Grandes doctrines</div>"));
-    assert!(doctrines.contains("<div class=\"section\">Submarines</div>"));
+    let screen = body.split_once("<dialog id=\"doct-screen\"").unwrap().1;
+    let screen = screen.split_once("</dialog>").unwrap().0;
+    assert_eq!(screen.matches(" data-tab=").count(), 2);
+    assert!(screen.contains("data-tab=\"Mer\""));
+    let doctrines = screen.split_once("id=\"doct-list\"").unwrap().1;
+    assert_eq!(doctrines.matches("class=\"row\"").count(), 3);
     assert!(doctrines.contains("data-slot=\"Grandes doctrines\""));
+    assert!(doctrines.contains("data-slot=\"Submarines\""));
     assert!(doctrines.contains("data-grand data-starting"));
-    assert!(doctrines.contains("au départ"));
-    assert!(body.contains("<option value=\"Mer\">Mer</option>"));
-    assert!(body.contains("id=\"doct-count\">3<"));
 }
 
 #[tokio::test]
@@ -463,7 +487,7 @@ async fn the_page_lists_the_events_and_decisions_with_what_they_need() {
     assert!(events.contains("data-options=\"[&#34;Yes&#34;,&#34;No&#34;]\""));
     assert!(events.contains("data-kind=\"decision\""));
     assert!(events.contains("data-cost=\"25\""));
-    assert!(body.contains("<option value=\"Reichskommissariat decisions\">"));
+    assert!(events.contains("data-section=\"Reichskommissariat decisions\""));
 }
 
 #[tokio::test]

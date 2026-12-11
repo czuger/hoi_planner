@@ -5,10 +5,6 @@ use crate::domain::Doctrine;
 pub struct DoctrineRow {
     /// The doctrine.
     pub doctrine: Doctrine,
-    /// Whether a folder heading goes above this row.
-    pub opens_folder: bool,
-    /// Whether a track heading (or the grand doctrines') goes above this row.
-    pub opens_slot: bool,
     /// The slot it fills: `grande` for a grand doctrine, its track otherwise.
     pub slot: String,
     /// The name, lowercased, which is what the search box filters on.
@@ -17,7 +13,7 @@ pub struct DoctrineRow {
     pub details: String,
 }
 
-/// The folders, in page order.
+/// The folders, in page order: the doctrine screen's tabs.
 pub(crate) fn doctrine_folders(doctrines: &[Doctrine]) -> Vec<String> {
     let mut folders: Vec<String> = Vec::new();
     for doctrine in doctrines {
@@ -28,17 +24,12 @@ pub(crate) fn doctrine_folders(doctrines: &[Doctrine]) -> Vec<String> {
     folders
 }
 
-/// The catalog as rows, each knowing which headings go above it.
+/// The catalog as rows.
 pub(crate) fn doctrine_rows(doctrines: Vec<Doctrine>) -> Vec<DoctrineRow> {
     let mut rows: Vec<DoctrineRow> = Vec::with_capacity(doctrines.len());
     for doctrine in doctrines {
         let slot = slot_of(&doctrine);
-        let previous = rows.last();
-        let opens_folder = previous.is_none_or(|row| row.doctrine.folder != doctrine.folder);
-        let opens_slot = opens_folder || previous.is_none_or(|row| row.slot != slot);
         rows.push(DoctrineRow {
-            opens_folder,
-            opens_slot,
             search_name: doctrine.name.to_lowercase(),
             details: details(&doctrine),
             slot,

@@ -9,7 +9,9 @@
  *
  * `production.js` and `construction.js` each make one, handing it where their snapshots are
  * kept (`attached`), the plan's order (`plan`), the key, the fields a snapshot holds besides
- * it, and the prefix of a new id. Nothing here redraws: the caller does, after an edit.
+ * it, and the prefix of a new id. With `byId`, what runs is listed in the order of its ids'
+ * numbers rather than the order it started, and `move` reorders it by renumbering them.
+ * Nothing here redraws: the caller does, after an edit.
  */
 
 window.Planner.snapshots = function (options) {
@@ -72,6 +74,7 @@ window.Planner.snapshots = function (options) {
       });
       if (here) result.before = before;
     }
+    if (options.byId) first.sort(byId);
     first.forEach(function (key) {
       if (!state[key]) return;
       var before = result.before ? result.before[key] || null : null;
@@ -140,8 +143,11 @@ window.Planner.snapshots = function (options) {
     if (!current) return false;
     var next = copy(current);
     Object.keys(patch).forEach(function (f) { next[f] = patch[f]; });
-    var list = (attached()[focusId] || []).filter(function (snapshot) { return snapshot[KEY] !== key; });
-    if (!same(next, was)) list.push(next);
+    // Replaced where it stood, so editing it does not move it down the list.
+    var list = (attached()[focusId] || []).slice();
+    var at = list.findIndex(function (snapshot) { return snapshot[KEY] === key; });
+    if (at === -1) at = list.length; else list.splice(at, 1);
+    if (!same(next, was)) list.splice(at, 0, next);
     attached()[focusId] = list;
     carry(focusId, key, current, next);
     prune();
@@ -158,6 +164,37 @@ window.Planner.snapshots = function (options) {
       });
     });
     return options.prefix + (top + 1);
+  }
+
+  function idNumber(key) {
+    var n = new RegExp("^" + options.prefix + "(\\d+)$").exec(key);
+    return n ? parseInt(n[1], 10) : Infinity;
+  }
+
+  /* The order ids are listed in when `byId`: their number, so the order they were made in. */
+  function byId(a, b) {
+    return idNumber(a) - idNumber(b) || (a < b ? -1 : a > b ? 1 : 0);
+  }
+
+  /* Moves `key` just before `target`, or just after it when `after`, in the order
+     of ids: every id is renumbered to its new place, as the number is the order. */
+  function move(key, target, after) {
+    var keys = [];
+    Object.keys(attached()).forEach(function (focusId) {
+      attached()[focusId].forEach(function (snapshot) {
+        if (keys.indexOf(snapshot[KEY]) === -1) keys.push(snapshot[KEY]);
+      });
+    });
+    keys.sort(byId);
+    if (key === target || keys.indexOf(key) === -1 || keys.indexOf(target) === -1) return false;
+    keys.splice(keys.indexOf(key), 1);
+    keys.splice(keys.indexOf(target) + (after ? 1 : 0), 0, key);
+    var renamed = {};
+    keys.forEach(function (k, i) { renamed[k] = options.prefix + (i + 1); });
+    Object.keys(attached()).forEach(function (focusId) {
+      attached()[focusId].forEach(function (snapshot) { snapshot[KEY] = renamed[snapshot[KEY]]; });
+    });
+    return true;
   }
 
   /* Starts one on `focusId` from its fields; returns its id. */
@@ -194,6 +231,7 @@ window.Planner.snapshots = function (options) {
     set: set,
     add: add,
     undo: undo,
-    remove: remove
+    remove: remove,
+    move: move
   };
 };

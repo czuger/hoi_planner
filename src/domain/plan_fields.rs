@@ -88,7 +88,7 @@ pub enum PlanFieldsError {
     #[error("Une construction prend de 0 à {MAX_PROJECT_FACTORIES} usines civiles (0 l'arrête).")]
     ProjectFactoriesOutOfRange,
     /// A project queues no level, or more than a building can have.
-    #[error("Une construction compte de 1 à {MAX_PROJECT_LEVELS} niveaux.")]
+    #[error("Une construction a un nombre max de 1 à {MAX_PROJECT_LEVELS}.")]
     ProjectLevelsOutOfRange,
     /// `focus_doctrines` is not an object.
     #[error("focus_doctrines doit être un objet.")]

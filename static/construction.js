@@ -58,6 +58,7 @@ window.Planner.constructionPane = function (ctx) {
     key: "project",
     fields: ["building", "state", "levels", "factories"],
     prefix: "c",
+    byId: true,
     attached: attached,
     plan: function () { return ctx.state.plan; }
   });
@@ -123,6 +124,11 @@ window.Planner.constructionPane = function (ctx) {
     ctx.edited();
   }
 
+  /* Moves a project just before `target`, or just after it when `after`. */
+  function move(projectId, target, after) {
+    if (walk.move(projectId, target, after)) ctx.edited();
+  }
+
   /* --- what a focus changes, in words ---------------------------------------- */
 
   function describe(now, was) {
@@ -179,6 +185,7 @@ window.Planner.constructionPane = function (ctx) {
     add: add,
     undo: undo,
     remove: remove,
+    move: move,
     factoriesText: factoriesText,
     maxFactories: MAX_FACTORIES
   };

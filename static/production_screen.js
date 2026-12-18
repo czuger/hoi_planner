@@ -52,16 +52,19 @@ window.Planner.productionScreen = function (ctx, model) {
 
   /* The factories as the game draws them: a fixed grid of slots, green military factories or
      blue dockyards in the used ones, each standing for `scale` of them, the last filled in
-     proportion; what the grid cannot hold is a number in its last slot. */
+     proportion; what the grid cannot hold is a number in its last slot. Each slot holds the
+     count clicking it sets: up to and including it. */
   function grid(n, naval, scale) {
     var icon = '<svg viewBox="0 0 16 16"><use href="' + (naval ? "#ps-dockyard" : "#ps-factory") + '"/></svg>';
     var slots = slotCount(naval);
     var html = "";
     for (var i = 0; i < slots; i++) {
       var filled = Math.max(0, Math.min(scale, n - i * scale));
-      if (!filled) html += '<span class="g off">' + icon + "</span>";
-      else if (filled === scale) html += '<span class="g">' + icon + "</span>";
-      else html += '<span class="g part">' + icon + '<span class="fill" style="width:' +
+      var upTo = Math.min(model.maxFactories, (i + 1) * scale);
+      var attrs = ' data-n="' + upTo + '" title="' + esc(model.factoriesText(upTo, naval)) + '"';
+      if (!filled) html += '<span class="g off"' + attrs + '>' + icon + "</span>";
+      else if (filled === scale) html += '<span class="g"' + attrs + '>' + icon + "</span>";
+      else html += '<span class="g part"' + attrs + '>' + icon + '<span class="fill" style="width:' +
         Math.round(100 * filled / scale) + '%">' + icon + "</span></span>";
     }
     var rest = n - slots * scale;
@@ -224,7 +227,20 @@ window.Planner.productionScreen = function (ctx, model) {
     if (line) model.set(focusId, lineId, { factories: Math.max(1, line.factories + by) });
   }
 
+  /* Clicking a slot sets the factories up to it; clicking the last one lit takes it back. */
+  function pickSlot(slot) {
+    var lineId = slot.closest(".ps-card").dataset.line;
+    var line = lineNow(lineId);
+    if (!line) return;
+    var n = +slot.dataset.n;
+    var scale = scaleOf(lineId, line.factories, model.itemOf(line.equipment).naval);
+    if (n === line.factories) n = Math.max(1, n - scale);
+    if (n !== line.factories) model.set(focusId, lineId, { factories: n });
+  }
+
   linesEl.addEventListener("click", function (e) {
+    var slot = e.target.closest(".ps-grid .g[data-n]");
+    if (slot) { pickSlot(slot); return; }
     var button = e.target.closest("button");
     if (!button) return;
     if (button.dataset.act === "add") {

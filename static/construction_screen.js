@@ -29,12 +29,14 @@ window.Planner.constructionScreen = function (ctx, model) {
 
   /* --- drawing ----------------------------------------------------------- */
 
-  /* The factories as the game draws them: one slot each, as many as a project can take. */
+  /* The factories as the game draws them: one slot each, as many as a project can take, each
+     holding the count clicking it sets. */
   function grid(n) {
     var icon = '<svg viewBox="0 0 16 16"><use href="#cs-factory"/></svg>';
     var html = "";
     for (var i = 0; i < model.maxFactories; i++) {
-      html += '<span class="g' + (i < n ? "" : " off") + '">' + icon + "</span>";
+      html += '<span class="g' + (i < n ? "" : " off") + '" data-n="' + (i + 1) + '" title="' +
+        esc(model.factoriesText(i + 1)) + '">' + icon + "</span>";
     }
     return '<div class="ps-grid civil" aria-hidden="true">' + html + "</div>";
   }
@@ -87,11 +89,12 @@ window.Planner.constructionScreen = function (ctx, model) {
         '<button data-act="stop" title="Arrêter cette construction à cette date">⏹</button>';
     return '<div class="ps-card civil' + (entry.here ? " here" : "") + '" data-project="' + esc(now.project) + '">' +
       '<div class="ps-top">' +
+      '<span class="cs-grip" draggable="true" title="Glisser pour réordonner">⠿</span>' +
       '<span class="nm" title="' + esc(building.name) + '">' + esc(building.name) + "</span>" +
       badge(entry) +
       '<span class="grow"></span>' +
-      '<span class="cs-label">niveaux</span>' +
-      stepper("levels", now.levels, model.maxLevels(building), "Niveaux à construire") +
+      '<span class="cs-label">nombre max</span>' +
+      stepper("levels", now.levels, model.maxLevels(building), "Nombre maximum à construire") +
       '<span class="cs-label">usines</span>' +
       stepper("factories", now.factories, model.maxFactories, model.factoriesText(now.factories)) +
       '<div class="ps-actions">' + action + "</div></div>" +
@@ -185,7 +188,19 @@ window.Planner.constructionScreen = function (ctx, model) {
     model.set(focusId, projectId, patch);
   }
 
+  /* Clicking a slot sets the factories up to it; clicking the last one lit takes it back. */
+  function pickSlot(slot) {
+    var projectId = slot.closest(".ps-card").dataset.project;
+    var project = projectNow(projectId);
+    if (!project) return;
+    var n = +slot.dataset.n;
+    if (n === project.factories) n = Math.max(1, n - 1);
+    if (n !== project.factories) model.set(focusId, projectId, { factories: n });
+  }
+
   projectsEl.addEventListener("click", function (e) {
+    var slot = e.target.closest(".ps-grid .g[data-n]");
+    if (slot) { pickSlot(slot); return; }
     var button = e.target.closest("button");
     if (!button) return;
     if (button.dataset.act === "add") {
@@ -224,6 +239,57 @@ window.Planner.constructionScreen = function (ctx, model) {
     var patch = {};
     patch[box.dataset.field] = n;
     if (n >= 1) model.set(focusId, projectId, patch); else renderScreen();
+  });
+
+  /* A running card is dragged by its grip and dropped on another, before or after it
+     by which half the pointer is over. */
+  var dragged = null;
+
+  function dropTarget(e) {
+    var cardEl = e.target.closest(".ps-card[data-project]:not(.stopped)");
+    if (!dragged || !cardEl || cardEl.dataset.project === dragged) return null;
+    var box = cardEl.getBoundingClientRect();
+    return { el: cardEl, after: e.clientY > box.top + box.height / 2 };
+  }
+
+  function clearMarks() {
+    projectsEl.querySelectorAll(".drop-before, .drop-after").forEach(function (el) {
+      el.classList.remove("drop-before", "drop-after");
+    });
+  }
+
+  projectsEl.addEventListener("dragstart", function (e) {
+    var grip = e.target.closest(".cs-grip");
+    if (!grip) return;
+    var cardEl = grip.closest(".ps-card");
+    dragged = cardEl.dataset.project;
+    e.dataTransfer.effectAllowed = "move";
+    e.dataTransfer.setData("text/plain", dragged);
+    e.dataTransfer.setDragImage(cardEl, 20, 20);
+    cardEl.classList.add("dragging");
+  });
+
+  projectsEl.addEventListener("dragover", function (e) {
+    var target = dropTarget(e);
+    clearMarks();
+    if (!target) return;
+    e.preventDefault();
+    target.el.classList.add(target.after ? "drop-after" : "drop-before");
+  });
+
+  projectsEl.addEventListener("drop", function (e) {
+    var target = dropTarget(e);
+    if (!target) return;
+    e.preventDefault();
+    var from = dragged;
+    dragged = null;
+    model.move(from, target.el.dataset.project, target.after);
+  });
+
+  projectsEl.addEventListener("dragend", function () {
+    dragged = null;
+    clearMarks();
+    projectsEl.querySelectorAll(".dragging").forEach(function (el) { el.classList.remove("dragging"); });
   });
 
   listEl.addEventListener("click", function (e) {

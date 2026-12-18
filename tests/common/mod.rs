@@ -29,6 +29,8 @@ pub fn focus(id: &str, name: &str, section: &str, position: i64) -> Focus {
         position,
         requires: Vec::new(),
         excludes: Vec::new(),
+        description: String::new(),
+        effects: Vec::new(),
     }
 }
 

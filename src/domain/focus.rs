@@ -25,6 +25,13 @@ pub struct Focus {
     /// The focuses this one cannot share a plan with; both sides carry the other.
     #[serde(default)]
     pub excludes: Vec<String>,
+    /// The flavour text the game shows under the name, empty when the page gives none.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub description: String,
+    /// What completing it does, one line per item of the page's nested lists, each indented
+    /// by two spaces per level.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub effects: Vec<String>,
 }
 
 impl Focus {
@@ -72,6 +79,8 @@ mod tests {
                 .map(|group| group.iter().map(ToString::to_string).collect())
                 .collect(),
             excludes: excludes.iter().map(ToString::to_string).collect(),
+            description: String::new(),
+            effects: Vec::new(),
         }
     }
 

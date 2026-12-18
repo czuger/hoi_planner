@@ -69,7 +69,7 @@ window.Planner.doctrineScreen = function (ctx, model) {
       (doctrine.icon ? '<img src="' + esc(doctrine.icon) + '" alt="" loading="lazy">' : '<span class="noicon"></span>') +
       '<span class="tx"><span class="nm">' + esc(doctrine.name) + "</span>" +
       (st.note ? '<span class="pick-note">' + esc(st.note) + "</span>" : "") + "</span>" +
-      (st.reason ? '<span class="warn">⚠</span>' : "") +
+      (st.reason ? Planner.warn(st.reason) : "") +
       "</div>";
   }
 

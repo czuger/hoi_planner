@@ -67,7 +67,7 @@ button:hover{border-color:var(--accent-dim)}
 
 /* --- the plan: one line per focus, then what is attached to it, one column each; all but the
        comments only hold a button opening their screen, so their columns are narrow --- */
-:root{--plan-columns:minmax(0,2.4fr) repeat(6,48px) minmax(0,1.6fr)}
+:root{--plan-columns:minmax(0,3fr) repeat(6,48px) minmax(0,1.4fr)}
 .plan{overflow:auto;padding:6px 8px;flex:1}
 .heads{display:grid;grid-template-columns:var(--plan-columns);gap:10px;
        padding:8px 20px;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;
@@ -386,7 +386,7 @@ button.ps-item:hover{border-color:var(--accent)}
 .ts-tech .nm{overflow:hidden;overflow-wrap:break-word;display:-webkit-box;-webkit-line-clamp:2;
              -webkit-box-orient:vertical}
 .ts-note{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ts-tech .warn{flex:none;color:#e6b0b0}
+.ts-tech .warn{flex:none;color:#e6b0b0;cursor:help}
 /* Researched by this date, at the start or on an earlier line: green, as in the game. */
 .ts-tech.done,.ts-key.done{background:#1f2a1c;border-color:#3f5a34}
 /* What Germany has from the beginning: a darker green, the box plain. */
@@ -459,7 +459,7 @@ button.ps-item:hover{border-color:var(--accent)}
 .ss-member .nm,.pick .nm{overflow-wrap:break-word;line-height:1.2}
 .ss-note,.pick-note{font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
 .ss-note{white-space:nowrap}
-.ss-member .warn,.pick .warn{flex:none;color:#e6b0b0}
+.ss-member .warn,.pick .warn{flex:none;color:#e6b0b0;cursor:help}
 .ss-member.done,.pick.done{background:#1f2a1c;border-color:#3f5a34}
 .pick.base{background:#16201a;border-color:#2c4030}
 .pick.base .pick-note{color:#7fae45}
@@ -498,3 +498,16 @@ button.ps-item:hover{border-color:var(--accent)}
                    color:var(--text);background:#3b3f33;border-color:#12140f}
 .es-options button:hover{border-color:var(--accent)}
 .es-options button.on{background:var(--accent-dim);border-color:var(--accent)}
+
+/* The bubble a ⚠ shows when hovered (`Planner.warn`). */
+.tip{position:fixed;z-index:1000;max-width:360px;padding:6px 9px;border-radius:5px;
+     font-size:13px;line-height:1.35;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.tip.warn{background:#2a1c1c;border:1px solid #8a4a4a;color:#f2dede;white-space:pre-line}
+/* A focus's text: its name, why it is locked, its description and its effects. */
+.tip.focus{max-width:460px;background:var(--panel);border:1px solid var(--accent-dim);color:var(--text)}
+.tip-name{font-weight:bold;color:var(--accent);font-size:15px}
+.tip-why{color:#e6b0b0;margin-top:3px}
+.tip-desc{font-style:italic;color:var(--muted);margin-top:5px}
+.tip-effects{margin:6px 0 0;padding:0 0 0 14px}
+.tip-effects li{margin:1px 0}
+.tip-more{color:var(--muted);margin-top:4px;font-size:12px}

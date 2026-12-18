@@ -82,7 +82,7 @@ window.Planner.technologyScreen = function (ctx, model) {
       (st.note ? '<span class="ts-note">' + esc(st.note) + "</span>" : "") +
       (st.cls.indexOf("here") === 0 ? designers.slot(designer, "+ concepteur") : "") +
       "</span>" +
-      (st.reason ? '<span class="warn">' + (st.cls === "locked" ? "🔒" : "⚠") + "</span>" : "") +
+      (st.reason ? Planner.warn(st.reason, st.cls === "locked" ? "🔒" : "⚠") : "") +
       "</div>";
   }
 

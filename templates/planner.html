@@ -21,13 +21,14 @@
           <input type="checkbox" id="focus-ready" checked> seulement les disponibles</label>
       </div>
 
+      <div id="focus-texts" data-texts="{{ focus_texts_json }}" hidden></div>
       <div class="list" id="focus-list">
         {% for row in rows %}
           {% if row.opens_section %}
             <div class="branch" data-section="{{ row.focus.section }}">{{ row.focus.section }}</div>
           {% endif %}
           <div class="row" data-id="{{ row.focus.id }}" data-name="{{ row.search_name }}"
-               data-section="{{ row.focus.section }}" title="{{ row.focus.name }}"
+               data-section="{{ row.focus.section }}"
                data-requires="{{ row.requires_json }}"
                data-excludes="{{ row.excludes_json }}">
             <img src="{{ row.focus.icon }}" alt="" loading="lazy">
@@ -57,7 +58,7 @@
       <button id="delete">Supprimer</button>
     </div>
 
-    <div class="heads"><span>Focus</span><span title="Technologies : 🔬 là où un focus en recherche">Tech.</span><span title="État-major : 🎖️ là où un focus recrute">É.-M.</span><span title="Production : 🔧 là où un focus la modifie">Prod.</span><span title="Construction : 🏗️ là où un focus la modifie">Constr.</span><span title="Doctrines : 📜 là où un focus en prend">Doct.</span><span title="Événements et décisions : 📰 là où un focus en prévoit">Év.</span><span>Commentaires</span></div>
+    <div class="heads"><span>Focus</span><span title="Technologies : 🔬 là où un focus en recherche">Tech.</span><span title="État-major : 🎖️ là où un focus recrute">É.-M.</span><span title="Production : 🔧 là où un focus la modifie">Prod.</span><span title="Construction : 🏗️ là où un focus la modifie">Cons.</span><span title="Doctrines : 📜 là où un focus en prend">Doct.</span><span title="Événements et décisions : 📰 là où un focus en prévoit">Év.</span><span>Commentaires</span></div>
     <div class="plan" id="lines"></div>
 
     <div class="foot">

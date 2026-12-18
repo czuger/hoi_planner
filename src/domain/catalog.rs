@@ -66,6 +66,8 @@ mod tests {
             position,
             requires: Vec::new(),
             excludes: Vec::new(),
+            description: String::new(),
+            effects: Vec::new(),
         }
     }
 

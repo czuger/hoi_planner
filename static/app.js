@@ -57,6 +57,9 @@
   var listEl = $("#focus-list");
   var linesEl = $("#lines");
 
+  // Each focus's description and effects, {focus id: {description, effects}}.
+  var texts = JSON.parse($("#focus-texts").dataset.texts || "{}");
+
   listEl.querySelectorAll(".row").forEach(function (row) {
     catalog[row.dataset.id] = {
       name: row.querySelector(".nm").textContent,
@@ -136,7 +139,7 @@
       row.classList.toggle("hidden", !match);
       row.classList.toggle("picked", picked);
       row.classList.toggle("locked", !!reason);
-      row.title = reason || catalog[id].name;
+      row.dataset.why = reason;
       row.querySelector(".add").textContent = picked ? "✓" : (reason ? "🔒" : "+");
       if (match) shown++;
     });
@@ -186,8 +189,8 @@
         '<span class="grip">⣿</span>' +
         '<span class="idx">' + (i + 1) + "</span>" +
         '<img src="' + esc(focus.icon) + '" alt="" loading="lazy">' +
-        '<span class="nm" title="' + esc(focus.name) + '">' + esc(focus.name) + "</span>" +
-        (reason ? '<span class="warn" title="' + esc(reason) + '">⚠</span>' : "") +
+        '<span class="nm">' + esc(focus.name) + "</span>" +
+        (reason ? Planner.warn(reason) : "") +
         term(id, days) +
         '<span class="day">' + dates[id] + "</span>" +
         '<button data-act="rm" title="Retirer">✕</button></div>' +
@@ -451,6 +454,54 @@
       n.classList.remove("over-before", "over-after");
     });
   }
+
+  /* --- a focus's text, shown when it is hovered ----------------------------- */
+
+  // Lines past this many are counted rather than drawn: a few focuses run to hundreds.
+  var MAX_EFFECT_LINES = 28;
+  var HOVER_MS = 350;
+  var hoverTimer = null;
+
+  function fillFocusTip(el, id, reason) {
+    var text = texts[id] || {};
+    var effects = text.effects || [];
+    var shown = effects.slice(0, MAX_EFFECT_LINES).map(function (line) {
+      var depth = line.length - line.replace(/^ +/, "").length;
+      return '<li style="margin-left:' + (depth / 2 * 14) + 'px">' + esc(line.trim()) + "</li>";
+    }).join("");
+    el.innerHTML = '<div class="tip-name">' + esc(catalog[id] ? catalog[id].name : id) + "</div>" +
+      (reason ? '<div class="tip-why">🔒 ' + esc(reason) + "</div>" : "") +
+      (text.description ? '<div class="tip-desc">' + esc(text.description) + "</div>" : "") +
+      (shown ? '<ul class="tip-effects">' + shown + "</ul>" : "") +
+      (effects.length > MAX_EFFECT_LINES
+        ? '<div class="tip-more">… et ' + (effects.length - MAX_EFFECT_LINES) + " ligne(s) de plus</div>" : "");
+  }
+
+  /* The catalog's rows and a plan line's focus cell, but not its buttons nor its ⚠, which
+     has a bubble of its own; anything else hides the bubble. */
+  document.addEventListener("mouseover", function (e) {
+    var host = e.target.closest ? e.target.closest("#focus-list .row, .lfocus") : null;
+    if (host && host.matches(".lfocus") && e.target.closest("button, .len, .warn")) host = null;
+    if (host && Planner.tip.owner() === host) return;
+    clearTimeout(hoverTimer);
+    Planner.tip.hide("focus");
+    if (!host) return;
+    var row = host.closest(".row");
+    var id = row ? row.dataset.id : host.closest(".line").dataset.focus;
+    var inCatalog = !!row;
+    hoverTimer = setTimeout(function () {
+      if (!host.isConnected) return;
+      Planner.tip.show(host, "focus", function (el) {
+        fillFocusTip(el, id, inCatalog ? row.dataset.why : "");
+      }, inCatalog);
+    }, HOVER_MS);
+  });
+  ["mousedown", "dragstart"].forEach(function (type) {
+    document.addEventListener(type, function () {
+      clearTimeout(hoverTimer);
+      Planner.tip.hide("focus");
+    }, true);
+  });
 
   linesEl.addEventListener("dragstart", function (e) {
     var cell = e.target.closest(".lfocus");

@@ -462,7 +462,7 @@ async fn the_plan_has_a_column_for_production_construction_doctrines_and_events(
     let body = TestApp::new().await.get("/").await.body;
     assert!(body.contains(
         "<span title=\"État-major : 🎖️ là où un focus recrute\">É.-M.</span><span title=\"Production : 🔧 là où un focus la modifie\">Prod.</span>\
-         <span title=\"Construction : 🏗️ là où un focus la modifie\">Constr.</span>\
+         <span title=\"Construction : 🏗️ là où un focus la modifie\">Cons.</span>\
          <span title=\"Doctrines : 📜 là où un focus en prend\">Doct.</span>\
          <span title=\"Événements et décisions : 📰 là où un focus en prévoit\">Év.</span>\
          <span>Commentaires</span>"
@@ -583,4 +583,35 @@ async fn the_page_carries_the_production_lines_in_the_draft() {
         "&#34;focus_production&#34;:{&#34;Rhineland&#34;:[{&#34;line&#34;:&#34;l1&#34;,\
          &#34;equipment&#34;:&#34;Weapons_I&#34;,&#34;factories&#34;:10,&#34;designer&#34;:&#34;Porsche&#34;}]}"
     ));
+}
+
+#[tokio::test]
+async fn the_page_carries_each_focus_s_description_and_effects_once() {
+    let mut focuses = catalog();
+    focuses[0].description = "Defend the \"Reich\".".to_string();
+    focuses[0].effects = vec![
+        "Gets a spirit:".to_string(),
+        "  Fort speed: +20%".to_string(),
+    ];
+    let app = TestApp::serving(Catalogs {
+        focuses: Catalog::new(focuses.clone()),
+        ..Catalogs::default()
+    })
+    .await;
+
+    let body = app.get("/").await.body;
+    let texts = body
+        .split_once("id=\"focus-texts\" data-texts=\"")
+        .unwrap()
+        .1;
+    let texts = texts.split_once('"').unwrap().0.replace("&#34;", "\"");
+    let texts: serde_json::Value = serde_json::from_str(&texts.replace("&#92;", "\\")).unwrap();
+    assert_eq!(
+        texts[&focuses[0].id],
+        serde_json::json!({
+            "description": "Defend the \"Reich\".",
+            "effects": ["Gets a spirit:", "  Fort speed: +20%"],
+        })
+    );
+    assert_eq!(texts.as_object().unwrap().len(), 1);
 }

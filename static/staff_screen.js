@@ -83,7 +83,7 @@ window.Planner.staffScreen = function (ctx, model) {
         : '<span class="ss-blank">' + esc(initials(member.name)) + "</span>") +
       '<span class="tx"><span class="nm">' + esc(member.name) + "</span>" +
       (st.note ? '<span class="ss-note">' + esc(st.note) + "</span>" : "") + "</span>" +
-      (st.reason ? '<span class="warn">' + (st.cls === "locked" ? "🔒" : "⚠") + "</span>" : "") +
+      (st.reason ? Planner.warn(st.reason, st.cls === "locked" ? "🔒" : "⚠") : "") +
       "</div>";
   }
 

@@ -10,6 +10,9 @@ const VOID_TAGS: [&str; 10] = [
 /// Elements an unclosed item stops looking inside.
 const CONTAINER_TAGS: [&str; 5] = ["ul", "ol", "table", "tbody", "thead"];
 
+/// Elements that hold lines of their own rather than words of the line around them.
+pub const BLOCK_TAGS: [&str; 6] = ["ul", "ol", "div", "p", "table", "dl"];
+
 /// Index of an element in its `HtmlTree`.
 pub type NodeId = usize;
 
@@ -197,6 +200,31 @@ impl HtmlTree {
                 Child::Element(element) => self.text(*element),
             })
             .collect()
+    }
+
+    /// A collapsible's show/hide button, whose word is the wiki's interface, not the page's.
+    fn is_toggle(&self, id: NodeId) -> bool {
+        self.attr(id, "class")
+            .is_some_and(|class| class.contains("mw-collapsible-toggle"))
+    }
+
+    /// The words of an element minus every block inside it (lists, boxes, paragraphs, tables)
+    /// and any show/hide button.
+    pub fn inline_text(&self, id: NodeId) -> String {
+        let text: String = self.nodes[id]
+            .children
+            .iter()
+            .map(|child| match child {
+                Child::Text(text) => text.clone(),
+                Child::Element(element)
+                    if BLOCK_TAGS.contains(&self.tag(*element)) || self.is_toggle(*element) =>
+                {
+                    String::new()
+                }
+                Child::Element(element) => self.text(*element),
+            })
+            .collect();
+        clean(&text)
     }
 
     /// The words of an element minus any list inside it: a `<li>`'s own.

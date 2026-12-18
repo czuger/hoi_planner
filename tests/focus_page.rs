@@ -5,8 +5,8 @@ mod common;
 use std::collections::HashMap;
 
 use common::wiki_markup::{
-    ICON_IMAGE, excludes, named_link, plain_row, requirements, requires, requires_any,
-    wiki_heading, wiki_row,
+    ICON_IMAGE, described_row, excludes, named_link, plain_row, requirements, requires,
+    requires_any, wiki_heading, wiki_row,
 };
 use hoi4_planner::domain::Focus;
 use hoi4_planner::wiki::parse_wiki_page;
@@ -173,4 +173,72 @@ fn only_the_requirement_cell_is_read() {
     let effects = format!("<ul>{}</ul>", requires(&["Beta"]));
     let cells = requirements(&[requires(&["Alpha"])], &effects);
     assert_eq!(dependencies(&cells)["Gamma"].requires, [["Alpha"]]);
+}
+
+#[test]
+fn a_focus_keeps_the_description_under_its_name() {
+    let markup = described_row(
+        "Rhineland",
+        "Remilitarize the Rhineland",
+        "The Rhineland is <b>ours</b> &amp; must be defended.",
+        "",
+    );
+    let focus = &parse_wiki_page(&markup)[0];
+    assert_eq!(
+        focus.description,
+        "The Rhineland is ours & must be defended."
+    );
+}
+
+#[test]
+fn a_focus_with_no_description_has_none() {
+    let focus = &parse_wiki_page(&plain_row("Rhineland", "Remilitarize the Rhineland"))[0];
+    assert!(focus.description.is_empty());
+    assert!(focus.effects.is_empty());
+}
+
+#[test]
+fn the_effects_are_lines_indented_by_their_depth() {
+    let effects = "<ul><li><b>Rhineland</b> <i>(51)</i>:\n\
+                   <ul><li>Add <b>1</b> Building slot</li>\n\
+                   <li>Add <b>1</b> Military factory</li></ul></li>\n\
+                   <li>Gets the national spirit for <b>730</b> day(s):</li></ul>\n\
+                   <div class=\"eu4box eu4box-inline\"><div class=\"plainlist\">\
+                   <ul><li>Land fort construction speed: +20.00%</li></ul></div>\
+                   <div style=\"font-style: italic;\">Flavour of the spirit.</div></div>\n\
+                   <div class=\"collapse-template\"><span class=\"mw-collapsible-toggle\">\
+                   <a class=\"mw-collapsible-text\">afficher</a></span>\
+                   <div class=\"mw-collapsible-content\"><ul><li>Hidden: +1</li></ul></div></div>\n\
+                   <ul><li>Unlocks Decision: <b>Fortify the Vaterland</b></li></ul>";
+    let markup = wiki_row(
+        "Rhineland",
+        "Remilitarize the Rhineland",
+        ICON_IMAGE,
+        &requirements(&[], effects),
+    );
+    let focus = &parse_wiki_page(&markup)[0];
+    assert_eq!(
+        focus.effects,
+        [
+            "Rhineland (51):",
+            "  Add 1 Building slot",
+            "  Add 1 Military factory",
+            "Gets the national spirit for 730 day(s):",
+            "  Land fort construction speed: +20.00%",
+            "Hidden: +1",
+            "Unlocks Decision: Fortify the Vaterland",
+        ]
+    );
+}
+
+#[test]
+fn an_effect_written_outside_any_list_is_kept_but_not_the_scope() {
+    let markup = wiki_row(
+        "Puppet_Turkey",
+        "Puppet Turkey",
+        ICON_IMAGE,
+        "</td>\n<td>Germany:\n</td>\n<td>&nbsp;Turkey: Get event <b>Ultimatum from Germany</b>\n</td>\n",
+    );
+    let focus = &parse_wiki_page(&markup)[0];
+    assert_eq!(focus.effects, ["Turkey: Get event Ultimatum from Germany"]);
 }

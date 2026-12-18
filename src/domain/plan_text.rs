@@ -251,6 +251,8 @@ mod tests {
             position: 0,
             requires: Vec::new(),
             excludes: Vec::new(),
+            description: String::new(),
+            effects: Vec::new(),
         }
     }
 

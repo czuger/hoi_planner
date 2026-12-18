@@ -304,6 +304,57 @@ window.Planner = (function () {
     };
   }
 
+  /* A ⚠ (or a 🔒) saying why: the reason shows the moment it is hovered, in a bubble of the
+     page's own rather than the browser's slow tooltip, and in place of the box's own title. */
+  function warn(reason, symbol) {
+    return '<span class="warn" title="" data-tip="' + esc(reason) + '">' + (symbol || "⚠") + "</span>";
+  }
+
+  /* The one bubble of the page: `show` fills it for an element, places it beside or below
+     it, and `hide` takes it down. Inside an open modal it goes in the dialog, as anything
+     outside it is drawn below it. */
+  var tip = { el: null, owner: null, kind: "" };
+
+  function hideTip(kind) {
+    if (!tip.el || (kind && tip.kind !== kind)) return;
+    tip.el.remove();
+    tip.el = null;
+    tip.owner = null;
+    tip.kind = "";
+  }
+
+  function showTip(owner, kind, fill, beside) {
+    hideTip();
+    tip.el = document.createElement("div");
+    tip.el.className = "tip " + kind;
+    tip.owner = owner;
+    tip.kind = kind;
+    fill(tip.el);
+    (owner.closest("dialog[open]") || document.body).appendChild(tip.el);
+    var at = owner.getBoundingClientRect();
+    var width = tip.el.offsetWidth, height = tip.el.offsetHeight;
+    var maxLeft = window.innerWidth - width - 8, maxTop = window.innerHeight - height - 8;
+    var left, top;
+    if (beside && at.right + 10 + width <= window.innerWidth) {
+      left = at.right + 10;
+      top = at.top;
+    } else {
+      left = at.left + at.width / 2 - width / 2;
+      top = at.bottom + 6 + height > window.innerHeight ? at.top - height - 6 : at.bottom + 6;
+    }
+    tip.el.style.left = Math.max(8, Math.min(maxLeft, left)) + "px";
+    tip.el.style.top = Math.max(8, Math.min(maxTop, top)) + "px";
+  }
+
+  document.addEventListener("mouseover", function (e) {
+    var target = e.target.closest ? e.target.closest(".warn[data-tip]") : null;
+    if (!target) { hideTip("warn"); return; }
+    if (tip.owner === target || !target.dataset.tip) return;
+    showTip(target, "warn", function (el) { el.textContent = target.dataset.tip; });
+  });
+  document.addEventListener("scroll", function () { hideTip(); }, true);
+
+
   return {
     request: request,
     esc: esc,
@@ -315,6 +366,8 @@ window.Planner = (function () {
     draftWriter: draftWriter,
     detach: detach,
     dragChips: dragChips,
-    designerPicker: designerPicker
+    designerPicker: designerPicker,
+    warn: warn,
+    tip: { show: showTip, hide: hideTip, owner: function () { return tip.owner; } }
   };
 })();

@@ -5,9 +5,10 @@ use regex::Regex;
 
 use crate::domain::Focus;
 use crate::domain::rules::WIKI_BASE;
+use crate::wiki::html_tree::{HtmlTree, NodeId, ROOT};
 use crate::wiki::mutual_exclusion::make_exclusions_mutual;
 use crate::wiki::requirement_list::{ListItem, parse_list_items};
-use crate::wiki::text::{decode_entities, phrase};
+use crate::wiki::text::{clean, decode_entities, phrase};
 
 // safe: the patterns below are compile-time constants.
 static ROW: LazyLock<Regex> =
@@ -21,6 +22,9 @@ static ICON: LazyLock<Regex> = LazyLock::new(|| {
 static NAME: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r#"font-weight: bold; font-size:larger;">(.*?)<span id="#).expect("valid regex")
 });
+static DESCRIPTION: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r#"font-style: italic; font-size:smaller;">(.*?)</div>"#).expect("valid regex")
+});
 static HEADLINE: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r#"<h[23][^>]*>\s*<span class="mw-headline" id="([^"]+)""#).expect("valid regex")
 });
@@ -29,6 +33,9 @@ static TAGS: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"<[^>]+>").expect("v
 /// A row is the focus itself, what it requires, and what it does; nothing else on the page
 /// phrases the requirements this way.
 const PREREQUISITE_CELL: usize = 2;
+const EFFECTS_CELL: usize = 3;
+/// The country every effect is scoped to, which the cell opens with.
+const SCOPE: &str = "Germany:";
 
 const REQUIRES_ANY: &str = "requires one of the following";
 const REQUIRES_ALL: &str = "requires the following";
@@ -91,11 +98,13 @@ fn read_row(lines: &[&str], id: &str, section: &str, position: i64) -> Option<Fo
     let raw_name = NAME
         .captures(&head)
         .map_or_else(|| icon[2].to_string(), |found| found[1].to_string());
-    let name = TAGS
-        .replace_all(&decode_entities(&raw_name), "")
-        .trim()
-        .to_string();
-    let (requires, excludes) = dependencies(&lines.join("\n"));
+    let name = plain_text(&raw_name);
+    let description = DESCRIPTION
+        .captures(&head)
+        .map(|found| plain_text(&found[1]))
+        .unwrap_or_default();
+    let block = lines.join("\n");
+    let (requires, excludes) = dependencies(&block);
     Some(Focus {
         id: id.to_string(),
         name,
@@ -105,7 +114,76 @@ fn read_row(lines: &[&str], id: &str, section: &str, position: i64) -> Option<Fo
         position,
         requires,
         excludes,
+        description,
+        effects: effects(&block),
     })
+}
+
+/// Markup as the words it shows, single-spaced.
+fn plain_text(markup: &str) -> String {
+    clean(&TAGS.replace_all(&decode_entities(markup), ""))
+}
+
+/// The row's effects cell as lines, each indented by its depth in the nested lists; a box
+/// (a national spirit) is a level below the line that brings it.
+fn effects(block: &str) -> Vec<String> {
+    let Some(cell) = block.split("\n<td>").nth(EFFECTS_CELL) else {
+        return Vec::new();
+    };
+    let tree = HtmlTree::parse(cell);
+    let mut lines = Vec::new();
+    let loose = tree.inline_text(ROOT);
+    if !loose.is_empty() && loose != SCOPE {
+        lines.push(loose);
+    }
+    effect_lines(&tree, ROOT, 0, &mut lines);
+    lines
+}
+
+/// The lines of the blocks inside an element, in order.
+fn effect_lines(tree: &HtmlTree, id: NodeId, depth: usize, lines: &mut Vec<String>) {
+    for element in tree.elements(id) {
+        match tree.tag(element) {
+            "ul" | "ol" => {
+                for item in tree.elements_named(element, "li") {
+                    let next = push_line(tree, item, depth, lines);
+                    effect_lines(tree, item, next, lines);
+                }
+            }
+            "div" | "p" if is_flavour(tree, element) => {}
+            "div" | "p" => {
+                let inner = if is_box(tree, element) {
+                    depth + 1
+                } else {
+                    depth
+                };
+                let next = push_line(tree, element, inner, lines);
+                effect_lines(tree, element, next.min(inner), lines);
+            }
+            _ => {}
+        }
+    }
+}
+
+/// Writes an element's own words at `depth`; returns the depth of what it holds.
+fn push_line(tree: &HtmlTree, id: NodeId, depth: usize, lines: &mut Vec<String>) -> usize {
+    let words = tree.inline_text(id);
+    if words.is_empty() {
+        return depth;
+    }
+    lines.push(format!("{}{words}", "  ".repeat(depth)));
+    depth + 1
+}
+
+/// A box's italic text, the flavour of a national spirit or a modifier rather than an effect.
+fn is_flavour(tree: &HtmlTree, id: NodeId) -> bool {
+    tree.attr(id, "style")
+        .is_some_and(|style| style.contains("font-style: italic"))
+}
+
+fn is_box(tree: &HtmlTree, id: NodeId) -> bool {
+    tree.attr(id, "class")
+        .is_some_and(|class| class.split(' ').any(|name| name == "eu4box"))
 }
 
 /// What one row says the focus needs, and what it rules out.

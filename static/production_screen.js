@@ -104,7 +104,7 @@ window.Planner.productionScreen = function (ctx, model) {
       '<div class="ps-top">' +
       '<span class="nm" title="' + esc(item.name) + '">' + esc(item.name) + "</span>" +
       badge(entry) +
-      (reasons ? '<span class="warn" title="' + esc(reasons) + '">⚠</span>' : "") +
+      (reasons ? Planner.warn(reasons) : "") +
       designers.slot(designers.of(now.designer), "+ concepteur") +
       '<span class="grow"></span>' +
       '<div class="ps-count">' +

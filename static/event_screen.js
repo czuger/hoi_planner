@@ -75,7 +75,7 @@ window.Planner.eventScreen = function (ctx, model) {
       (entry.icon ? '<img src="' + esc(entry.icon) + '" alt="" loading="lazy">' : "") +
       '<span class="tx"><span class="nm">' + esc(entry.name) + "</span>" +
       (st.note ? '<span class="pick-note">' + esc(st.note) + "</span>" : "") + "</span>" +
-      (st.reason ? '<span class="warn">' + (st.cls === "locked" ? "🔒" : "⚠") + "</span>" : "") +
+      (st.reason ? Planner.warn(st.reason, st.cls === "locked" ? "🔒" : "⚠") : "") +
       "</div>" +
       (st.cls.indexOf("here") === 0 ? optionButtons(entry) : "") +
       "</div>";

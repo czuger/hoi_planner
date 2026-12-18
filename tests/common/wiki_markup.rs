@@ -19,6 +19,21 @@ pub fn wiki_row(id: &str, name: &str, image: &str, cells: &str) -> String {
     )
 }
 
+/// A row whose name is followed by the italic description the game shows, as the page writes it.
+pub fn described_row(id: &str, name: &str, description: &str, cells: &str) -> String {
+    format!(
+        "<tr id=\"{id}\">\n\
+         <td><div style=\"display:flex; align-items:center;\">\
+         <a href=\"/File:Goal_generic_construct_military.png\" class=\"image\" \
+         title=\"{name} icon\"><img alt=\"{name} icon\" src=\"{ICON_IMAGE}\" width=\"86\"></a>\n\
+         <div style=\"margin-left:5px;\">\
+         <div style=\"font-weight: bold; font-size:larger;\">{name}<span id=\"{id}\"></span></div>\
+         <div style=\"line-height: 1.2em; font-style: italic; font-size:smaller;\"> {description}</div>\
+         </div></div>\n\
+         {cells}"
+    )
+}
+
 pub fn plain_row(id: &str, name: &str) -> String {
     wiki_row(id, name, ICON_IMAGE, "")
 }

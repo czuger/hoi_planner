@@ -1,3 +1,7 @@
+use std::collections::BTreeMap;
+
+use serde::Serialize;
+
 use crate::domain::Focus;
 use crate::error::AppError;
 
@@ -43,4 +47,30 @@ pub(crate) fn focus_rows(focuses: Vec<Focus>) -> Result<Vec<FocusRow>, AppError>
         });
     }
     Ok(rows)
+}
+
+/// What the page shows when a focus is hovered: its description and its effects.
+#[derive(Debug, Serialize)]
+struct FocusText<'a> {
+    #[serde(skip_serializing_if = "str::is_empty")]
+    description: &'a str,
+    #[serde(skip_serializing_if = "<[String]>::is_empty")]
+    effects: &'a [String],
+}
+
+/// Every focus's text as one JSON object keyed by focus id, handed to the page once rather
+/// than on each of its rows; a focus with neither is left out.
+pub(crate) fn focus_texts_json(focuses: &[Focus]) -> Result<String, AppError> {
+    let texts: BTreeMap<&str, FocusText> = focuses
+        .iter()
+        .filter(|focus| !focus.description.is_empty() || !focus.effects.is_empty())
+        .map(|focus| {
+            let text = FocusText {
+                description: &focus.description,
+                effects: &focus.effects,
+            };
+            (focus.id.as_str(), text)
+        })
+        .collect();
+    Ok(serde_json::to_string(&texts)?)
 }

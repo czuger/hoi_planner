@@ -7,7 +7,7 @@ use crate::web::app_state::AppState;
 use crate::web::doctrine_row::{DoctrineRow, doctrine_folders, doctrine_rows};
 use crate::web::equipment_row::{EquipmentRow, equipment_rows};
 use crate::web::event_row::{EventRow, event_rows};
-use crate::web::focus_row::{FocusRow, focus_rows, unique_sections};
+use crate::web::focus_row::{FocusRow, focus_rows, focus_texts_json, unique_sections};
 use crate::web::staff_row::{StaffRow, staff_rows};
 use crate::web::technology_row::{TechnologyRow, technology_rows, unique_domains};
 
@@ -44,6 +44,9 @@ pub struct PlannerData {
 pub struct PlannerPage {
     /// The focus catalog.
     pub rows: Vec<FocusRow>,
+    /// Every focus's description and effects, `{focus id: {description, effects}}`, shown
+    /// when a focus is hovered.
+    pub focus_texts_json: String,
     /// The branches, in page order.
     pub sections: Vec<String>,
     /// The research catalog, which the research screen draws as a tree.
@@ -110,6 +113,7 @@ impl PlannerPage {
             .partition(StaffMember::is_designer);
         Ok(PlannerPage {
             sections: unique_sections(focuses),
+            focus_texts_json: focus_texts_json(focuses)?,
             rows: focus_rows(focuses.to_vec())?,
             domains: unique_domains(technologies),
             tech_rows: technology_rows(technologies.to_vec())?,

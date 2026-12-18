@@ -137,6 +137,8 @@ mod tests {
             position: 0,
             requires: requires.iter().map(|id| vec![id.to_string()]).collect(),
             excludes: excludes.iter().map(ToString::to_string).collect(),
+            description: String::new(),
+            effects: Vec::new(),
         }
     }
 

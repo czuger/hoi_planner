@@ -27,10 +27,13 @@ window.Planner.technologyScreen = function (ctx, model) {
   };
 
   var tabs = [];
-  dialog.querySelectorAll(".ps-tab").forEach(function (button) { tabs.push(button.dataset.tab); });
+  var areaTabs = dialog.querySelectorAll(".ps-tab[data-tab]");
+  var summaryTab = $("#ts-summary");
+  areaTabs.forEach(function (button) { tabs.push(button.dataset.tab); });
 
   var focusId = null;
   var tab = tabs[0] || "";
+  var summary = false;
 
   function plural(n, one, many) { return n + " " + (n > 1 ? many : one); }
 
@@ -87,13 +90,21 @@ window.Planner.technologyScreen = function (ctx, model) {
     return values.filter(function (v, i) { return values.indexOf(v) === i; });
   }
 
-  /* The area's tree: one column per branch, one row per year, the undated ones last. */
+  /* The summary's columns are named after their area too, as they come from all of them. */
+  function branchOf(t) { return summary ? t.domain + " · " + t.section : t.section; }
+
+  /* The area's tree: one column per branch, one row per year, the undated ones last. The
+     summary is the same tree, made of what this focus researches in every area. */
   function tree(s, query, secret) {
     var techs = model.order.map(function (id) { return model.catalog[id]; }).filter(function (t) {
+      if (summary) return s.lineOf[t.id] === focusId;
       return t.domain === tab && (secret || t.year !== null || s.lineOf[t.id]);
     });
-    if (!techs.length) return '<div class="ps-empty">Rien à rechercher dans ce domaine.</div>';
-    var branches = unique(techs.map(function (t) { return t.section; }));
+    if (!techs.length) {
+      return '<div class="ps-empty">' + (summary ? "Rien de recherché à ce focus." :
+        "Rien à rechercher dans ce domaine.") + "</div>";
+    }
+    var branches = unique(techs.map(branchOf));
     var years = unique(techs.map(function (t) { return t.year; })).sort(function (a, b) {
       return (a === null) - (b === null) || a - b;
     });
@@ -104,7 +115,7 @@ window.Planner.technologyScreen = function (ctx, model) {
       return '<div class="ts-year">' + (year === null ? "—" : year) + "</div>" +
         branches.map(function (b) {
           return '<div class="ts-cell">' + techs.filter(function (t) {
-            return t.section === b && t.year === year;
+            return branchOf(t) === b && t.year === year;
           }).map(function (t) { return box(t, s, query); }).join("") + "</div>";
         }).join("");
     }).join("");
@@ -185,13 +196,15 @@ window.Planner.technologyScreen = function (ctx, model) {
     $("#ts-total").textContent = (researchedHere ? plural(researchedHere, "recherchée ici", "recherchées ici") + " · " : "") +
       plural(acquired, "acquise", "acquises") + " à cette date, dont " + base + " de base (" + model.baseYear() + ")";
 
-    dialog.querySelectorAll(".ps-tab").forEach(function (button) {
+    areaTabs.forEach(function (button) {
       var name = button.dataset.tab;
-      button.classList.toggle("on", name === tab);
+      button.classList.toggle("on", !summary && name === tab);
       button.classList.toggle("changed", !!here[name]);
       button.classList.toggle("hit", !!hits[name]);
       button.querySelector(".count").textContent = here[name] || "";
     });
+    summaryTab.classList.toggle("on", summary);
+    summaryTab.querySelector(".count").textContent = researchedHere || "";
 
     var top = treeEl.scrollTop, left = treeEl.scrollLeft;
     treeEl.innerHTML = tree(s, query, secret);
@@ -212,7 +225,7 @@ window.Planner.technologyScreen = function (ctx, model) {
     if (slot) {
       designers.open(slot, ctx.state.designers[id] || null,
         function (designerId) { model.tag(id, designerId); },
-        [DESIGNERS_FOR[tab] || "Materiel designers"], focusId);
+        [DESIGNERS_FOR[model.catalog[id].domain] || "Materiel designers"], focusId);
       return;
     }
     var name = model.catalog[id].name;
@@ -252,12 +265,18 @@ window.Planner.technologyScreen = function (ctx, model) {
     treeEl.querySelectorAll(".hl,.rel").forEach(function (el) { el.classList.remove("hl", "rel"); });
   }
 
-  dialog.querySelectorAll(".ps-tab").forEach(function (button) {
+  areaTabs.forEach(function (button) {
     button.addEventListener("click", function () {
       tab = button.dataset.tab;
+      summary = false;
       status("");
       renderScreen(false);
     });
+  });
+  summaryTab.addEventListener("click", function () {
+    summary = true;
+    status("");
+    renderScreen(false);
   });
 
   function go(by) {

@@ -124,6 +124,8 @@
     {% for domain in domains %}
       <button class="ps-tab{% if loop.first %} on{% endif %}" data-tab="{{ domain }}" role="tab">{{ domain }} <span class="count"></span></button>
     {% endfor %}
+    <button class="ps-tab ts-summary" id="ts-summary" role="tab"
+            title="Toutes les technologies recherchées à ce focus, tous domaines confondus">Résumé <span class="count"></span></button>
   </div>
   <div class="ts-bar">
     <input type="search" id="ts-q" placeholder="Chercher une technologie…" autocomplete="off">

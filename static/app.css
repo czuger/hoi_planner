@@ -340,6 +340,7 @@ button.ps-item:hover{border-color:var(--accent)}
 .ts-tabs .ps-tab{padding:7px 12px;font-size:13px;letter-spacing:.6px}
 .ts-tabs .ps-tab.changed::after{content:"🔬"}
 .ts-tabs .ps-tab.hit{box-shadow:inset 0 -2px 0 var(--accent)}
+.ts-tabs .ts-summary{margin-left:auto}
 .ts-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 14px;
         background:var(--panel);border-bottom:1px solid var(--line)}
 .ts-bar input[type=search]{flex:0 1 260px;min-width:150px}

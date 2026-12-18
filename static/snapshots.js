@@ -177,7 +177,8 @@ window.Planner.snapshots = function (options) {
   }
 
   /* Moves `key` just before `target`, or just after it when `after`, in the order
-     of ids: every id is renumbered to its new place, as the number is the order. */
+     of ids: every id is renumbered to its new place, as the number is the order.
+     Returns {old id: new id}, or null when nothing moved. */
   function move(key, target, after) {
     var keys = [];
     Object.keys(attached()).forEach(function (focusId) {
@@ -186,7 +187,7 @@ window.Planner.snapshots = function (options) {
       });
     });
     keys.sort(byId);
-    if (key === target || keys.indexOf(key) === -1 || keys.indexOf(target) === -1) return false;
+    if (key === target || keys.indexOf(key) === -1 || keys.indexOf(target) === -1) return null;
     keys.splice(keys.indexOf(key), 1);
     keys.splice(keys.indexOf(target) + (after ? 1 : 0), 0, key);
     var renamed = {};
@@ -194,7 +195,7 @@ window.Planner.snapshots = function (options) {
     Object.keys(attached()).forEach(function (focusId) {
       attached()[focusId].forEach(function (snapshot) { snapshot[KEY] = renamed[snapshot[KEY]]; });
     });
-    return true;
+    return renamed;
   }
 
   /* Starts one on `focusId` from its fields; returns its id. */

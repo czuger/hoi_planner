@@ -56,6 +56,7 @@ window.Planner.productionPane = function (ctx) {
     key: "line",
     fields: ["equipment", "factories", "designer"],
     prefix: "l",
+    byId: true,
     attached: attached,
     plan: function () { return ctx.state.plan; }
   });
@@ -108,6 +109,15 @@ window.Planner.productionPane = function (ctx) {
   function remove(lineId) {
     var others = walk.remove(lineId);
     if (others) ctx.say("Ligne retirée, avec ses " + others + " modification(s) plus bas.", true);
+    ctx.edited();
+  }
+
+  /* Moves a line just before `target`, or just after it when `after`; `renamed`
+     is handed {old id: new id} before the redraw. */
+  function move(lineId, target, after, renamed) {
+    var ids = walk.move(lineId, target, after);
+    if (!ids) return;
+    renamed(ids);
     ctx.edited();
   }
 
@@ -199,6 +209,7 @@ window.Planner.productionPane = function (ctx) {
     add: add,
     undo: undo,
     remove: remove,
+    move: move,
     total: total,
     factoriesText: factoriesText,
     maxFactories: MAX_FACTORIES

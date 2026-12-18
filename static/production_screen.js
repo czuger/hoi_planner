@@ -105,6 +105,7 @@ window.Planner.productionScreen = function (ctx, model) {
     return '<div class="ps-card' + (item.naval ? " naval" : "") + (entry.here ? " here" : "") +
       (reasons ? " broken" : "") + '" data-line="' + esc(now.line) + '">' +
       '<div class="ps-top">' +
+      Planner.grip +
       '<span class="nm" title="' + esc(item.name) + '">' + esc(item.name) + "</span>" +
       badge(entry) +
       (reasons ? Planner.warn(reasons) : "") +
@@ -237,6 +238,15 @@ window.Planner.productionScreen = function (ctx, model) {
     if (n === line.factories) n = Math.max(1, n - scale);
     if (n !== line.factories) model.set(focusId, lineId, { factories: n });
   }
+
+  /* A line dragged elsewhere is renumbered, and the scale picked for it goes along. */
+  Planner.dragCards(linesEl, "line", function (lineId, target, after) {
+    model.move(lineId, target, after, function (renamed) {
+      var kept = {};
+      Object.keys(scales).forEach(function (id) { if (renamed[id]) kept[renamed[id]] = scales[id]; });
+      scales = kept;
+    });
+  });
 
   linesEl.addEventListener("click", function (e) {
     var slot = e.target.closest(".ps-grid .g[data-n]");

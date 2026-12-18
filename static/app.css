@@ -258,6 +258,11 @@ button:hover{border-color:var(--accent-dim)}
 .ps-card.here{border-color:var(--accent-dim);box-shadow:inset 3px 0 0 var(--accent)}
 .ps-card.broken{border-color:var(--danger)}
 .ps-card.stopped{opacity:.55}
+.ps-grip{flex:none;cursor:grab;color:var(--muted);font-size:16px;line-height:1;user-select:none}
+.ps-grip:hover{color:var(--text)}
+.ps-card.dragging{opacity:.4}
+.ps-card.drop-before{box-shadow:0 -3px 0 var(--accent)}
+.ps-card.drop-after{box-shadow:0 3px 0 var(--accent)}
 .ps-top{display:flex;align-items:center;gap:8px;padding:4px 6px 4px 10px;min-width:0;
         background:linear-gradient(180deg,#3b3f33,#2a2d25);border-bottom:1px solid #12140f}
 .ps-card.naval .ps-top{background:linear-gradient(180deg,#333c48,#252b34)}
@@ -335,11 +340,6 @@ button.ps-item:hover{border-color:var(--accent)}
 .ps-card.civil .ps-type{background:#4a4126}
 .ps-grid.civil{--g:#d9a73f;--g-lit:#fff1c4;grid-template-columns:repeat(5,30px);flex:none;align-self:start}
 .cs-label{font-size:12px;color:var(--muted);white-space:nowrap}
-.cs-grip{flex:none;cursor:grab;color:var(--muted);font-size:16px;line-height:1;user-select:none}
-.cs-grip:hover{color:var(--text)}
-.ps-card.dragging{opacity:.4}
-.ps-card.drop-before{box-shadow:0 -3px 0 var(--accent)}
-.ps-card.drop-after{box-shadow:0 3px 0 var(--accent)}
 .cs-state{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0;font-size:12px;color:var(--muted)}
 .cs-state select{font:inherit;font-size:14px;color:var(--text);background:var(--panel);
                  border:1px solid var(--accent-dim);border-radius:4px;padding:2px 4px;max-width:100%}

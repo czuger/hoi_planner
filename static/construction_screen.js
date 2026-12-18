@@ -89,7 +89,7 @@ window.Planner.constructionScreen = function (ctx, model) {
         '<button data-act="stop" title="Arrêter cette construction à cette date">⏹</button>';
     return '<div class="ps-card civil' + (entry.here ? " here" : "") + '" data-project="' + esc(now.project) + '">' +
       '<div class="ps-top">' +
-      '<span class="cs-grip" draggable="true" title="Glisser pour réordonner">⠿</span>' +
+      Planner.grip +
       '<span class="nm" title="' + esc(building.name) + '">' + esc(building.name) + "</span>" +
       badge(entry) +
       '<span class="grow"></span>' +
@@ -241,56 +241,7 @@ window.Planner.constructionScreen = function (ctx, model) {
     if (n >= 1) model.set(focusId, projectId, patch); else renderScreen();
   });
 
-  /* A running card is dragged by its grip and dropped on another, before or after it
-     by which half the pointer is over. */
-  var dragged = null;
-
-  function dropTarget(e) {
-    var cardEl = e.target.closest(".ps-card[data-project]:not(.stopped)");
-    if (!dragged || !cardEl || cardEl.dataset.project === dragged) return null;
-    var box = cardEl.getBoundingClientRect();
-    return { el: cardEl, after: e.clientY > box.top + box.height / 2 };
-  }
-
-  function clearMarks() {
-    projectsEl.querySelectorAll(".drop-before, .drop-after").forEach(function (el) {
-      el.classList.remove("drop-before", "drop-after");
-    });
-  }
-
-  projectsEl.addEventListener("dragstart", function (e) {
-    var grip = e.target.closest(".cs-grip");
-    if (!grip) return;
-    var cardEl = grip.closest(".ps-card");
-    dragged = cardEl.dataset.project;
-    e.dataTransfer.effectAllowed = "move";
-    e.dataTransfer.setData("text/plain", dragged);
-    e.dataTransfer.setDragImage(cardEl, 20, 20);
-    cardEl.classList.add("dragging");
-  });
-
-  projectsEl.addEventListener("dragover", function (e) {
-    var target = dropTarget(e);
-    clearMarks();
-    if (!target) return;
-    e.preventDefault();
-    target.el.classList.add(target.after ? "drop-after" : "drop-before");
-  });
-
-  projectsEl.addEventListener("drop", function (e) {
-    var target = dropTarget(e);
-    if (!target) return;
-    e.preventDefault();
-    var from = dragged;
-    dragged = null;
-    model.move(from, target.el.dataset.project, target.after);
-  });
-
-  projectsEl.addEventListener("dragend", function () {
-    dragged = null;
-    clearMarks();
-    projectsEl.querySelectorAll(".dragging").forEach(function (el) { el.classList.remove("dragging"); });
-  });
+  Planner.dragCards(projectsEl, "project", model.move);
 
   listEl.addEventListener("click", function (e) {
     var row = e.target.closest(".row");

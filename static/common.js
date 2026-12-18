@@ -181,6 +181,64 @@ window.Planner = (function () {
     });
   }
 
+  /* Lets the running cards of a screen (`.ps-card[data-<attr>]`, not the stopped
+     ones) be dragged by their `.ps-grip` and dropped on another, before or after
+     it by which half the pointer is over: `move(id, targetId, after)`. */
+  function dragCards(container, attr, move) {
+    var dragged = null;
+    var selector = ".ps-card[data-" + attr + "]:not(.stopped)";
+
+    function dropTarget(e) {
+      var cardEl = e.target.closest(selector);
+      if (!dragged || !cardEl || cardEl.dataset[attr] === dragged) return null;
+      var box = cardEl.getBoundingClientRect();
+      return { el: cardEl, after: e.clientY > box.top + box.height / 2 };
+    }
+
+    function clearMarks() {
+      container.querySelectorAll(".drop-before, .drop-after").forEach(function (el) {
+        el.classList.remove("drop-before", "drop-after");
+      });
+    }
+
+    container.addEventListener("dragstart", function (e) {
+      var grip = e.target.closest(".ps-grip");
+      if (!grip) return;
+      var cardEl = grip.closest(".ps-card");
+      dragged = cardEl.dataset[attr];
+      e.dataTransfer.effectAllowed = "move";
+      e.dataTransfer.setData("text/plain", dragged);
+      e.dataTransfer.setDragImage(cardEl, 20, 20);
+      cardEl.classList.add("dragging");
+    });
+
+    container.addEventListener("dragover", function (e) {
+      var target = dropTarget(e);
+      clearMarks();
+      if (!target) return;
+      e.preventDefault();
+      target.el.classList.add(target.after ? "drop-after" : "drop-before");
+    });
+
+    container.addEventListener("drop", function (e) {
+      var target = dropTarget(e);
+      if (!target) return;
+      e.preventDefault();
+      var from = dragged;
+      dragged = null;
+      move(from, target.el.dataset[attr], target.after);
+    });
+
+    container.addEventListener("dragend", function () {
+      dragged = null;
+      clearMarks();
+      container.querySelectorAll(".dragging").forEach(function (el) { el.classList.remove("dragging"); });
+    });
+  }
+
+  /* The grip a card is dragged by. */
+  var GRIP = '<span class="ps-grip" draggable="true" title="Glisser pour réordonner">⠿</span>';
+
   /* The designers, read once off the hidden `#designer-list`: a technology is
      tagged with one, a production line run by one. Neither is a hire: it dates
      nothing, and only warns while the line does not meet the designer's own
@@ -366,6 +424,8 @@ window.Planner = (function () {
     draftWriter: draftWriter,
     detach: detach,
     dragChips: dragChips,
+    dragCards: dragCards,
+    grip: GRIP,
     designerPicker: designerPicker,
     warn: warn,
     tip: { show: showTip, hide: hideTip, owner: function () { return tip.owner; } }

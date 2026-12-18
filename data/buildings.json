@@ -1,0 +1,222 @@
+[
+  {
+    "id": "Infrastructure",
+    "name": "Infrastructure",
+    "icon": "https://hoi4.paradoxwikis.com/images/f/f6/Infrastructure.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Infrastructure.png",
+    "group": "État",
+    "cost": "6000",
+    "max_level": "5",
+    "position": 0
+  },
+  {
+    "id": "Air_base",
+    "name": "Air base",
+    "icon": "https://hoi4.paradoxwikis.com/images/b/ba/Air_base.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Air_base.png",
+    "group": "État",
+    "cost": "1250",
+    "max_level": "10",
+    "position": 1
+  },
+  {
+    "id": "Anti-air",
+    "name": "Anti-air",
+    "icon": "https://hoi4.paradoxwikis.com/images/0/01/Anti-air_%28building%29.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Anti-air_(building).png",
+    "group": "État",
+    "cost": "2500",
+    "max_level": "5",
+    "position": 2
+  },
+  {
+    "id": "Radar_station",
+    "name": "Radar station",
+    "icon": "https://hoi4.paradoxwikis.com/images/0/04/Radar_station.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Radar_station.png",
+    "group": "État",
+    "cost": "3375",
+    "max_level": "1-6, depending on radar technologies",
+    "position": 3
+  },
+  {
+    "id": "Civilian_factory",
+    "name": "Civilian factory",
+    "icon": "https://hoi4.paradoxwikis.com/images/3/37/Civilian_factory.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Civilian_factory.png",
+    "group": "Industrie",
+    "cost": "10800",
+    "max_level": "20",
+    "position": 4
+  },
+  {
+    "id": "Military_factory",
+    "name": "Military factory",
+    "icon": "https://hoi4.paradoxwikis.com/images/8/84/Military_factory.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Military_factory.png",
+    "group": "Industrie",
+    "cost": "7200",
+    "max_level": "20",
+    "position": 5
+  },
+  {
+    "id": "Stronghold_Network",
+    "name": "Stronghold Network",
+    "icon": "https://hoi4.paradoxwikis.com/images/4/45/Stronghold_Network.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Stronghold_Network.png",
+    "group": "Industrie",
+    "cost": "20000",
+    "max_level": "1",
+    "position": 6
+  },
+  {
+    "id": "Naval_dockyard",
+    "name": "Naval dockyard",
+    "icon": "https://hoi4.paradoxwikis.com/images/3/3e/Naval_dockyard.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Naval_dockyard.png",
+    "group": "Industrie",
+    "cost": "6400",
+    "max_level": "20",
+    "position": 7
+  },
+  {
+    "id": "Synthetic_refinery",
+    "name": "Synthetic refinery",
+    "icon": "https://hoi4.paradoxwikis.com/images/7/77/Synthetic_refinery.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Synthetic_refinery.png",
+    "group": "Industrie",
+    "cost": "14500",
+    "max_level": "3",
+    "position": 8
+  },
+  {
+    "id": "Fuel_silo",
+    "name": "Fuel silo",
+    "icon": "https://hoi4.paradoxwikis.com/images/5/55/Fuel_silo.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Fuel_silo.png",
+    "group": "Industrie",
+    "cost": "5000 - 500 * current level",
+    "max_level": "3",
+    "position": 9
+  },
+  {
+    "id": "Multi-charge_large_caliber_gun",
+    "name": "Multi-charge large caliber gun",
+    "icon": "https://hoi4.paradoxwikis.com/images/9/90/Multi-Charge_Large_Caliber_Gun.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Multi-Charge_Large_Caliber_Gun.png",
+    "group": "Industrie",
+    "cost": "20000",
+    "max_level": "1",
+    "position": 10
+  },
+  {
+    "id": "Rocket_site",
+    "name": "Rocket site",
+    "icon": "https://hoi4.paradoxwikis.com/images/7/7c/Rocket_site.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Rocket_site.png",
+    "group": "Industrie",
+    "cost": "6400",
+    "max_level": "3",
+    "position": 11
+  },
+  {
+    "id": "Nuclear_reactor",
+    "name": "Nuclear reactor",
+    "icon": "https://hoi4.paradoxwikis.com/images/6/66/Nuclear_reactor.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Nuclear_reactor.png",
+    "group": "Industrie",
+    "cost": "30000",
+    "max_level": "1",
+    "position": 12
+  },
+  {
+    "id": "Heavy_water_nuclear_reactor",
+    "name": "Heavy water nuclear reactor",
+    "icon": "https://hoi4.paradoxwikis.com/images/6/66/Nuclear_reactor.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Nuclear_reactor.png",
+    "group": "Industrie",
+    "cost": "25000",
+    "max_level": "1",
+    "position": 13
+  },
+  {
+    "id": "Civilian_nuclear_reactor",
+    "name": "Civilian nuclear reactor",
+    "icon": "https://hoi4.paradoxwikis.com/images/e/e5/Civilian_Nuclear_Reactor.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Civilian_Nuclear_Reactor.png",
+    "group": "Industrie",
+    "cost": "35000",
+    "max_level": "1",
+    "position": 14
+  },
+  {
+    "id": "Reinforced_electrical_grid",
+    "name": "Reinforced Electrical Grid",
+    "icon": "https://hoi4.paradoxwikis.com/images/8/8c/Reinforced_electrical_grid.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Reinforced_electrical_grid.png",
+    "group": "Industrie",
+    "cost": "12000",
+    "max_level": "1",
+    "position": 15
+  },
+  {
+    "id": "High_capacity_electrical_grid",
+    "name": "High Capacity Electrical Grid",
+    "icon": "https://hoi4.paradoxwikis.com/images/f/f4/High_capacity_electrical_grid.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:High_capacity_electrical_grid.png",
+    "group": "Industrie",
+    "cost": "12000",
+    "max_level": "1",
+    "position": 16
+  },
+  {
+    "id": "Naval_base",
+    "name": "Naval base",
+    "icon": "https://hoi4.paradoxwikis.com/images/d/d8/Naval_base.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Naval_base.png",
+    "group": "Province",
+    "cost": "5000 + 1000 * current level",
+    "max_level": "10",
+    "position": 17
+  },
+  {
+    "id": "Land_fort",
+    "name": "Land fort",
+    "icon": "https://hoi4.paradoxwikis.com/images/3/3f/Land_fort.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Land_fort.png",
+    "group": "Province",
+    "cost": "500 + 500 * current level",
+    "max_level": "3-10, depending on terrain and fortification engineering technologies",
+    "position": 18
+  },
+  {
+    "id": "Coastal_fort",
+    "name": "Coastal fort",
+    "icon": "https://hoi4.paradoxwikis.com/images/7/7f/Coastal_fort.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Coastal_fort.png",
+    "group": "Province",
+    "cost": "500 + 500 * current level",
+    "max_level": "3-10, depending on terrain and fortification engineering technologies",
+    "position": 19
+  },
+  {
+    "id": "Railway",
+    "name": "Railway",
+    "icon": "https://hoi4.paradoxwikis.com/images/e/ec/Railway.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Railway.png",
+    "group": "Province",
+    "cost": "170 + 130 * current level",
+    "max_level": "5",
+    "position": 20
+  },
+  {
+    "id": "Supply_hub",
+    "name": "Supply hub",
+    "icon": "https://hoi4.paradoxwikis.com/images/6/68/Supply_hub.png",
+    "icon_page": "https://hoi4.paradoxwikis.com/File:Supply_hub.png",
+    "group": "Province",
+    "cost": "20000",
+    "max_level": "1",
+    "position": 21
+  }
+]

@@ -6,7 +6,7 @@ use axum::http::StatusCode;
 use axum::http::header::{CONTENT_DISPOSITION, CONTENT_TYPE};
 use common::app::{Answer, TestApp};
 use hoi4_planner::db::PlanRecord;
-use hoi4_planner::domain::{FILE_FORMAT, PlanFields, VERSION};
+use hoi4_planner::domain::{ConstructionProject, FILE_FORMAT, PlanFields, VERSION};
 use hoi4_planner::service::{load_draft, save_plan};
 use serde_json::{Value, json};
 use std::collections::BTreeMap;
@@ -65,9 +65,9 @@ async fn the_file_is_indented_keeps_its_accents_and_ends_with_a_new_line() {
     let app = TestApp::with_catalog().await;
     let answer = export(&app, json!({"name": "Plan à Zürich"})).await;
 
-    assert!(answer.body.starts_with(
-        "{\n  \"format\": \"hoi4-planner-plan\",\n  \"version\": 8,\n  \"name\": \"Plan à Zürich\","
-    ));
+    assert!(answer.body.starts_with(&format!(
+        "{{\n  \"format\": \"hoi4-planner-plan\",\n  \"version\": {VERSION},\n  \"name\": \"Plan à Zürich\","
+    )));
     assert!(answer.body.ends_with("}\n"));
 }
 
@@ -239,6 +239,16 @@ async fn a_plan_survives_the_round_trip() {
                 vec!["germany.4".to_string()],
             )]),
             event_options: BTreeMap::from([("germany.4".to_string(), 1)]),
+            focus_construction: BTreeMap::from([(
+                "Rhineland".to_string(),
+                vec![ConstructionProject {
+                    project: "c1".to_string(),
+                    building: "Civilian_factory".to_string(),
+                    state: "50".to_string(),
+                    levels: 2,
+                    factories: 15,
+                }],
+            )]),
             ..PlanFields::empty()
         },
     )
@@ -259,6 +269,10 @@ async fn a_plan_survives_the_round_trip() {
             "focus_comments": {"Anschluss": ["avant la Tchécoslovaquie"]},
             "technology_designers": {},
             "focus_production": {},
+            "focus_construction": {"Rhineland": [
+                {"project": "c1", "building": "Civilian_factory", "state": "50",
+                 "levels": 2, "factories": 15},
+            ]},
             "focus_doctrines": {"Rhineland": ["Wolfpacks"]},
             "focus_events": {"Anschluss": ["germany.4"]},
             "event_options": {"germany.4": 1},
@@ -545,6 +559,78 @@ async fn importing_says_which_items_this_catalog_has_lost() {
         body["plan"]["focus_production"]["Rhineland"][1],
         json!({"line": "l2", "equipment": "Gone", "factories": 1})
     );
+}
+
+#[tokio::test]
+async fn the_file_echoes_what_each_focus_builds_and_where() {
+    let app = TestApp::with_production().await;
+    let panel = json!({
+        "name": "Rush",
+        "focus_ids": ["Rhineland", "Anschluss"],
+        "focus_construction": {
+            "Rhineland": [{"project": "c1", "building": "Civilian_factory", "state": "50",
+                           "levels": 3, "factories": 15}],
+            "Anschluss": [{"project": "c1", "building": "Civilian_factory", "state": "51",
+                           "levels": 3, "factories": 10}],
+        },
+    });
+    let file = export(&app, panel).await.json();
+    assert_eq!(
+        file["focuses"][0]["construction"],
+        json!([{"project": "c1", "change": "new", "id": "Civilian_factory",
+                "name": "Civilian factory", "state": "Rheinland", "levels": 3, "factories": 15}])
+    );
+    assert_eq!(
+        file["focuses"][1]["construction"],
+        json!([{"project": "c1", "change": "changed", "id": "Civilian_factory",
+                "name": "Civilian factory", "state": "Moselland", "levels": 3, "factories": 10,
+                "state_before": "Rheinland", "factories_before": 15}])
+    );
+
+    let body = app.post("/api/plans/import", file).await.json();
+    assert_eq!(body["unknown_buildings"], json!([]));
+    assert_eq!(body["unknown_states"], json!([]));
+}
+
+#[tokio::test]
+async fn importing_says_which_buildings_and_states_this_catalog_has_lost() {
+    let app = TestApp::with_production().await;
+    let mut file = a_file();
+    file["focus_construction"] = json!({"Rhineland": [
+        {"project": "c1", "building": "Bunker", "state": "50", "levels": 1, "factories": 5},
+        {"project": "c2", "building": "Civilian_factory", "state": "999", "levels": 1,
+         "factories": 5},
+    ]});
+
+    let body = app.post("/api/plans/import", file).await.json();
+    assert_eq!(body["unknown_buildings"], json!(["Bunker"]));
+    assert_eq!(body["unknown_states"], json!(["999"]));
+    assert_eq!(
+        body["plan"]["focus_construction"]["Rhineland"][0]["building"],
+        "Bunker"
+    );
+}
+
+#[tokio::test]
+async fn a_construction_project_takes_at_most_fifteen_factories() {
+    let app = TestApp::with_production().await;
+    let mut file = a_file();
+    file["focus_construction"] = json!({"Rhineland": [
+        {"project": "c1", "building": "Civilian_factory", "state": "50", "levels": 1,
+         "factories": 16},
+    ]});
+    let answer = app.post("/api/plans/import", file).await;
+    assert_eq!(answer.status, StatusCode::BAD_REQUEST);
+}
+
+#[tokio::test]
+async fn a_file_from_before_construction_imports_with_none() {
+    let app = TestApp::with_production().await;
+    let mut file = a_file();
+    file["version"] = json!(8);
+
+    let body = app.post("/api/plans/import", file).await.json();
+    assert_eq!(body["plan"]["focus_construction"], json!({}));
 }
 
 #[tokio::test]

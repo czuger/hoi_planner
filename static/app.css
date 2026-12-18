@@ -67,7 +67,7 @@ button:hover{border-color:var(--accent-dim)}
 
 /* --- the plan: one line per focus, then what is attached to it, one column each; all but the
        comments only hold a button opening their screen, so their columns are narrow --- */
-:root{--plan-columns:minmax(0,2.4fr) repeat(5,48px) minmax(0,1.6fr)}
+:root{--plan-columns:minmax(0,2.4fr) repeat(6,48px) minmax(0,1.6fr)}
 .plan{overflow:auto;padding:6px 8px;flex:1}
 .heads{display:grid;grid-template-columns:var(--plan-columns);gap:10px;
        padding:8px 20px;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;
@@ -213,7 +213,7 @@ button:hover{border-color:var(--accent-dim)}
 
 /* --- technologies, staff, production, doctrines and events: a button on the focuses that research or change something,
        faint on the others until hovered, opening their screen --- */
-.techs,.staff,.prod,.doct,.events{align-items:center}
+.techs,.staff,.prod,.cons,.doct,.events{align-items:center}
 .opener{position:relative;padding:2px 6px;font-size:20px;line-height:1;background:transparent;
         border-color:transparent;opacity:0;filter:grayscale(1)}
 .line:hover .opener:not(.on),.line.selected .opener:not(.on){opacity:.35}
@@ -327,6 +327,18 @@ button.ps-item:hover{border-color:var(--accent)}
 .ps-picker-head strong{color:var(--accent)}
 .ps-picker .list{flex:1;overflow:auto}
 .ps-picker .domain{font-size:18px;margin:14px 12px 4px}
+/* The construction screen: the production screen's cards, the civilian factories in yellow. */
+#cons-screen .ps-tab.changed::after{content:"🏗️"}
+.ps-card.civil{border-color:#4a4330}
+.ps-card.civil .ps-top{background:linear-gradient(180deg,#45402f,#2f2b21)}
+.ps-card.civil .ps-type{background:#4a4126}
+.ps-grid.civil{--g:#d9a73f;--g-lit:#fff1c4;grid-template-columns:repeat(5,30px);flex:none;align-self:start}
+.cs-label{font-size:12px;color:var(--muted)}
+.cs-state{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0;font-size:12px;color:var(--muted)}
+.cs-state select{font:inherit;font-size:14px;color:var(--text);background:var(--panel);
+                 border:1px solid var(--accent-dim);border-radius:4px;padding:2px 4px;max-width:100%}
+.ps-picker .toolbar select{font:inherit;color:var(--text);background:var(--panel);
+                           border:1px solid var(--line);border-radius:4px}
 @media (max-width:800px){
   .ps-lines{grid-template-columns:1fr}
   .ps-top{flex-wrap:wrap}

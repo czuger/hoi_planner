@@ -2,10 +2,10 @@
  *
  * The catalogs are already in the page, so nothing here fetches them: filtering hides rows, and
  * clicking one moves its id in or out of the plan. Only the plan travels, as JSON. The plan is
- * one line per focus, and the technologies, the staff, the production lines, the doctrines, the
- * events and decisions and the comments attached to it fill the line's other six columns: those
- * are drawn by `technologies.js`, `staff.js`, `production.js`, `doctrines.js`, `events.js` and
- * `comments.js`, which edit their own maps of `state` and are handed the rest through `ctx`.
+ * one line per focus, and the technologies, the staff, the production lines, the construction
+ * projects, the doctrines, the events and decisions and the comments attached to it fill the
+ * line's other seven columns: those are drawn by `technologies.js`, `staff.js`, `production.js`,
+ * `construction.js`, `doctrines.js`, `events.js` and `comments.js`, which edit their own maps of `state` and are handed the rest through `ctx`.
  *
  * What a focus allows, its term and its completion date are computed here as well as in
  * `src/domain/`. That is on purpose: dragging has to re-date the whole list on every pointer
@@ -45,6 +45,7 @@
     comments: {},       // focus id -> comment ids, which only this page knows
     commentText: {},    // comment id -> text
     production: {},     // focus id -> [{line, equipment, factories, designer}], what it changes
+    construction: {},   // focus id -> [{project, building, state, levels, factories}], what it changes
     doctrines: {},      // focus id -> doctrine ids
     events: {},         // focus id -> event and decision ids
     eventOptions: {}    // event id -> the place, from 0, of the option it is meant to take
@@ -193,6 +194,7 @@
         '<div class="attached techs"></div>' +
         '<div class="attached staff"></div>' +
         '<div class="attached prod"></div>' +
+        '<div class="attached cons"></div>' +
         '<div class="attached doct"></div>' +
         '<div class="attached events"></div>' +
         '<div class="attached comments"></div></div>';
@@ -228,6 +230,7 @@
     var techs = techPane.render();
     var hired = staffPane.render();
     var made = productionPane.render();
+    var built = constructionPane.render();
     var doctrines = doctrinePane.render();
     var happenings = eventPane.render();
     var notes = commentPane.render();
@@ -238,6 +241,7 @@
       " · " + plural(techs.count, "technologie", "technologies") +
       " · " + plural(hired.count, "recruté", "recrutés") +
       (made.count ? " · " + made.total : "") +
+      (built.total ? " · " + built.total : "") +
       (doctrines.count ? " · " + plural(doctrines.count, "doctrine", "doctrines") : "") +
       (happenings.count ? " · " + plural(happenings.count, "événement ou décision", "événements et décisions") : "") +
       (notes.count ? " · " + plural(notes.count, "commentaire", "commentaires") : "") +
@@ -265,6 +269,7 @@
     state.designers = stored.technology_designers || {};
     commentPane.load(stored.focus_comments || {});
     productionPane.load(stored.focus_production || {});
+    constructionPane.load(stored.focus_construction || {});
     state.doctrines = stored.focus_doctrines || {};
     state.events = stored.focus_events || {};
     state.eventOptions = stored.event_options || {};
@@ -287,6 +292,7 @@
       focus_comments: commentPane.stored(),
       technology_designers: state.designers,
       focus_production: productionPane.stored(),
+      focus_construction: constructionPane.stored(),
       focus_doctrines: state.doctrines,
       focus_events: state.events,
       event_options: state.eventOptions
@@ -312,6 +318,7 @@
   ctx.technologies = techPane;
   var staffPane = Planner.staffPane(ctx);
   var productionPane = Planner.productionPane(ctx);
+  var constructionPane = Planner.constructionPane(ctx);
   var doctrinePane = Planner.doctrinePane(ctx);
   var eventPane = Planner.eventPane(ctx);
   var commentPane = Planner.commentPane(ctx);
@@ -333,7 +340,7 @@
 
   /* A focus taken out of the plan takes its term with it: leaving the mark
      behind would silently re-apply it if the focus were added again. Its
-     technologies, its staff, its production lines, its doctrines, its events
+     technologies, its staff, its production lines and projects, its doctrines, its events
      and decisions and its comments go too, as they have no date (or no line)
      without it, and that is said out loud as removing a focus from the catalog
      takes them unseen. */
@@ -344,11 +351,13 @@
     var members = (state.staff[id] || []).length;
     var notes = (state.comments[id] || []).length;
     var made = productionPane.changesOn(id);
+    var built = constructionPane.changesOn(id);
     var doctrines = (state.doctrines[id] || []).length;
     var happenings = (state.events[id] || []).length;
     if (techs) lost.push(techs + " technologie(s)");
     if (members) lost.push(members + " membre(s) de l'état-major");
     if (made) lost.push(made + " modification(s) de production");
+    if (built) lost.push(built + " modification(s) de construction");
     if (doctrines) lost.push(doctrines + " doctrine(s)");
     if (happenings) lost.push(happenings + " événement(s) ou décision(s)");
     if (notes) lost.push(notes + " commentaire(s)");
@@ -357,6 +366,7 @@
     delete state.staff[id];
     delete state.comments[id];
     delete state.production[id];
+    delete state.construction[id];
     delete state.doctrines[id];
     delete state.events[id];
     state.plan.splice(i, 1);
@@ -415,6 +425,7 @@
     state.comments = {};
     state.commentText = {};
     state.production = {};
+    state.construction = {};
     state.doctrines = {};
     state.events = {};
     state.eventOptions = {};
@@ -689,6 +700,8 @@
       var unknownTechnologies = body.unknown_technologies || [];
       var unknownStaff = body.unknown_staff || [];
       var unknownEquipment = body.unknown_equipment || [];
+      var unknownBuildings = body.unknown_buildings || [];
+      var unknownStates = body.unknown_states || [];
       var unknownDoctrines = body.unknown_doctrines || [];
       var unknownEvents = body.unknown_events || [];
       if (unknown.length) {
@@ -702,6 +715,12 @@
       } else if (unknownEquipment.length) {
         say("Importé — " + unknownEquipment.length + " équipement(s) absent(s) de ce catalogue : " +
             unknownEquipment.join(", "), false);
+      } else if (unknownBuildings.length) {
+        say("Importé — " + unknownBuildings.length + " bâtiment(s) absent(s) de ce catalogue : " +
+            unknownBuildings.join(", "), false);
+      } else if (unknownStates.length) {
+        say("Importé — " + unknownStates.length + " État(s) absent(s) de ce catalogue : " +
+            unknownStates.join(", "), false);
       } else if (unknownDoctrines.length) {
         say("Importé — " + unknownDoctrines.length + " doctrine(s) absente(s) de ce catalogue : " +
             unknownDoctrines.join(", "), false);

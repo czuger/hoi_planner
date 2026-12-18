@@ -5,7 +5,7 @@ mod common;
 use std::collections::BTreeMap;
 
 use hoi4_planner::db::{PlanRecord, Store};
-use hoi4_planner::domain::{DRAFT_PLAN_ID, PlanFields, ProductionLine};
+use hoi4_planner::domain::{ConstructionProject, DRAFT_PLAN_ID, PlanFields, ProductionLine};
 use hoi4_planner::error::AppError;
 use hoi4_planner::service::{clear_draft, load_draft, save_draft, save_plan};
 
@@ -563,4 +563,36 @@ async fn a_plan_keeps_its_doctrines_events_and_options_and_drops_what_has_no_foc
         stored.event_options,
         BTreeMap::from([("germany.4".to_string(), 1)])
     );
+}
+
+fn project(id: &str, building: &str, state: &str, factories: i64) -> ConstructionProject {
+    ConstructionProject {
+        project: id.to_string(),
+        building: building.to_string(),
+        state: state.to_string(),
+        levels: 2,
+        factories,
+    }
+}
+
+#[tokio::test]
+async fn a_plan_keeps_its_construction_and_drops_what_has_no_focus() {
+    let store = store().await;
+    let projects = vec![
+        project("c1", "Civilian_factory", "51", 15),
+        project("c2", "Infrastructure", "5", 0),
+    ];
+    let plan = PlanFields {
+        focus_construction: BTreeMap::from([
+            ("A".to_string(), projects.clone()),
+            ("Gone".to_string(), vec![project("c3", "Air_base", "5", 5)]),
+            ("B".to_string(), Vec::new()),
+        ]),
+        ..fields(&["A", "B"])
+    };
+    save_plan(&store, "Rush", &plan).await.unwrap();
+
+    let stored = PlanRecord::find(&store, "rush").await.unwrap().unwrap();
+    assert_eq!(stored.focus_construction.len(), 1);
+    assert_eq!(stored.focus_construction["A"], projects);
 }

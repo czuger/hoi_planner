@@ -1,5 +1,6 @@
 use crate::domain::{
-    Catalog, DoctrineCatalog, EquipmentCatalog, GameEventCatalog, StaffCatalog, TechnologyCatalog,
+    BuildingCatalog, Catalog, DoctrineCatalog, EquipmentCatalog, GameEventCatalog,
+    GermanStateCatalog, StaffCatalog, TechnologyCatalog,
 };
 
 /// The catalogs a plan is drawn from and named by.
@@ -17,4 +18,8 @@ pub struct Catalogs {
     pub doctrines: DoctrineCatalog,
     /// The German events and decisions.
     pub events: GameEventCatalog,
+    /// What civilian factories can build.
+    pub buildings: BuildingCatalog,
+    /// The states Germany owns at the start, where it builds.
+    pub states: GermanStateCatalog,
 }

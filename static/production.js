@@ -4,9 +4,9 @@
  * that changes production, a snapshot of every line it changes as the line stands from its date
  * (`ctx.state.production`, {focus id: [{line, equipment, factories, designer}]}): the first
  * snapshot of a line down the plan starts it, each later one replaces it, and one with no factory
- * stops it. So what runs at a focus is a walk down the plan to it (`running`), made here and in
- * `src/domain/production_change.rs`, the server's copy for the exported file and its text:
- * change the rule in one and change it in the other.
+ * stops it. So what runs at a focus is a walk down the plan to it (`running`), made by
+ * `snapshots.js`, which `construction.js` shares, and by `src/domain/snapshot.rs`, the server's
+ * copy for the exported file and its text: change the rule in one and change it in the other.
  *
  * The column holds a 🔧 on the focuses that change something, which opens the production screen
  * (`production_screen.js`) at that date; a faint one shows on the others when hovered. An item
@@ -21,7 +21,6 @@ window.Planner.productionPane = function (ctx) {
   var linesEl = document.querySelector("#lines");
   var picker = ctx.designers;
   var MAX_FACTORIES = 500;
-  var FIELDS = ["equipment", "factories", "designer"];
   var catalog = {};  // item id -> {id, name, icon, technology, domain, cost, naval}
   var order = [];    // item ids, in page order
 
@@ -53,13 +52,13 @@ window.Planner.productionPane = function (ctx) {
     return "Nécessite " + ctx.technologies.nameOf(item.technology);
   }
 
-  function copy(line) {
-    return { line: line.line, equipment: line.equipment, factories: line.factories, designer: line.designer || null };
-  }
-
-  function same(a, b) {
-    return !!a && !!b && FIELDS.every(function (f) { return (a[f] || null) === (b[f] || null); });
-  }
+  var walk = Planner.snapshots({
+    key: "line",
+    fields: ["equipment", "factories", "designer"],
+    prefix: "l",
+    attached: attached,
+    plan: function () { return ctx.state.plan; }
+  });
 
   function plural(n, one, many) { return n + " " + (n > 1 ? many : one); }
 
@@ -74,162 +73,41 @@ window.Planner.productionPane = function (ctx) {
     return parts.join(" · ");
   }
 
-  /* --- the walk down the plan ------------------------------------------------ */
+  /* --- the walk down the plan (`snapshots.js`) ------------------------------- */
 
   /* What runs once `focusId` is done, or at the end of the plan when it is null:
-     `lines`, the lines running, in the order they started, each
-     {now, before, born, here}; `stopped`, the lines this focus stops, each
-     {now, before}. `before` is the line just before this focus (null when it
-     starts here), `born` the focus that started it, `here` whether this focus
-     changes it. */
+     `lines`, the lines running, each {now, before, born, here}, and `stopped`,
+     the lines this focus stops, each {now, before}. */
   function running(focusId) {
-    var state = {}, born = {}, first = [];
-    var plan = ctx.state.plan;
-    var last = focusId === null ? plan.length - 1 : plan.indexOf(focusId);
-    var result = { lines: [], stopped: [] };
-    for (var i = 0; i <= last; i++) {
-      var id = plan[i];
-      var here = i === last && focusId !== null;
-      var before = here ? copyAll(state) : null;
-      (attached()[id] || []).forEach(function (line) {
-        var was = state[line.line] || null;
-        if (same(was, line) || (!was && !line.factories)) return;
-        if (!line.factories) {
-          delete state[line.line];
-          if (here) result.stopped.push({ now: copy(line), before: was });
-          return;
-        }
-        if (!was) {
-          born[line.line] = id;
-          if (first.indexOf(line.line) === -1) first.push(line.line);
-        }
-        state[line.line] = copy(line);
-      });
-      if (here) result.before = before;
-    }
-    first.forEach(function (lineId) {
-      if (!state[lineId]) return;
-      var before = result.before ? result.before[lineId] || null : null;
-      result.lines.push({
-        now: state[lineId],
-        before: before,
-        born: born[lineId],
-        here: focusId !== null && !same(before, state[lineId])
-      });
-    });
-    return result;
-  }
-
-  function copyAll(state) {
-    var out = {};
-    Object.keys(state).forEach(function (k) { out[k] = copy(state[k]); });
-    return out;
-  }
-
-  /* The line as it stands just before `focusId`, or null if it is not running then. */
-  function before(focusId, lineId) {
-    var plan = ctx.state.plan, was = null;
-    for (var i = 0; i < plan.indexOf(focusId); i++) {
-      (attached()[plan[i]] || []).forEach(function (line) {
-        if (line.line === lineId) was = line.factories ? copy(line) : null;
-      });
-    }
-    return was;
-  }
-
-  /* Drops the snapshots that change nothing, which an edit further up can leave. */
-  function prune() {
-    var state = {};
-    ctx.state.plan.forEach(function (focusId) {
-      var kept = (attached()[focusId] || []).filter(function (line) {
-        var was = state[line.line] || null;
-        if (same(was, line) || (!was && !line.factories)) return false;
-        if (line.factories) state[line.line] = copy(line); else delete state[line.line];
-        return true;
-      });
-      if (kept.length) attached()[focusId] = kept; else delete attached()[focusId];
-    });
+    var made = walk.running(focusId);
+    return { lines: made.items, stopped: made.stopped };
   }
 
   /* --- editing ----------------------------------------------------------- */
 
-  function entryAt(focusId, lineId) {
-    return (attached()[focusId] || []).filter(function (line) { return line.line === lineId; })[0] || null;
-  }
-
-  /* Changes a line from `focusId` on. What the edit changes is carried down to
-     the later snapshots that still held the old value, so a later change of
-     factories does not undo an item switched here. */
+  /* Changes a line from `focusId` on, what it changes carried down the plan. */
   function set(focusId, lineId, patch) {
-    var was = before(focusId, lineId);
-    var current = entryAt(focusId, lineId) || was;
-    if (!current) return;
-    var next = copy(current);
-    Object.keys(patch).forEach(function (f) { next[f] = patch[f]; });
-    if (next.factories) next.factories = Math.max(0, Math.min(MAX_FACTORIES, next.factories));
-
-    var list = (attached()[focusId] || []).filter(function (line) { return line.line !== lineId; });
-    if (!same(next, was)) list.push(next);
-    attached()[focusId] = list;
-    carry(focusId, lineId, current, next);
-    prune();
-    ctx.edited();
-  }
-
-  function carry(focusId, lineId, from, to) {
-    var plan = ctx.state.plan;
-    FIELDS.forEach(function (f) {
-      if ((from[f] || null) === (to[f] || null)) return;
-      // A stop is not a number of factories to hand down.
-      if (f === "factories" && (!from.factories || !to.factories)) return;
-      for (var i = plan.indexOf(focusId) + 1; i < plan.length; i++) {
-        var later = entryAt(plan[i], lineId);
-        if (!later) continue;
-        if ((later[f] || null) !== (from[f] || null)) break;
-        later[f] = to[f];
-      }
-    });
-  }
-
-  function nextLineId() {
-    var top = 0;
-    Object.keys(attached()).forEach(function (focusId) {
-      attached()[focusId].forEach(function (line) {
-        var n = /^l(\d+)$/.exec(line.line);
-        if (n) top = Math.max(top, parseInt(n[1], 10));
-      });
-    });
-    return "l" + (top + 1);
+    if (patch.factories) patch.factories = Math.max(0, Math.min(MAX_FACTORIES, patch.factories));
+    if (walk.set(focusId, lineId, patch)) ctx.edited();
   }
 
   /* Starts a line on `focusId`; returns its id. */
   function add(focusId, equipment) {
-    var id = nextLineId();
-    attached()[focusId] = (attached()[focusId] || []).concat([
-      { line: id, equipment: equipment, factories: 1, designer: null }
-    ]);
+    var id = walk.add(focusId, { equipment: equipment, factories: 1, designer: null });
     ctx.edited();
     return id;
   }
 
   /* Takes this focus's change of a line back. */
   function undo(focusId, lineId) {
-    attached()[focusId] = (attached()[focusId] || []).filter(function (line) { return line.line !== lineId; });
-    if (!attached()[focusId].length) delete attached()[focusId];
-    prune();
+    walk.undo(focusId, lineId);
     ctx.edited();
   }
 
-  /* Takes a line out of the plan, every snapshot of it; says how many focuses
-     further down had changed it. */
+  /* Takes a line out of the plan, every snapshot of it. */
   function remove(lineId) {
-    var others = 0;
-    Object.keys(attached()).forEach(function (focusId) {
-      var kept = attached()[focusId].filter(function (line) { return line.line !== lineId; });
-      others += attached()[focusId].length - kept.length;
-      if (kept.length) attached()[focusId] = kept; else delete attached()[focusId];
-    });
-    if (others > 1) ctx.say("Ligne retirée, avec ses " + (others - 1) + " modification(s) plus bas.", true);
+    var others = walk.remove(lineId);
+    if (others) ctx.say("Ligne retirée, avec ses " + others + " modification(s) plus bas.", true);
     ctx.edited();
   }
 

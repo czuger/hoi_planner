@@ -374,12 +374,15 @@ async fn the_tab_scripts_are_served() {
     let app = TestApp::new().await;
     for path in [
         "/static/common.js",
+        "/static/snapshots.js",
         "/static/technology_screen.js",
         "/static/technologies.js",
         "/static/staff_screen.js",
         "/static/staff.js",
         "/static/production_screen.js",
         "/static/production.js",
+        "/static/construction_screen.js",
+        "/static/construction.js",
         "/static/doctrine_screen.js",
         "/static/doctrines.js",
         "/static/event_screen.js",
@@ -455,10 +458,11 @@ async fn health_reports_the_equipment_too() {
 }
 
 #[tokio::test]
-async fn the_plan_has_a_column_for_production_doctrines_and_events() {
+async fn the_plan_has_a_column_for_production_construction_doctrines_and_events() {
     let body = TestApp::new().await.get("/").await.body;
     assert!(body.contains(
         "<span title=\"État-major : 🎖️ là où un focus recrute\">É.-M.</span><span title=\"Production : 🔧 là où un focus la modifie\">Prod.</span>\
+         <span title=\"Construction : 🏗️ là où un focus la modifie\">Constr.</span>\
          <span title=\"Doctrines : 📜 là où un focus en prend\">Doct.</span>\
          <span title=\"Événements et décisions : 📰 là où un focus en prévoit\">Év.</span>\
          <span>Commentaires</span>"
@@ -470,6 +474,26 @@ async fn health_reports_the_doctrines_and_events_too() {
     let body = TestApp::with_production().await.get("/health").await.json();
     assert_eq!(body["doctrines"], 3);
     assert_eq!(body["events"], 2);
+    assert_eq!(body["buildings"], 2);
+    assert_eq!(body["states"], 2);
+}
+
+#[tokio::test]
+async fn the_construction_screen_lists_the_buildings_by_tab_and_the_german_states() {
+    let body = TestApp::with_production().await.get("/").await.body;
+    let screen = body
+        .split_once("<dialog id=\"cons-screen\" class=\"screen\"")
+        .unwrap()
+        .1;
+    let screen = screen.split_once("</dialog>").unwrap().0;
+    assert_eq!(screen.matches(" data-tab=").count(), 3);
+    let buildings = screen.split_once("id=\"cons-list\"").unwrap().1;
+    assert!(buildings.contains("data-id=\"Civilian_factory\""));
+    assert!(buildings.contains("data-group=\"État\""));
+    assert!(screen.contains("<option value=\"51\">Moselland</option>"));
+    let states = screen.split_once("id=\"state-list\"").unwrap().1;
+    assert!(states.contains("data-name=\"Rheinland\""));
+    assert!(states.contains("data-infrastructure=\"4\" data-slots=\"6\""));
 }
 
 #[tokio::test]

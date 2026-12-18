@@ -4,6 +4,9 @@ mod common;
 
 use std::fs;
 
+use common::construction_markup::{
+    building_row, building_table, heading as section_heading, state_row, state_table,
+};
 use common::doctrine_markup::{doctrine_cell, grand_table};
 use common::event_markup::{cost, event_box, focus_trigger, listed, option};
 use common::politics_markup::{
@@ -15,8 +18,8 @@ use common::wiki_markup::{plain_row, wiki_heading};
 use hoi4_planner::data_files::DataFiles;
 use hoi4_planner::error::AppError;
 use hoi4_planner::service::{
-    EventCounts, ResearchCounts, parse_doctrines, parse_events, parse_focuses, parse_politics,
-    parse_technologies,
+    ConstructionCounts, EventCounts, ResearchCounts, parse_construction, parse_doctrines,
+    parse_events, parse_focuses, parse_politics, parse_technologies,
 };
 use serde_json::Value;
 use tempfile::TempDir;
@@ -307,4 +310,62 @@ fn events_need_the_focus_catalog_first() {
     fs::remove_file(&workspace.files.focuses_json).unwrap();
     let error = parse_events(&workspace.files).unwrap_err();
     assert!(error.to_string().contains("focuses.json"));
+}
+
+/// The Construction page and the list of states saved, each as given.
+fn save_construction_pages(workspace: &Workspace, buildings: &str, states: &str) {
+    fs::create_dir(workspace.dir.path().join("data/construction")).unwrap();
+    fs::write(&workspace.files.construction_page, buildings).unwrap();
+    fs::write(&workspace.files.states_page, states).unwrap();
+}
+
+fn a_construction_page() -> String {
+    section_heading("Shared buildings")
+        + &building_table(&[building_row("Civilian factory", "10800", "20")])
+        + &section_heading("Deconstructing")
+}
+
+fn a_list_of_states() -> String {
+    state_table(&[state_row(
+        "51",
+        "Rheinland",
+        "German Reich",
+        [5, 10, 3, 0, 6],
+    )])
+}
+
+#[test]
+fn the_construction_pages_become_the_json() {
+    let workspace = workspace();
+    save_construction_pages(&workspace, &a_construction_page(), &a_list_of_states());
+
+    assert_eq!(
+        parse_construction(&workspace.files).unwrap(),
+        ConstructionCounts {
+            buildings: 1,
+            states: 1
+        }
+    );
+    assert_eq!(
+        read_json(&workspace.files.buildings_json)[0]["id"],
+        "Civilian_factory"
+    );
+    assert_eq!(
+        read_json(&workspace.files.states_json)[0]["name"],
+        "Rheinland"
+    );
+}
+
+#[test]
+fn a_list_with_no_german_state_writes_neither_file() {
+    let workspace = workspace();
+    let states = state_table(&[state_row("4", "Upper Austria", "Austria", [5, 4, 1, 0, 1])]);
+    save_construction_pages(&workspace, &a_construction_page(), &states);
+
+    assert!(matches!(
+        parse_construction(&workspace.files),
+        Err(AppError::NothingParsed { .. })
+    ));
+    assert!(!workspace.files.buildings_json.exists());
+    assert!(!workspace.files.states_json.exists());
 }

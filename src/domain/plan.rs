@@ -2,7 +2,7 @@ use std::collections::BTreeMap;
 
 use serde::Serialize;
 
-use crate::domain::ProductionLine;
+use crate::domain::{ConstructionProject, ProductionLine};
 
 /// The id of the plan being built, saved on every edit.
 ///
@@ -40,6 +40,9 @@ pub struct Plan {
     /// `{focus id: [production lines]}`: the lines each focus starts, changes or stops, as
     /// they stand from its date, in their order.
     pub focus_production: BTreeMap<String, Vec<ProductionLine>>,
+    /// `{focus id: [construction projects]}`: the projects each focus starts, changes or stops,
+    /// as they stand from its date, in their order.
+    pub focus_construction: BTreeMap<String, Vec<ConstructionProject>>,
     /// `{focus id: [doctrine ids]}`: the doctrines picked from the focus's date, in their order.
     pub focus_doctrines: BTreeMap<String, Vec<String>>,
     /// `{focus id: [event or decision ids]}`: what is meant to fire or be taken from the

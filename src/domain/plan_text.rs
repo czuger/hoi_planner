@@ -1,7 +1,8 @@
 use chrono::{Datelike, NaiveDate};
 
 use crate::domain::{
-    EchoChange, EchoDoctrine, EchoEvent, EchoProduction, EchoRow, EventKind, PlanFile, parse_start,
+    EchoChange, EchoConstruction, EchoDoctrine, EchoEvent, EchoProduction, EchoRow, EventKind,
+    PlanFile, parse_start,
 };
 
 /// The months as the page writes them (`months` in `static/common.js`).
@@ -11,8 +12,8 @@ const MONTHS: [&str; 12] = [
 ];
 
 /// A plan as plain text, to be copied and pasted: one numbered line per focus, its date and
-/// name, then its technologies, staff, production lines, doctrines, events, decisions and
-/// comments on indented lines.
+/// name, then its technologies, staff, production lines, construction projects, doctrines,
+/// events, decisions and comments on indented lines.
 ///
 /// It is written from the file's readable echo, so the dates are the server's and the ids the
 /// catalog has lost are left out. Nothing reads it back.
@@ -57,6 +58,7 @@ fn focus_block(row: &EchoRow, days_per_focus: i64) -> String {
         .map(|member| format!("{} ({})", member.name, member.post))
         .collect();
     let production: Vec<String> = row.production.iter().map(production_line).collect();
+    let construction: Vec<String> = row.construction.iter().map(project).collect();
     let doctrines: Vec<String> = row.doctrines.iter().map(doctrine).collect();
     let events = of_kind(&row.events, EventKind::Event);
     let decisions = of_kind(&row.events, EventKind::Decision);
@@ -66,6 +68,7 @@ fn focus_block(row: &EchoRow, days_per_focus: i64) -> String {
         ("Technologies", technologies.join(", ")),
         ("État-major", staff.join(", ")),
         ("Production", production.join(", ")),
+        ("Construction", construction.join(", ")),
         ("Doctrines", doctrines.join(", ")),
         ("Événements", events.join(", ")),
         ("Décisions", decisions.join(", ")),
@@ -119,6 +122,60 @@ fn changed_line(line: &EchoProduction) -> String {
         text.push_str(&format!(" : {}", parts.join(", ")));
     }
     text
+}
+
+/// What a focus does to a construction project: `Civilian factory ×3 (Moselland) · 15 usines
+/// civiles` when it starts it, `Civilian factory (Moselland) : 10 → 15 usines civiles, ×2 → ×3`
+/// when it changes it, `Civilian factory (Moselland) arrêtée` when it stops it.
+fn project(project: &EchoConstruction) -> String {
+    let what = format!("{} ({})", project.name, project.state);
+    match project.change {
+        EchoChange::New => format!(
+            "{}{} ({}) · {}",
+            project.name,
+            times(project.levels),
+            project.state,
+            civilian_factories(project.factories)
+        ),
+        EchoChange::Stopped => format!("{what} arrêtée"),
+        EchoChange::Changed => {
+            let mut parts = Vec::new();
+            if let Some(before) = &project.state_before {
+                parts.push(format!("{before} → {}", project.state));
+            }
+            if let Some(before) = project.levels_before {
+                parts.push(format!("×{before} → ×{}", project.levels));
+            }
+            if let Some(before) = project.factories_before {
+                parts.push(format!(
+                    "{before} → {}",
+                    civilian_factories(project.factories)
+                ));
+            }
+            if parts.is_empty() {
+                what
+            } else {
+                format!("{what} : {}", parts.join(", "))
+            }
+        }
+    }
+}
+
+/// ` ×3` for several levels, nothing for one.
+fn times(levels: i64) -> String {
+    if levels > 1 {
+        format!(" ×{levels}")
+    } else {
+        String::new()
+    }
+}
+
+/// `15 usines civiles`, `1 usine civile`.
+fn civilian_factories(count: i64) -> String {
+    match count {
+        0 | 1 => format!("{count} usine civile"),
+        _ => format!("{count} usines civiles"),
+    }
 }
 
 /// `10 usines`, `1 chantier`.
@@ -178,8 +235,9 @@ mod tests {
 
     use super::*;
     use crate::domain::{
-        Catalog, Catalogs, Doctrine, DoctrineCatalog, Equipment, EquipmentCatalog, Focus,
-        GameEvent, GameEventCatalog, PlanFields, ProductionLine, StaffCatalog, StaffMember,
+        Building, BuildingCatalog, Catalog, Catalogs, ConstructionProject, Doctrine,
+        DoctrineCatalog, Equipment, EquipmentCatalog, Focus, GameEvent, GameEventCatalog,
+        GermanState, GermanStateCatalog, PlanFields, ProductionLine, StaffCatalog, StaffMember,
         Technology, TechnologyCatalog,
     };
 
@@ -313,6 +371,50 @@ mod tests {
         ])
     }
 
+    fn buildings() -> BuildingCatalog {
+        BuildingCatalog::new(vec![Building {
+            id: "Civilian_factory".to_string(),
+            name: "Civilian factory".to_string(),
+            icon: String::new(),
+            icon_page: String::new(),
+            group: "Industrie".to_string(),
+            cost: "10800".to_string(),
+            max_level: "20".to_string(),
+            position: 0,
+        }])
+    }
+
+    fn state(id: &str, name: &str, position: i64) -> GermanState {
+        GermanState {
+            id: id.to_string(),
+            name: name.to_string(),
+            category: "city".to_string(),
+            infrastructure: 4,
+            slots: 6,
+            military: 1,
+            dockyards: 0,
+            civilian: 2,
+            position,
+        }
+    }
+
+    fn states() -> GermanStateCatalog {
+        GermanStateCatalog::new(vec![
+            state("50", "Rheinland", 0),
+            state("51", "Moselland", 1),
+        ])
+    }
+
+    fn project(id: &str, state: &str, levels: i64, factories: i64) -> ConstructionProject {
+        ConstructionProject {
+            project: id.to_string(),
+            building: "Civilian_factory".to_string(),
+            state: state.to_string(),
+            levels,
+            factories,
+        }
+    }
+
     fn text_of(name: Option<&str>, plan: PlanFields, catalog: &Catalog) -> String {
         let catalogs = Catalogs {
             focuses: catalog.clone(),
@@ -321,6 +423,8 @@ mod tests {
             equipment: equipment(),
             doctrines: doctrines(),
             events: events(),
+            buildings: buildings(),
+            states: states(),
         };
         plan_text(&PlanFile::new(
             name.map(ToString::to_string),
@@ -448,6 +552,28 @@ mod tests {
         let text = text_of(None, plan, &catalog());
         assert!(text.contains(
             "   Production : Weapons I : 5 → 10 usines, concepteur Porsche, 1936 Destroyer arrêtée\n"
+        ));
+    }
+
+    #[test]
+    fn construction_says_what_is_built_where_and_with_how_many_civilian_factories() {
+        let mut plan = fields(&["Rhineland", "Anschluss"]);
+        plan.focus_construction.insert(
+            "Rhineland".to_string(),
+            vec![project("c1", "50", 3, 15), project("c2", "51", 1, 5)],
+        );
+        plan.focus_construction.insert(
+            "Anschluss".to_string(),
+            vec![project("c1", "51", 2, 10), project("c2", "51", 1, 0)],
+        );
+        let text = text_of(None, plan, &catalog());
+        assert!(text.contains(
+            "   Construction : Civilian factory ×3 (Rheinland) · 15 usines civiles, \
+             Civilian factory (Moselland) · 5 usines civiles\n"
+        ));
+        assert!(text.contains(
+            "   Construction : Civilian factory (Moselland) : Rheinland → Moselland, ×3 → ×2, \
+             15 → 10 usines civiles, Civilian factory (Moselland) arrêtée\n"
         ));
     }
 

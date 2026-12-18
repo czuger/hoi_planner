@@ -102,6 +102,16 @@ pub struct DataFiles {
     pub event_pages: Vec<EventPageFile>,
     /// The events and decisions parsed out of them, committed, which the binary compiles in.
     pub events_json: PathBuf,
+    /// The Construction page, saved by hand.
+    pub construction_page: PathBuf,
+    /// What civilian factories can build, parsed out of it, committed, which the binary
+    /// compiles in.
+    pub buildings_json: PathBuf,
+    /// The list of states, saved by hand.
+    pub states_page: PathBuf,
+    /// The states Germany owns at the start, parsed out of it, committed, which the binary
+    /// compiles in.
+    pub states_json: PathBuf,
 }
 
 impl DataFiles {
@@ -140,6 +150,10 @@ impl DataFiles {
                 })
                 .collect(),
             events_json: data.join("events.json"),
+            construction_page: data.join("construction").join("Construction.html"),
+            buildings_json: data.join("buildings.json"),
+            states_page: data.join("construction").join("List_of_states.html"),
+            states_json: data.join("states.json"),
         }
     }
 }

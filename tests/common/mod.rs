@@ -2,6 +2,7 @@
 #![allow(dead_code)]
 
 pub mod app;
+pub mod construction_markup;
 pub mod doctrine_markup;
 pub mod event_markup;
 pub mod politics_markup;
@@ -10,7 +11,8 @@ pub mod temp_store;
 pub mod wiki_markup;
 
 use hoi4_planner::domain::{
-    Doctrine, Equipment, EventKind, Focus, GameEvent, StaffMember, Technology,
+    Building, Doctrine, Equipment, EventKind, Focus, GameEvent, GermanState, StaffMember,
+    Technology,
 };
 
 pub const FOCUS_ID: &str = "Fortify_the_Vaterland";
@@ -189,4 +191,49 @@ pub fn events() -> Vec<GameEvent> {
     norwegen.section = "Reichskommissariat decisions".to_string();
     norwegen.cost = Some(25);
     vec![anschluss, norwegen]
+}
+
+/// One building, shaped as the parser hands it over.
+pub fn building(id: &str, group: &str, position: i64) -> Building {
+    Building {
+        id: id.to_string(),
+        name: id.replace('_', " "),
+        icon: format!("{WIKI}/images/5/5a/{id}.png"),
+        icon_page: format!("{WIKI}/File:{id}.png"),
+        group: group.to_string(),
+        cost: "10800".to_string(),
+        max_level: "20".to_string(),
+        position,
+    }
+}
+
+/// A shared building and a state one.
+pub fn buildings() -> Vec<Building> {
+    vec![
+        building("Civilian_factory", "Industrie", 0),
+        building("Infrastructure", "État", 1),
+    ]
+}
+
+/// One German state, shaped as the parser hands it over.
+pub fn german_state(id: &str, name: &str, position: i64) -> GermanState {
+    GermanState {
+        id: id.to_string(),
+        name: name.to_string(),
+        category: "city".to_string(),
+        infrastructure: 4,
+        slots: 6,
+        military: 1,
+        dockyards: 0,
+        civilian: 2,
+        position,
+    }
+}
+
+/// Two German states.
+pub fn states() -> Vec<GermanState> {
+    vec![
+        german_state("50", "Rheinland", 0),
+        german_state("51", "Moselland", 1),
+    ]
 }

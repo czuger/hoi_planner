@@ -86,6 +86,7 @@ fn saved_fields(plan: Plan) -> (String, PlanFields) {
         focus_comments: plan.focus_comments,
         technology_designers: plan.technology_designers,
         focus_production: plan.focus_production,
+        focus_construction: plan.focus_construction,
         focus_doctrines: plan.focus_doctrines,
         focus_events: plan.focus_events,
         event_options: plan.event_options,
@@ -98,8 +99,9 @@ fn saved_fields(plan: Plan) -> (String, PlanFields) {
 /// It stores nothing: an import is a plan arriving, not a plan kept. `unknown` is the ids this
 /// catalog does not have, handed back with the rest rather than dropped, so that a plan from a
 /// fuller catalog says what is missing instead of quietly coming up short.
-/// `unknown_technologies`, `unknown_staff`, `unknown_equipment`, `unknown_doctrines` and
-/// `unknown_events` do the same for the other catalogs.
+/// `unknown_technologies`, `unknown_staff`, `unknown_equipment`, `unknown_buildings`,
+/// `unknown_states`, `unknown_doctrines` and `unknown_events` do the same for the other
+/// catalogs.
 ///
 /// # Errors
 /// Answers 400 when the body is not one of our plan files or holds no valid plan.
@@ -133,6 +135,7 @@ fn imported(plan: &Value, fields: PlanFields, catalogs: &Catalogs) -> Value {
         "focus_comments": fields.focus_comments,
         "technology_designers": fields.technology_designers,
         "focus_production": fields.focus_production,
+        "focus_construction": fields.focus_construction,
         "focus_doctrines": fields.focus_doctrines,
         "focus_events": fields.focus_events,
         "event_options": fields.event_options,
@@ -166,6 +169,15 @@ fn unknown_ids(fields: &PlanFields, catalogs: &Catalogs) -> Value {
         .map(|line| &line.equipment)
         .filter(|equipment_id| !catalogs.equipment.contains(equipment_id))
         .collect();
+    let projects = || fields.focus_construction.values().flatten();
+    let unknown_buildings: Vec<&String> = projects()
+        .map(|project| &project.building)
+        .filter(|building_id| !catalogs.buildings.contains(building_id))
+        .collect();
+    let unknown_states: Vec<&String> = projects()
+        .map(|project| &project.state)
+        .filter(|state_id| !catalogs.states.contains(state_id))
+        .collect();
     let unknown_doctrines: Vec<&String> = fields
         .focus_doctrines
         .values()
@@ -183,6 +195,8 @@ fn unknown_ids(fields: &PlanFields, catalogs: &Catalogs) -> Value {
         "unknown_technologies": unknown_technologies,
         "unknown_staff": unknown_staff,
         "unknown_equipment": unknown_equipment,
+        "unknown_buildings": unknown_buildings,
+        "unknown_states": unknown_states,
         "unknown_doctrines": unknown_doctrines,
         "unknown_events": unknown_events,
     })

@@ -57,7 +57,7 @@
       <button id="delete">Supprimer</button>
     </div>
 
-    <div class="heads"><span>Focus</span><span title="Technologies : 🔬 là où un focus en recherche">Tech.</span><span title="État-major : 🎖️ là où un focus recrute">É.-M.</span><span title="Production : 🔧 là où un focus la modifie">Prod.</span><span title="Doctrines : 📜 là où un focus en prend">Doct.</span><span title="Événements et décisions : 📰 là où un focus en prévoit">Év.</span><span>Commentaires</span></div>
+    <div class="heads"><span>Focus</span><span title="Technologies : 🔬 là où un focus en recherche">Tech.</span><span title="État-major : 🎖️ là où un focus recrute">É.-M.</span><span title="Production : 🔧 là où un focus la modifie">Prod.</span><span title="Construction : 🏗️ là où un focus la modifie">Constr.</span><span title="Doctrines : 📜 là où un focus en prend">Doct.</span><span title="Événements et décisions : 📰 là où un focus en prévoit">Év.</span><span>Commentaires</span></div>
     <div class="plan" id="lines"></div>
 
     <div class="foot">
@@ -328,16 +328,80 @@
     </aside>
   </div>
 </dialog>
+<dialog id="cons-screen" class="screen" aria-labelledby="cs-focus">
+  <svg class="ps-symbols" aria-hidden="true">
+    <symbol id="cs-factory" viewBox="0 0 16 16">
+      <path d="M1 15V8l4-3v3l4-3v3l3-2.2V1.5h2.5V15z"/>
+      <path class="lit" d="M3 10.5h2v2H3zm4 0h2v2H7zm4 0h2v2h-2z"/>
+    </symbol>
+  </svg>
+  <div class="ps-head">
+    <button id="cs-prev" title="Focus précédent">◀</button>
+    <img id="cs-icon" alt="" hidden>
+    <div class="ps-title"><strong id="cs-focus"></strong><span id="cs-date" class="sub"></span></div>
+    <button id="cs-next" title="Focus suivant">▶</button>
+    <span class="grow"></span>
+    <span id="cs-total" class="ps-total"></span>
+    <button id="cs-close" title="Fermer (Échap)">✕</button>
+  </div>
+  <div class="ps-tabs" role="tablist">
+    <button class="ps-tab on" data-tab="Industrie" role="tab" title="Les bâtiments qui se partagent les emplacements d'un État">Industrie <span class="count"></span></button>
+    <button class="ps-tab" data-tab="État" role="tab" title="Les bâtiments propres à un État">État <span class="count"></span></button>
+    <button class="ps-tab" data-tab="Province" role="tab" title="Les bâtiments bâtis dans une province">Province <span class="count"></span></button>
+  </div>
+  <div class="ps-body">
+    <div class="ps-lines" id="cs-projects"></div>
+    <aside class="ps-picker hidden" id="cs-picker">
+      <div class="ps-picker-head">
+        <strong>Ajouter une construction</strong>
+        <span class="grow"></span>
+        <button id="cs-picker-close" title="Fermer la liste (Échap)">✕</button>
+      </div>
+      <div class="toolbar">
+        <label class="sub">État
+          <select id="cs-state">
+            {% for state in states %}
+              <option value="{{ state.id }}">{{ state.name }}</option>
+            {% endfor %}
+          </select></label>
+        <input type="search" id="cons-q" placeholder="Chercher un bâtiment…" autocomplete="off">
+      </div>
+      <div class="list compact" id="cons-list">
+        {% for building in buildings %}
+          <div class="row" data-id="{{ building.id }}" data-name="{{ building.name|lower }}"
+               data-group="{{ building.group }}" data-cost="{{ building.cost }}"
+               data-max="{{ building.max_level }}" title="{{ building.name }} — niveau max. {{ building.max_level }}">
+            {% if building.icon.is_empty() %}<span class="noicon"></span>{% else %}<img src="{{ building.icon }}" alt="" loading="lazy">{% endif %}
+            <span class="nm">{{ building.name }}</span>
+            <span class="facts">coût {{ building.cost }}</span>
+            <span class="add">+</span>
+          </div>
+        {% endfor %}
+      </div>
+    </aside>
+  </div>
+  <div id="state-list" hidden>
+    {% for state in states %}
+      <div class="row" data-id="{{ state.id }}" data-name="{{ state.name }}" data-category="{{ state.category }}"
+           data-infrastructure="{{ state.infrastructure }}" data-slots="{{ state.slots }}"
+           data-military="{{ state.military }}" data-dockyards="{{ state.dockyards }}"
+           data-civilian="{{ state.civilian }}"></div>
+    {% endfor %}
+  </div>
+</dialog>
 {% endblock %}
 
 {% block scripts %}
 <script src="static/common.js"></script>
+<script src="static/snapshots.js"></script>
 <script src="static/technology_screen.js"></script>
 <script src="static/technologies.js"></script>
 <script src="static/staff_screen.js"></script>
 <script src="static/staff.js"></script>
 <script src="static/production_screen.js"></script>
 <script src="static/production.js"></script>
+<script src="static/construction_screen.js"></script>
+<script src="static/construction.js"></script>
 <script src="static/doctrine_screen.js"></script>
 <script src="static/doctrines.js"></script>
 <script src="static/event_screen.js"></script>

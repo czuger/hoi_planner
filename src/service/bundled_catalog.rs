@@ -1,8 +1,8 @@
 use serde::de::DeserializeOwned;
 
 use crate::domain::{
-    Catalog, Catalogs, DoctrineCatalog, EquipmentCatalog, GameEventCatalog, StaffCatalog,
-    TechnologyCatalog,
+    BuildingCatalog, Catalog, Catalogs, DoctrineCatalog, EquipmentCatalog, GameEventCatalog,
+    GermanStateCatalog, StaffCatalog, TechnologyCatalog,
 };
 use crate::error::AppError;
 
@@ -51,6 +51,18 @@ const BUNDLED_EVENTS: BundledCatalog = BundledCatalog {
     text: include_str!("../../data/events.json"),
 };
 
+/// What civilian factories can build, `data/buildings.json`.
+const BUNDLED_BUILDINGS: BundledCatalog = BundledCatalog {
+    file: "buildings.json",
+    text: include_str!("../../data/buildings.json"),
+};
+
+/// The states Germany owns at the start, `data/states.json`.
+const BUNDLED_STATES: BundledCatalog = BundledCatalog {
+    file: "states.json",
+    text: include_str!("../../data/states.json"),
+};
+
 impl BundledCatalog {
     /// Reads the entries of the catalog.
     ///
@@ -76,6 +88,8 @@ pub fn bundled_catalogs() -> Result<Catalogs, AppError> {
         equipment: EquipmentCatalog::new(BUNDLED_EQUIPMENT.entries()?),
         doctrines: DoctrineCatalog::new(BUNDLED_DOCTRINES.entries()?),
         events: GameEventCatalog::new(BUNDLED_EVENTS.entries()?),
+        buildings: BuildingCatalog::new(BUNDLED_BUILDINGS.entries()?),
+        states: GermanStateCatalog::new(BUNDLED_STATES.entries()?),
     })
 }
 
@@ -92,6 +106,8 @@ mod tests {
         assert!(catalogs.equipment.len() > 50);
         assert!(catalogs.doctrines.len() > 80);
         assert!(catalogs.events.len() > 150);
+        assert!(catalogs.buildings.len() > 10);
+        assert!(catalogs.states.len() > 20);
     }
 
     #[test]

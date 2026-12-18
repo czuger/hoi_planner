@@ -22,3 +22,9 @@ pub fn default_start() -> NaiveDate {
 
 /// The most factories a production line takes, which no country comes near.
 pub const MAX_LINE_FACTORIES: i64 = 500;
+
+/// The most civilian factories the game lets work on one construction project.
+pub const MAX_PROJECT_FACTORIES: i64 = 15;
+
+/// The most levels one construction project queues, which is a factory's most per state.
+pub const MAX_PROJECT_LEVELS: i64 = 20;

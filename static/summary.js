@@ -33,6 +33,7 @@ Planner.summaryDialog = function () {
       tech: byId("#tech-list .row", fromData),
       staff: byId("#staff-list .row", fromData),
       item: byId("#prod-list .row", fromImg),
+      building: byId("#cons-list .row", fromImg),
       doctrine: byId("#doct-list .row", fromData),
       event: byId("#event-list .row", fromData),
       designer: designers
@@ -97,6 +98,25 @@ Planner.summaryDialog = function () {
     return item(src, name, parts.join(" · "));
   }
 
+  /* What a focus does to a construction project, in the words of the text export. */
+  function construction(project) {
+    var src = icons.building[project.id];
+    var times = project.levels > 1 ? " ×" + project.levels : "";
+    var civil = function (n) { return n + " usine" + (n > 1 ? "s" : "") + " civile" + (n > 1 ? "s" : ""); };
+    if (project.change === "stopped") {
+      return item(src, project.name + " (" + project.state + ")", '<span class="sum-stop">arrêtée</span>');
+    }
+    if (project.change === "new") {
+      return item(src, project.name + times + " (" + project.state + ")",
+        '<span class="sum-new">nouvelle</span> ' + civil(project.factories));
+    }
+    var parts = [];
+    if (project.state_before != null) parts.push(esc(project.state_before) + " → " + esc(project.state));
+    if (project.levels_before != null) parts.push("×" + project.levels_before + " → ×" + project.levels);
+    if (project.factories_before != null) parts.push(project.factories_before + " → " + civil(project.factories));
+    return item(src, project.name + " (" + project.state + ")", parts.join(" · "));
+  }
+
   function section(emoji, label, items) {
     if (!items.length) return "";
     return '<div class="sum-sec"><span class="sum-label" title="' + esc(label) + '">' +
@@ -126,6 +146,7 @@ Planner.summaryDialog = function () {
         return item(icons.staff[member.id], member.name, esc(member.post));
       })) +
       section("🔧", "Production", (row.production || []).map(production)) +
+      section("🏗️", "Construction", (row.construction || []).map(construction)) +
       section("📜", "Doctrines", (row.doctrines || []).map(function (doctrine) {
         return item(icons.doctrine[doctrine.id], doctrine.name,
           esc(doctrine.folder + (doctrine.track ? " › " + doctrine.track : "")));

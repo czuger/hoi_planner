@@ -1,7 +1,7 @@
 use askama::Template;
 
 use crate::domain::rules::{DEFAULT_DAYS_PER_FOCUS, DEFAULT_START_TEXT, LONG_DAYS, SHORT_DAYS};
-use crate::domain::{Plan, StaffMember};
+use crate::domain::{Building, GermanState, Plan, StaffMember};
 use crate::error::AppError;
 use crate::web::app_state::AppState;
 use crate::web::doctrine_row::{DoctrineRow, doctrine_folders, doctrine_rows};
@@ -34,8 +34,8 @@ pub struct PlannerData {
 }
 
 /// The one page: the catalogs on the left, in tabs, and on the right the plan being built,
-/// one line per focus with its technologies, its staff, its production lines, its doctrines,
-/// its events and decisions, and its comments.
+/// one line per focus with its technologies, its staff, its production lines, its construction
+/// projects, its doctrines, its events and decisions, and its comments.
 ///
 /// The catalogs are rendered here (rows that never change between requests, which the browser
 /// filters); the plan is edited in the browser and posted as JSON.
@@ -57,6 +57,10 @@ pub struct PlannerPage {
     pub designer_rows: Vec<StaffRow>,
     /// The production catalog.
     pub equipment_rows: Vec<EquipmentRow>,
+    /// What civilian factories can build, in page order.
+    pub buildings: Vec<Building>,
+    /// The states Germany owns at the start, where it builds.
+    pub states: Vec<GermanState>,
     /// The doctrine catalog.
     pub doctrine_rows: Vec<DoctrineRow>,
     /// The doctrine folders, in page order: the doctrine screen's tabs.
@@ -112,6 +116,8 @@ impl PlannerPage {
             staff_rows: staff_rows(staff)?,
             designer_rows: staff_rows(designers)?,
             equipment_rows: equipment_rows(catalogs.equipment.entries().to_vec()),
+            buildings: catalogs.buildings.entries().to_vec(),
+            states: catalogs.states.entries().to_vec(),
             doctrine_folders: doctrine_folders(catalogs.doctrines.entries()),
             doctrine_rows: doctrine_rows(catalogs.doctrines.entries().to_vec()),
             event_rows: event_rows(catalogs.events.entries().to_vec())?,

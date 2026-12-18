@@ -5,8 +5,9 @@ use std::collections::BTreeMap;
 use serde::Serialize;
 
 use crate::domain::{
-    Catalogs, DoctrineCatalog, EquipmentCatalog, EventKind, GameEventCatalog, PlanFields,
-    ProductionChange, ScheduleRow, StaffCatalog, TechnologyCatalog,
+    BuildingCatalog, Catalogs, ConstructionChange, DoctrineCatalog, EquipmentCatalog, EventKind,
+    GameEventCatalog, GermanStateCatalog, PlanFields, ProductionChange, ScheduleRow, StaffCatalog,
+    TechnologyCatalog,
 };
 
 /// One focus as the file spells it out for whoever opens it.
@@ -34,6 +35,9 @@ pub struct EchoRow {
     /// What it does to the production lines: those it starts, changes or stops.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub production: Vec<EchoProduction>,
+    /// What it does to the construction projects: those it starts, changes or stops.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub construction: Vec<EchoConstruction>,
     /// The doctrines picked from its date.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub doctrines: Vec<EchoDoctrine>,
@@ -44,11 +48,13 @@ pub struct EchoRow {
 
 impl EchoRow {
     /// One dated focus of the plan, with what the plan attaches to it named from the catalogs;
-    /// `production` is what the focus does to the lines, from `production_changes`.
+    /// `production` and `construction` are what the focus does to the lines and the projects,
+    /// from `snapshot_changes`.
     pub(crate) fn new(
         row: ScheduleRow,
         fields: &PlanFields,
         production: &[ProductionChange],
+        construction: &[ConstructionChange],
         catalogs: &Catalogs,
     ) -> EchoRow {
         let id = &row.focus.id;
@@ -62,6 +68,7 @@ impl EchoRow {
             staff: echo_staff(fields.focus_staff.get(id), &catalogs.staff),
             comments: fields.focus_comments.get(id).cloned().unwrap_or_default(),
             production: echo_production(production, &catalogs.equipment, &catalogs.staff),
+            construction: echo_construction(construction, &catalogs.buildings, &catalogs.states),
             doctrines: echo_doctrines(fields.focus_doctrines.get(id), &catalogs.doctrines),
             events: echo_events(
                 fields.focus_events.get(id),
@@ -105,13 +112,14 @@ pub struct EchoEvent {
     pub option: Option<String>,
 }
 
-/// What a focus does to a production line.
+/// What a focus does to a production line or a construction project.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "lowercase")]
 pub enum EchoChange {
-    /// The focus starts the line.
+    /// The focus starts it.
     New,
-    /// The focus changes its item, its factories or its designer.
+    /// The focus changes it: a line's item, factories or designer, a project's state, levels
+    /// or factories.
     Changed,
     /// The focus stops it.
     Stopped,
@@ -146,6 +154,35 @@ pub struct EchoProduction {
     /// Whether the focus changes its designer; `designer` then says to whom, or that it has none.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub designer_changed: bool,
+}
+
+/// One construction project as the file spells it out next to a focus that starts, changes
+/// or stops it; what it was before is only said where it differs.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct EchoConstruction {
+    /// The project's id in the plan.
+    pub project: String,
+    /// What the focus does to it.
+    pub change: EchoChange,
+    /// The building's id.
+    pub id: String,
+    /// Its name.
+    pub name: String,
+    /// The name of the state it is built in.
+    pub state: String,
+    /// How many levels are queued.
+    pub levels: i64,
+    /// How many civilian factories are assigned to it; none once stopped.
+    pub factories: i64,
+    /// The state it was built in before, when the focus moves it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub state_before: Option<String>,
+    /// How many levels were queued before, when the focus changes them.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub levels_before: Option<i64>,
+    /// How many civilian factories it had before, when the focus changes them.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub factories_before: Option<i64>,
 }
 
 /// One technology as the file spells it out next to its focus.
@@ -250,11 +287,7 @@ fn echo_production(
         .map(|(change, item)| {
             let now = &change.now;
             let before = change.before.as_ref();
-            let kind = match before {
-                None => EchoChange::New,
-                Some(_) if change.stops() => EchoChange::Stopped,
-                Some(_) => EchoChange::Changed,
-            };
+            let kind = change_kind(before.is_some(), change.stops());
             let changed = kind == EchoChange::Changed;
             EchoProduction {
                 line: now.line.clone(),
@@ -275,6 +308,58 @@ fn echo_production(
             }
         })
         .collect()
+}
+
+/// What a focus does to the construction projects, by name, leaving out the projects whose
+/// building the catalog has lost.
+fn echo_construction(
+    changes: &[ConstructionChange],
+    buildings: &BuildingCatalog,
+    states: &GermanStateCatalog,
+) -> Vec<EchoConstruction> {
+    let state_name = |id: &str| {
+        states
+            .get(id)
+            .map(|state| state.name.clone())
+            .unwrap_or_else(|| id.replace('_', " "))
+    };
+    changes
+        .iter()
+        .filter_map(|change| Some((change, buildings.get(&change.now.building)?)))
+        .map(|(change, building)| {
+            let now = &change.now;
+            let kind = change_kind(change.before.is_some(), change.stops());
+            let changed = kind == EchoChange::Changed;
+            let before = change.before.as_ref().filter(|_| changed);
+            EchoConstruction {
+                project: now.project.clone(),
+                change: kind,
+                id: building.id.clone(),
+                name: building.name.clone(),
+                state: state_name(&now.state),
+                levels: now.levels,
+                factories: now.factories,
+                state_before: before
+                    .filter(|before| before.state != now.state)
+                    .map(|before| state_name(&before.state)),
+                levels_before: before
+                    .filter(|before| before.levels != now.levels)
+                    .map(|before| before.levels),
+                factories_before: before
+                    .filter(|before| before.factories != now.factories)
+                    .map(|before| before.factories),
+            }
+        })
+        .collect()
+}
+
+/// New when nothing ran before, stopped when the focus stops it, changed otherwise.
+fn change_kind(was_running: bool, stops: bool) -> EchoChange {
+    match (was_running, stops) {
+        (false, _) => EchoChange::New,
+        (true, true) => EchoChange::Stopped,
+        (true, false) => EchoChange::Changed,
+    }
 }
 
 /// An item's name, or its id spelled out when the catalog has lost it.

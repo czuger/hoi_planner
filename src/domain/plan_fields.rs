@@ -4,8 +4,11 @@ use serde::Serialize;
 use serde_json::Value;
 use thiserror::Error;
 
-use crate::domain::rules::{DEFAULT_DAYS_PER_FOCUS, MAX_LINE_FACTORIES};
-use crate::domain::{ProductionLine, assign_line_ids};
+use crate::domain::construction_fields::focus_construction;
+use crate::domain::rules::{
+    DEFAULT_DAYS_PER_FOCUS, MAX_LINE_FACTORIES, MAX_PROJECT_FACTORIES, MAX_PROJECT_LEVELS,
+};
+use crate::domain::{ConstructionProject, ProductionLine, assign_line_ids};
 
 /// Why a posted body is not a plan.
 #[derive(Debug, Clone, PartialEq, Eq, Error)]
@@ -73,6 +76,20 @@ pub enum PlanFieldsError {
         "Une ligne de production prend de 0 à {MAX_LINE_FACTORIES} usines (0 arrête la ligne)."
     )]
     FactoriesOutOfRange,
+    /// `focus_construction` is not an object.
+    #[error("focus_construction doit être un objet.")]
+    ConstructionNotAnObject,
+    /// A value of `focus_construction` is not a list of construction projects.
+    #[error(
+        "focus_construction doit contenir des listes de constructions (project, building, state, levels, factories)."
+    )]
+    ConstructionNotProjects,
+    /// A project takes fewer civilian factories than none, or more than the game allows.
+    #[error("Une construction prend de 0 à {MAX_PROJECT_FACTORIES} usines civiles (0 l'arrête).")]
+    ProjectFactoriesOutOfRange,
+    /// A project queues no level, or more than a building can have.
+    #[error("Une construction compte de 1 à {MAX_PROJECT_LEVELS} niveaux.")]
+    ProjectLevelsOutOfRange,
     /// `focus_doctrines` is not an object.
     #[error("focus_doctrines doit être un objet.")]
     DoctrinesNotAnObject,
@@ -114,6 +131,8 @@ pub struct PlanFields {
     pub technology_designers: BTreeMap<String, String>,
     /// `{focus id: [production lines]}`, in the order they sit next to the focus.
     pub focus_production: BTreeMap<String, Vec<ProductionLine>>,
+    /// `{focus id: [construction projects]}`, in the order they sit next to the focus.
+    pub focus_construction: BTreeMap<String, Vec<ConstructionProject>>,
     /// `{focus id: [doctrine ids]}`, in the order they sit next to the focus.
     pub focus_doctrines: BTreeMap<String, Vec<String>>,
     /// `{focus id: [event or decision ids]}`, in the order they sit next to the focus.
@@ -153,6 +172,7 @@ impl PlanFields {
             )?,
             technology_designers: technology_designers(payload.get("technology_designers"))?,
             focus_production: focus_production(payload.get("focus_production"))?,
+            focus_construction: focus_construction(payload.get("focus_construction"))?,
             focus_doctrines: attached_lists(
                 payload.get("focus_doctrines"),
                 PlanFieldsError::DoctrinesNotAnObject,
@@ -179,6 +199,7 @@ impl PlanFields {
             focus_comments: BTreeMap::new(),
             technology_designers: BTreeMap::new(),
             focus_production: BTreeMap::new(),
+            focus_construction: BTreeMap::new(),
             focus_doctrines: BTreeMap::new(),
             focus_events: BTreeMap::new(),
             event_options: BTreeMap::new(),
@@ -197,7 +218,7 @@ pub fn posted_name(payload: &Value) -> Option<String> {
 }
 
 /// An empty value of any JSON type counts as the field not being posted.
-fn is_blank(value: Option<&Value>) -> bool {
+pub(crate) fn is_blank(value: Option<&Value>) -> bool {
     match value {
         None | Some(Value::Null) => true,
         Some(Value::Bool(flag)) => !flag,
@@ -389,7 +410,7 @@ fn production_line(value: &Value) -> Result<ProductionLine, PlanFieldsError> {
 }
 
 /// A number however the browser or a file wrote it: `35`, `35.0`, `"35"`.
-fn whole_number(value: &Value) -> Option<i64> {
+pub(crate) fn whole_number(value: &Value) -> Option<i64> {
     match value {
         Value::Number(number) => number.as_i64().or_else(|| truncated(number.as_f64()?)),
         Value::String(text) => text.trim().parse().ok(),

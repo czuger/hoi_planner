@@ -5,7 +5,8 @@ use serde_json::{Map, Value};
 use thiserror::Error;
 
 use crate::domain::{
-    Catalogs, EchoRow, PlanFields, ProductionLine, parse_start, production_changes, schedule,
+    Catalogs, ConstructionProject, EchoRow, PlanFields, ProductionLine, parse_start, schedule,
+    snapshot_changes,
 };
 
 /// The format name an exported file declares, the only thing telling it from any other JSON.
@@ -13,10 +14,10 @@ pub const FILE_FORMAT: &str = "hoi4-planner-plan";
 
 /// What a future change to these fields would raise, so that an older planner refuses a file
 /// it would misread.
-pub const VERSION: u64 = 8;
+pub const VERSION: u64 = 9;
 
 /// The plan fields of a file; the rest of it is the envelope and the readable echo.
-const PLAN_KEYS: [&str; 13] = [
+const PLAN_KEYS: [&str; 14] = [
     "name",
     "focus_ids",
     "start_date",
@@ -27,6 +28,7 @@ const PLAN_KEYS: [&str; 13] = [
     "focus_comments",
     "technology_designers",
     "focus_production",
+    "focus_construction",
     "focus_doctrines",
     "focus_events",
     "event_options",
@@ -82,6 +84,8 @@ pub struct PlanFile {
     pub technology_designers: BTreeMap<String, String>,
     /// `{focus id: [production lines]}`, each as it stands from the focus's date.
     pub focus_production: BTreeMap<String, Vec<ProductionLine>>,
+    /// `{focus id: [construction projects]}`, each as it stands from the focus's date.
+    pub focus_construction: BTreeMap<String, Vec<ConstructionProject>>,
     /// `{focus id: [doctrine ids]}`.
     pub focus_doctrines: BTreeMap<String, Vec<String>>,
     /// `{focus id: [event or decision ids]}`.
@@ -89,7 +93,7 @@ pub struct PlanFile {
     /// `{event id: option}`.
     pub event_options: BTreeMap<String, i64>,
     /// The readable echo: each focus's name, term, completion date, technologies, staff,
-    /// comments, production lines, doctrines, events and decisions.
+    /// comments, production lines, construction projects, doctrines, events and decisions.
     pub focuses: Vec<EchoRow>,
 }
 
@@ -103,12 +107,15 @@ impl PlanFile {
             fields.days_per_focus,
             &fields.focus_days,
         );
-        let changes = production_changes(&fields.focus_ids, &fields.focus_production);
+        let production = snapshot_changes(&fields.focus_ids, &fields.focus_production);
+        let construction = snapshot_changes(&fields.focus_ids, &fields.focus_construction);
         let focuses = rows
             .into_iter()
             .map(|row| {
-                let production = changes.get(&row.focus.id).map_or(&[][..], Vec::as_slice);
-                EchoRow::new(row, &fields, production, catalogs)
+                let id = &row.focus.id;
+                let made = production.get(id).map_or(&[][..], Vec::as_slice);
+                let built = construction.get(id).map_or(&[][..], Vec::as_slice);
+                EchoRow::new(row, &fields, made, built, catalogs)
             })
             .collect();
         PlanFile {
@@ -124,6 +131,7 @@ impl PlanFile {
             focus_comments: fields.focus_comments,
             technology_designers: fields.technology_designers,
             focus_production: fields.focus_production,
+            focus_construction: fields.focus_construction,
             focus_doctrines: fields.focus_doctrines,
             focus_events: fields.focus_events,
             event_options: fields.event_options,
@@ -291,6 +299,7 @@ mod tests {
             equipment: equipment(),
             doctrines: doctrines(),
             events: events(),
+            ..Catalogs::default()
         };
         PlanFile::new(name, plan, &catalogs)
     }
@@ -396,6 +405,7 @@ mod tests {
                 "focus_comments": {},
                 "technology_designers": {},
                 "focus_production": {},
+                "focus_construction": {},
                 "focus_doctrines": {},
                 "focus_events": {},
                 "event_options": {},

@@ -1,0 +1,3287 @@
+{
+  "hulls": [
+    {
+      "id": "Early_Destroyer",
+      "name": "Early Destroyer",
+      "icon": "https://hoi4.paradoxwikis.com/images/2/26/Early_destroyer.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Early_destroyer.png",
+      "class": "Destroyer",
+      "cost": 400.0,
+      "fixed_slots": 6,
+      "custom_slots": 2,
+      "requires": [
+        [
+          "Early_Destroyer"
+        ]
+      ],
+      "position": 0
+    },
+    {
+      "id": "1936_Destroyer",
+      "name": "1936 Destroyer",
+      "icon": "https://hoi4.paradoxwikis.com/images/8/82/Basic_destroyer.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Basic_destroyer.png",
+      "class": "Destroyer",
+      "cost": 500.0,
+      "fixed_slots": 6,
+      "custom_slots": 2,
+      "requires": [
+        [
+          "1936_Destroyer"
+        ]
+      ],
+      "position": 1
+    },
+    {
+      "id": "1940_Destroyer",
+      "name": "1940 Destroyer",
+      "icon": "https://hoi4.paradoxwikis.com/images/2/28/Improved_destroyer.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Improved_destroyer.png",
+      "class": "Destroyer",
+      "cost": 550.0,
+      "fixed_slots": 6,
+      "custom_slots": 3,
+      "requires": [
+        [
+          "1940_Destroyer"
+        ]
+      ],
+      "position": 2
+    },
+    {
+      "id": "1944_Destroyer",
+      "name": "1944 Destroyer",
+      "icon": "https://hoi4.paradoxwikis.com/images/8/8b/Advanced_destroyer.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Advanced_destroyer.png",
+      "class": "Destroyer",
+      "cost": 600.0,
+      "fixed_slots": 6,
+      "custom_slots": 4,
+      "requires": [
+        [
+          "1944_Destroyer"
+        ]
+      ],
+      "position": 3
+    },
+    {
+      "id": "Early_Cruiser",
+      "name": "Early Cruiser",
+      "icon": "https://hoi4.paradoxwikis.com/images/6/62/Early_light_cruiser.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Early_light_cruiser.png",
+      "class": "Cruiser",
+      "cost": 1800.0,
+      "fixed_slots": 7,
+      "custom_slots": 3,
+      "requires": [
+        [
+          "Early_Cruiser"
+        ]
+      ],
+      "position": 4
+    },
+    {
+      "id": "1936_Cruiser",
+      "name": "1936 Cruiser",
+      "icon": "https://hoi4.paradoxwikis.com/images/5/56/Basic_light_cruiser.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Basic_light_cruiser.png",
+      "class": "Cruiser",
+      "cost": 1900.0,
+      "fixed_slots": 7,
+      "custom_slots": 4,
+      "requires": [
+        [
+          "1936_Cruiser"
+        ]
+      ],
+      "position": 5
+    },
+    {
+      "id": "1940_Cruiser",
+      "name": "1940 Cruiser",
+      "icon": "https://hoi4.paradoxwikis.com/images/5/55/Improved_light_cruiser.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Improved_light_cruiser.png",
+      "class": "Cruiser",
+      "cost": 2000.0,
+      "fixed_slots": 7,
+      "custom_slots": 5,
+      "requires": [
+        [
+          "1940_Cruiser"
+        ]
+      ],
+      "position": 6
+    },
+    {
+      "id": "1944_Cruiser",
+      "name": "1944 Cruiser",
+      "icon": "https://hoi4.paradoxwikis.com/images/a/ab/Advanced_light_cruiser.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Advanced_light_cruiser.png",
+      "class": "Cruiser",
+      "cost": 2100.0,
+      "fixed_slots": 7,
+      "custom_slots": 5,
+      "requires": [
+        [
+          "1944_Cruiser"
+        ]
+      ],
+      "position": 7
+    },
+    {
+      "id": "Panzerschiff",
+      "name": "Panzerschiff",
+      "icon": "https://hoi4.paradoxwikis.com/images/a/a5/Ship_hull_panzerschiff.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Ship_hull_panzerschiff.png",
+      "class": "Cruiser",
+      "cost": 3500.0,
+      "fixed_slots": 7,
+      "custom_slots": 4,
+      "requires": [
+        [
+          "panzerschiffe"
+        ]
+      ],
+      "position": 9
+    },
+    {
+      "id": "Coastal_Defense_Ship",
+      "name": "Coastal Defense Ship",
+      "icon": "https://hoi4.paradoxwikis.com/images/f/f0/Ship_hull_cruiser_coastal_defense_ship.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Ship_hull_cruiser_coastal_defense_ship.png",
+      "class": "Cruiser",
+      "cost": 3500.0,
+      "fixed_slots": 7,
+      "custom_slots": 4,
+      "requires": [
+        [
+          "Coastal_Defense_Ships"
+        ]
+      ],
+      "position": 10
+    },
+    {
+      "id": "Pre-Dreadnought",
+      "name": "Pre-Dreadnought",
+      "icon": "https://hoi4.paradoxwikis.com/images/8/8e/Ship_hull_pre_dreadnought.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Ship_hull_pre_dreadnought.png",
+      "class": "Battleship",
+      "cost": 2600.0,
+      "fixed_slots": 7,
+      "custom_slots": 3,
+      "requires": [
+        [
+          "Pre-Dreadnought_Ships"
+        ]
+      ],
+      "position": 11
+    },
+    {
+      "id": "Early_Heavy_Ship",
+      "name": "Early Heavy Ship",
+      "icon": "https://hoi4.paradoxwikis.com/images/6/63/Early_battleship.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Early_battleship.png",
+      "class": "Battleship",
+      "cost": 2800.0,
+      "fixed_slots": 7,
+      "custom_slots": 4,
+      "requires": [
+        [
+          "Early_Heavy_Ship"
+        ]
+      ],
+      "position": 12
+    },
+    {
+      "id": "1936_Heavy_Ship",
+      "name": "1936 Heavy Ship",
+      "icon": "https://hoi4.paradoxwikis.com/images/9/9c/Basic_battleship.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Basic_battleship.png",
+      "class": "Battleship",
+      "cost": 3000.0,
+      "fixed_slots": 7,
+      "custom_slots": 4,
+      "requires": [
+        [
+          "1936_Heavy_Ship"
+        ]
+      ],
+      "position": 13
+    },
+    {
+      "id": "1940_Heavy_Ship",
+      "name": "1940 Heavy Ship",
+      "icon": "https://hoi4.paradoxwikis.com/images/4/42/Improved_battleship.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Improved_battleship.png",
+      "class": "Battleship",
+      "cost": 3200.0,
+      "fixed_slots": 7,
+      "custom_slots": 5,
+      "requires": [
+        [
+          "1940_Heavy_Ship"
+        ]
+      ],
+      "position": 14
+    },
+    {
+      "id": "1944_Heavy_Ship",
+      "name": "1944 Heavy Ship",
+      "icon": "https://hoi4.paradoxwikis.com/images/4/45/Advanced_battleship.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Advanced_battleship.png",
+      "class": "Battleship",
+      "cost": 3400.0,
+      "fixed_slots": 7,
+      "custom_slots": 5,
+      "requires": [
+        [
+          "1944_Heavy_Ship"
+        ]
+      ],
+      "position": 15
+    },
+    {
+      "id": "Converted_Cruiser",
+      "name": "Converted Cruiser",
+      "icon": "https://hoi4.paradoxwikis.com/images/e/e7/Ship_hull_carrier_conversion_ca.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Ship_hull_carrier_conversion_ca.png",
+      "class": "Carrier",
+      "cost": 2700.0,
+      "fixed_slots": 7,
+      "custom_slots": 0,
+      "requires": [
+        [
+          "Deck_Conversions"
+        ]
+      ],
+      "position": 18
+    },
+    {
+      "id": "Converted_Battleship",
+      "name": "Converted Battleship",
+      "icon": "https://hoi4.paradoxwikis.com/images/e/e9/Early_carrier.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Early_carrier.png",
+      "class": "Carrier",
+      "cost": 2700.0,
+      "fixed_slots": 7,
+      "custom_slots": 1,
+      "requires": [
+        [
+          "Deck_Conversions"
+        ]
+      ],
+      "position": 19
+    },
+    {
+      "id": "1936_Carrier",
+      "name": "1936 Carrier",
+      "icon": "https://hoi4.paradoxwikis.com/images/2/2b/Basic_carrier.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Basic_carrier.png",
+      "class": "Carrier",
+      "cost": 2094.0,
+      "fixed_slots": 7,
+      "custom_slots": 2,
+      "requires": [
+        [
+          "1936_Carrier"
+        ]
+      ],
+      "position": 20
+    },
+    {
+      "id": "1940_Carrier",
+      "name": "1940 Carrier",
+      "icon": "https://hoi4.paradoxwikis.com/images/5/5b/Improved_carrier.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Improved_carrier.png",
+      "class": "Carrier",
+      "cost": 2600.0,
+      "fixed_slots": 7,
+      "custom_slots": 3,
+      "requires": [
+        [
+          "1940_Carrier"
+        ]
+      ],
+      "position": 21
+    },
+    {
+      "id": "1944_Carrier",
+      "name": "1944 Carrier",
+      "icon": "https://hoi4.paradoxwikis.com/images/a/a3/Advanced_carrier.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Advanced_carrier.png",
+      "class": "Carrier",
+      "cost": 3250.0,
+      "fixed_slots": 7,
+      "custom_slots": 4,
+      "requires": [
+        [
+          "1944_Carrier"
+        ]
+      ],
+      "position": 22
+    },
+    {
+      "id": "Early_Submarine",
+      "name": "Early Submarine",
+      "icon": "https://hoi4.paradoxwikis.com/images/3/3e/Early_submarine.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Early_submarine.png",
+      "class": "Submarine",
+      "cost": 320.0,
+      "fixed_slots": 2,
+      "custom_slots": 1,
+      "requires": [
+        [
+          "Early_Submarine"
+        ]
+      ],
+      "position": 25
+    },
+    {
+      "id": "1936_Submarine",
+      "name": "1936 Submarine",
+      "icon": "https://hoi4.paradoxwikis.com/images/6/6b/Basic_submarine.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Basic_submarine.png",
+      "class": "Submarine",
+      "cost": 350.0,
+      "fixed_slots": 2,
+      "custom_slots": 1,
+      "requires": [
+        [
+          "1936_Submarine"
+        ]
+      ],
+      "position": 26
+    },
+    {
+      "id": "1940_Submarine",
+      "name": "1940 Submarine",
+      "icon": "https://hoi4.paradoxwikis.com/images/8/84/Improved_submarine.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Improved_submarine.png",
+      "class": "Submarine",
+      "cost": 420.0,
+      "fixed_slots": 2,
+      "custom_slots": 3,
+      "requires": [
+        [
+          "1940_Submarine"
+        ]
+      ],
+      "position": 27
+    },
+    {
+      "id": "1944_Submarine",
+      "name": "1944 Submarine",
+      "icon": "https://hoi4.paradoxwikis.com/images/d/dd/Advanced_submarine.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Advanced_submarine.png",
+      "class": "Submarine",
+      "cost": 550.0,
+      "fixed_slots": 2,
+      "custom_slots": 3,
+      "requires": [
+        [
+          "1944_Submarine"
+        ]
+      ],
+      "position": 28
+    }
+  ],
+  "modules": [
+    {
+      "id": "Light_Engine_I",
+      "name": "Light Engine I",
+      "alt_name": "35,000 Shp Engine",
+      "icon": "https://hoi4.paradoxwikis.com/images/f/f9/Engine_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Engine_1.png",
+      "family": "Engine",
+      "hulls": [
+        {
+          "class": "Destroyer"
+        }
+      ],
+      "unique": "Engine",
+      "cost": 0.0,
+      "cost_percent": 12.5,
+      "requires": [
+        [
+          "Early_Destroyer"
+        ]
+      ],
+      "position": 0
+    },
+    {
+      "id": "Light_Engine_II",
+      "name": "Light Engine II",
+      "alt_name": "40,000 Shp Engine",
+      "icon": "https://hoi4.paradoxwikis.com/images/6/6d/Engine_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Engine_2.png",
+      "family": "Engine",
+      "hulls": [
+        {
+          "class": "Destroyer"
+        }
+      ],
+      "unique": "Engine",
+      "cost": 0.0,
+      "cost_percent": 15.0,
+      "requires": [
+        [
+          "1936_Destroyer"
+        ]
+      ],
+      "position": 1
+    },
+    {
+      "id": "Light_Engine_III",
+      "name": "Light Engine III",
+      "alt_name": "45,000 Shp Engine",
+      "icon": "https://hoi4.paradoxwikis.com/images/a/a9/Engine_3.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Engine_3.png",
+      "family": "Engine",
+      "hulls": [
+        {
+          "class": "Destroyer"
+        }
+      ],
+      "unique": "Engine",
+      "cost": 0.0,
+      "cost_percent": 17.5,
+      "requires": [
+        [
+          "1940_Destroyer"
+        ]
+      ],
+      "position": 2
+    },
+    {
+      "id": "Light_Engine_IV",
+      "name": "Light Engine IV",
+      "alt_name": "50,000 Shp Engine",
+      "icon": "https://hoi4.paradoxwikis.com/images/c/c1/Engine_4.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Engine_4.png",
+      "family": "Engine",
+      "hulls": [
+        {
+          "class": "Destroyer"
+        }
+      ],
+      "unique": "Engine",
+      "cost": 0.0,
+      "cost_percent": 20.0,
+      "requires": [
+        [
+          "1944_Destroyer"
+        ]
+      ],
+      "position": 3
+    },
+    {
+      "id": "Cruiser_Engine_I",
+      "name": "Cruiser Engine I",
+      "alt_name": "60,000 Shp Engine",
+      "icon": "https://hoi4.paradoxwikis.com/images/f/f9/Engine_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Engine_1.png",
+      "family": "Engine",
+      "hulls": [
+        {
+          "class": "Cruiser"
+        },
+        {
+          "hull": "Converted_Cruiser"
+        }
+      ],
+      "unique": "Engine",
+      "cost": 0.0,
+      "cost_percent": 15.0,
+      "requires": [
+        [
+          "Early_Cruiser"
+        ]
+      ],
+      "position": 4
+    },
+    {
+      "id": "Cruiser_Engine_II",
+      "name": "Cruiser Engine II",
+      "alt_name": "70,000 Shp Engine",
+      "icon": "https://hoi4.paradoxwikis.com/images/6/6d/Engine_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Engine_2.png",
+      "family": "Engine",
+      "hulls": [
+        {
+          "class": "Cruiser"
+        },
+        {
+          "hull": "Converted_Cruiser"
+        }
+      ],
+      "unique": "Engine",
+      "cost": 0.0,
+      "cost_percent": 17.5,
+      "requires": [
+        [
+          "1936_Cruiser"
+        ]
+      ],
+      "position": 5
+    },
+    {
+      "id": "Cruiser_Engine_III",
+      "name": "Cruiser Engine III",
+      "alt_name": "80,000 Shp Engine",
+      "icon": "https://hoi4.paradoxwikis.com/images/a/a9/Engine_3.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Engine_3.png",
+      "family": "Engine",
+      "hulls": [
+        {
+          "class": "Cruiser"
+        },
+        {
+          "hull": "Converted_Cruiser"
+        }
+      ],
+      "unique": "Engine",
+      "cost": 0.0,
+      "cost_percent": 20.0,
+      "requires": [
+        [
+          "1940_Cruiser"
+        ]
+      ],
+      "position": 6
+    },
+    {
+      "id": "Cruiser_Engine_IV",
+      "name": "Cruiser Engine IV",
+      "alt_name": "90,000 Shp Engine",
+      "icon": "https://hoi4.paradoxwikis.com/images/c/c1/Engine_4.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Engine_4.png",
+      "family": "Engine",
+      "hulls": [
+        {
+          "class": "Cruiser"
+        },
+        {
+          "hull": "Converted_Cruiser"
+        }
+      ],
+      "unique": "Engine",
+      "cost": 0.0,
+      "cost_percent": 22.5,
+      "requires": [
+        [
+          "1944_Cruiser"
+        ]
+      ],
+      "position": 7
+    },
+    {
+      "id": "Heavy_Engine_I",
+      "name": "Heavy Engine I",
+      "alt_name": "30,000 Shp Engine",
+      "icon": "https://hoi4.paradoxwikis.com/images/f/f9/Engine_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Engine_1.png",
+      "family": "Engine",
+      "hulls": [
+        {
+          "class": "Battleship"
+        },
+        {
+          "hull": "Converted_Battleship"
+        }
+      ],
+      "unique": "Engine",
+      "cost": 0.0,
+      "cost_percent": 17.5,
+      "requires": [
+        [
+          "Early_Heavy_Ship"
+        ]
+      ],
+      "position": 8
+    },
+    {
+      "id": "Heavy_Engine_II",
+      "name": "Heavy Engine II",
+      "alt_name": "90,000 Shp Engine",
+      "icon": "https://hoi4.paradoxwikis.com/images/6/6d/Engine_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Engine_2.png",
+      "family": "Engine",
+      "hulls": [
+        {
+          "class": "Battleship"
+        },
+        {
+          "hull": "Converted_Battleship"
+        }
+      ],
+      "unique": "Engine",
+      "cost": 0.0,
+      "cost_percent": 20.0,
+      "requires": [
+        [
+          "1936_Heavy_Ship"
+        ]
+      ],
+      "position": 9
+    },
+    {
+      "id": "Heavy_Engine_III",
+      "name": "Heavy Engine III",
+      "alt_name": "150,000 Shp Engine",
+      "icon": "https://hoi4.paradoxwikis.com/images/a/a9/Engine_3.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Engine_3.png",
+      "family": "Engine",
+      "hulls": [
+        {
+          "class": "Battleship"
+        },
+        {
+          "hull": "Converted_Battleship"
+        }
+      ],
+      "unique": "Engine",
+      "cost": 0.0,
+      "cost_percent": 22.5,
+      "requires": [
+        [
+          "1940_Heavy_Ship"
+        ]
+      ],
+      "position": 10
+    },
+    {
+      "id": "Heavy_Engine_IV",
+      "name": "Heavy Engine IV",
+      "alt_name": "210,000 Shp Engine",
+      "icon": "https://hoi4.paradoxwikis.com/images/c/c1/Engine_4.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Engine_4.png",
+      "family": "Engine",
+      "hulls": [
+        {
+          "class": "Battleship"
+        },
+        {
+          "hull": "Converted_Battleship"
+        }
+      ],
+      "unique": "Engine",
+      "cost": 0.0,
+      "cost_percent": 25.0,
+      "requires": [
+        [
+          "1944_Heavy_Ship"
+        ]
+      ],
+      "position": 11
+    },
+    {
+      "id": "Nuclear_Heavy_Ship_Reactor",
+      "name": "Nuclear Heavy Ship Reactor",
+      "icon": "https://hoi4.paradoxwikis.com/images/7/79/Sub_nuclear_engine.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Sub_nuclear_engine.png",
+      "family": "Engine",
+      "hulls": [
+        {
+          "hull": "Modern_Battleship"
+        }
+      ],
+      "unique": "Engine",
+      "cost": 0.0,
+      "cost_percent": 25.0,
+      "special_project": "Nuclear Engines",
+      "position": 12
+    },
+    {
+      "id": "Carrier_Engine_I",
+      "name": "Carrier Engine I",
+      "alt_name": "50,000 Shp Engine",
+      "icon": "https://hoi4.paradoxwikis.com/images/f/f9/Engine_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Engine_1.png",
+      "family": "Engine",
+      "hulls": [
+        {
+          "class": "Carrier"
+        }
+      ],
+      "unique": "Engine",
+      "cost": 0.0,
+      "cost_percent": 10.0,
+      "requires": [
+        [
+          "Deck_Conversions"
+        ]
+      ],
+      "position": 13
+    },
+    {
+      "id": "Carrier_Engine_II",
+      "name": "Carrier Engine II",
+      "alt_name": "120,000 Shp Engine",
+      "icon": "https://hoi4.paradoxwikis.com/images/6/6d/Engine_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Engine_2.png",
+      "family": "Engine",
+      "hulls": [
+        {
+          "class": "Carrier"
+        }
+      ],
+      "unique": "Engine",
+      "cost": 0.0,
+      "cost_percent": 12.5,
+      "requires": [
+        [
+          "1936_Carrier"
+        ]
+      ],
+      "position": 14
+    },
+    {
+      "id": "Carrier_Engine_III",
+      "name": "Carrier Engine III",
+      "alt_name": "150,000 Shp Engine",
+      "icon": "https://hoi4.paradoxwikis.com/images/a/a9/Engine_3.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Engine_3.png",
+      "family": "Engine",
+      "hulls": [
+        {
+          "class": "Carrier"
+        }
+      ],
+      "unique": "Engine",
+      "cost": 0.0,
+      "cost_percent": 15.0,
+      "requires": [
+        [
+          "1940_Carrier"
+        ]
+      ],
+      "position": 15
+    },
+    {
+      "id": "Carrier_Engine_IV",
+      "name": "Carrier Engine IV",
+      "alt_name": "210,000 Shp Engine",
+      "icon": "https://hoi4.paradoxwikis.com/images/c/c1/Engine_4.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Engine_4.png",
+      "family": "Engine",
+      "hulls": [
+        {
+          "class": "Carrier"
+        }
+      ],
+      "unique": "Engine",
+      "cost": 0.0,
+      "cost_percent": 17.5,
+      "requires": [
+        [
+          "1944_Carrier"
+        ]
+      ],
+      "position": 16
+    },
+    {
+      "id": "Nuclear_Carrier_Reactor",
+      "name": "Nuclear Carrier Reactor",
+      "icon": "https://hoi4.paradoxwikis.com/images/7/79/Sub_nuclear_engine.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Sub_nuclear_engine.png",
+      "family": "Engine",
+      "hulls": [
+        {
+          "hull": "Modern_Carrier"
+        }
+      ],
+      "unique": "Engine",
+      "cost": 0.0,
+      "cost_percent": 25.0,
+      "special_project": "Nuclear Engines",
+      "position": 17
+    },
+    {
+      "id": "Submarine_Engine_I",
+      "name": "Submarine Engine I",
+      "alt_name": "1,000 Shp Engine",
+      "icon": "https://hoi4.paradoxwikis.com/images/f/f9/Engine_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Engine_1.png",
+      "family": "Engine",
+      "hulls": [
+        {
+          "class": "Submarine",
+          "except": [
+            "Nuclear_Submarine"
+          ]
+        }
+      ],
+      "unique": "Engine",
+      "cost": 0.0,
+      "cost_percent": 10.0,
+      "requires": [
+        [
+          "Early_Submarine"
+        ]
+      ],
+      "position": 18
+    },
+    {
+      "id": "Submarine_Engine_II",
+      "name": "Submarine Engine II",
+      "alt_name": "2,000 Shp Engine",
+      "icon": "https://hoi4.paradoxwikis.com/images/6/6d/Engine_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Engine_2.png",
+      "family": "Engine",
+      "hulls": [
+        {
+          "class": "Submarine",
+          "except": [
+            "Nuclear_Submarine"
+          ]
+        }
+      ],
+      "unique": "Engine",
+      "cost": 0.0,
+      "cost_percent": 12.5,
+      "requires": [
+        [
+          "1936_Submarine"
+        ]
+      ],
+      "position": 19
+    },
+    {
+      "id": "Submarine_Engine_III",
+      "name": "Submarine Engine III",
+      "alt_name": "3,000 Shp Engine",
+      "icon": "https://hoi4.paradoxwikis.com/images/a/a9/Engine_3.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Engine_3.png",
+      "family": "Engine",
+      "hulls": [
+        {
+          "class": "Submarine",
+          "except": [
+            "Nuclear_Submarine"
+          ]
+        }
+      ],
+      "unique": "Engine",
+      "cost": 0.0,
+      "cost_percent": 15.0,
+      "requires": [
+        [
+          "1940_Submarine"
+        ]
+      ],
+      "position": 20
+    },
+    {
+      "id": "Submarine_Engine_IV",
+      "name": "Submarine Engine IV",
+      "alt_name": "4,000 Shp Engine",
+      "icon": "https://hoi4.paradoxwikis.com/images/c/c1/Engine_4.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Engine_4.png",
+      "family": "Engine",
+      "hulls": [
+        {
+          "class": "Submarine",
+          "except": [
+            "Nuclear_Submarine"
+          ]
+        }
+      ],
+      "unique": "Engine",
+      "cost": 0.0,
+      "cost_percent": 20.0,
+      "requires": [
+        [
+          "1944_Submarine"
+        ]
+      ],
+      "position": 21
+    },
+    {
+      "id": "Air-Independent_Propulsion",
+      "name": "Air-Independent Propulsion",
+      "icon": "https://hoi4.paradoxwikis.com/images/2/22/Submarine_aip_engine_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Submarine_aip_engine_1.png",
+      "family": "Engine",
+      "hulls": [
+        {
+          "class": "Submarine",
+          "except": [
+            "Nuclear_Submarine"
+          ]
+        }
+      ],
+      "unique": "Engine",
+      "cost": 0.0,
+      "cost_percent": 25.0,
+      "special_project": "Air-Independent Propulsion",
+      "position": 22
+    },
+    {
+      "id": "AIP-Diesel_Combination_Engine",
+      "name": "AIP-Diesel Combination Engine",
+      "icon": "https://hoi4.paradoxwikis.com/images/0/0a/Submarine_aip_engine_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Submarine_aip_engine_2.png",
+      "family": "Engine",
+      "hulls": [
+        {
+          "class": "Submarine",
+          "except": [
+            "Nuclear_Submarine"
+          ]
+        }
+      ],
+      "unique": "Engine",
+      "cost": 0.0,
+      "cost_percent": 30.0,
+      "requires": [
+        [
+          "AIP-Diesel_Combination_Engines"
+        ]
+      ],
+      "position": 23
+    },
+    {
+      "id": "High_Speed_Walter_Engines",
+      "name": "High Speed Walter Engines",
+      "icon": "https://hoi4.paradoxwikis.com/images/f/fa/Submarine_aip_engine_3.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Submarine_aip_engine_3.png",
+      "family": "Engine",
+      "hulls": [
+        {
+          "class": "Submarine",
+          "except": [
+            "Nuclear_Submarine"
+          ]
+        }
+      ],
+      "unique": "Engine",
+      "cost": 0.0,
+      "cost_percent": 35.0,
+      "requires": [
+        [
+          "High-Speed_Walter_Engines"
+        ]
+      ],
+      "position": 24
+    },
+    {
+      "id": "Nuclear_Submarine_Reactor",
+      "name": "Nuclear Submarine Reactor",
+      "icon": "https://hoi4.paradoxwikis.com/images/7/79/Sub_nuclear_engine.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Sub_nuclear_engine.png",
+      "family": "Engine",
+      "hulls": [
+        {
+          "hull": "Nuclear_Submarine"
+        }
+      ],
+      "unique": "Engine",
+      "cost": 0.0,
+      "cost_percent": 25.0,
+      "special_project": "Nuclear Engines",
+      "position": 25
+    },
+    {
+      "id": "Cruiser_Armor_I",
+      "name": "Cruiser Armor I",
+      "alt_name": "50mm Belt/40mm Deck",
+      "icon": "https://hoi4.paradoxwikis.com/images/3/35/Armor_thin_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Armor_thin_1.png",
+      "family": "Armor",
+      "hulls": [
+        {
+          "class": "Cruiser"
+        },
+        {
+          "class": "Carrier"
+        }
+      ],
+      "unique": "Armor",
+      "cost": 0.0,
+      "cost_percent": 10.0,
+      "requires": [
+        [
+          "Early_Cruiser"
+        ]
+      ],
+      "position": 26
+    },
+    {
+      "id": "Cruiser_Armor_II",
+      "name": "Cruiser Armor II",
+      "alt_name": "100mm Belt/30mm Deck",
+      "icon": "https://hoi4.paradoxwikis.com/images/1/10/Armor_thin_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Armor_thin_2.png",
+      "family": "Armor",
+      "hulls": [
+        {
+          "class": "Cruiser"
+        },
+        {
+          "class": "Carrier"
+        }
+      ],
+      "unique": "Armor",
+      "cost": 0.0,
+      "cost_percent": 15.0,
+      "requires": [
+        [
+          "Basic_Cruiser_Armor_Scheme"
+        ]
+      ],
+      "position": 27
+    },
+    {
+      "id": "Cruiser_Armor_III",
+      "name": "Cruiser Armor III",
+      "alt_name": "120mm Belt/50mm Deck",
+      "icon": "https://hoi4.paradoxwikis.com/images/5/5a/Armor_thin_3.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Armor_thin_3.png",
+      "family": "Armor",
+      "hulls": [
+        {
+          "class": "Cruiser"
+        },
+        {
+          "class": "Carrier"
+        }
+      ],
+      "unique": "Armor",
+      "cost": 0.0,
+      "cost_percent": 20.0,
+      "requires": [
+        [
+          "Inclined_Belt_Armor_Scheme"
+        ]
+      ],
+      "position": 28
+    },
+    {
+      "id": "Cruiser_Armor_IV",
+      "name": "Cruiser Armor IV",
+      "alt_name": "150mm Belt/60mm Deck",
+      "icon": "https://hoi4.paradoxwikis.com/images/f/f3/Armor_thin_4.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Armor_thin_4.png",
+      "family": "Armor",
+      "hulls": [
+        {
+          "class": "Cruiser"
+        },
+        {
+          "class": "Carrier"
+        }
+      ],
+      "unique": "Armor",
+      "cost": 0.0,
+      "cost_percent": 25.0,
+      "requires": [
+        [
+          "All-or-Nothing_Armor_Scheme"
+        ]
+      ],
+      "position": 29
+    },
+    {
+      "id": "Battleship_Armor_I",
+      "name": "Battleship Armor I",
+      "alt_name": "200mm Belt/40mm Deck",
+      "icon": "https://hoi4.paradoxwikis.com/images/f/fb/Armor_thick_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Armor_thick_1.png",
+      "family": "Armor",
+      "hulls": [
+        {
+          "class": "Battleship"
+        }
+      ],
+      "unique": "Armor",
+      "cost": 0.0,
+      "cost_percent": 12.5,
+      "requires": [
+        [
+          "Early_Heavy_Ship"
+        ]
+      ],
+      "position": 30
+    },
+    {
+      "id": "Battleship_Armor_II",
+      "name": "Battleship Armor II",
+      "alt_name": "350mm Belt/150mm Deck",
+      "icon": "https://hoi4.paradoxwikis.com/images/c/c2/Armor_thick_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Armor_thick_2.png",
+      "family": "Armor",
+      "hulls": [
+        {
+          "class": "Battleship"
+        }
+      ],
+      "unique": "Armor",
+      "cost": 0.0,
+      "cost_percent": 15.0,
+      "requires": [
+        [
+          "Inclined_Belt_Armor_Scheme"
+        ]
+      ],
+      "position": 31
+    },
+    {
+      "id": "Battleship_Armor_III",
+      "name": "Battleship Armor III",
+      "alt_name": "380mm Belt/155mm Deck",
+      "icon": "https://hoi4.paradoxwikis.com/images/6/68/Armor_thick_3.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Armor_thick_3.png",
+      "family": "Armor",
+      "hulls": [
+        {
+          "class": "Battleship"
+        }
+      ],
+      "unique": "Armor",
+      "cost": 0.0,
+      "cost_percent": 17.5,
+      "requires": [
+        [
+          "All-or-Nothing_Armor_Scheme"
+        ]
+      ],
+      "position": 32
+    },
+    {
+      "id": "Battlecruiser_Armor_I",
+      "name": "Battlecruiser Armor I",
+      "alt_name": "150mm Belt/25mm Deck",
+      "icon": "https://hoi4.paradoxwikis.com/images/5/56/Armor_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Armor_1.png",
+      "family": "Armor",
+      "hulls": [
+        {
+          "class": "Battleship"
+        }
+      ],
+      "unique": "Armor",
+      "cost": 0.0,
+      "cost_percent": 10.0,
+      "requires": [
+        [
+          "Early_Heavy_Ship"
+        ]
+      ],
+      "position": 33
+    },
+    {
+      "id": "Battlecruiser_Armor_II",
+      "name": "Battlecruiser Armor II",
+      "alt_name": "305mm Belt/100mm Deck",
+      "icon": "https://hoi4.paradoxwikis.com/images/8/83/Armor_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Armor_2.png",
+      "family": "Armor",
+      "hulls": [
+        {
+          "class": "Battleship"
+        }
+      ],
+      "unique": "Armor",
+      "cost": 0.0,
+      "cost_percent": 12.5,
+      "requires": [
+        [
+          "Inclined_Belt_Armor_Scheme"
+        ]
+      ],
+      "position": 34
+    },
+    {
+      "id": "Battlecruiser_Armor_III",
+      "name": "Battlecruiser Armor III",
+      "alt_name": "330mm Belt/130mm Deck",
+      "icon": "https://hoi4.paradoxwikis.com/images/5/5f/Armor_3.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Armor_3.png",
+      "family": "Armor",
+      "hulls": [
+        {
+          "class": "Battleship"
+        }
+      ],
+      "unique": "Armor",
+      "cost": 0.0,
+      "cost_percent": 12.5,
+      "requires": [
+        [
+          "All-or-Nothing_Armor_Scheme"
+        ]
+      ],
+      "position": 35
+    },
+    {
+      "id": "Super-Heavy_Armor",
+      "name": "Super-Heavy Armor",
+      "alt_name": "450mm Belt/210mm Deck",
+      "icon": "https://hoi4.paradoxwikis.com/images/6/68/Armor_thick_3.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Armor_thick_3.png",
+      "family": "Armor",
+      "hulls": [
+        {
+          "class": "Battleship"
+        }
+      ],
+      "unique": "Armor",
+      "cost": 0.0,
+      "cost_percent": 25.0,
+      "special_project": "Super Heavy Battleship",
+      "position": 36
+    },
+    {
+      "id": "Deck_Armor",
+      "name": "Flight Deck Armor",
+      "alt_name": "90mm Deck",
+      "icon": "https://hoi4.paradoxwikis.com/images/e/ec/Armor_thin.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Armor_thin.png",
+      "family": "Deck_Armor",
+      "hulls": [
+        {
+          "class": "Carrier",
+          "except": [
+            "Ice_Carrier"
+          ]
+        }
+      ],
+      "unique": "Deck Armor",
+      "cost": 0.0,
+      "cost_percent": 10.0,
+      "requires": [
+        [
+          "Deck_Conversions"
+        ]
+      ],
+      "position": 37
+    },
+    {
+      "id": "Pykrete_Runway_Reinforcements",
+      "name": "Pykrete Runway Reinforcements",
+      "icon": "https://hoi4.paradoxwikis.com/images/8/8e/Ship_armor_ice_carrier_deck_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Ship_armor_ice_carrier_deck_1.png",
+      "family": "Runway_Reinforcements",
+      "hulls": [
+        {
+          "hull": "Ice_Carrier"
+        }
+      ],
+      "unique": "Runway Reinforcements",
+      "cost": 0.0,
+      "cost_percent": 10.0,
+      "special_project": "Ice Aircraft Carrier",
+      "position": 38
+    },
+    {
+      "id": "Steel-Reinforced_Pykrete_Runway",
+      "name": "Steel-Reinforced Pykrete Runway",
+      "icon": "https://hoi4.paradoxwikis.com/images/2/21/Ship_armor_ice_carrier_deck_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Ship_armor_ice_carrier_deck_2.png",
+      "family": "Runway_Reinforcements",
+      "hulls": [
+        {
+          "hull": "Ice_Carrier"
+        }
+      ],
+      "unique": "Runway Reinforcements",
+      "cost": 0.0,
+      "cost_percent": 15.0,
+      "requires": [
+        [
+          "Refined_Pykrete"
+        ]
+      ],
+      "position": 39
+    },
+    {
+      "id": "Light_Battery_I",
+      "name": "Light Battery I",
+      "alt_name": "85 mm RF. Cannon",
+      "icon": "https://hoi4.paradoxwikis.com/images/6/69/Light_battery_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Light_battery_1.png",
+      "family": "Rapid_Fire_Guns",
+      "hulls": [
+        {
+          "class": "Destroyer"
+        },
+        {
+          "hull": "Early_Cruiser"
+        },
+        {
+          "hull": "1936_Cruiser"
+        },
+        {
+          "hull": "1940_Cruiser"
+        },
+        {
+          "hull": "1944_Cruiser"
+        },
+        {
+          "hull": "Torpedo_Cruiser"
+        }
+      ],
+      "cost": 90.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Naval_Gunnery"
+        ]
+      ],
+      "position": 40
+    },
+    {
+      "id": "Light_Battery_II",
+      "name": "Light Battery II",
+      "alt_name": "105 mm RF. Cannon",
+      "icon": "https://hoi4.paradoxwikis.com/images/3/35/Light_battery_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Light_battery_2.png",
+      "family": "Rapid_Fire_Guns",
+      "hulls": [
+        {
+          "class": "Destroyer"
+        },
+        {
+          "hull": "Early_Cruiser"
+        },
+        {
+          "hull": "1936_Cruiser"
+        },
+        {
+          "hull": "1940_Cruiser"
+        },
+        {
+          "hull": "1944_Cruiser"
+        },
+        {
+          "hull": "Torpedo_Cruiser"
+        }
+      ],
+      "cost": 120.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Basic_Light_Battery"
+        ]
+      ],
+      "position": 41
+    },
+    {
+      "id": "Light_Battery_III",
+      "name": "Light Battery III",
+      "alt_name": "127 mm RF. Cannon",
+      "icon": "https://hoi4.paradoxwikis.com/images/0/0f/Light_battery_3.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Light_battery_3.png",
+      "family": "Rapid_Fire_Guns",
+      "hulls": [
+        {
+          "class": "Destroyer"
+        },
+        {
+          "hull": "Early_Cruiser"
+        },
+        {
+          "hull": "1936_Cruiser"
+        },
+        {
+          "hull": "1940_Cruiser"
+        },
+        {
+          "hull": "1944_Cruiser"
+        },
+        {
+          "hull": "Torpedo_Cruiser"
+        }
+      ],
+      "cost": 150.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Improved_Light_Battery"
+        ]
+      ],
+      "position": 42
+    },
+    {
+      "id": "Light_Battery_IV",
+      "name": "Light Battery IV",
+      "alt_name": "130 mm RF. Cannon",
+      "icon": "https://hoi4.paradoxwikis.com/images/0/02/Light_battery_4.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Light_battery_4.png",
+      "family": "Rapid_Fire_Guns",
+      "hulls": [
+        {
+          "class": "Destroyer"
+        },
+        {
+          "hull": "Early_Cruiser"
+        },
+        {
+          "hull": "1936_Cruiser"
+        },
+        {
+          "hull": "1940_Cruiser"
+        },
+        {
+          "hull": "1944_Cruiser"
+        },
+        {
+          "hull": "Torpedo_Cruiser"
+        }
+      ],
+      "cost": 175.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Advanced_Light_Battery"
+        ]
+      ],
+      "position": 43
+    },
+    {
+      "id": "Dual-Purpose_Main_Battery_I",
+      "name": "Dual-Purpose Main Battery I",
+      "alt_name": "100mm Dual-Purpose Battery",
+      "icon": "https://hoi4.paradoxwikis.com/images/8/83/Dp_light_battery_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Dp_light_battery_1.png",
+      "family": "Rapid_Fire_Guns",
+      "hulls": [
+        {
+          "class": "Destroyer"
+        },
+        {
+          "hull": "Early_Cruiser"
+        },
+        {
+          "hull": "1936_Cruiser"
+        },
+        {
+          "hull": "1940_Cruiser"
+        },
+        {
+          "hull": "1944_Cruiser"
+        },
+        {
+          "hull": "Torpedo_Cruiser"
+        }
+      ],
+      "cost": 100.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Naval_Gunnery"
+        ]
+      ],
+      "position": 44
+    },
+    {
+      "id": "Dual-Purpose_Main_Battery_II",
+      "name": "Dual-Purpose Main Battery II",
+      "alt_name": "113mm Dual-Purpose Battery",
+      "icon": "https://hoi4.paradoxwikis.com/images/f/f6/Dp_light_battery_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Dp_light_battery_2.png",
+      "family": "Rapid_Fire_Guns",
+      "hulls": [
+        {
+          "class": "Destroyer"
+        },
+        {
+          "hull": "Early_Cruiser"
+        },
+        {
+          "hull": "1936_Cruiser"
+        },
+        {
+          "hull": "1940_Cruiser"
+        },
+        {
+          "hull": "1944_Cruiser"
+        },
+        {
+          "hull": "Torpedo_Cruiser"
+        }
+      ],
+      "cost": 130.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Basic_Dual-Purpose_Battery"
+        ]
+      ],
+      "position": 45
+    },
+    {
+      "id": "Dual-Purpose_Main_Battery_III",
+      "name": "Dual-Purpose Main Battery III",
+      "alt_name": "127mm Dual-Purpose Battery",
+      "icon": "https://hoi4.paradoxwikis.com/images/0/02/Dp_light_battery_3.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Dp_light_battery_3.png",
+      "family": "Rapid_Fire_Guns",
+      "hulls": [
+        {
+          "class": "Destroyer"
+        },
+        {
+          "hull": "Early_Cruiser"
+        },
+        {
+          "hull": "1936_Cruiser"
+        },
+        {
+          "hull": "1940_Cruiser"
+        },
+        {
+          "hull": "1944_Cruiser"
+        },
+        {
+          "hull": "Torpedo_Cruiser"
+        }
+      ],
+      "cost": 160.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Improved_Dual-Purpose_Battery"
+        ]
+      ],
+      "position": 46
+    },
+    {
+      "id": "Dual-Purpose_Main_Battery_IV",
+      "name": "Dual-Purpose Main Battery IV",
+      "alt_name": "127mm RF. Dual-Purpose Battery",
+      "icon": "https://hoi4.paradoxwikis.com/images/6/6a/Dp_light_battery_4.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Dp_light_battery_4.png",
+      "family": "Rapid_Fire_Guns",
+      "hulls": [
+        {
+          "class": "Destroyer"
+        },
+        {
+          "hull": "Early_Cruiser"
+        },
+        {
+          "hull": "1936_Cruiser"
+        },
+        {
+          "hull": "1940_Cruiser"
+        },
+        {
+          "hull": "1944_Cruiser"
+        },
+        {
+          "hull": "Torpedo_Cruiser"
+        }
+      ],
+      "cost": 185.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Advanced_Dual-Purpose_Battery"
+        ]
+      ],
+      "position": 47
+    },
+    {
+      "id": "Light_Cruiser_Battery_I",
+      "name": "Light Cruiser Battery I",
+      "alt_name": "14.5 cm Cannon",
+      "icon": "https://hoi4.paradoxwikis.com/images/7/75/Medium_light_battery_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Medium_light_battery_1.png",
+      "family": "Medium_Battery",
+      "hulls": [
+        {
+          "class": "Cruiser",
+          "except": [
+            "Panzerschiff"
+          ],
+          "without": [
+            "Heavy Cruiser Battery"
+          ]
+        }
+      ],
+      "cost": 300.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Naval_Gunnery"
+        ]
+      ],
+      "position": 48
+    },
+    {
+      "id": "Light_Cruiser_Battery_II",
+      "name": "Light Cruiser Battery II",
+      "alt_name": "15 cm Cannon",
+      "icon": "https://hoi4.paradoxwikis.com/images/9/9c/Medium_light_battery_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Medium_light_battery_2.png",
+      "family": "Medium_Battery",
+      "hulls": [
+        {
+          "class": "Cruiser",
+          "except": [
+            "Panzerschiff"
+          ],
+          "without": [
+            "Heavy Cruiser Battery"
+          ]
+        }
+      ],
+      "cost": 350.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Basic_Medium_Battery"
+        ]
+      ],
+      "position": 49
+    },
+    {
+      "id": "Light_Cruiser_Battery_III",
+      "name": "Light Cruiser Battery III",
+      "alt_name": "15.5 cm Cannon",
+      "icon": "https://hoi4.paradoxwikis.com/images/e/eb/Medium_light_battery_3.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Medium_light_battery_3.png",
+      "family": "Medium_Battery",
+      "hulls": [
+        {
+          "class": "Cruiser",
+          "except": [
+            "Panzerschiff"
+          ],
+          "without": [
+            "Heavy Cruiser Battery"
+          ]
+        }
+      ],
+      "cost": 375.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Improved_Medium_Battery"
+        ]
+      ],
+      "position": 50
+    },
+    {
+      "id": "Light_Cruiser_Battery_IV",
+      "name": "Light Cruiser Battery IV",
+      "alt_name": "15.5 cm Auto-Loading Cannon",
+      "icon": "https://hoi4.paradoxwikis.com/images/f/f0/Medium_light_battery_4.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Medium_light_battery_4.png",
+      "family": "Medium_Battery",
+      "hulls": [
+        {
+          "class": "Cruiser",
+          "except": [
+            "Panzerschiff"
+          ],
+          "without": [
+            "Heavy Cruiser Battery"
+          ]
+        }
+      ],
+      "cost": 425.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Advanced_Medium_Battery"
+        ]
+      ],
+      "position": 51
+    },
+    {
+      "id": "Light_Cruiser_Battery_Auto-Loading",
+      "name": "Light Cruiser Battery Auto-Loading",
+      "alt_name": "152m RF. Dual-Purpose Battery",
+      "icon": "https://hoi4.paradoxwikis.com/images/a/a2/Dp_medium_light_battery.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Dp_medium_light_battery.png",
+      "family": "Medium_Battery",
+      "hulls": [
+        {
+          "class": "Cruiser",
+          "except": [
+            "Panzerschiff"
+          ],
+          "without": [
+            "Heavy Cruiser Battery"
+          ]
+        }
+      ],
+      "cost": 450.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Advanced_Medium_Dual-Purpose_Battery"
+        ]
+      ],
+      "position": 52
+    },
+    {
+      "id": "Heavy_Cruiser_Battery_I",
+      "name": "Heavy Cruiser Battery I",
+      "alt_name": "17 cm Cannon",
+      "icon": "https://hoi4.paradoxwikis.com/images/d/d3/Medium_battery_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Medium_battery_1.png",
+      "family": "Medium_Battery",
+      "hulls": [
+        {
+          "class": "Cruiser",
+          "except": [
+            "Panzerschiff"
+          ],
+          "without": [
+            "Rapid Fire Guns",
+            "Light Cruiser Battery"
+          ]
+        }
+      ],
+      "cost": 650.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Naval_Gunnery"
+        ]
+      ],
+      "position": 53
+    },
+    {
+      "id": "Heavy_Cruiser_Battery_II",
+      "name": "Heavy Cruiser Battery II",
+      "alt_name": "19 cm Cannon",
+      "icon": "https://hoi4.paradoxwikis.com/images/3/3d/Medium_battery_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Medium_battery_2.png",
+      "family": "Medium_Battery",
+      "hulls": [
+        {
+          "class": "Cruiser",
+          "except": [
+            "Panzerschiff"
+          ],
+          "without": [
+            "Rapid Fire Guns",
+            "Light Cruiser Battery"
+          ]
+        }
+      ],
+      "cost": 700.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Basic_Medium_Battery"
+        ]
+      ],
+      "position": 54
+    },
+    {
+      "id": "Heavy_Cruiser_Battery_III",
+      "name": "Heavy Cruiser Battery III",
+      "alt_name": "20.3 cm Cannon",
+      "icon": "https://hoi4.paradoxwikis.com/images/e/ed/Medium_battery_3.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Medium_battery_3.png",
+      "family": "Medium_Battery",
+      "hulls": [
+        {
+          "class": "Cruiser",
+          "except": [
+            "Panzerschiff"
+          ],
+          "without": [
+            "Rapid Fire Guns",
+            "Light Cruiser Battery"
+          ]
+        }
+      ],
+      "cost": 725.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Improved_Medium_Battery"
+        ]
+      ],
+      "position": 55
+    },
+    {
+      "id": "Heavy_Cruiser_Battery_IV",
+      "name": "Heavy Cruiser Battery IV",
+      "alt_name": "20.3 cm Auto-Loading Cannon",
+      "icon": "https://hoi4.paradoxwikis.com/images/7/76/Medium_battery_4.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Medium_battery_4.png",
+      "family": "Medium_Battery",
+      "hulls": [
+        {
+          "class": "Cruiser",
+          "except": [
+            "Panzerschiff"
+          ],
+          "without": [
+            "Rapid Fire Guns",
+            "Light Cruiser Battery"
+          ]
+        }
+      ],
+      "cost": 800.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Advanced_Medium_Battery"
+        ]
+      ],
+      "position": 56
+    },
+    {
+      "id": "Heavy_Battery_I",
+      "name": "Heavy Battery I",
+      "alt_name": "28 cm Cannon",
+      "icon": "https://hoi4.paradoxwikis.com/images/9/96/Heavy_battery_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Heavy_battery_1.png",
+      "family": "Heavy_Battery",
+      "hulls": [
+        {
+          "hull": "Panzerschiff"
+        },
+        {
+          "hull": "Coastal_Defense_Ship"
+        },
+        {
+          "class": "Battleship",
+          "except": [
+            "Super_Heavy_Battleship"
+          ]
+        }
+      ],
+      "cost": 1550.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Naval_Gunnery"
+        ]
+      ],
+      "position": 57
+    },
+    {
+      "id": "Heavy_Battery_II",
+      "name": "Heavy Battery II",
+      "alt_name": "30.5 cm Cannon",
+      "icon": "https://hoi4.paradoxwikis.com/images/1/1d/Heavy_battery_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Heavy_battery_2.png",
+      "family": "Heavy_Battery",
+      "hulls": [
+        {
+          "hull": "Panzerschiff"
+        },
+        {
+          "hull": "Coastal_Defense_Ship"
+        },
+        {
+          "class": "Battleship",
+          "except": [
+            "Super_Heavy_Battleship"
+          ]
+        }
+      ],
+      "cost": 1650.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Basic_Heavy_Battery"
+        ]
+      ],
+      "position": 58
+    },
+    {
+      "id": "Heavy_Battery_III",
+      "name": "Heavy Battery III",
+      "alt_name": "38 cm Cannon",
+      "icon": "https://hoi4.paradoxwikis.com/images/c/c4/Heavy_battery_3.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Heavy_battery_3.png",
+      "family": "Heavy_Battery",
+      "hulls": [
+        {
+          "hull": "Panzerschiff"
+        },
+        {
+          "hull": "Coastal_Defense_Ship"
+        },
+        {
+          "class": "Battleship",
+          "except": [
+            "Super_Heavy_Battleship"
+          ]
+        }
+      ],
+      "cost": 1750.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Improved_Heavy_Battery"
+        ]
+      ],
+      "position": 59
+    },
+    {
+      "id": "Heavy_Battery_IV",
+      "name": "Heavy Battery IV",
+      "alt_name": "40.6 cm Cannon",
+      "icon": "https://hoi4.paradoxwikis.com/images/c/c6/Heavy_battery_4.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Heavy_battery_4.png",
+      "family": "Heavy_Battery",
+      "hulls": [
+        {
+          "hull": "Panzerschiff"
+        },
+        {
+          "hull": "Coastal_Defense_Ship"
+        },
+        {
+          "class": "Battleship",
+          "except": [
+            "Super_Heavy_Battleship"
+          ]
+        }
+      ],
+      "cost": 1850.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Advanced_Heavy_Battery"
+        ]
+      ],
+      "position": 60
+    },
+    {
+      "id": "Super-Heavy_Battery",
+      "name": "Super-Heavy Battery",
+      "alt_name": "46 cm Cannon",
+      "icon": "https://hoi4.paradoxwikis.com/images/3/3f/Heavy_battery_5.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Heavy_battery_5.png",
+      "family": "Heavy_Battery",
+      "hulls": [
+        {
+          "hull": "Super_Heavy_Battleship"
+        }
+      ],
+      "cost": 2000.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Basic_Heavy_Battery"
+        ]
+      ],
+      "position": 61
+    },
+    {
+      "id": "Secondary_Battery_I",
+      "name": "Secondary Battery I",
+      "alt_name": "75mm RF. Cannon",
+      "icon": "https://hoi4.paradoxwikis.com/images/6/67/Secondary_battery_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Secondary_battery_1.png",
+      "family": "Secondary_Batteries",
+      "hulls": [
+        {
+          "class": "Cruiser"
+        },
+        {
+          "class": "Battleship"
+        },
+        {
+          "class": "Carrier"
+        }
+      ],
+      "cost": 180.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Naval_Gunnery"
+        ]
+      ],
+      "position": 62
+    },
+    {
+      "id": "Secondary_Battery_II",
+      "name": "Secondary Battery II",
+      "alt_name": "120mm RF. Cannon",
+      "icon": "https://hoi4.paradoxwikis.com/images/6/63/Secondary_battery_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Secondary_battery_2.png",
+      "family": "Secondary_Batteries",
+      "hulls": [
+        {
+          "class": "Cruiser"
+        },
+        {
+          "class": "Battleship"
+        },
+        {
+          "class": "Carrier"
+        }
+      ],
+      "cost": 240.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Basic_Medium_Battery"
+        ]
+      ],
+      "position": 63
+    },
+    {
+      "id": "Dual-Purpose_Secondary_Battery_I",
+      "name": "Dual-Purpose Secondary Battery I",
+      "alt_name": "100mm Dual-Purpose Secondary Battery",
+      "icon": "https://hoi4.paradoxwikis.com/images/9/94/Dp_secondary_battery_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Dp_secondary_battery_1.png",
+      "family": "Secondary_Batteries",
+      "hulls": [
+        {
+          "class": "Cruiser"
+        },
+        {
+          "class": "Battleship"
+        },
+        {
+          "class": "Carrier"
+        }
+      ],
+      "cost": 180.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Basic_Dual-Purpose_Battery"
+        ]
+      ],
+      "position": 64
+    },
+    {
+      "id": "Dual-Purpose_Secondary_Battery_II",
+      "name": "Dual-Purpose Secondary Battery II",
+      "alt_name": "113mm Dual-Purpose Secondary Battery",
+      "icon": "https://hoi4.paradoxwikis.com/images/7/7c/Dp_secondary_battery_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Dp_secondary_battery_2.png",
+      "family": "Secondary_Batteries",
+      "hulls": [
+        {
+          "class": "Cruiser"
+        },
+        {
+          "class": "Battleship"
+        },
+        {
+          "class": "Carrier"
+        }
+      ],
+      "cost": 240.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Basic_Dual-Purpose_Battery"
+        ]
+      ],
+      "position": 65
+    },
+    {
+      "id": "Dual-Purpose_Secondary_Battery_III",
+      "name": "Dual-Purpose Secondary Battery III",
+      "alt_name": "127mm Dual-Purpose Secondary Battery",
+      "icon": "https://hoi4.paradoxwikis.com/images/8/82/Dp_secondary_battery_3.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Dp_secondary_battery_3.png",
+      "family": "Secondary_Batteries",
+      "hulls": [
+        {
+          "class": "Cruiser"
+        },
+        {
+          "class": "Battleship"
+        },
+        {
+          "class": "Carrier"
+        }
+      ],
+      "cost": 300.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Improved_Dual-Purpose_Battery"
+        ]
+      ],
+      "position": 66
+    },
+    {
+      "id": "Dual-Purpose_Secondary_Battery_IV",
+      "name": "Dual-Purpose Secondary Battery IV",
+      "alt_name": "127mm RF. Dual-Purpose Secondary Battery",
+      "icon": "https://hoi4.paradoxwikis.com/images/0/04/Dp_secondary_battery_4.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Dp_secondary_battery_4.png",
+      "family": "Secondary_Batteries",
+      "hulls": [
+        {
+          "class": "Cruiser"
+        },
+        {
+          "class": "Battleship"
+        },
+        {
+          "class": "Carrier"
+        }
+      ],
+      "cost": 360.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Advanced_Dual-Purpose_Battery"
+        ]
+      ],
+      "position": 67
+    },
+    {
+      "id": "Anti-Air_I",
+      "name": "Anti-Air I",
+      "alt_name": ".50 cal. MG",
+      "icon": "https://hoi4.paradoxwikis.com/images/e/e5/Anti_air_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Anti_air_1.png",
+      "family": "Anti-Air",
+      "hulls": [
+        {
+          "class": "Destroyer"
+        },
+        {
+          "class": "Cruiser"
+        },
+        {
+          "class": "Battleship"
+        },
+        {
+          "class": "Carrier"
+        }
+      ],
+      "cost": 80.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Towed_Artillery"
+        ]
+      ],
+      "position": 68
+    },
+    {
+      "id": "Anti-Air_II",
+      "name": "Anti-Air II",
+      "alt_name": "20mm AA",
+      "icon": "https://hoi4.paradoxwikis.com/images/2/2f/Anti_air_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Anti_air_2.png",
+      "family": "Anti-Air",
+      "hulls": [
+        {
+          "class": "Destroyer"
+        },
+        {
+          "class": "Cruiser"
+        },
+        {
+          "class": "Battleship"
+        },
+        {
+          "class": "Carrier"
+        }
+      ],
+      "cost": 110.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Towed_Anti-Air"
+        ]
+      ],
+      "position": 69
+    },
+    {
+      "id": "Anti-Air_III",
+      "name": "Anti-Air III",
+      "alt_name": "37mm AA",
+      "icon": "https://hoi4.paradoxwikis.com/images/5/59/Anti_air_3.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Anti_air_3.png",
+      "family": "Anti-Air",
+      "hulls": [
+        {
+          "class": "Destroyer"
+        },
+        {
+          "class": "Cruiser"
+        },
+        {
+          "class": "Battleship"
+        },
+        {
+          "class": "Carrier"
+        }
+      ],
+      "cost": 140.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Improved_Anti-Air"
+        ]
+      ],
+      "position": 70
+    },
+    {
+      "id": "Anti-Air_IV",
+      "name": "Anti-Air IV",
+      "alt_name": "40mm Quad AA",
+      "icon": "https://hoi4.paradoxwikis.com/images/6/6b/Anti_air_4.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Anti_air_4.png",
+      "family": "Anti-Air",
+      "hulls": [
+        {
+          "class": "Destroyer"
+        },
+        {
+          "class": "Cruiser"
+        },
+        {
+          "class": "Battleship"
+        },
+        {
+          "class": "Carrier"
+        }
+      ],
+      "cost": 170.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Advanced_Anti-Air"
+        ]
+      ],
+      "position": 71
+    },
+    {
+      "id": "Torpedo_Launcher_I",
+      "name": "Torpedo Launcher I",
+      "alt_name": "3x 450mm Torpedo Launcher",
+      "icon": "https://hoi4.paradoxwikis.com/images/e/e3/Ship_torpedo_launcher_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Ship_torpedo_launcher_1.png",
+      "family": "Torpedo_Launchers",
+      "hulls": [
+        {
+          "class": "Destroyer"
+        },
+        {
+          "class": "Cruiser"
+        },
+        {
+          "hull": "Pre-Dreadnought"
+        }
+      ],
+      "cost": 90.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Basic_Torpedo"
+        ]
+      ],
+      "position": 72
+    },
+    {
+      "id": "Torpedo_Launcher_II",
+      "name": "Torpedo Launcher II",
+      "alt_name": "4x 450mm Torpedo Launcher",
+      "icon": "https://hoi4.paradoxwikis.com/images/7/76/Ship_torpedo_launcher_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Ship_torpedo_launcher_2.png",
+      "family": "Torpedo_Launchers",
+      "hulls": [
+        {
+          "class": "Destroyer"
+        },
+        {
+          "class": "Cruiser"
+        },
+        {
+          "hull": "Pre-Dreadnought"
+        }
+      ],
+      "cost": 120.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Improved_Ship_Torpedo_Launcher"
+        ]
+      ],
+      "position": 73
+    },
+    {
+      "id": "Torpedo_Launcher_III",
+      "name": "Torpedo Launcher III",
+      "alt_name": "3x 533mm Torpedo Launcher",
+      "icon": "https://hoi4.paradoxwikis.com/images/6/66/Ship_torpedo_launcher_3.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Ship_torpedo_launcher_3.png",
+      "family": "Torpedo_Launchers",
+      "hulls": [
+        {
+          "class": "Destroyer"
+        },
+        {
+          "class": "Cruiser"
+        },
+        {
+          "hull": "Pre-Dreadnought"
+        }
+      ],
+      "cost": 150.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Advanced_Ship_Torpedo_Launcher"
+        ]
+      ],
+      "position": 74
+    },
+    {
+      "id": "Torpedo_Launcher_IV",
+      "name": "Torpedo Launcher IV",
+      "alt_name": "4x 533mm Torpedo Launcher",
+      "icon": "https://hoi4.paradoxwikis.com/images/b/bb/Ship_torpedo_launcher_4.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Ship_torpedo_launcher_4.png",
+      "family": "Torpedo_Launchers",
+      "hulls": [
+        {
+          "class": "Destroyer"
+        },
+        {
+          "class": "Cruiser"
+        },
+        {
+          "hull": "Pre-Dreadnought"
+        }
+      ],
+      "cost": 180.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Modern_Ship_Torpedo_Launcher"
+        ]
+      ],
+      "position": 75
+    },
+    {
+      "id": "Torpedo_Tubes_I",
+      "name": "Torpedo Tubes I",
+      "alt_name": "4x 450mm Torpedo Tubes",
+      "icon": "https://hoi4.paradoxwikis.com/images/a/a1/Sub_torpedo_launcher_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Sub_torpedo_launcher_1.png",
+      "family": "Torpedo_Room",
+      "hulls": [
+        {
+          "class": "Submarine"
+        }
+      ],
+      "cost": 80.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Early_Submarine"
+        ]
+      ],
+      "position": 76
+    },
+    {
+      "id": "Torpedo_Tubes_II",
+      "name": "Torpedo Tubes II",
+      "alt_name": "6x 450mm Torpedo Tubes",
+      "icon": "https://hoi4.paradoxwikis.com/images/e/e3/Sub_torpedo_launcher_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Sub_torpedo_launcher_2.png",
+      "family": "Torpedo_Room",
+      "hulls": [
+        {
+          "class": "Submarine"
+        }
+      ],
+      "cost": 100.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "1936_Submarine"
+        ]
+      ],
+      "position": 77
+    },
+    {
+      "id": "Torpedo_Tubes_III",
+      "name": "Torpedo Tubes III",
+      "alt_name": "4x 533mm Torpedo Tubes",
+      "icon": "https://hoi4.paradoxwikis.com/images/1/17/Sub_torpedo_launcher_3.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Sub_torpedo_launcher_3.png",
+      "family": "Torpedo_Room",
+      "hulls": [
+        {
+          "class": "Submarine"
+        }
+      ],
+      "cost": 120.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "1940_Submarine"
+        ]
+      ],
+      "position": 78
+    },
+    {
+      "id": "Torpedo_Tubes_IV",
+      "name": "Torpedo Tubes IV",
+      "alt_name": "6x 533mm Torpedo Tubes",
+      "icon": "https://hoi4.paradoxwikis.com/images/2/23/Sub_torpedo_launcher_4.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Sub_torpedo_launcher_4.png",
+      "family": "Torpedo_Room",
+      "hulls": [
+        {
+          "class": "Submarine"
+        }
+      ],
+      "cost": 140.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "1944_Submarine"
+        ]
+      ],
+      "position": 79
+    },
+    {
+      "id": "Nuclear_Torpedo",
+      "name": "Nuclear Torpedo",
+      "icon": "https://hoi4.paradoxwikis.com/images/c/c0/Ship_torpedo_sub_nuclear.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Ship_torpedo_sub_nuclear.png",
+      "family": "Torpedo_Room",
+      "hulls": [
+        {
+          "class": "Submarine"
+        }
+      ],
+      "cost": 520.0,
+      "cost_percent": 0.0,
+      "special_project": "Nuclear Torpedo",
+      "position": 80
+    },
+    {
+      "id": "Radar_I",
+      "name": "Radar I",
+      "alt_name": "Decimetric Naval Search Radar",
+      "icon": "https://hoi4.paradoxwikis.com/images/d/d3/Radar_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Radar_1.png",
+      "family": "Radar",
+      "hulls": [
+        {
+          "class": "Destroyer"
+        },
+        {
+          "class": "Cruiser"
+        },
+        {
+          "class": "Battleship"
+        },
+        {
+          "class": "Carrier"
+        },
+        {
+          "hull": "1940_Submarine"
+        },
+        {
+          "hull": "1944_Submarine"
+        },
+        {
+          "hull": "Cruiser_Submarine"
+        },
+        {
+          "hull": "Fleet_Submarine"
+        },
+        {
+          "hull": "Nuclear_Submarine"
+        }
+      ],
+      "unique": "Radar",
+      "cost": 100.0,
+      "cost_percent": 0.0,
+      "special_project": "Radar",
+      "position": 81
+    },
+    {
+      "id": "Radar_II",
+      "name": "Radar II",
+      "alt_name": "Improved Decimetric Naval Search Radar",
+      "icon": "https://hoi4.paradoxwikis.com/images/0/0c/Radar_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Radar_2.png",
+      "family": "Radar",
+      "hulls": [
+        {
+          "class": "Destroyer"
+        },
+        {
+          "class": "Cruiser"
+        },
+        {
+          "class": "Battleship"
+        },
+        {
+          "class": "Carrier"
+        },
+        {
+          "hull": "1940_Submarine"
+        },
+        {
+          "hull": "1944_Submarine"
+        },
+        {
+          "hull": "Cruiser_Submarine"
+        },
+        {
+          "hull": "Fleet_Submarine"
+        },
+        {
+          "hull": "Nuclear_Submarine"
+        }
+      ],
+      "unique": "Radar",
+      "cost": 130.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Cavity_Magnatron"
+        ]
+      ],
+      "position": 82
+    },
+    {
+      "id": "Radar_III",
+      "name": "Radar III",
+      "alt_name": "Centimetric Gunnery Radar",
+      "icon": "https://hoi4.paradoxwikis.com/images/4/4f/Radar_3.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Radar_3.png",
+      "family": "Radar",
+      "hulls": [
+        {
+          "class": "Destroyer"
+        },
+        {
+          "class": "Cruiser"
+        },
+        {
+          "class": "Battleship"
+        },
+        {
+          "class": "Carrier"
+        },
+        {
+          "hull": "1940_Submarine"
+        },
+        {
+          "hull": "1944_Submarine"
+        },
+        {
+          "hull": "Cruiser_Submarine"
+        },
+        {
+          "hull": "Fleet_Submarine"
+        },
+        {
+          "hull": "Nuclear_Submarine"
+        }
+      ],
+      "unique": "Radar",
+      "cost": 160.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Phased_Array"
+        ]
+      ],
+      "position": 83
+    },
+    {
+      "id": "Radar_IV",
+      "name": "Radar IV",
+      "alt_name": "Integrated Fire Control Radar",
+      "icon": "https://hoi4.paradoxwikis.com/images/7/72/Radar_4.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Radar_4.png",
+      "family": "Radar",
+      "hulls": [
+        {
+          "class": "Destroyer"
+        },
+        {
+          "class": "Cruiser"
+        },
+        {
+          "class": "Battleship"
+        },
+        {
+          "class": "Carrier"
+        },
+        {
+          "hull": "1940_Submarine"
+        },
+        {
+          "hull": "1944_Submarine"
+        },
+        {
+          "hull": "Cruiser_Submarine"
+        },
+        {
+          "hull": "Fleet_Submarine"
+        },
+        {
+          "hull": "Nuclear_Submarine"
+        }
+      ],
+      "unique": "Radar",
+      "cost": 190.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Monopulse_Radar"
+        ]
+      ],
+      "position": 84
+    },
+    {
+      "id": "Hydrophones",
+      "name": "Hydrophones",
+      "icon": "https://hoi4.paradoxwikis.com/images/e/e5/Sonar_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Sonar_1.png",
+      "family": "Sonar",
+      "hulls": [
+        {
+          "class": "Destroyer"
+        },
+        {
+          "class": "Cruiser"
+        }
+      ],
+      "unique": "Sonar",
+      "cost": 40.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Passive_Sonar"
+        ]
+      ],
+      "position": 85
+    },
+    {
+      "id": "Active_Sonar",
+      "name": "Active Sonar",
+      "icon": "https://hoi4.paradoxwikis.com/images/5/51/Sonar_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Sonar_2.png",
+      "family": "Sonar",
+      "hulls": [
+        {
+          "class": "Destroyer"
+        },
+        {
+          "class": "Cruiser"
+        }
+      ],
+      "unique": "Sonar",
+      "cost": 60.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Active_Sonar"
+        ]
+      ],
+      "position": 86
+    },
+    {
+      "id": "Basic_Schnorkel",
+      "name": "Basic Schnorkel",
+      "icon": "https://hoi4.paradoxwikis.com/images/e/ef/Submarine_snorkel_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Submarine_snorkel_1.png",
+      "family": "Snorkels",
+      "hulls": [
+        {
+          "hull": "1940_Submarine"
+        },
+        {
+          "hull": "1944_Submarine"
+        },
+        {
+          "hull": "Cruiser_Submarine"
+        },
+        {
+          "hull": "Fleet_Submarine"
+        }
+      ],
+      "unique": "Snorkels",
+      "cost": 50.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Basic_Submarine_Snorkel"
+        ]
+      ],
+      "position": 87
+    },
+    {
+      "id": "Improved_Schnorkel",
+      "name": "Improved Schnorkel",
+      "icon": "https://hoi4.paradoxwikis.com/images/c/c2/Submarine_snorkel_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Submarine_snorkel_2.png",
+      "family": "Snorkels",
+      "hulls": [
+        {
+          "hull": "1940_Submarine"
+        },
+        {
+          "hull": "1944_Submarine"
+        },
+        {
+          "hull": "Cruiser_Submarine"
+        },
+        {
+          "hull": "Fleet_Submarine"
+        }
+      ],
+      "unique": "Snorkels",
+      "cost": 70.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Improved_Submarine_Snorkel"
+        ]
+      ],
+      "position": 88
+    },
+    {
+      "id": "Fire_Control_0",
+      "name": "Fire Control 0",
+      "alt_name": "Central Rangefinding",
+      "icon": "https://hoi4.paradoxwikis.com/images/7/7d/Basic_fire_control_system.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Basic_fire_control_system.png",
+      "family": "Fire_Control_Systems",
+      "hulls": [
+        {
+          "class": "Destroyer"
+        },
+        {
+          "class": "Cruiser"
+        },
+        {
+          "class": "Battleship"
+        }
+      ],
+      "unique": "Fire Control Systems",
+      "cost": 60.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Electronic_mechanical_engineering"
+        ]
+      ],
+      "position": 89
+    },
+    {
+      "id": "Fire_Control_I",
+      "name": "Fire Control I",
+      "alt_name": "Director Fire",
+      "icon": "https://hoi4.paradoxwikis.com/images/f/fa/Fire_control_system_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Fire_control_system_1.png",
+      "family": "Fire_Control_Systems",
+      "hulls": [
+        {
+          "class": "Destroyer"
+        },
+        {
+          "class": "Cruiser"
+        },
+        {
+          "class": "Battleship"
+        }
+      ],
+      "unique": "Fire Control Systems",
+      "cost": 135.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Basic_Fire_Control_System"
+        ]
+      ],
+      "position": 90
+    },
+    {
+      "id": "Fire_Control_II",
+      "name": "Fire Control II",
+      "alt_name": "Mechanical Rangekeeper",
+      "icon": "https://hoi4.paradoxwikis.com/images/c/c6/Fire_control_system_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Fire_control_system_2.png",
+      "family": "Fire_Control_Systems",
+      "hulls": [
+        {
+          "class": "Destroyer"
+        },
+        {
+          "class": "Cruiser"
+        },
+        {
+          "class": "Battleship"
+        }
+      ],
+      "unique": "Fire Control Systems",
+      "cost": 165.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Improved_Fire_Control_System"
+        ]
+      ],
+      "position": 91
+    },
+    {
+      "id": "Fire_Control_III",
+      "name": "Fire Control III",
+      "alt_name": "Ballistic Computer",
+      "icon": "https://hoi4.paradoxwikis.com/images/7/74/Fire_control_system_3.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Fire_control_system_3.png",
+      "family": "Fire_Control_Systems",
+      "hulls": [
+        {
+          "class": "Destroyer"
+        },
+        {
+          "class": "Cruiser"
+        },
+        {
+          "class": "Battleship"
+        }
+      ],
+      "unique": "Fire Control Systems",
+      "cost": 225.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Advanced_Fire_Control_System"
+        ]
+      ],
+      "position": 92
+    },
+    {
+      "id": "Depth_Charge_I",
+      "name": "Depth Charge I",
+      "alt_name": "Depth Charge Rails",
+      "icon": "https://hoi4.paradoxwikis.com/images/9/9e/Depth_charge_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Depth_charge_1.png",
+      "family": "Anti-Submarine_Warfare",
+      "hulls": [
+        {
+          "class": "Destroyer"
+        },
+        {
+          "hull": "Early_Cruiser"
+        },
+        {
+          "hull": "1936_Cruiser"
+        },
+        {
+          "hull": "1940_Cruiser"
+        },
+        {
+          "hull": "1944_Cruiser"
+        },
+        {
+          "hull": "Torpedo_Cruiser"
+        }
+      ],
+      "cost": 90.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Basic_Depth_Charges"
+        ]
+      ],
+      "position": 93
+    },
+    {
+      "id": "Depth_Charge_II",
+      "name": "Depth Charge II",
+      "alt_name": "Depth Charge Thrower",
+      "icon": "https://hoi4.paradoxwikis.com/images/1/11/Depth_charge_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Depth_charge_2.png",
+      "family": "Anti-Submarine_Warfare",
+      "hulls": [
+        {
+          "class": "Destroyer"
+        },
+        {
+          "hull": "Early_Cruiser"
+        },
+        {
+          "hull": "1936_Cruiser"
+        },
+        {
+          "hull": "1940_Cruiser"
+        },
+        {
+          "hull": "1944_Cruiser"
+        },
+        {
+          "hull": "Torpedo_Cruiser"
+        }
+      ],
+      "cost": 120.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Depth_Charge_Thrower"
+        ]
+      ],
+      "position": 94
+    },
+    {
+      "id": "Depth_Charge_III",
+      "name": "Depth Charge III",
+      "alt_name": "Anti-submarine Mortar",
+      "icon": "https://hoi4.paradoxwikis.com/images/d/d7/Depth_charge_3.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Depth_charge_3.png",
+      "family": "Anti-Submarine_Warfare",
+      "hulls": [
+        {
+          "class": "Destroyer"
+        },
+        {
+          "hull": "Early_Cruiser"
+        },
+        {
+          "hull": "1936_Cruiser"
+        },
+        {
+          "hull": "1940_Cruiser"
+        },
+        {
+          "hull": "1944_Cruiser"
+        },
+        {
+          "hull": "Torpedo_Cruiser"
+        }
+      ],
+      "cost": 150.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Depth_Charge_Mortar"
+        ]
+      ],
+      "position": 95
+    },
+    {
+      "id": "Depth_Charge_IV",
+      "name": "Depth Charge IV",
+      "alt_name": "Advanced Anti-submarine Mortar",
+      "icon": "https://hoi4.paradoxwikis.com/images/3/3f/Depth_charge_4.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Depth_charge_4.png",
+      "family": "Anti-Submarine_Warfare",
+      "hulls": [
+        {
+          "class": "Destroyer"
+        },
+        {
+          "hull": "Early_Cruiser"
+        },
+        {
+          "hull": "1936_Cruiser"
+        },
+        {
+          "hull": "1940_Cruiser"
+        },
+        {
+          "hull": "1944_Cruiser"
+        },
+        {
+          "hull": "Torpedo_Cruiser"
+        }
+      ],
+      "cost": 180.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Improved_Depth_Charge_Mortar"
+        ]
+      ],
+      "position": 96
+    },
+    {
+      "id": "Minelaying_Rails",
+      "name": "Minelaying Rails",
+      "icon": "https://hoi4.paradoxwikis.com/images/6/6c/Minelaying_rails.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Minelaying_rails.png",
+      "family": "Mine_Warfare",
+      "hulls": [
+        {
+          "class": "Destroyer"
+        },
+        {
+          "class": "Cruiser",
+          "except": [
+            "Coastal_Defense_Ship"
+          ]
+        }
+      ],
+      "cost": 90.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Contact_Mine"
+        ]
+      ],
+      "position": 97
+    },
+    {
+      "id": "Minelaying_Tubes",
+      "name": "Minelaying Tubes",
+      "icon": "https://hoi4.paradoxwikis.com/images/a/a8/Minelaying_tubes.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Minelaying_tubes.png",
+      "family": "Mine_Warfare",
+      "hulls": [
+        {
+          "class": "Submarine",
+          "except": [
+            "Midget_Submarine"
+          ]
+        }
+      ],
+      "cost": 90.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Minelaying_Submarine"
+        ]
+      ],
+      "position": 98
+    },
+    {
+      "id": "Minesweeping_Gear",
+      "name": "Minesweeping Gear",
+      "icon": "https://hoi4.paradoxwikis.com/images/c/cb/Minesweeping_gear.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Minesweeping_gear.png",
+      "family": "Mine_Warfare",
+      "hulls": [
+        {
+          "class": "Destroyer"
+        }
+      ],
+      "cost": 30.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Contact_Mine"
+        ]
+      ],
+      "position": 99
+    },
+    {
+      "id": "Floatplane_Catapult",
+      "name": "Floatplane Catapult",
+      "icon": "https://hoi4.paradoxwikis.com/images/e/e4/Airplane_launcher_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_launcher_1.png",
+      "family": "Aircraft_Facilities",
+      "hulls": [
+        {
+          "class": "Cruiser"
+        },
+        {
+          "class": "Battleship"
+        },
+        {
+          "hull": "Cruiser_Submarine"
+        },
+        {
+          "hull": "Fleet_Submarine"
+        },
+        {
+          "hull": "Nuclear_Submarine"
+        }
+      ],
+      "unique": "Aircraft Facilities",
+      "cost": 150.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Early_Cruiser"
+        ]
+      ],
+      "position": 100
+    },
+    {
+      "id": "Improved_Floatplane_Catapult",
+      "name": "Improved Floatplane Catapult",
+      "icon": "https://hoi4.paradoxwikis.com/images/5/5f/Airplane_launcher_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_launcher_2.png",
+      "family": "Aircraft_Facilities",
+      "hulls": [
+        {
+          "class": "Cruiser"
+        },
+        {
+          "class": "Battleship"
+        },
+        {
+          "hull": "Cruiser_Submarine"
+        },
+        {
+          "hull": "Fleet_Submarine"
+        },
+        {
+          "hull": "Nuclear_Submarine"
+        }
+      ],
+      "unique": "Aircraft Facilities",
+      "cost": 170.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Improved_Airplane_Catapult"
+        ]
+      ],
+      "position": 101
+    },
+    {
+      "id": "Hangar_Space",
+      "name": "Hangar Space",
+      "icon": "https://hoi4.paradoxwikis.com/images/d/dd/Deck_space.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Deck_space.png",
+      "family": "Hangar_Space",
+      "hulls": [
+        {
+          "class": "Carrier",
+          "except": [
+            "Ice_Carrier"
+          ]
+        }
+      ],
+      "cost": 1500.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Deck_Conversions"
+        ]
+      ],
+      "position": 102
+    },
+    {
+      "id": "Floating_Airfield_Runway",
+      "name": "Floating Airfield Runway",
+      "icon": "https://hoi4.paradoxwikis.com/images/d/d6/Big_ship_deck_space.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Big_ship_deck_space.png",
+      "family": "Hangar_Space",
+      "hulls": [
+        {
+          "hull": "Ice_Carrier"
+        }
+      ],
+      "cost": 2000.0,
+      "cost_percent": 0.0,
+      "special_project": "Ice Aircraft Carrier",
+      "position": 103
+    },
+    {
+      "id": "Anechoic_Tiles",
+      "name": "Anechoic Tiles",
+      "icon": "https://hoi4.paradoxwikis.com/images/e/e3/Submarine_anechoic_tile_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Submarine_anechoic_tile_1.png",
+      "family": "Coating",
+      "hulls": [
+        {
+          "hull": "1940_Submarine"
+        },
+        {
+          "hull": "1944_Submarine"
+        },
+        {
+          "hull": "Cruiser_Submarine"
+        },
+        {
+          "hull": "Fleet_Submarine"
+        },
+        {
+          "hull": "Nuclear_Submarine"
+        }
+      ],
+      "unique": "Coating",
+      "cost": 0.0,
+      "cost_percent": 25.0,
+      "special_project": "Anechoic Tiles",
+      "position": 104
+    },
+    {
+      "id": "200mm_Battery",
+      "name": "200mm Battery",
+      "icon": "https://hoi4.paradoxwikis.com/images/2/22/Light_battery.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Light_battery.png",
+      "family": "Deck_Guns",
+      "hulls": [
+        {
+          "hull": "Cruiser_Submarine"
+        }
+      ],
+      "cost": 110.0,
+      "cost_percent": 0.0,
+      "special_project": "Raiding Protocol",
+      "position": 105
+    },
+    {
+      "id": "Fuel_Tank",
+      "name": "Fuel Tank",
+      "icon": "https://hoi4.paradoxwikis.com/images/8/8b/Fuel_tank.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Fuel_tank.png",
+      "family": "Fuel",
+      "hulls": [
+        {
+          "hull": "Cruiser_Submarine"
+        },
+        {
+          "hull": "Fleet_Submarine"
+        },
+        {
+          "hull": "Nuclear_Submarine"
+        }
+      ],
+      "unique": "Fuel",
+      "cost": 0.0,
+      "cost_percent": 5.0,
+      "special_project": "Raiding Protocol",
+      "position": 106
+    },
+    {
+      "id": "Submarine_Missile_Launcher",
+      "name": "Submarine Missile Launcher",
+      "icon": "https://hoi4.paradoxwikis.com/images/c/cb/Sub_missile_launcher.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Sub_missile_launcher.png",
+      "family": "Missile_Launcher",
+      "hulls": [
+        {
+          "hull": "Fleet_Submarine"
+        },
+        {
+          "hull": "Nuclear_Submarine"
+        }
+      ],
+      "unique": "Missile Launcher",
+      "cost": 1500.0,
+      "cost_percent": 0.0,
+      "special_project": "Missile Launching Submarine",
+      "position": 107
+    },
+    {
+      "id": "Submarine_Nuclear_Missile_Launcher",
+      "name": "Submarine Nuclear Missile Launcher",
+      "icon": "https://hoi4.paradoxwikis.com/images/c/c4/Sub_slbm_launcher.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Sub_slbm_launcher.png",
+      "family": "Nuclear_Missile_Launcher",
+      "hulls": [
+        {
+          "hull": "Nuclear_Submarine"
+        }
+      ],
+      "unique": "Nuclear Missile Launcher",
+      "cost": 2000.0,
+      "cost_percent": 0.0,
+      "special_project": "Nuclear Missile Submarine",
+      "position": 108
+    }
+  ]
+}

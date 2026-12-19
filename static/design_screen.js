@@ -1,10 +1,10 @@
-/* The design screen: one design, drawn after the game's tank or aircraft designer. A frame (a
- * chassis or an airframe), its slots in three columns as its kind lays them out
+/* The design screen: one design, drawn after the game's tank, aircraft or ship designer. A frame
+ * (a chassis, an airframe or a hull), its slots in three columns as its kind lays them out
  * (`design_kinds.js`), a tank's engine and armor upgrades, and the production cost they add up
  * to.
  *
  * `designs.js` makes it once, handing it its `model`. It opens over the production screen, from
- * the Blindés or Aviation tab, and closes back onto it. Every edit goes through the model, which
+ * the Blindés, Aviation or Marine tab, and closes back onto it. Every edit goes through the model, which
  * calls `ctx.edited`; the redraw comes back through `render`. A slot clicked opens the list of
  * the modules it takes beside the board (`#tk-list`), kept to those fitting the frame. The
  * research a design is checked against is that of the focus it is made on.
@@ -149,7 +149,7 @@ window.Planner.designScreen = function (ctx, model) {
     var q = $("#tk-q").value.trim().toLowerCase();
     var onlyReady = $("#tk-ready").checked;
     var rows = kind.modules.filter(function (m) {
-      return m.slot === slot.slot && !kind.fitWhy(m, slot.key, design) &&
+      return kind.takes(m, slot) && !kind.fitWhy(m, slot.key, design) &&
         (!q || m.name.toLowerCase().indexOf(q) !== -1);
     }).map(function (m) {
       var why = model.moduleWhy(m, slot.key, design, researched);

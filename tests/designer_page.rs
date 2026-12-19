@@ -1,11 +1,13 @@
-//! The tank and aircraft designer page parsers, on markup built for each test.
+//! The tank, aircraft and ship designer page parsers, on markup built for each test.
 
 mod common;
 
-use common::designer_markup::{cost, frames, heading, marked_row, row, table, tech, upgrade_table};
+use common::designer_markup::{
+    cost, frames, heading, hull_link, hull_row, marked_row, row, table, tech, upgrade_table,
+};
 use common::technology;
 use hoi4_planner::domain::{AirSlot, TankSlot, TechnologyCatalog};
-use hoi4_planner::wiki::{parse_aircraft_designer, parse_tank_designer};
+use hoi4_planner::wiki::{parse_aircraft_designer, parse_ship_designer, parse_tank_designer};
 
 fn research() -> TechnologyCatalog {
     TechnologyCatalog::new(vec![
@@ -165,7 +167,7 @@ fn an_upgrade_is_read_as_tiers_with_a_cost_per_level() {
 }
 
 #[test]
-fn a_prerequisite_no_technology_answers_to_is_said() {
+fn a_module_whose_only_technology_is_unknown_is_left_out_and_said() {
     let markup = heading("Tank_Radios")
         + &table(
             &["", "Module", "Production Cost", "Prerequisites"],
@@ -177,13 +179,7 @@ fn a_prerequisite_no_technology_answers_to_is_said() {
         + &heading("Tank_Special_Modules");
     let page = parse_tank_designer(&markup, &research());
     assert_eq!(page.unknown, vec!["Lost_Radio".to_string()]);
-    assert!(
-        page.designer
-            .module("Basic_Radio")
-            .unwrap()
-            .requires
-            .is_empty()
-    );
+    assert!(page.designer.module("Basic_Radio").is_none());
 }
 
 fn air_research() -> TechnologyCatalog {
@@ -361,4 +357,182 @@ fn an_air_module_needing_no_technology_is_left_out() {
             .is_none()
     );
     assert_eq!(page.designer.modules.len(), 3);
+}
+
+fn sea_research() -> TechnologyCatalog {
+    TechnologyCatalog::new(vec![
+        technology("1936_Destroyer", "1936 Destroyer", Some(1936), 0),
+        technology("panzerschiffe", "panzerschiffe", None, 1),
+        technology("1936_Heavy_Ship", "1936 Heavy Ship", Some(1936), 2),
+        technology("Naval_Gunnery", "Naval Gunnery", Some(1936), 3),
+    ])
+}
+
+const HULL_COLUMNS: [&str; 4] = ["", "Hull", "Modules<br>(fixed / custom)", "Production Cost"];
+const MODULE_COLUMNS: [&str; 6] = [
+    "",
+    "Module",
+    "Alternative Name",
+    "Eligible Hulls",
+    "Production Cost",
+    "Prerequisites",
+];
+
+/// A battleship row, its name cell carrying two anchors as the page's do.
+const BATTLESHIP: &str = "<tr><td><a href=\"/File:BB.png\" class=\"image\"><img alt=\"1936 Heavy Ship\" \
+     src=\"/images/thumb/1/11/BB.png/150px-BB.png\"></a></td><td><span id=\"1936_Heavy_Ship\"></span>\
+     <span id=\"1936_Battleship\"></span>1936 </td><td>7 / 4</td><td>3000</td></tr>";
+
+fn ship_page() -> String {
+    heading("Destroyer")
+        + &table(
+            &HULL_COLUMNS,
+            &[hull_row("1936 Destroyer", "1936", &["6 / 2", "500"])],
+        )
+        + &heading("Cruiser")
+        + &table(
+            &HULL_COLUMNS,
+            &[
+                hull_row("Torpedo Cruiser", "Torpedo Cruiser", &["7 / 5", "1700"]),
+                hull_row("Panzerschiff", "Panzerschiff", &["7 / 4", "3500"]),
+            ],
+        )
+        + &heading("Battleship")
+        + &table(&HULL_COLUMNS, &[BATTLESHIP.to_string()])
+        + &heading("Carrier")
+        + &heading("Submarine")
+        + &heading("Convoy")
+        + &heading("Engine")
+        + &table(
+            &MODULE_COLUMNS,
+            &[marked_row(
+                "Light Engine II",
+                &[
+                    "40,000 Shp Engine",
+                    &frames(&[&hull_link("Destroyer", "All Destroyer")]),
+                    &cost("+15%"),
+                    &tech("Naval_technology", "1936_Destroyer"),
+                ],
+            )],
+        )
+        + &heading("Armor")
+        + &heading("Deck_Armor")
+        + &heading("Runway_Reinforcements")
+        + &heading("Rapid_Fire_Guns")
+        + &heading("Medium_Battery")
+        + &table(
+            &MODULE_COLUMNS,
+            &[marked_row(
+                "Heavy Cruiser Battery I",
+                &[
+                    "17 cm Cannon",
+                    &frames(&[&format!(
+                        "{} (without any {} or Light Cruiser Battery) except {}",
+                        hull_link("Cruiser", "All Cruiser"),
+                        hull_link("Rapid_Fire_Guns", "Rapid Fire Guns"),
+                        hull_link("Panzerschiff", "Panzerschiff"),
+                    )]),
+                    "650",
+                    &tech("Naval_support_technology", "Naval_Gunnery"),
+                ],
+            )],
+        )
+        + &heading("Heavy_Battery")
+        + &table(
+            &MODULE_COLUMNS,
+            &[
+                marked_row(
+                    "Heavy Battery I",
+                    &[
+                        "28 cm Cannon",
+                        &frames(&[
+                            &hull_link("Panzerschiff", "Panzerschiff"),
+                            "<a href=\"/Ship_designer#1936_Battleship\">1936 Heavy Ship</a>",
+                            &hull_link("1936_Cruiser_ll", "Torpedo Cruiser"),
+                        ]),
+                        "1550",
+                        &tech("Naval_support_technology", "Naval_Gunnery"),
+                    ],
+                ),
+                marked_row(
+                    "Super-Heavy Battery",
+                    &[
+                        "46 cm Cannon",
+                        &frames(&[&hull_link("Battleship", "All Battleship")]),
+                        "2000",
+                        &tech("Naval_support_technology", "Super_Heavy_Guns"),
+                    ],
+                ),
+            ],
+        )
+        + &heading("Secondary_Batteries")
+}
+
+#[test]
+fn a_hull_has_its_full_name_class_and_slots() {
+    let page = parse_ship_designer(&ship_page(), &sea_research());
+    let hull = page.designer.hull("1936_Destroyer").unwrap();
+    assert_eq!(hull.name, "1936 Destroyer");
+    assert_eq!(hull.class, "Destroyer");
+    assert_eq!((hull.fixed_slots, hull.custom_slots), (6, 2));
+    assert_eq!(hull.cost, 500.0);
+    assert_eq!(hull.requires, vec![vec!["1936_Destroyer".to_string()]]);
+    assert!(hull.icon.ends_with("/images/1/11/1936_Destroyer.png"));
+}
+
+#[test]
+fn a_hull_needs_the_technology_named_after_it_or_the_one_written_for_it() {
+    let page = parse_ship_designer(&ship_page(), &sea_research());
+    let hull = page.designer.hull("Panzerschiff").unwrap();
+    assert_eq!(hull.requires, vec![vec!["panzerschiffe".to_string()]]);
+    assert!(page.designer.hull("Torpedo_Cruiser").is_none());
+    assert!(page.unknown.contains(&"Torpedo_Cruiser".to_string()));
+    assert_eq!(page.designer.hulls.len(), 3);
+}
+
+#[test]
+fn an_engine_is_priced_in_percent_and_carried_once() {
+    let page = parse_ship_designer(&ship_page(), &sea_research());
+    let engine = page.designer.module("Light_Engine_II").unwrap();
+    assert_eq!(engine.family, "Engine");
+    assert_eq!(engine.alt_name, "40,000 Shp Engine");
+    assert_eq!((engine.cost, engine.cost_percent), (0.0, 15.0));
+    assert_eq!(engine.unique, "Engine");
+    assert_eq!(engine.hulls[0].class, "Destroyer");
+}
+
+#[test]
+fn eligible_hulls_name_classes_hulls_exceptions_and_what_not_to_mix() {
+    let page = parse_ship_designer(&ship_page(), &sea_research());
+    let battery = page.designer.module("Heavy_Cruiser_Battery_I").unwrap();
+    assert_eq!(battery.hulls.len(), 1);
+    let rule = &battery.hulls[0];
+    assert_eq!(rule.class, "Cruiser");
+    assert_eq!(rule.except, vec!["Panzerschiff".to_string()]);
+    assert_eq!(
+        rule.without,
+        vec![
+            "Rapid Fire Guns".to_string(),
+            "Light Cruiser Battery".to_string()
+        ]
+    );
+    assert_eq!(battery.unique, "");
+}
+
+#[test]
+fn an_eligible_hull_is_found_by_any_anchor_or_by_its_words() {
+    let page = parse_ship_designer(&ship_page(), &sea_research());
+    let battery = page.designer.module("Heavy_Battery_I").unwrap();
+    let hulls: Vec<&str> = battery.hulls.iter().map(|r| r.hull.as_str()).collect();
+    assert_eq!(
+        hulls,
+        ["Panzerschiff", "1936_Heavy_Ship", "Torpedo_Cruiser"]
+    );
+}
+
+#[test]
+fn a_ship_module_whose_technology_is_unknown_is_left_out() {
+    let page = parse_ship_designer(&ship_page(), &sea_research());
+    assert!(page.designer.module("Super-Heavy_Battery").is_none());
+    assert!(page.unknown.contains(&"Super_Heavy_Guns".to_string()));
 }

@@ -121,6 +121,10 @@ pub struct DataFiles {
     pub aircraft_designer_page: PathBuf,
     /// The airframes and modules parsed out of it, committed, which the binary compiles in.
     pub aircraft_designer_json: PathBuf,
+    /// The ship designer page, saved by hand.
+    pub ship_designer_page: PathBuf,
+    /// The hulls and modules parsed out of it, committed, which the binary compiles in.
+    pub ship_designer_json: PathBuf,
 }
 
 impl DataFiles {
@@ -167,6 +171,8 @@ impl DataFiles {
             tank_designer_json: data.join("tank_designer.json"),
             aircraft_designer_page: data.join("designers").join("Aircraft_designer.html"),
             aircraft_designer_json: data.join("aircraft_designer.json"),
+            ship_designer_page: data.join("designers").join("Ship_designer.html"),
+            ship_designer_json: data.join("ship_designer.json"),
         }
     }
 }

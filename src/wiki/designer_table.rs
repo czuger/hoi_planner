@@ -36,7 +36,8 @@ impl<'a> Research<'a> {
     }
 
     /// A Prerequisites cell as groups of technology ids, `None` when it names something but no
-    /// technology: the module belongs to another country.
+    /// technology the tree has: the module belongs to another country, or to research the
+    /// saved pages do not carry.
     pub(crate) fn requires(
         &mut self,
         tree: &HtmlTree,
@@ -47,7 +48,8 @@ impl<'a> Research<'a> {
         if groups.is_empty() && !said.is_empty() && said != "–" && said != "-" {
             return None;
         }
-        let resolved = groups
+        let named = !groups.is_empty();
+        let resolved: Vec<Vec<String>> = groups
             .into_iter()
             .map(|group| {
                 group
@@ -57,10 +59,16 @@ impl<'a> Research<'a> {
             })
             .filter(|group| !group.is_empty())
             .collect();
+        // Technologies were named and none is known: it would otherwise need nothing at all.
+        if named && resolved.is_empty() {
+            return None;
+        }
         Some(resolved)
     }
 
-    fn technology(&mut self, anchor: &str) -> Option<String> {
+    /// The technology an anchor names, matched case-insensitively; one none answers to is
+    /// kept in `unknown`.
+    pub(crate) fn technology(&mut self, anchor: &str) -> Option<String> {
         if self.technologies.contains(anchor) {
             return Some(anchor.to_string());
         }

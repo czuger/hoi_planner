@@ -644,3 +644,16 @@ async fn the_design_screen_is_handed_the_aircraft_designer() {
     assert!(designer.contains("2x_Light_Machine_Gun"));
     assert!(body.contains("<script src=\"static/design_kinds.js\"></script>"));
 }
+
+#[tokio::test]
+async fn the_design_screen_is_handed_the_ship_designer() {
+    let body = TestApp::with_production().await.get("/").await.body;
+    let screen = body.split_once("<dialog id=\"design-screen\"").unwrap().1;
+    let screen = screen.split_once("</dialog>").unwrap().0;
+    let designer = screen
+        .split_once("id=\"ship-designer\" data-designer=\"")
+        .unwrap()
+        .1;
+    assert!(designer.contains("1936_Destroyer"));
+    assert!(designer.contains("Light_Battery_I"));
+}

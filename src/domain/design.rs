@@ -37,6 +37,28 @@ pub const AIRCRAFT_SLOTS: [&str; 13] = [
     "special_7",
 ];
 
+/// The slots of a ship design: the fixed slots of every class, of which a hull has its class's,
+/// then as many custom slots as the largest hull has, of which a hull uses its first.
+pub const SHIP_SLOTS: [&str; 17] = [
+    "battery",
+    "anti_air",
+    "fire_control",
+    "radar",
+    "torpedo",
+    "engine",
+    "secondaries",
+    "armor",
+    "deck_1",
+    "deck_2",
+    "custom_1",
+    "custom_2",
+    "custom_3",
+    "custom_4",
+    "custom_5",
+    "custom_6",
+    "custom_7",
+];
+
 /// Which designer a design is made in.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
@@ -46,6 +68,8 @@ pub enum DesignKind {
     Tank,
     /// The aircraft designer: an airframe.
     Aircraft,
+    /// The ship designer: a hull.
+    Ship,
 }
 
 impl DesignKind {
@@ -54,6 +78,7 @@ impl DesignKind {
         match self {
             DesignKind::Tank => &TANK_SLOTS,
             DesignKind::Aircraft => &AIRCRAFT_SLOTS,
+            DesignKind::Ship => &SHIP_SLOTS,
         }
     }
 
@@ -63,21 +88,21 @@ impl DesignKind {
     }
 }
 
-/// A design of the plan, made on a focus and dated by it: a tank on a chassis, or an aircraft
-/// on an airframe, a module in each slot it fills, and a tank's engine and armor upgrades.
+/// A design of the plan, made on a focus and dated by it: a tank on a chassis, an aircraft on
+/// an airframe or a ship on a hull, a module in each slot it fills, and a tank's engine and armor upgrades.
 ///
 /// A record of intent like the rest of a plan: it is named and priced on the page, and a
 /// production line can build it, but nothing here checks it against the game's rules.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Design {
-    /// The design's id in the plan (`t1`, `a1`), which a production line names as `design:t1`.
+    /// The design's id in the plan (`t1`, `a1`, `s1`), which a production line names as `design:t1`.
     pub design: String,
     /// The designer it is made in, a tank when unsaid.
     #[serde(default, skip_serializing_if = "DesignKind::is_tank")]
     pub kind: DesignKind,
     /// The name given to it.
     pub name: String,
-    /// The id of the chassis, or of the airframe for an aircraft.
+    /// The id of the chassis, of the airframe for an aircraft, of the hull for a ship.
     pub chassis: String,
     /// `{slot: module id}` for the slots it fills, keyed by its kind's slots.
     pub modules: BTreeMap<String, String>,

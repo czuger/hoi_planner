@@ -2,7 +2,8 @@ use serde::de::DeserializeOwned;
 
 use crate::domain::{
     AircraftDesigner, BuildingCatalog, Catalog, Catalogs, DoctrineCatalog, EquipmentCatalog,
-    GameEventCatalog, GermanStateCatalog, StaffCatalog, TankDesigner, TechnologyCatalog,
+    GameEventCatalog, GermanStateCatalog, ShipDesigner, StaffCatalog, TankDesigner,
+    TechnologyCatalog,
 };
 use crate::error::AppError;
 
@@ -69,6 +70,12 @@ const BUNDLED_TANK_DESIGNER: BundledCatalog = BundledCatalog {
     text: include_str!("../../data/tank_designer.json"),
 };
 
+/// The ship designer, `data/ship_designer.json`.
+const BUNDLED_SHIP_DESIGNER: BundledCatalog = BundledCatalog {
+    file: "ship_designer.json",
+    text: include_str!("../../data/ship_designer.json"),
+};
+
 /// The aircraft designer, `data/aircraft_designer.json`.
 const BUNDLED_AIRCRAFT_DESIGNER: BundledCatalog = BundledCatalog {
     file: "aircraft_designer.json",
@@ -112,6 +119,7 @@ pub fn bundled_catalogs() -> Result<Catalogs, AppError> {
         states: GermanStateCatalog::new(BUNDLED_STATES.entries()?),
         tank_designer: tank_designer()?,
         aircraft_designer: aircraft_designer()?,
+        ship_designer: ship_designer()?,
     })
 }
 
@@ -125,6 +133,12 @@ fn tank_designer() -> Result<TankDesigner, AppError> {
 fn aircraft_designer() -> Result<AircraftDesigner, AppError> {
     let read: AircraftDesigner = BUNDLED_AIRCRAFT_DESIGNER.document()?;
     Ok(AircraftDesigner::new(read.airframes, read.modules))
+}
+
+/// The ship designer, its lookups built.
+fn ship_designer() -> Result<ShipDesigner, AppError> {
+    let read: ShipDesigner = BUNDLED_SHIP_DESIGNER.document()?;
+    Ok(ShipDesigner::new(read.hulls, read.modules))
 }
 
 #[cfg(test)]
@@ -146,6 +160,8 @@ mod tests {
         assert!(catalogs.tank_designer.modules.len() > 50);
         assert!(catalogs.aircraft_designer.airframes.len() > 10);
         assert!(catalogs.aircraft_designer.modules.len() > 50);
+        assert!(catalogs.ship_designer.hulls.len() > 15);
+        assert!(catalogs.ship_designer.modules.len() > 80);
     }
 
     #[test]

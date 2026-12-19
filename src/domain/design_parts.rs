@@ -3,7 +3,7 @@
 use crate::domain::{Catalogs, Design, DesignKind};
 
 impl Catalogs {
-    /// The name of a design's chassis or airframe, if its designer has it.
+    /// The name of a design's chassis, airframe or hull, if its designer has it.
     pub fn frame_name(&self, design: &Design) -> Option<&str> {
         match design.kind {
             DesignKind::Tank => self
@@ -14,6 +14,10 @@ impl Catalogs {
                 .aircraft_designer
                 .airframe(&design.chassis)
                 .map(|a| a.name.as_str()),
+            DesignKind::Ship => self
+                .ship_designer
+                .hull(&design.chassis)
+                .map(|h| h.name.as_str()),
         }
     }
 
@@ -28,6 +32,10 @@ impl Catalogs {
                 .aircraft_designer
                 .module(module_id)
                 .map(|m| m.name.as_str()),
+            DesignKind::Ship => self
+                .ship_designer
+                .module(module_id)
+                .map(|m| m.name.as_str()),
         }
     }
 
@@ -36,6 +44,7 @@ impl Catalogs {
         match design.kind {
             DesignKind::Tank => self.tank_designer.cost(design),
             DesignKind::Aircraft => self.aircraft_designer.cost(design),
+            DesignKind::Ship => self.ship_designer.cost(design),
         }
     }
 

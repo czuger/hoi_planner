@@ -21,8 +21,8 @@ pub enum Command {
     ParseEvents,
     /// Reads `data/construction/*.html` into `data/buildings.json` and `data/states.json`.
     ParseConstruction,
-    /// Reads `data/designers/*.html` into `data/tank_designer.json` and
-    /// `data/aircraft_designer.json`, against
+    /// Reads `data/designers/*.html` into `data/tank_designer.json`,
+    /// `data/aircraft_designer.json` and `data/ship_designer.json`, against
     /// `data/technologies.json`.
     ParseDesigners,
 }

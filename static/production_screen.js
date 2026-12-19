@@ -5,8 +5,8 @@
  * written on the screen's focus, through `model.set` and friends, which call `ctx.edited`; the
  * redraw that follows comes back through `render`. Adding an item, or switching a line to
  * another, picks from the item list drawn in the dialog (`#prod-list`), which only offers what
- * the tab's research areas unlock, and in the Blindés and Aviation tabs the plan's tank and
- * aircraft designs made by then, which the tab lists above its lines (`ctx.designs`, the design
+ * the tab's research areas unlock, and in the Blindés, Aviation and Marine tabs the plan's tank,
+ * aircraft and ship designs made by then, which the tab lists above its lines (`ctx.designs`, the design
  * screen opening over this one).
  */
 
@@ -185,7 +185,7 @@ window.Planner.productionScreen = function (ctx, model) {
     renderPicker(researched);
   }
 
-  /* The plan's designs of `kind`, as the Blindés or Aviation tab lists them above its lines:
+  /* The plan's designs of `kind`, as the Blindés, Aviation or Marine tab lists them above its lines:
      those made on this focus or an earlier one, then, faded, those made later. */
   function designStrip(kind) {
     var plan = ctx.state.plan;
@@ -207,7 +207,7 @@ window.Planner.productionScreen = function (ctx, model) {
     }).join("");
     return '<div class="tk-strip"><span class="ps-section">Conceptions</span>' + chips +
       '<button class="tk-new" data-act="new-design" data-kind="' + kind + '" title="Concevoir un ' +
-      (kind === "aircraft" ? "avion" : "char") + ' sur ce focus">+ Nouvelle conception</button></div>';
+      ctx.designs.nounOf(kind) + ' sur ce focus">+ Nouvelle conception</button></div>';
   }
 
   /* The designs a line can be switched to or started on: made on this focus or an earlier one. */

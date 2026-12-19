@@ -1,15 +1,15 @@
-/* The two designers a design is made in: what is particular to tanks and to aircraft.
+/* The three designers a design is made in: what is particular to tanks, aircraft and ships.
  *
  * `designs.js` calls `Planner.designKinds(helpers)` once, `helpers` giving it `met` and
  * `researchWhy`. Each kind reads its designer from the JSON of a hidden element (`#tank-designer`,
- * `#aircraft-designer`) and answers the same questions: its frames (a tank's chassis, an
- * aircraft's airframe) and modules, the slots a design has and how the screen lays them out,
- * why a module does not fit a slot, how a design is refitted when its frame changes, its
- * upgrades, what else makes it warn, and its cost.
+ * `#aircraft-designer`, `#ship-designer`) and answers the same questions: its frames (a tank's
+ * chassis, an aircraft's airframe, a ship's hull) and modules, the slots a design has and how
+ * the screen lays them out, which modules a slot takes and why one does not fit, how a design
+ * is refitted when its frame changes, its upgrades, what else makes it warn, and its cost.
  *
- * The costs are the same sums as `TankDesigner::cost` and `AircraftDesigner::cost` in
- * `src/domain/`, which the exported file and its text are written from. Change one and change
- * the other.
+ * The costs are the same sums as `TankDesigner::cost`, `AircraftDesigner::cost` and
+ * `ShipDesigner::cost` in `src/domain/`, which the exported file and its text are written from.
+ * Change one and change the other.
  */
 
 window.Planner.designKinds = function (helpers) {
@@ -38,6 +38,9 @@ window.Planner.designKinds = function (helpers) {
     var percent = modules.reduce(function (total, m) { return total + m.cost_percent; }, 0);
     return flat * (1 + percent / 100);
   }
+
+  /* Whether a slot takes a module, by the kind of slot both name: a tank's and an aircraft's. */
+  function bySlot(module, slot) { return module.slot === slot.slot; }
 
   function modulesOf(design, moduleById) {
     return Object.keys(design.modules).map(function (key) { return moduleById[design.modules[key]]; })
@@ -137,8 +140,11 @@ window.Planner.designKinds = function (helpers) {
       name: "tank",
       letter: "t",
       domain: "Blindés",
+      naval: false,
       noun: "char",
       frameNoun: "Châssis",
+      thisFrame: "ce châssis",
+      takes: bySlot,
       empty: !frames.length,
       frames: frames,
       modules: modules,
@@ -290,8 +296,11 @@ window.Planner.designKinds = function (helpers) {
       name: "aircraft",
       letter: "a",
       domain: "Aviation",
+      naval: false,
       noun: "avion",
       frameNoun: "Cellule",
+      thisFrame: "cette cellule",
+      takes: bySlot,
       empty: !frames.length,
       frames: frames,
       modules: modules,
@@ -360,5 +369,202 @@ window.Planner.designKinds = function (helpers) {
     };
   }
 
-  return { tank: tank(), aircraft: aircraft() };
+  /* --- ships ------------------------------------------------------------ */
+
+  function ship() {
+    var data = read("#ship-designer", {});
+    var frames = data.hulls || [];
+    var modules = data.modules || [];
+    var frameById = byId(frames), moduleById = byId(modules);
+    var MAX_CUSTOM = 7;
+    var CLASS_NAMES = {
+      "Destroyer": "Destroyer", "Cruiser": "Croiseur", "Battleship": "Cuirassé",
+      "Carrier": "Porte-avions", "Submarine": "Sous-marin"
+    };
+    var CLASS_GROUPS = {
+      "Destroyer": "Destroyers", "Cruiser": "Croiseurs", "Battleship": "Cuirassés",
+      "Carrier": "Porte-avions", "Submarine": "Sous-marins"
+    };
+    /* The game's fixed slots, by hand: each takes the modules of its tables. */
+    var FIXED = {
+      battery: { label: "Batterie principale", families: ["Rapid_Fire_Guns", "Medium_Battery", "Heavy_Battery"] },
+      anti_air: { label: "Défense antiaérienne", families: ["Anti-Air"] },
+      fire_control: { label: "Conduite de tir", families: ["Fire_Control_Systems"] },
+      radar: { label: "Radar", families: ["Radar"] },
+      torpedo: { label: "Torpilles", families: ["Torpedo_Launchers", "Torpedo_Room"] },
+      engine: { label: "Moteur", families: ["Engine"] },
+      secondaries: { label: "Batterie secondaire", families: ["Secondary_Batteries"] },
+      armor: { label: "Blindage", families: ["Armor", "Deck_Armor", "Runway_Reinforcements"] },
+      deck_1: { label: "Hangar 1", families: ["Hangar_Space"] },
+      deck_2: { label: "Hangar 2", families: ["Hangar_Space"] }
+    };
+    /* Each class's fixed slots, in the game's order, and those a design cannot go without. */
+    var CLASS_SLOTS = {
+      "Destroyer": ["battery", "anti_air", "fire_control", "radar", "torpedo", "engine"],
+      "Cruiser": ["battery", "anti_air", "fire_control", "radar", "engine", "secondaries", "armor"],
+      "Battleship": ["battery", "anti_air", "fire_control", "radar", "engine", "secondaries", "armor"],
+      "Carrier": ["deck_1", "deck_2", "anti_air", "radar", "engine", "secondaries", "armor"],
+      "Submarine": ["torpedo", "engine"]
+    };
+    var REQUIRED = {
+      "Destroyer": ["battery", "engine"], "Cruiser": ["battery", "engine"], "Battleship": ["battery", "engine"],
+      "Carrier": ["deck_1", "engine"], "Submarine": ["torpedo", "engine"]
+    };
+    /* What a custom slot never takes: what has a fixed slot of its own and is carried once. */
+    var NOT_CUSTOM = ["Engine", "Armor", "Fire_Control_Systems"];
+    var FAMILIES = [];
+    modules.forEach(function (m) { if (FAMILIES.indexOf(m.family) === -1) FAMILIES.push(m.family); });
+    var KEYS = Object.keys(FIXED);
+    for (var c = 1; c <= MAX_CUSTOM; c++) KEYS.push("custom_" + c);
+
+    function frameOf(design) {
+      return frameById[design.chassis] ||
+        { id: design.chassis, name: design.chassis.replace(/_/g, " "), icon: "", class: "", cost: 0,
+          fixed_slots: 0, custom_slots: MAX_CUSTOM, requires: [] };
+    }
+
+    function moduleOf(id) { return moduleById[id] || unknownModule(id); }
+
+    function customFamilies(hull) {
+      return FAMILIES.filter(function (family) {
+        return NOT_CUSTOM.indexOf(family) === -1 && (family !== "Radar" || hull.class === "Submarine");
+      });
+    }
+
+    /* The slots of a design: its class's fixed slots, then its hull's custom slots. */
+    function slots(design) {
+      var hull = frameOf(design);
+      var fixed = (CLASS_SLOTS[hull.class] || []).slice(0, hull.fixed_slots || undefined);
+      var out = fixed.map(function (key) {
+        return { key: key, slot: key, label: FIXED[key].label, families: FIXED[key].families };
+      });
+      var custom = customFamilies(hull);
+      for (var n = 1; n <= Math.min(MAX_CUSTOM, hull.custom_slots); n++) {
+        out.push({ key: "custom_" + n, slot: "custom", label: "Emplacement libre " + n, families: custom });
+      }
+      return out;
+    }
+
+    function takes(module, slot) { return (slot.families || []).indexOf(module.family) !== -1; }
+
+    /* The rules of its *Eligible Hulls* naming this hull. */
+    function rulesFor(module, hull) {
+      return (module.hulls || []).filter(function (rule) {
+        var named = rule.class ? rule.class === hull.class : rule.hull === hull.id;
+        return named && (rule.except || []).indexOf(hull.id) === -1;
+      });
+    }
+
+    function fitWhy(module, key, design) {
+      var hull = frameOf(design);
+      if (!hull.class) return "";
+      return rulesFor(module, hull).length ? "" : "Ne va pas sur cette coque";
+    }
+
+    /* What else the design holds that a module may not go with: a unique module twice, or what
+       its eligible hulls say it goes « without » (a heavy cruiser battery and light guns). */
+    function repeatWhy(module, key, design) {
+      var others = Object.keys(design.modules).filter(function (other) { return other !== key; })
+        .map(function (other) { return moduleById[design.modules[other]]; }).filter(Boolean);
+      if (module.unique && others.some(function (held) { return held.unique === module.unique; })) {
+        return "Un seul « " + module.unique + " » par conception";
+      }
+      var clash = null;
+      rulesFor(module, frameOf(design)).some(function (rule) {
+        return (rule.without || []).some(function (name) {
+          var held = others.filter(function (m) {
+            return m.name.indexOf(name) === 0 || m.family.replace(/_/g, " ") === name;
+          })[0];
+          if (held) clash = held;
+          return !!held;
+        });
+      });
+      return clash ? "Pas avec " + clash.name : "";
+    }
+
+    function firstFitting(key, design, researched) {
+      var slot = slots(design).filter(function (s) { return s.key === key; })[0];
+      if (!slot) return null;
+      var fitting = modules.filter(function (m) {
+        return takes(m, slot) && !fitWhy(m, key, design) && !repeatWhy(m, key, design);
+      });
+      var ready = fitting.filter(function (m) { return met(m.requires, researched) && !m.special_project; });
+      return (ready[0] || fitting[0] || {}).id || null;
+    }
+
+    return {
+      name: "ship",
+      letter: "s",
+      domain: "Marine",
+      naval: true,
+      noun: "navire",
+      frameNoun: "Coque",
+      thisFrame: "cette coque",
+      takes: takes,
+      empty: !frames.length,
+      frames: frames,
+      modules: modules,
+      frameById: frameById,
+      moduleById: moduleById,
+      frameOf: frameOf,
+      moduleOf: moduleOf,
+      keys: KEYS,
+      slots: slots,
+      /* The board's three columns: the hull's picture, engine and armor, the other fixed slots,
+         the custom slots. */
+      layout: function (design) {
+        var keys = slots(design).map(function (s) { return s.key; });
+        var first = keys.filter(function (k) { return k === "engine" || k === "armor"; });
+        return [first,
+          keys.filter(function (k) { return first.indexOf(k) === -1 && k.indexOf("custom_") !== 0; }),
+          keys.filter(function (k) { return k.indexOf("custom_") === 0; })];
+      },
+      frameGroups: function () {
+        var groups = [], at = {};
+        frames.forEach(function (h) {
+          if (!(h.class in at)) { at[h.class] = groups.length; groups.push({ label: CLASS_GROUPS[h.class] || h.class, frames: [] }); }
+          groups[at[h.class]].frames.push(h);
+        });
+        return groups;
+      },
+      frameNote: function (hull) {
+        return (CLASS_NAMES[hull.class] || hull.class || "Coque") + " · " + hull.fixed_slots + " emplacements fixes, " +
+          hull.custom_slots + " libres · coque " + hull.cost;
+      },
+      moduleFacts: function (m) { return m.alt_name || ""; },
+      designFacts: function () { return null; },
+      fitWhy: fitWhy,
+      repeatWhy: repeatWhy,
+      upgrades: [],
+      maxLevel: function () { return 0; },
+      levelCost: function () { return 0; },
+      /* Drops the modules the hull no longer takes or has no slot for, and fills the slots it
+         cannot go without: the first module that fits and is researched, else the first that fits. */
+      refit: function (design, researched) {
+        var bySlotKey = {};
+        slots(design).forEach(function (s) { bySlotKey[s.key] = s; });
+        Object.keys(design.modules).forEach(function (key) {
+          var module = moduleById[design.modules[key]];
+          var slot = bySlotKey[key];
+          if (!slot || (module && (!takes(module, slot) || fitWhy(module, key, design)))) delete design.modules[key];
+        });
+        (REQUIRED[frameOf(design).class] || []).forEach(function (key) {
+          if (design.modules[key] || !bySlotKey[key]) return;
+          var id = firstFitting(key, design, researched);
+          if (id) design.modules[key] = id;
+        });
+      },
+      afterModule: function () { return ""; },
+      extraReasons: function (design) {
+        var hull = frameOf(design);
+        return (REQUIRED[hull.class] || []).filter(function (key) { return !design.modules[key]; })
+          .map(function (key) { return "Emplacement obligatoire vide : " + FIXED[key].label; });
+      },
+      cost: function (design) {
+        return sum(frameById[design.chassis] ? frameById[design.chassis].cost : 0, modulesOf(design, moduleById), 0);
+      }
+    };
+  }
+
+  return { tank: tank(), aircraft: aircraft(), ship: ship() };
 };

@@ -828,6 +828,41 @@ async fn the_file_carries_the_aircraft_designs_by_their_airframe() {
 }
 
 #[tokio::test]
+async fn the_file_carries_the_ship_designs_by_their_hull() {
+    let app = TestApp::with_production().await;
+    let panel = json!({
+        "focus_ids": ["Rhineland"],
+        "focus_designs": {"Rhineland": [
+            {"design": "s1", "kind": "ship", "name": "Z1", "chassis": "1936_Destroyer",
+             "modules": {"battery": "Light_Battery_I", "engine": "Light_Engine_II"}},
+        ]},
+        "focus_production": {"Rhineland": [
+            {"line": "l1", "equipment": "design:s1", "factories": 5},
+        ]},
+    });
+    let file = export(&app, panel.clone()).await.json();
+    assert_eq!(file["focus_designs"]["Rhineland"][0]["kind"], "ship");
+    assert_eq!(
+        file["focuses"][0]["designs"][0]["chassis"],
+        "1936 Destroyer"
+    );
+    assert_eq!(file["focuses"][0]["designs"][0]["cost"], "678.50");
+    assert_eq!(file["focuses"][0]["production"][0]["name"], "Z1");
+
+    let answer = app.post("/api/plans/import", file).await.json();
+    assert_eq!(answer["unknown_modules"], json!([]));
+    assert_eq!(
+        answer["plan"]["focus_designs"]["Rhineland"][0]["kind"],
+        "ship"
+    );
+
+    let text = app.post("/api/plans/export/text", panel).await;
+    assert!(text.body.contains(
+        "Conceptions : Z1 (1936 Destroyer : Light Battery I, Light Engine II) · coût 678.50"
+    ));
+}
+
+#[tokio::test]
 async fn an_aircraft_part_is_looked_up_in_the_aircraft_designer() {
     let app = TestApp::with_production().await;
     let mut file = a_file();

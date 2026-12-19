@@ -1,6 +1,7 @@
 use crate::domain::{
     AircraftDesigner, BuildingCatalog, Catalog, DoctrineCatalog, EquipmentCatalog,
-    GameEventCatalog, GermanStateCatalog, StaffCatalog, TankDesigner, TechnologyCatalog,
+    GameEventCatalog, GermanStateCatalog, ShipDesigner, StaffCatalog, TankDesigner,
+    TechnologyCatalog,
 };
 
 /// The catalogs a plan is drawn from and named by.
@@ -26,4 +27,6 @@ pub struct Catalogs {
     pub tank_designer: TankDesigner,
     /// The aircraft designer: the airframes and modules a design is made of.
     pub aircraft_designer: AircraftDesigner,
+    /// The ship designer: the hulls and modules a design is made of.
+    pub ship_designer: ShipDesigner,
 }

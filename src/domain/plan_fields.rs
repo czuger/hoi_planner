@@ -101,7 +101,7 @@ pub enum PlanFieldsError {
     )]
     DesignsNotDesigns,
     /// A design is made in a designer this app does not have.
-    #[error("Une conception est un char ou un avion, pas « {0} ».")]
+    #[error("Une conception est un char, un avion ou un navire, pas « {0} ».")]
     UnknownDesignKind(String),
     /// A design fills a slot its designer does not have.
     #[error("Une conception n'a pas d'emplacement « {0} ».")]

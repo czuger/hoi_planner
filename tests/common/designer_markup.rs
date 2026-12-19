@@ -1,4 +1,4 @@
-//! The few pieces of the saved Tank and Aircraft designer pages the parser tests need.
+//! The few pieces of the saved Tank, Aircraft and Ship designer pages the parser tests need.
 //!
 //! A section is an `<h3>` (or `<h2>`) headline; a chassis or module is a row of its table, its
 //! anchor on the `<tr>`, its prerequisites links to the research pages.
@@ -83,4 +83,22 @@ pub fn marked_row(name: &str, cells: &[&str]) -> String {
 pub fn frames(items: &[&str]) -> String {
     let items: String = items.iter().map(|i| format!("<li>{i}</li>")).collect();
     format!("<ul>{items}</ul>")
+}
+
+/// One row of a Ship designer hull table: its name cell says only `short` (`Early` under
+/// *Destroyer*), its full name being its picture's words.
+pub fn hull_row(name: &str, short: &str, cells: &[&str]) -> String {
+    let id = name.replace(' ', "_");
+    let cells: String = cells.iter().map(|c| format!("<td>{c}</td>")).collect();
+    format!(
+        "<tr><td><a href=\"/File:{id}.png\" class=\"image\" title=\"{name}\">\
+         <img alt=\"{name}\" src=\"/images/thumb/1/11/{id}.png/150px-{id}.png\"></a></td>\
+         <td><span id=\"{id}\"></span>{short} </td>{cells}</tr>"
+    )
+}
+
+/// A link to a hull or a class of hulls on the Ship designer page, as an *Eligible Hulls* item
+/// writes it.
+pub fn hull_link(anchor: &str, words: &str) -> String {
+    format!("<a href=\"#{anchor}\">{words}</a>")
 }

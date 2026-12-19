@@ -13,8 +13,9 @@ pub mod wiki_markup;
 
 use hoi4_planner::domain::{
     AirModule, AirSlot, AircraftDesigner, Airframe, Building, Doctrine, Equipment, EventKind,
-    Focus, FrameRule, GameEvent, GermanState, StaffMember, TankChassis, TankDesigner, TankModule,
-    TankSlot, TankUpgrade, Technology, UpgradeTier,
+    Focus, FrameRule, GameEvent, GermanState, Hull, HullRule, ShipDesigner, ShipModule,
+    StaffMember, TankChassis, TankDesigner, TankModule, TankSlot, TankUpgrade, Technology,
+    UpgradeTier,
 };
 
 pub const FOCUS_ID: &str = "Fortify_the_Vaterland";
@@ -340,6 +341,49 @@ pub fn aircraft_designer() -> AircraftDesigner {
         vec![
             module("1x_Engine_I", AirSlot::Engine, 12.0, 0),
             module("2x_Light_Machine_Gun", AirSlot::Weapon, 1.0, 1),
+        ],
+    )
+}
+
+/// A ship designer of one destroyer hull, an engine priced in percent and a gun.
+pub fn ship_designer() -> ShipDesigner {
+    let hull = Hull {
+        id: "1936_Destroyer".to_string(),
+        name: "1936 Destroyer".to_string(),
+        icon: format!("{WIKI}/images/2/26/Destroyer.png"),
+        icon_page: format!("{WIKI}/File:Destroyer.png"),
+        class: "Destroyer".to_string(),
+        cost: 500.0,
+        fixed_slots: 6,
+        custom_slots: 2,
+        requires: vec![vec!["1936_Destroyer".to_string()]],
+        position: 0,
+    };
+    let module = |id: &str, family: &str, cost: f64, cost_percent: f64, position: i64| ShipModule {
+        id: id.to_string(),
+        name: id.replace('_', " "),
+        alt_name: String::new(),
+        icon: String::new(),
+        icon_page: String::new(),
+        family: family.to_string(),
+        hulls: vec![HullRule {
+            class: "Destroyer".to_string(),
+            hull: String::new(),
+            except: Vec::new(),
+            without: Vec::new(),
+        }],
+        unique: String::new(),
+        cost,
+        cost_percent,
+        requires: Vec::new(),
+        special_project: String::new(),
+        position,
+    };
+    ShipDesigner::new(
+        vec![hull],
+        vec![
+            module("Light_Engine_II", "Engine", 0.0, 15.0, 0),
+            module("Light_Battery_I", "Rapid_Fire_Guns", 90.0, 0.0, 1),
         ],
     )
 }

@@ -91,6 +91,12 @@ async fn dispatch(args: impl IntoIterator<Item = String>) -> Result<(), AppError
                 counts.air_modules,
                 files.aircraft_designer_json.display()
             );
+            println!(
+                "{} coques et {} modules de navire -> {}",
+                counts.hulls,
+                counts.ship_modules,
+                files.ship_designer_json.display()
+            );
             if !counts.unknown.is_empty() {
                 println!("Prérequis sans technologie : {}", counts.unknown.join(", "));
             }

@@ -449,6 +449,7 @@ mod tests {
             states: states(),
             tank_designer: Default::default(),
             aircraft_designer: Default::default(),
+            ship_designer: Default::default(),
         };
         plan_text(&PlanFile::new(
             name.map(ToString::to_string),

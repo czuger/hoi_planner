@@ -64,6 +64,8 @@ pub struct PlannerPage {
     /// The aircraft designer as JSON, its airframes and modules, which the design screen draws
     /// from.
     pub aircraft_designer_json: String,
+    /// The ship designer as JSON, its hulls and modules, which the design screen draws from.
+    pub ship_designer_json: String,
     /// The production catalog.
     pub equipment_rows: Vec<EquipmentRow>,
     /// What civilian factories can build, in page order.
@@ -127,6 +129,7 @@ impl PlannerPage {
             designer_rows: staff_rows(designers)?,
             tank_designer_json: serde_json::to_string(&catalogs.tank_designer)?,
             aircraft_designer_json: serde_json::to_string(&catalogs.aircraft_designer)?,
+            ship_designer_json: serde_json::to_string(&catalogs.ship_designer)?,
             equipment_rows: equipment_rows(catalogs.equipment.entries().to_vec()),
             buildings: catalogs.buildings.entries().to_vec(),
             states: catalogs.states.entries().to_vec(),

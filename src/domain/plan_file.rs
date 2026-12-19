@@ -14,7 +14,7 @@ pub const FILE_FORMAT: &str = "hoi4-planner-plan";
 
 /// What a future change to these fields would raise, so that an older planner refuses a file
 /// it would misread.
-pub const VERSION: u64 = 11;
+pub const VERSION: u64 = 12;
 
 /// The plan fields of a file; the rest of it is the envelope and the readable echo.
 const PLAN_KEYS: [&str; 15] = [

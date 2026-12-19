@@ -1,4 +1,4 @@
-//! `focus_designs` out of a posted body: the tank and aircraft designs of a plan.
+//! `focus_designs` out of a posted body: the tank, aircraft and ship designs of a plan.
 
 use std::collections::BTreeMap;
 
@@ -72,6 +72,7 @@ fn kind(value: Option<&Value>) -> Result<DesignKind, PlanFieldsError> {
         Some(Value::String(kind)) => match kind.as_str() {
             "tank" => Ok(DesignKind::Tank),
             "aircraft" => Ok(DesignKind::Aircraft),
+            "ship" => Ok(DesignKind::Ship),
             _ => Err(PlanFieldsError::UnknownDesignKind(kind.clone())),
         },
         Some(_) => Err(PlanFieldsError::DesignsNotDesigns),
@@ -182,8 +183,26 @@ mod tests {
             Err(PlanFieldsError::UnknownDesignSlot("turret".to_string()))
         );
         assert_eq!(
-            read(json!({"A": [{"design": "s1", "kind": "ship", "chassis": "C"}]})),
-            Err(PlanFieldsError::UnknownDesignKind("ship".to_string()))
+            read(json!({"A": [{"design": "b1", "kind": "boat", "chassis": "C"}]})),
+            Err(PlanFieldsError::UnknownDesignKind("boat".to_string()))
+        );
+    }
+
+    #[test]
+    fn a_ship_keys_its_modules_by_the_ship_slots() {
+        let designs = read(json!({"A": [
+            {"design": "s1", "kind": "ship", "chassis": "1936_Destroyer",
+             "modules": {"battery": "Light_Battery_I", "custom_2": "Depth_Charges_I"}},
+        ]}))
+        .unwrap();
+        assert_eq!(designs["A"][0].kind, DesignKind::Ship);
+        assert_eq!(designs["A"][0].modules["custom_2"], "Depth_Charges_I");
+        assert_eq!(
+            read(
+                json!({"A": [{"design": "s1", "kind": "ship", "chassis": "C",
+                "modules": {"weapon_1": "M"}}]})
+            ),
+            Err(PlanFieldsError::UnknownDesignSlot("weapon_1".to_string()))
         );
     }
 

@@ -1,15 +1,15 @@
-/* Designs: tanks and aircraft, what they are made of, what they cost, and why one warns.
+/* Designs: tanks, aircraft and ships, what they are made of, what they cost, and why one warns.
  *
  * `app.js` calls `Planner.designPane(ctx)` once and hands the result to production as
  * `ctx.designs`. A plan keeps, on each focus, the designs made on it (`ctx.state.designs`,
  * {focus id: [{design, kind, name, chassis, modules, engine_level, armor_level}]}), `kind` left
- * out for a tank and `aircraft` for an aircraft, whose `chassis` is its airframe, `modules` keyed
- * by slot. A design takes the date of its focus: its frame, modules and upgrade levels must be
+ * out for a tank, `aircraft` for an aircraft, whose `chassis` is its airframe, and `ship` for a
+ * ship, whose `chassis` is its hull, `modules` keyed by slot. A design takes the date of its focus: its frame, modules and upgrade levels must be
  * researched by then (planned on that line or an earlier one, or owned from the start:
  * `ctx.technologies`), or it warns. A production line builds it under the id `design:<id>`, from
  * its focus on.
  *
- * What differs between the two designers (slots, fit rules, upgrades, cost) is in
+ * What differs between the three designers (slots, fit rules, upgrades, cost) is in
  * `design_kinds.js`. Nothing here checks a design against the game beyond what fits where.
  */
 
@@ -40,7 +40,7 @@ window.Planner.designPane = function (ctx) {
 
   var kinds = Planner.designKinds({ met: met, researchWhy: researchWhy });
 
-  function kindOf(design) { return kinds[design.kind === "aircraft" ? "aircraft" : "tank"]; }
+  function kindOf(design) { return kinds[design.kind] || kinds.tank; }
 
   function slotOf(design, key) {
     return kindOf(design).slots(design).filter(function (s) { return s.key === key; })[0] || null;
@@ -74,8 +74,8 @@ window.Planner.designPane = function (ctx) {
     var kind = kindOf(design);
     var slot = slotOf(design, key);
     if (!kind.moduleById[module.id]) return "Module absent de ce catalogue";
-    if (!slot) return "Emplacement absent de ce " + kind.frameNoun.toLowerCase();
-    if (module.slot !== slot.slot) return "Pas pour cet emplacement";
+    if (!slot) return "Emplacement absent de " + kind.thisFrame;
+    if (!kind.takes(module, slot)) return "Pas pour cet emplacement";
     return kind.repeatWhy(module, key, design) || kind.fitWhy(module, key, design) ||
       researchWhy(module.requires, researched);
   }
@@ -182,8 +182,9 @@ window.Planner.designPane = function (ctx) {
     var designId = equipmentId.slice(PREFIX.length);
     var found = find(designId);
     if (!found) {
+      var lost = kinds[{ a: "aircraft", s: "ship" }[designId.charAt(0)]] || kinds.tank;
       return { id: equipmentId, name: "Conception supprimée", icon: "", technology: null,
-               domain: /^a\d+$/.test(designId) ? "Aviation" : "Blindés", cost: "", naval: false, design: designId };
+               domain: lost.domain, cost: "", naval: lost.naval, design: designId };
     }
     return {
       id: equipmentId,
@@ -192,7 +193,7 @@ window.Planner.designPane = function (ctx) {
       technology: null,
       domain: kindOf(found.design).domain,
       cost: costText(found.design),
-      naval: false,
+      naval: kindOf(found.design).naval,
       design: designId
     };
   }
@@ -221,8 +222,7 @@ window.Planner.designPane = function (ctx) {
   /* One stored design, kept to what a design of its kind is made of; null if it is none. */
   function loaded(d) {
     if (!d || typeof d.design !== "string" || typeof d.chassis !== "string") return null;
-    var aircraft = d.kind === "aircraft";
-    var kind = kinds[aircraft ? "aircraft" : "tank"];
+    var kind = kindOf(d);
     var modules = {};
     Object.keys(d.modules || {}).forEach(function (key) {
       if (kind.keys.indexOf(key) !== -1 && typeof d.modules[key] === "string") modules[key] = d.modules[key];
@@ -235,7 +235,7 @@ window.Planner.designPane = function (ctx) {
       engine_level: Math.max(0, Math.min(MAX_LEVEL, parseInt(d.engine_level, 10) || 0)),
       armor_level: Math.max(0, Math.min(MAX_LEVEL, parseInt(d.armor_level, 10) || 0))
     };
-    if (aircraft) design.kind = "aircraft";
+    if (kind.name !== "tank") design.kind = kind.name;
     return design;
   }
 
@@ -274,8 +274,10 @@ window.Planner.designPane = function (ctx) {
     costText: costText,
     reasons: reasons,
     chassisOf: chassisOf,
-    /* The designer a production tab offers designs of: `tank`, `aircraft`, or null. */
-    kindForTab: function (tab) { return tab === "armor" ? "tank" : tab === "air" ? "aircraft" : null; },
+    /* The designer a production tab offers designs of: `tank`, `aircraft`, `ship`, or null. */
+    kindForTab: function (tab) { return { armor: "tank", air: "aircraft", naval: "ship" }[tab] || null; },
+    /* The word for a design of `kind`: char, avion, navire. */
+    nounOf: function (kind) { return (kinds[kind] || kinds.tank).noun; },
     /* Makes a design of `kind` on `focusId` and opens it. */
     create: function (focusId, kind) {
       var id = add(focusId, kind);

@@ -5,7 +5,7 @@ use serde_json::{Map, Value};
 use thiserror::Error;
 
 use crate::domain::{
-    Catalogs, ConstructionProject, EchoRow, PlanFields, ProductionLine, TankDesign, parse_start,
+    Catalogs, ConstructionProject, Design, EchoRow, PlanFields, ProductionLine, parse_start,
     schedule, snapshot_changes,
 };
 
@@ -14,7 +14,7 @@ pub const FILE_FORMAT: &str = "hoi4-planner-plan";
 
 /// What a future change to these fields would raise, so that an older planner refuses a file
 /// it would misread.
-pub const VERSION: u64 = 10;
+pub const VERSION: u64 = 11;
 
 /// The plan fields of a file; the rest of it is the envelope and the readable echo.
 const PLAN_KEYS: [&str; 15] = [
@@ -88,7 +88,7 @@ pub struct PlanFile {
     /// `{focus id: [construction projects]}`, each as it stands from the focus's date.
     pub focus_construction: BTreeMap<String, Vec<ConstructionProject>>,
     /// `{focus id: [tank designs]}`.
-    pub focus_designs: BTreeMap<String, Vec<TankDesign>>,
+    pub focus_designs: BTreeMap<String, Vec<Design>>,
     /// `{focus id: [doctrine ids]}`.
     pub focus_doctrines: BTreeMap<String, Vec<String>>,
     /// `{focus id: [event or decision ids]}`.

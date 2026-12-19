@@ -5,9 +5,9 @@ use std::collections::BTreeMap;
 use serde::Serialize;
 
 use crate::domain::{
-    BuildingCatalog, Catalogs, ConstructionChange, DoctrineCatalog, EquipmentCatalog, EventKind,
-    GameEventCatalog, GermanStateCatalog, PlanFields, ProductionChange, ScheduleRow, StaffCatalog,
-    TankDesign, TankDesigner, TechnologyCatalog, design_of,
+    BuildingCatalog, Catalogs, ConstructionChange, Design, DesignKind, DoctrineCatalog,
+    EquipmentCatalog, EventKind, GameEventCatalog, GermanStateCatalog, PlanFields,
+    ProductionChange, ScheduleRow, StaffCatalog, TechnologyCatalog, design_of,
 };
 
 /// One focus as the file spells it out for whoever opens it.
@@ -70,7 +70,7 @@ impl EchoRow {
             ),
             staff: echo_staff(fields.focus_staff.get(id), &catalogs.staff),
             comments: fields.focus_comments.get(id).cloned().unwrap_or_default(),
-            designs: echo_designs(fields.focus_designs.get(id), &catalogs.tank_designer),
+            designs: echo_designs(fields.focus_designs.get(id), catalogs),
             production: echo_production(
                 production,
                 &ItemNames::new(fields, catalogs),
@@ -97,11 +97,14 @@ impl EchoRow {
 pub struct EchoDesign {
     /// The design's id in the plan, which a production line names as `design:<id>`.
     pub design: String,
+    /// The designer it is made in, a tank when unsaid.
+    #[serde(skip_serializing_if = "DesignKind::is_tank")]
+    pub kind: DesignKind,
     /// The name given to it, or its chassis's when it has none.
     pub name: String,
-    /// The chassis's id.
+    /// The chassis's id, or the airframe's.
     pub chassis_id: String,
-    /// The chassis's name.
+    /// The chassis's name, or the airframe's.
     pub chassis: String,
     /// The modules' names, in the order of the designer's slots.
     pub modules: Vec<String>,
@@ -308,39 +311,46 @@ fn echo_technologies(
         .collect()
 }
 
-/// A focus's tank designs by name, with what they cost; a chassis or module the designer has
-/// lost is named from its id.
-fn echo_designs(attached: Option<&Vec<TankDesign>>, designer: &TankDesigner) -> Vec<EchoDesign> {
+/// A focus's designs by name, with what they cost; a chassis, airframe or module the designer
+/// has lost is named from its id.
+fn echo_designs(attached: Option<&Vec<Design>>, catalogs: &Catalogs) -> Vec<EchoDesign> {
     attached
         .into_iter()
         .flatten()
         .map(|design| {
-            let chassis = designer
-                .chassis(&design.chassis)
-                .map_or_else(|| design.chassis.replace('_', " "), |c| c.name.clone());
+            let chassis = frame_name(design, catalogs);
             EchoDesign {
                 design: design.design.clone(),
+                kind: design.kind,
                 name: design_name(design, &chassis),
-                modules: crate::domain::DESIGN_SLOTS
+                modules: design
+                    .kind
+                    .slots()
                     .iter()
                     .filter_map(|slot| design.modules.get(*slot))
                     .map(|id| {
-                        designer
-                            .module(id)
-                            .map_or_else(|| id.replace('_', " "), |m| m.name.clone())
+                        catalogs
+                            .module_name(design, id)
+                            .map_or_else(|| id.replace('_', " "), str::to_string)
                     })
                     .collect(),
                 chassis,
                 chassis_id: design.chassis.clone(),
                 engine_level: design.engine_level,
                 armor_level: design.armor_level,
-                cost: format!("{:.2}", designer.cost(design)),
+                cost: format!("{:.2}", catalogs.design_cost(design)),
             }
         })
         .collect()
 }
 
-fn design_name(design: &TankDesign, chassis: &str) -> String {
+fn frame_name(design: &Design, catalogs: &Catalogs) -> String {
+    catalogs
+        .frame_name(design)
+        .map_or_else(|| design.chassis.replace('_', " "), str::to_string)
+}
+
+fn design_name(design: &Design, chassis: &str) -> String {
     let name = design.name.trim();
     if name.is_empty() {
         chassis.to_string()
@@ -357,15 +367,12 @@ struct ItemNames<'a> {
 
 impl<'a> ItemNames<'a> {
     fn new(fields: &'a PlanFields, catalogs: &'a Catalogs) -> ItemNames<'a> {
-        let designer = &catalogs.tank_designer;
         let designs = fields
             .focus_designs
             .values()
             .flatten()
             .map(|design| {
-                let chassis = designer
-                    .chassis(&design.chassis)
-                    .map_or_else(|| design.chassis.replace('_', " "), |c| c.name.clone());
+                let chassis = frame_name(design, catalogs);
                 (design.design.as_str(), design_name(design, &chassis))
             })
             .collect();

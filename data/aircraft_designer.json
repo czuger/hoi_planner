@@ -1,0 +1,2683 @@
+{
+  "airframes": [
+    {
+      "id": "Inter-war_Small_Airframe",
+      "name": "Inter-war Small Airframe",
+      "icon": "https://hoi4.paradoxwikis.com/images/d/d2/Light_plane_4.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Light_plane_4.png",
+      "size": "Small",
+      "cost": 4.0,
+      "weight": 3.0,
+      "weapon_slots": 2,
+      "special_slots": 3,
+      "requires": [
+        [
+          "Inter-War_Small_Airframe"
+        ]
+      ],
+      "position": 0
+    },
+    {
+      "id": "Basic_Small_Airframe",
+      "name": "Basic Small Airframe",
+      "icon": "https://hoi4.paradoxwikis.com/images/6/64/Light_plane_3.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Light_plane_3.png",
+      "size": "Small",
+      "cost": 5.0,
+      "weight": 4.0,
+      "weapon_slots": 2,
+      "special_slots": 3,
+      "requires": [
+        [
+          "Basic_Small_Airframe"
+        ]
+      ],
+      "position": 1
+    },
+    {
+      "id": "Improved_Small_Airframe",
+      "name": "Improved Small Airframe",
+      "icon": "https://hoi4.paradoxwikis.com/images/c/c0/Light_plane_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Light_plane_2.png",
+      "size": "Small",
+      "cost": 6.0,
+      "weight": 5.0,
+      "weapon_slots": 3,
+      "special_slots": 4,
+      "requires": [
+        [
+          "Improved_Small_Airframe"
+        ]
+      ],
+      "position": 2
+    },
+    {
+      "id": "Advanced_Small_Airframe",
+      "name": "Advanced Small Airframe",
+      "icon": "https://hoi4.paradoxwikis.com/images/f/f5/Light_plane_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Light_plane_1.png",
+      "size": "Small",
+      "cost": 7.0,
+      "weight": 6.0,
+      "weapon_slots": 4,
+      "special_slots": 5,
+      "requires": [
+        [
+          "Advanced_Small_Airframe"
+        ]
+      ],
+      "position": 3
+    },
+    {
+      "id": "Modern_Small_Airframe",
+      "name": "Modern Small Airframe",
+      "icon": "https://hoi4.paradoxwikis.com/images/6/67/Jet_plane_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Jet_plane_1.png",
+      "size": "Small",
+      "cost": 10.0,
+      "weight": 6.0,
+      "weapon_slots": 4,
+      "special_slots": 5,
+      "requires": [
+        [
+          "Modern_Small_Airframe"
+        ]
+      ],
+      "position": 4
+    },
+    {
+      "id": "Supersonic_Small_Airframe",
+      "name": "Supersonic Small Airframe",
+      "icon": "https://hoi4.paradoxwikis.com/images/a/a8/Supersonic_jet_plane.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Supersonic_jet_plane.png",
+      "size": "Small",
+      "supersonic": true,
+      "cost": 14.0,
+      "weight": 5.0,
+      "weapon_slots": 5,
+      "special_slots": 5,
+      "special_project": "Supersonic Jet",
+      "position": 5
+    },
+    {
+      "id": "Inter-war_Carrier_Airframe",
+      "name": "Inter-war Carrier Airframe",
+      "icon": "https://hoi4.paradoxwikis.com/images/d/d2/Light_plane_4.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Light_plane_4.png",
+      "size": "Small",
+      "carrier": true,
+      "cost": 6.0,
+      "weight": 4.0,
+      "weapon_slots": 2,
+      "special_slots": 3,
+      "requires": [
+        [
+          "Inter-War_Small_Airframe"
+        ]
+      ],
+      "position": 6
+    },
+    {
+      "id": "Basic_Carrier_Airframe",
+      "name": "Basic Carrier Airframe",
+      "icon": "https://hoi4.paradoxwikis.com/images/6/64/Light_plane_3.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Light_plane_3.png",
+      "size": "Small",
+      "carrier": true,
+      "cost": 8.5,
+      "weight": 5.0,
+      "weapon_slots": 2,
+      "special_slots": 3,
+      "requires": [
+        [
+          "Basic_Small_Airframe"
+        ]
+      ],
+      "position": 7
+    },
+    {
+      "id": "Improved_Carrier_Airframe",
+      "name": "Improved Carrier Airframe",
+      "icon": "https://hoi4.paradoxwikis.com/images/c/c0/Light_plane_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Light_plane_2.png",
+      "size": "Small",
+      "carrier": true,
+      "cost": 9.5,
+      "weight": 6.0,
+      "weapon_slots": 3,
+      "special_slots": 4,
+      "requires": [
+        [
+          "Improved_Small_Airframe"
+        ]
+      ],
+      "position": 8
+    },
+    {
+      "id": "Advanced_Carrier_Airframe",
+      "name": "Advanced Carrier Airframe",
+      "icon": "https://hoi4.paradoxwikis.com/images/f/f5/Light_plane_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Light_plane_1.png",
+      "size": "Small",
+      "carrier": true,
+      "cost": 11.0,
+      "weight": 6.0,
+      "weapon_slots": 4,
+      "special_slots": 5,
+      "requires": [
+        [
+          "Advanced_Small_Airframe"
+        ]
+      ],
+      "position": 9
+    },
+    {
+      "id": "Modern_Carrier_Airframe",
+      "name": "Modern Carrier Airframe",
+      "icon": "https://hoi4.paradoxwikis.com/images/6/67/Jet_plane_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Jet_plane_1.png",
+      "size": "Small",
+      "carrier": true,
+      "cost": 14.5,
+      "weight": 6.0,
+      "weapon_slots": 4,
+      "special_slots": 5,
+      "requires": [
+        [
+          "Modern_Small_Airframe"
+        ]
+      ],
+      "position": 10
+    },
+    {
+      "id": "Inter-war_Medium_Airframe",
+      "name": "Inter-war Medium Airframe",
+      "icon": "https://hoi4.paradoxwikis.com/images/1/1a/Medium_plane_5.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Medium_plane_5.png",
+      "size": "Medium",
+      "cost": 6.0,
+      "weight": 8.0,
+      "weapon_slots": 4,
+      "special_slots": 5,
+      "requires": [
+        [
+          "Inter-War_Medium_Airframe"
+        ]
+      ],
+      "position": 11
+    },
+    {
+      "id": "Basic_Medium_Airframe",
+      "name": "Basic Medium Airframe",
+      "icon": "https://hoi4.paradoxwikis.com/images/8/88/Medium_plane_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Medium_plane_1.png",
+      "size": "Medium",
+      "cost": 8.0,
+      "weight": 8.0,
+      "weapon_slots": 4,
+      "special_slots": 5,
+      "requires": [
+        [
+          "Basic_Medium_Airframe"
+        ]
+      ],
+      "position": 12
+    },
+    {
+      "id": "Improved_Medium_Airframe",
+      "name": "Improved Medium Airframe",
+      "icon": "https://hoi4.paradoxwikis.com/images/2/23/Medium_plane_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Medium_plane_2.png",
+      "size": "Medium",
+      "cost": 10.0,
+      "weight": 12.0,
+      "weapon_slots": 4,
+      "special_slots": 6,
+      "requires": [
+        [
+          "Improved_Medium_Airframe"
+        ]
+      ],
+      "position": 13
+    },
+    {
+      "id": "Advanced_Medium_Airframe",
+      "name": "Advanced Medium Airframe",
+      "icon": "https://hoi4.paradoxwikis.com/images/5/5b/Medium_plane_3.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Medium_plane_3.png",
+      "size": "Medium",
+      "cost": 13.0,
+      "weight": 14.0,
+      "weapon_slots": 5,
+      "special_slots": 6,
+      "requires": [
+        [
+          "Advanced_Medium_Airframe"
+        ]
+      ],
+      "position": 14
+    },
+    {
+      "id": "Modern_Medium_Airframe",
+      "name": "Modern Medium Airframe",
+      "icon": "https://hoi4.paradoxwikis.com/images/e/ef/Medium_plane_4.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Medium_plane_4.png",
+      "size": "Medium",
+      "cost": 14.0,
+      "weight": 16.0,
+      "weapon_slots": 5,
+      "special_slots": 6,
+      "requires": [
+        [
+          "Modern_Medium_Airframe"
+        ]
+      ],
+      "position": 15
+    },
+    {
+      "id": "Inter-war_Large_Airframe",
+      "name": "Inter-war Large Airframe",
+      "icon": "https://hoi4.paradoxwikis.com/images/c/cf/FRA_strategic_bomber1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:FRA_strategic_bomber1.png",
+      "size": "Large",
+      "cost": 16.0,
+      "weight": 16.0,
+      "weapon_slots": 4,
+      "special_slots": 6,
+      "requires": [
+        [
+          "Inter-War_Large_Airframe"
+        ]
+      ],
+      "position": 16
+    },
+    {
+      "id": "Basic_Large_Airframe",
+      "name": "Basic Large Airframe",
+      "icon": "https://hoi4.paradoxwikis.com/images/2/2b/Heavy_plane_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Heavy_plane_1.png",
+      "size": "Large",
+      "cost": 18.0,
+      "weight": 18.0,
+      "weapon_slots": 4,
+      "special_slots": 6,
+      "requires": [
+        [
+          "Basic_Large_Airframe"
+        ]
+      ],
+      "position": 17
+    },
+    {
+      "id": "Improved_Large_Airframe",
+      "name": "Improved Large Airframe",
+      "icon": "https://hoi4.paradoxwikis.com/images/3/37/Heavy_plane_3.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Heavy_plane_3.png",
+      "size": "Large",
+      "cost": 20.0,
+      "weight": 20.0,
+      "weapon_slots": 5,
+      "special_slots": 7,
+      "requires": [
+        [
+          "Improved_Large_Airframe"
+        ]
+      ],
+      "position": 18
+    },
+    {
+      "id": "Advanced_Large_Airframe",
+      "name": "Advanced Large Airframe",
+      "icon": "https://hoi4.paradoxwikis.com/images/8/83/Heavy_plane_4.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Heavy_plane_4.png",
+      "size": "Large",
+      "cost": 22.0,
+      "weight": 22.0,
+      "weapon_slots": 5,
+      "special_slots": 7,
+      "requires": [
+        [
+          "Advanced_Large_Airframe"
+        ]
+      ],
+      "position": 19
+    },
+    {
+      "id": "Modern_Large_Airframe",
+      "name": "Modern Large Airframe",
+      "icon": "https://hoi4.paradoxwikis.com/images/d/de/Heavy_plane_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Heavy_plane_2.png",
+      "size": "Large",
+      "cost": 23.0,
+      "weight": 24.0,
+      "weapon_slots": 5,
+      "special_slots": 7,
+      "requires": [
+        [
+          "Modern_Large_Airframe"
+        ]
+      ],
+      "position": 20
+    }
+  ],
+  "modules": [
+    {
+      "id": "1x_Engine_I",
+      "name": "1x Engine I",
+      "icon": "https://hoi4.paradoxwikis.com/images/9/9a/Airplane_engine_1_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_engine_1_1.png",
+      "slot": "engine",
+      "family": "Engine_modules",
+      "frames": [
+        {
+          "size": "Small",
+          "except": "supersonic"
+        }
+      ],
+      "cost": 12.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 11.0,
+      "requires": [
+        [
+          "Engines_I"
+        ]
+      ],
+      "position": 0
+    },
+    {
+      "id": "1x_Engine_II",
+      "name": "1x Engine II",
+      "icon": "https://hoi4.paradoxwikis.com/images/4/44/Airplane_engine_2_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_engine_2_1.png",
+      "slot": "engine",
+      "family": "Engine_modules",
+      "frames": [
+        {
+          "size": "Small",
+          "except": "supersonic"
+        }
+      ],
+      "cost": 14.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 16.0,
+      "requires": [
+        [
+          "Engines_II"
+        ]
+      ],
+      "position": 1
+    },
+    {
+      "id": "1x_Engine_III",
+      "name": "1x Engine III",
+      "icon": "https://hoi4.paradoxwikis.com/images/b/be/Airplane_engine_3_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_engine_3_1.png",
+      "slot": "engine",
+      "family": "Engine_modules",
+      "frames": [
+        {
+          "size": "Small",
+          "except": "supersonic"
+        }
+      ],
+      "cost": 16.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 25.0,
+      "requires": [
+        [
+          "Engines_III"
+        ]
+      ],
+      "position": 2
+    },
+    {
+      "id": "1x_Engine_IV",
+      "name": "1x Engine IV",
+      "icon": "https://hoi4.paradoxwikis.com/images/4/48/Airplane_engine_4_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_engine_4_1.png",
+      "slot": "engine",
+      "family": "Engine_modules",
+      "frames": [
+        {
+          "size": "Small",
+          "except": "supersonic"
+        }
+      ],
+      "cost": 18.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 30.0,
+      "requires": [
+        [
+          "Engines_IV"
+        ]
+      ],
+      "position": 3
+    },
+    {
+      "id": "2x_Engine_I",
+      "name": "2x Engine I",
+      "icon": "https://hoi4.paradoxwikis.com/images/a/ac/Airplane_engine_1_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_engine_1_2.png",
+      "slot": "engine",
+      "family": "Engine_modules",
+      "frames": [
+        {
+          "size": "Small",
+          "except": "supersonic"
+        },
+        {
+          "size": "Medium"
+        }
+      ],
+      "cost": 24.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 19.0,
+      "requires": [
+        [
+          "Engines_I"
+        ]
+      ],
+      "position": 4
+    },
+    {
+      "id": "2x_Engine_II",
+      "name": "2x Engine II",
+      "icon": "https://hoi4.paradoxwikis.com/images/5/59/Airplane_engine_2_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_engine_2_2.png",
+      "slot": "engine",
+      "family": "Engine_modules",
+      "frames": [
+        {
+          "size": "Small",
+          "except": "supersonic"
+        },
+        {
+          "size": "Medium"
+        }
+      ],
+      "cost": 28.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 25.0,
+      "requires": [
+        [
+          "Engines_II"
+        ]
+      ],
+      "position": 5
+    },
+    {
+      "id": "2x_Engine_III",
+      "name": "2x Engine III",
+      "icon": "https://hoi4.paradoxwikis.com/images/8/83/Airplane_engine_3_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_engine_3_2.png",
+      "slot": "engine",
+      "family": "Engine_modules",
+      "frames": [
+        {
+          "size": "Small",
+          "except": "supersonic"
+        },
+        {
+          "size": "Medium"
+        }
+      ],
+      "cost": 32.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 38.0,
+      "requires": [
+        [
+          "Engines_III"
+        ]
+      ],
+      "position": 6
+    },
+    {
+      "id": "2x_Engine_IV",
+      "name": "2x Engine IV",
+      "icon": "https://hoi4.paradoxwikis.com/images/5/52/Airplane_engine_4_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_engine_4_2.png",
+      "slot": "engine",
+      "family": "Engine_modules",
+      "frames": [
+        {
+          "size": "Small",
+          "except": "supersonic"
+        },
+        {
+          "size": "Medium"
+        }
+      ],
+      "cost": 36.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 45.0,
+      "requires": [
+        [
+          "Engines_IV"
+        ]
+      ],
+      "position": 7
+    },
+    {
+      "id": "3x_Engine_I",
+      "name": "3x Engine I",
+      "icon": "https://hoi4.paradoxwikis.com/images/2/23/Airplane_engine_1_3.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_engine_1_3.png",
+      "slot": "engine",
+      "family": "Engine_modules",
+      "frames": [
+        {
+          "size": "Medium"
+        }
+      ],
+      "cost": 36.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 23.0,
+      "requires": [
+        [
+          "Engines_I"
+        ]
+      ],
+      "position": 8
+    },
+    {
+      "id": "3x_Engine_II",
+      "name": "3x Engine II",
+      "icon": "https://hoi4.paradoxwikis.com/images/6/6b/Airplane_engine_2_3.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_engine_2_3.png",
+      "slot": "engine",
+      "family": "Engine_modules",
+      "frames": [
+        {
+          "size": "Medium"
+        }
+      ],
+      "cost": 42.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 32.0,
+      "requires": [
+        [
+          "Engines_II"
+        ]
+      ],
+      "position": 9
+    },
+    {
+      "id": "3x_Engine_III",
+      "name": "3x Engine III",
+      "icon": "https://hoi4.paradoxwikis.com/images/c/c6/Airplane_engine_3_3.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_engine_3_3.png",
+      "slot": "engine",
+      "family": "Engine_modules",
+      "frames": [
+        {
+          "size": "Medium"
+        }
+      ],
+      "cost": 48.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 51.0,
+      "requires": [
+        [
+          "Engines_III"
+        ]
+      ],
+      "position": 10
+    },
+    {
+      "id": "3x_Engine_IV",
+      "name": "3x Engine IV",
+      "icon": "https://hoi4.paradoxwikis.com/images/c/c9/Airplane_engine_4_3.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_engine_4_3.png",
+      "slot": "engine",
+      "family": "Engine_modules",
+      "frames": [
+        {
+          "size": "Medium"
+        }
+      ],
+      "cost": 54.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 60.0,
+      "requires": [
+        [
+          "Engines_IV"
+        ]
+      ],
+      "position": 11
+    },
+    {
+      "id": "4x_Engine_I",
+      "name": "4x Engine I",
+      "icon": "https://hoi4.paradoxwikis.com/images/c/c6/Airplane_engine_1_4.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_engine_1_4.png",
+      "slot": "engine",
+      "family": "Engine_modules",
+      "frames": [
+        {
+          "size": "Medium"
+        },
+        {
+          "size": "Large"
+        }
+      ],
+      "cost": 48.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 32.0,
+      "requires": [
+        [
+          "Engines_I"
+        ]
+      ],
+      "position": 12
+    },
+    {
+      "id": "4x_Engine_II",
+      "name": "4x Engine II",
+      "icon": "https://hoi4.paradoxwikis.com/images/7/7e/Airplane_engine_2_4.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_engine_2_4.png",
+      "slot": "engine",
+      "family": "Engine_modules",
+      "frames": [
+        {
+          "size": "Medium"
+        },
+        {
+          "size": "Large"
+        }
+      ],
+      "cost": 56.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 40.0,
+      "requires": [
+        [
+          "Engines_II"
+        ]
+      ],
+      "position": 13
+    },
+    {
+      "id": "4x_Engine_III",
+      "name": "4x Engine III",
+      "icon": "https://hoi4.paradoxwikis.com/images/4/44/Airplane_engine_3_4.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_engine_3_4.png",
+      "slot": "engine",
+      "family": "Engine_modules",
+      "frames": [
+        {
+          "size": "Medium"
+        },
+        {
+          "size": "Large"
+        }
+      ],
+      "cost": 64.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 64.0,
+      "requires": [
+        [
+          "Engines_III"
+        ]
+      ],
+      "position": 14
+    },
+    {
+      "id": "4x_Engine_IV",
+      "name": "4x Engine IV",
+      "icon": "https://hoi4.paradoxwikis.com/images/7/77/Airplane_engine_4_4.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_engine_4_4.png",
+      "slot": "engine",
+      "family": "Engine_modules",
+      "frames": [
+        {
+          "size": "Medium"
+        },
+        {
+          "size": "Large"
+        }
+      ],
+      "cost": 72.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 75.0,
+      "requires": [
+        [
+          "Engines_IV"
+        ]
+      ],
+      "position": 15
+    },
+    {
+      "id": "6x_Engine_I",
+      "name": "6x Engine I",
+      "icon": "https://hoi4.paradoxwikis.com/images/7/71/Airplane_engine_1_6.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_engine_1_6.png",
+      "slot": "engine",
+      "family": "Engine_modules",
+      "frames": [
+        {
+          "size": "Large"
+        }
+      ],
+      "cost": 68.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 41.0,
+      "requires": [
+        [
+          "Engines_I"
+        ]
+      ],
+      "position": 16
+    },
+    {
+      "id": "6x_Engine_II",
+      "name": "6x Engine II",
+      "icon": "https://hoi4.paradoxwikis.com/images/3/31/Airplane_engine_2_6.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_engine_2_6.png",
+      "slot": "engine",
+      "family": "Engine_modules",
+      "frames": [
+        {
+          "size": "Large"
+        }
+      ],
+      "cost": 80.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 56.0,
+      "requires": [
+        [
+          "Engines_II"
+        ]
+      ],
+      "position": 17
+    },
+    {
+      "id": "6x_Engine_III",
+      "name": "6x Engine III",
+      "icon": "https://hoi4.paradoxwikis.com/images/1/15/Airplane_engine_3_6.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_engine_3_6.png",
+      "slot": "engine",
+      "family": "Engine_modules",
+      "frames": [
+        {
+          "size": "Large"
+        }
+      ],
+      "cost": 92.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 90.0,
+      "requires": [
+        [
+          "Engines_III"
+        ]
+      ],
+      "position": 18
+    },
+    {
+      "id": "6x_Engine_IV",
+      "name": "6x Engine IV",
+      "icon": "https://hoi4.paradoxwikis.com/images/2/2b/Airplane_engine_4_6.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_engine_4_6.png",
+      "slot": "engine",
+      "family": "Engine_modules",
+      "frames": [
+        {
+          "size": "Large"
+        }
+      ],
+      "cost": 108.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 105.0,
+      "requires": [
+        [
+          "Engines_IV"
+        ]
+      ],
+      "position": 19
+    },
+    {
+      "id": "1x_Jet_Engine",
+      "name": "1x Jet Engine",
+      "icon": "https://hoi4.paradoxwikis.com/images/c/c4/Airplane_jet_engine_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_jet_engine_1.png",
+      "slot": "engine",
+      "family": "Engine_modules",
+      "frames": [
+        {
+          "size": "Small"
+        }
+      ],
+      "cost": 14.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 25.0,
+      "special_project": "Jet Engine",
+      "position": 20
+    },
+    {
+      "id": "1x_Axial_Jet_Engine",
+      "name": "1x Axial Jet Engine",
+      "icon": "https://hoi4.paradoxwikis.com/images/d/de/Airplane_jet_engine_axial_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_jet_engine_axial_1.png",
+      "slot": "engine",
+      "family": "Engine_modules",
+      "frames": [
+        {
+          "size": "Small"
+        }
+      ],
+      "cost": 20.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 30.0,
+      "special_project": "Axial Jet Engine",
+      "position": 21
+    },
+    {
+      "id": "2x_Jet_Engine",
+      "name": "2x Jet Engine",
+      "icon": "https://hoi4.paradoxwikis.com/images/3/30/Airplane_jet_engine_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_jet_engine_2.png",
+      "slot": "engine",
+      "family": "Engine_modules",
+      "frames": [
+        {
+          "size": "Small",
+          "except": "supersonic"
+        },
+        {
+          "size": "Medium"
+        }
+      ],
+      "cost": 28.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 38.0,
+      "special_project": "Jet Engine",
+      "position": 22
+    },
+    {
+      "id": "2x_Axial_Jet_Engine",
+      "name": "2x Axial Jet Engine",
+      "icon": "https://hoi4.paradoxwikis.com/images/a/a2/Airplane_jet_engine_axial_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_jet_engine_axial_2.png",
+      "slot": "engine",
+      "family": "Engine_modules",
+      "frames": [
+        {
+          "size": "Small",
+          "except": "supersonic"
+        },
+        {
+          "size": "Medium"
+        }
+      ],
+      "cost": 40.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 45.0,
+      "special_project": "Axial Jet Engine",
+      "position": 23
+    },
+    {
+      "id": "3x_Jet_Engine",
+      "name": "3x Jet Engine",
+      "icon": "https://hoi4.paradoxwikis.com/images/6/67/Airplane_jet_engine_3.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_jet_engine_3.png",
+      "slot": "engine",
+      "family": "Engine_modules",
+      "frames": [
+        {
+          "size": "Medium"
+        }
+      ],
+      "cost": 42.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 51.0,
+      "special_project": "Jet Engine",
+      "position": 24
+    },
+    {
+      "id": "3x_Axial_Jet_Engine",
+      "name": "3x Axial Jet Engine",
+      "icon": "https://hoi4.paradoxwikis.com/images/5/50/Airplane_jet_engine_axial_3.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_jet_engine_axial_3.png",
+      "slot": "engine",
+      "family": "Engine_modules",
+      "frames": [
+        {
+          "size": "Medium"
+        }
+      ],
+      "cost": 60.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 60.0,
+      "special_project": "Axial Jet Engine",
+      "position": 25
+    },
+    {
+      "id": "4x_Jet_Engine",
+      "name": "4x Jet Engine",
+      "icon": "https://hoi4.paradoxwikis.com/images/f/fe/Airplane_jet_engine_4.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_jet_engine_4.png",
+      "slot": "engine",
+      "family": "Engine_modules",
+      "frames": [
+        {
+          "size": "Medium"
+        },
+        {
+          "size": "Large"
+        }
+      ],
+      "cost": 56.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 64.0,
+      "special_project": "Jet Engine",
+      "position": 26
+    },
+    {
+      "id": "4x_Axial_Jet_Engine",
+      "name": "4x Axial Jet Engine",
+      "icon": "https://hoi4.paradoxwikis.com/images/b/b1/Airplane_jet_engine_axial_4.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_jet_engine_axial_4.png",
+      "slot": "engine",
+      "family": "Engine_modules",
+      "frames": [
+        {
+          "size": "Medium"
+        },
+        {
+          "size": "Large"
+        }
+      ],
+      "cost": 80.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 75.0,
+      "special_project": "Axial Jet Engine",
+      "position": 27
+    },
+    {
+      "id": "6x_Jet_Engine",
+      "name": "6x Jet Engine",
+      "icon": "https://hoi4.paradoxwikis.com/images/1/1f/Airplane_jet_engine_6.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_jet_engine_6.png",
+      "slot": "engine",
+      "family": "Engine_modules",
+      "frames": [
+        {
+          "size": "Large"
+        }
+      ],
+      "cost": 100.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 90.0,
+      "special_project": "Jet Engine",
+      "position": 28
+    },
+    {
+      "id": "6x_Axial_Jet_Engine",
+      "name": "6x Axial Jet Engine",
+      "icon": "https://hoi4.paradoxwikis.com/images/7/77/Airplane_jet_engine_axial_6.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_jet_engine_axial_6.png",
+      "slot": "engine",
+      "family": "Engine_modules",
+      "frames": [
+        {
+          "size": "Large"
+        }
+      ],
+      "cost": 120.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 105.0,
+      "special_project": "Axial Jet Engine",
+      "position": 29
+    },
+    {
+      "id": "Rocket_Engine_I",
+      "name": "Rocket Engine I",
+      "icon": "https://hoi4.paradoxwikis.com/images/d/d2/Airplane_rocket_engine_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_rocket_engine_1.png",
+      "slot": "engine",
+      "family": "Engine_modules",
+      "frames": [
+        {
+          "size": "Small",
+          "except": "carrier"
+        }
+      ],
+      "cost": 12.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 20.0,
+      "special_project": "Rocket Interceptor",
+      "position": 30
+    },
+    {
+      "id": "Rocket_Engine_II",
+      "name": "Rocket Engine II",
+      "icon": "https://hoi4.paradoxwikis.com/images/f/ff/Airplane_rocket_engine_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_rocket_engine_2.png",
+      "slot": "engine",
+      "family": "Engine_modules",
+      "frames": [
+        {
+          "size": "Small",
+          "except": "carrier"
+        }
+      ],
+      "cost": 13.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 25.0,
+      "requires": [
+        [
+          "Dual_Chamber_Rocket_Engines"
+        ]
+      ],
+      "position": 31
+    },
+    {
+      "id": "Rocket_Engine_III",
+      "name": "Rocket Engine III",
+      "icon": "https://hoi4.paradoxwikis.com/images/c/c0/Airplane_rocket_engine_3.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_rocket_engine_3.png",
+      "slot": "engine",
+      "family": "Engine_modules",
+      "frames": [
+        {
+          "size": "Small",
+          "except": "carrier"
+        }
+      ],
+      "cost": 14.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 30.0,
+      "requires": [
+        [
+          "Advanced_Dual_Chamber_Rocket_Engines"
+        ]
+      ],
+      "position": 32
+    },
+    {
+      "id": "2x_Light_Machine_Gun",
+      "name": "2x Light Machine Gun",
+      "icon": "https://hoi4.paradoxwikis.com/images/b/b3/Airplane_light_mg_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_light_mg_2.png",
+      "slot": "weapon",
+      "family": "Fighter_Weapons",
+      "frames": [
+        {
+          "size": "Small"
+        },
+        {
+          "size": "Medium"
+        }
+      ],
+      "main": true,
+      "cost": 1.0,
+      "cost_percent": 0.0,
+      "weight": 1.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Light_MG"
+        ]
+      ],
+      "position": 33
+    },
+    {
+      "id": "4x_Light_Machine_Gun",
+      "name": "4x Light Machine Gun",
+      "icon": "https://hoi4.paradoxwikis.com/images/a/aa/Airplane_light_mg_4.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_light_mg_4.png",
+      "slot": "weapon",
+      "family": "Fighter_Weapons",
+      "frames": [
+        {
+          "size": "Small"
+        },
+        {
+          "size": "Medium"
+        }
+      ],
+      "main": true,
+      "cost": 2.2,
+      "cost_percent": 0.0,
+      "weight": 2.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Light_MG"
+        ]
+      ],
+      "position": 34
+    },
+    {
+      "id": "2x_Heavy_Machine_Gun",
+      "name": "2x Heavy Machine Gun",
+      "icon": "https://hoi4.paradoxwikis.com/images/e/ec/Airplane_heavy_mg_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_heavy_mg_2.png",
+      "slot": "weapon",
+      "family": "Fighter_Weapons",
+      "frames": [
+        {
+          "size": "Small"
+        },
+        {
+          "size": "Medium"
+        }
+      ],
+      "main": true,
+      "cost": 1.5,
+      "cost_percent": 0.0,
+      "weight": 2.5,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Heavy_MG"
+        ]
+      ],
+      "position": 35
+    },
+    {
+      "id": "4x_Heavy_Machine_Gun",
+      "name": "4x Heavy Machine Gun",
+      "icon": "https://hoi4.paradoxwikis.com/images/2/28/Airplane_heavy_mg_4.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_heavy_mg_4.png",
+      "slot": "weapon",
+      "family": "Fighter_Weapons",
+      "frames": [
+        {
+          "size": "Small"
+        },
+        {
+          "size": "Medium"
+        }
+      ],
+      "main": true,
+      "cost": 3.0,
+      "cost_percent": 0.0,
+      "weight": 5.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Heavy_MG"
+        ]
+      ],
+      "position": 36
+    },
+    {
+      "id": "1x_Cannon_I",
+      "name": "1x Cannon I",
+      "icon": "https://hoi4.paradoxwikis.com/images/5/5e/Airplane_cannon_1_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_cannon_1_1.png",
+      "slot": "weapon",
+      "family": "Fighter_Weapons",
+      "frames": [
+        {
+          "size": "Small"
+        },
+        {
+          "size": "Medium"
+        }
+      ],
+      "main": true,
+      "cost": 2.5,
+      "cost_percent": 0.0,
+      "weight": 3.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Cannons_I"
+        ]
+      ],
+      "position": 37
+    },
+    {
+      "id": "2x_Cannon_I",
+      "name": "2x Cannon I",
+      "icon": "https://hoi4.paradoxwikis.com/images/1/1b/Airplane_cannon_1_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_cannon_1_2.png",
+      "slot": "weapon",
+      "family": "Fighter_Weapons",
+      "frames": [
+        {
+          "size": "Small"
+        },
+        {
+          "size": "Medium"
+        }
+      ],
+      "main": true,
+      "cost": 5.0,
+      "cost_percent": 0.0,
+      "weight": 6.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Cannons_I"
+        ]
+      ],
+      "position": 38
+    },
+    {
+      "id": "1x_Large_Cannon",
+      "name": "1x Large Cannon",
+      "icon": "https://hoi4.paradoxwikis.com/images/f/f1/Airplane_cannon_large_1_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_cannon_large_1_2.png",
+      "slot": "weapon",
+      "family": "Fighter_Weapons",
+      "frames": [
+        {
+          "size": "Small"
+        },
+        {
+          "size": "Medium"
+        }
+      ],
+      "main": true,
+      "cost": 3.0,
+      "cost_percent": 0.0,
+      "weight": 4.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Large_Cannons"
+        ]
+      ],
+      "position": 39
+    },
+    {
+      "id": "2x_Large_Cannon",
+      "name": "2x Large Cannon",
+      "icon": "https://hoi4.paradoxwikis.com/images/6/6b/Airplane_cannon_large_2_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_cannon_large_2_2.png",
+      "slot": "weapon",
+      "family": "Fighter_Weapons",
+      "frames": [
+        {
+          "size": "Small"
+        },
+        {
+          "size": "Medium"
+        }
+      ],
+      "main": true,
+      "cost": 6.0,
+      "cost_percent": 0.0,
+      "weight": 8.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Large_Cannons"
+        ]
+      ],
+      "position": 40
+    },
+    {
+      "id": "1x_Cannon_II",
+      "name": "1x Cannon II",
+      "icon": "https://hoi4.paradoxwikis.com/images/1/14/Airplane_cannon_2_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_cannon_2_1.png",
+      "slot": "weapon",
+      "family": "Fighter_Weapons",
+      "frames": [
+        {
+          "size": "Small"
+        },
+        {
+          "size": "Medium"
+        }
+      ],
+      "main": true,
+      "cost": 3.0,
+      "cost_percent": 0.0,
+      "weight": 3.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Cannons_II"
+        ]
+      ],
+      "position": 41
+    },
+    {
+      "id": "2x_Cannon_II",
+      "name": "2x Cannon II",
+      "icon": "https://hoi4.paradoxwikis.com/images/f/f0/Airplane_cannon_2_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_cannon_2_2.png",
+      "slot": "weapon",
+      "family": "Fighter_Weapons",
+      "frames": [
+        {
+          "size": "Small"
+        },
+        {
+          "size": "Medium"
+        }
+      ],
+      "main": true,
+      "cost": 6.0,
+      "cost_percent": 0.0,
+      "weight": 6.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Cannons_II"
+        ]
+      ],
+      "position": 42
+    },
+    {
+      "id": "Small_Bomb_Bay",
+      "name": "Small Bomb Bay",
+      "icon": "https://hoi4.paradoxwikis.com/images/f/f1/Airplane_small_bomb_bay.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_small_bomb_bay.png",
+      "slot": "weapon",
+      "family": "Close_Air_Support_Weapons",
+      "frames": [
+        {
+          "size": "Small"
+        },
+        {
+          "size": "Medium",
+          "secondary": true
+        }
+      ],
+      "main": true,
+      "cost": 3.0,
+      "cost_percent": 0.0,
+      "weight": 2.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Bombs"
+        ]
+      ],
+      "position": 43
+    },
+    {
+      "id": "Bomb_Locks",
+      "name": "Bomb Locks",
+      "icon": "https://hoi4.paradoxwikis.com/images/6/68/Airplane_bomb_lock.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_bomb_lock.png",
+      "slot": "weapon",
+      "family": "Close_Air_Support_Weapons",
+      "frames": [
+        {
+          "size": "Small"
+        },
+        {
+          "size": "Medium",
+          "secondary": true
+        }
+      ],
+      "main": true,
+      "cost": 1.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Bombs"
+        ]
+      ],
+      "position": 44
+    },
+    {
+      "id": "Armor_Piercing_Bomb_Locks",
+      "name": "Armor Piercing Bomb Locks",
+      "icon": "https://hoi4.paradoxwikis.com/images/6/68/Airplane_bomb_lock.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_bomb_lock.png",
+      "slot": "weapon",
+      "family": "Close_Air_Support_Weapons",
+      "frames": [
+        {
+          "size": "Small"
+        },
+        {
+          "size": "Medium",
+          "secondary": true
+        }
+      ],
+      "main": true,
+      "cost": 1.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Armor_Piercing_Bombs"
+        ]
+      ],
+      "position": 45
+    },
+    {
+      "id": "Heavy_Bomb_Locks",
+      "name": "Heavy Bomb Locks",
+      "icon": "https://hoi4.paradoxwikis.com/images/1/1c/Airplane_heavy_bomb_locks.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_heavy_bomb_locks.png",
+      "slot": "weapon",
+      "family": "Close_Air_Support_Weapons",
+      "frames": [
+        {
+          "size": "Small"
+        },
+        {
+          "size": "Medium",
+          "secondary": true
+        }
+      ],
+      "main": true,
+      "cost": 1.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Heavy_Bombs"
+        ]
+      ],
+      "position": 46
+    },
+    {
+      "id": "Anti-Tank_Cannon_I",
+      "name": "Anti-Tank Cannon I",
+      "icon": "https://hoi4.paradoxwikis.com/images/6/6c/Airplane_tank_buster_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_tank_buster_1.png",
+      "slot": "weapon",
+      "family": "Close_Air_Support_Weapons",
+      "frames": [
+        {
+          "size": "Small"
+        },
+        {
+          "size": "Medium",
+          "secondary": true
+        }
+      ],
+      "main": true,
+      "cost": 5.0,
+      "cost_percent": 0.0,
+      "weight": 8.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Towed_Anti-Tank"
+        ]
+      ],
+      "position": 47
+    },
+    {
+      "id": "Anti-Tank_Cannon_II",
+      "name": "Anti-Tank Cannon II",
+      "icon": "https://hoi4.paradoxwikis.com/images/4/40/Airplane_tank_buster_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_tank_buster_2.png",
+      "slot": "weapon",
+      "family": "Close_Air_Support_Weapons",
+      "frames": [
+        {
+          "size": "Small"
+        },
+        {
+          "size": "Medium",
+          "secondary": true
+        }
+      ],
+      "main": true,
+      "cost": 8.0,
+      "cost_percent": 0.0,
+      "weight": 12.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Improved_Anti-Tank"
+        ]
+      ],
+      "position": 48
+    },
+    {
+      "id": "Rocket_Rails",
+      "name": "Rocket Rails",
+      "icon": "https://hoi4.paradoxwikis.com/images/7/77/Airplane_rocket_rail.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_rocket_rail.png",
+      "slot": "weapon",
+      "family": "Close_Air_Support_Weapons",
+      "frames": [
+        {
+          "size": "Small"
+        },
+        {
+          "size": "Medium",
+          "secondary": true
+        }
+      ],
+      "main": true,
+      "cost": 1.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Towed_Rocket_Artillery"
+        ]
+      ],
+      "position": 49
+    },
+    {
+      "id": "Light_Torpedo_Mountings",
+      "name": "Light Torpedo Mountings",
+      "icon": "https://hoi4.paradoxwikis.com/images/2/2d/Airplane_torpedo.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_torpedo.png",
+      "slot": "weapon",
+      "family": "Naval_Bomber_Weapons",
+      "frames": [
+        {
+          "size": "Small"
+        },
+        {
+          "size": "Medium",
+          "secondary": true
+        },
+        {
+          "size": "Large"
+        }
+      ],
+      "main": true,
+      "cost": 4.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Air_Launched_Torpedoes"
+        ]
+      ],
+      "position": 50
+    },
+    {
+      "id": "Medium_Torpedo_Mountings",
+      "name": "Medium Torpedo Mountings",
+      "icon": "https://hoi4.paradoxwikis.com/images/5/5b/Airplane_torpedo_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_torpedo_2.png",
+      "slot": "weapon",
+      "family": "Naval_Bomber_Weapons",
+      "frames": [
+        {
+          "size": "Small"
+        },
+        {
+          "size": "Medium",
+          "secondary": true
+        },
+        {
+          "size": "Large"
+        }
+      ],
+      "main": true,
+      "cost": 4.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Improved_Air_Launched_Torpedoes"
+        ]
+      ],
+      "position": 51
+    },
+    {
+      "id": "Heavy_Torpedo_Mountings",
+      "name": "Heavy Torpedo Mountings",
+      "icon": "https://hoi4.paradoxwikis.com/images/d/de/Airplane_torpedo_3.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_torpedo_3.png",
+      "slot": "weapon",
+      "family": "Naval_Bomber_Weapons",
+      "frames": [
+        {
+          "size": "Small"
+        },
+        {
+          "size": "Medium",
+          "secondary": true
+        },
+        {
+          "size": "Large"
+        }
+      ],
+      "main": true,
+      "cost": 4.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Advanced_Air_Launched_Torpedoes"
+        ]
+      ],
+      "position": 52
+    },
+    {
+      "id": "Guided_Anti_Ship_Missile",
+      "name": "Guided Anti Ship Missile",
+      "icon": "https://hoi4.paradoxwikis.com/images/1/19/Airplane_anti_ship_missile.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_anti_ship_missile.png",
+      "slot": "weapon",
+      "family": "Naval_Bomber_Weapons",
+      "frames": [
+        {
+          "size": "Small"
+        },
+        {
+          "size": "Medium",
+          "secondary": true
+        },
+        {
+          "size": "Large"
+        }
+      ],
+      "main": true,
+      "cost": 15.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Improved_Guidance"
+        ]
+      ],
+      "position": 53
+    },
+    {
+      "id": "Fixed_Explosive_Charge",
+      "name": "Fixed Explosive Charge",
+      "icon": "https://hoi4.paradoxwikis.com/images/3/35/Airplane_fixed_explosive_charge.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_fixed_explosive_charge.png",
+      "slot": "weapon",
+      "family": "Naval_Bomber_Weapons",
+      "frames": [
+        {}
+      ],
+      "main": true,
+      "cost": 4.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "suicide_charge"
+        ]
+      ],
+      "position": 54
+    },
+    {
+      "id": "Medium_Bomb_Bay",
+      "name": "Medium Bomb Bay",
+      "icon": "https://hoi4.paradoxwikis.com/images/e/e1/Airplane_medium_bomb_bay.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_medium_bomb_bay.png",
+      "slot": "weapon",
+      "family": "Tactical_Bomber_Weapons",
+      "frames": [
+        {
+          "size": "Medium"
+        }
+      ],
+      "main": true,
+      "cost": 6.0,
+      "cost_percent": 0.0,
+      "weight": 1.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Bombs"
+        ]
+      ],
+      "position": 55
+    },
+    {
+      "id": "Large_Bomb_Bay",
+      "name": "Large Bomb Bay",
+      "icon": "https://hoi4.paradoxwikis.com/images/2/22/Airplane_large_bomb_bay.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_large_bomb_bay.png",
+      "slot": "weapon",
+      "family": "Strategic_Bomber_Weapons",
+      "frames": [
+        {
+          "size": "Large"
+        }
+      ],
+      "main": true,
+      "cost": 9.0,
+      "cost_percent": 0.0,
+      "weight": 2.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Bombs"
+        ]
+      ],
+      "position": 56
+    },
+    {
+      "id": "Earthshaker_Bomb_Release_Mechanism",
+      "name": "Earthshaker Bomb Release Mechanism",
+      "icon": "https://hoi4.paradoxwikis.com/images/0/0f/Earthshaker_bomb_release.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Earthshaker_bomb_release.png",
+      "slot": "weapon",
+      "family": "Strategic_Bomber_Weapons",
+      "frames": [
+        {
+          "size": "Large"
+        }
+      ],
+      "main": true,
+      "cost": 9.0,
+      "cost_percent": 0.0,
+      "weight": 1.0,
+      "thrust": 0.0,
+      "special_project": "Earthshaker Bomb",
+      "position": 57
+    },
+    {
+      "id": "Rocket-Propelled_Bombs",
+      "name": "Rocket-Propelled Bombs",
+      "icon": "https://hoi4.paradoxwikis.com/images/3/33/Rocket_propelled_bombs_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Rocket_propelled_bombs_1.png",
+      "slot": "weapon",
+      "family": "Strategic_Bomber_Weapons",
+      "frames": [
+        {
+          "size": "Large"
+        }
+      ],
+      "main": true,
+      "cost": 12.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Rocket_Propelled_Bombs"
+        ]
+      ],
+      "position": 58
+    },
+    {
+      "id": "Heavy_Rocket-Propelled_Bombs",
+      "name": "Heavy Rocket-Propelled Bombs",
+      "icon": "https://hoi4.paradoxwikis.com/images/7/74/Improved_rocket_propelled_bombs.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Improved_rocket_propelled_bombs.png",
+      "slot": "weapon",
+      "family": "Strategic_Bomber_Weapons",
+      "frames": [
+        {
+          "size": "Large"
+        }
+      ],
+      "main": true,
+      "cost": 16.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Heavy_Rocket_Propelled_Bombs"
+        ]
+      ],
+      "position": 59
+    },
+    {
+      "id": "Recon_Camera",
+      "name": "Recon Camera",
+      "icon": "https://hoi4.paradoxwikis.com/images/a/a5/Airplane_recon_camera.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_recon_camera.png",
+      "slot": "weapon",
+      "family": "Recon_Equipment",
+      "frames": [
+        {
+          "size": "Small",
+          "secondary": true
+        },
+        {
+          "size": "Medium"
+        },
+        {
+          "size": "Large",
+          "secondary": true
+        }
+      ],
+      "main": true,
+      "cost": 1.0,
+      "cost_percent": 0.0,
+      "weight": 1.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Photo_Reconnaissance"
+        ]
+      ],
+      "position": 60
+    },
+    {
+      "id": "Airdropped_Mines",
+      "name": "Airdropped Mines",
+      "icon": "https://hoi4.paradoxwikis.com/images/f/fc/Airplane_mines.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_mines.png",
+      "slot": "weapon",
+      "family": "Secondary_Weapons",
+      "frames": [
+        {}
+      ],
+      "cost": 2.0,
+      "cost_percent": 0.0,
+      "weight": 2.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Aerial_Minelaying"
+        ]
+      ],
+      "position": 61
+    },
+    {
+      "id": "Armor_Plates_(Small)",
+      "name": "Armor Plates",
+      "icon": "https://hoi4.paradoxwikis.com/images/1/1b/Airplane_armor_plate_small.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_armor_plate_small.png",
+      "slot": "special",
+      "family": "Special_modules",
+      "frames": [
+        {
+          "size": "Small"
+        }
+      ],
+      "cost": 1.0,
+      "cost_percent": 0.0,
+      "weight": 2.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Survivability_Studies"
+        ]
+      ],
+      "position": 62
+    },
+    {
+      "id": "Armor_Plates_(Medium)",
+      "name": "Armor Plates",
+      "icon": "https://hoi4.paradoxwikis.com/images/c/c7/Airplane_armor_plate_medium.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_armor_plate_medium.png",
+      "slot": "special",
+      "family": "Special_modules",
+      "frames": [
+        {
+          "size": "Medium"
+        }
+      ],
+      "cost": 3.0,
+      "cost_percent": 0.0,
+      "weight": 6.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Survivability_Studies"
+        ]
+      ],
+      "position": 63
+    },
+    {
+      "id": "Armor_Plates_(Large)",
+      "name": "Armor Plates",
+      "icon": "https://hoi4.paradoxwikis.com/images/c/c1/Airplane_armor_plate_large.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_armor_plate_large.png",
+      "slot": "special",
+      "family": "Special_modules",
+      "frames": [
+        {
+          "size": "Large"
+        }
+      ],
+      "cost": 5.0,
+      "cost_percent": 0.0,
+      "weight": 15.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Survivability_Studies"
+        ]
+      ],
+      "position": 64
+    },
+    {
+      "id": "Extra_Fuel_Tanks_(Small)",
+      "name": "Extra Fuel Tanks",
+      "icon": "https://hoi4.paradoxwikis.com/images/e/e4/Airplane_extra_fuel_tank.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_extra_fuel_tank.png",
+      "slot": "special",
+      "family": "Special_modules",
+      "frames": [
+        {
+          "size": "Small"
+        }
+      ],
+      "cost": 1.0,
+      "cost_percent": 0.0,
+      "weight": 2.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Range_Improvements"
+        ]
+      ],
+      "position": 65
+    },
+    {
+      "id": "Extra_Fuel_Tanks_(Medium)",
+      "name": "Extra Fuel Tanks",
+      "icon": "https://hoi4.paradoxwikis.com/images/e/e4/Airplane_extra_fuel_tank.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_extra_fuel_tank.png",
+      "slot": "special",
+      "family": "Special_modules",
+      "frames": [
+        {
+          "size": "Medium"
+        }
+      ],
+      "cost": 2.0,
+      "cost_percent": 0.0,
+      "weight": 5.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Range_Improvements"
+        ]
+      ],
+      "position": 66
+    },
+    {
+      "id": "Extra_Fuel_Tanks_(Large)",
+      "name": "Extra Fuel Tanks",
+      "icon": "https://hoi4.paradoxwikis.com/images/e/e4/Airplane_extra_fuel_tank.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_extra_fuel_tank.png",
+      "slot": "special",
+      "family": "Special_modules",
+      "frames": [
+        {
+          "size": "Large"
+        }
+      ],
+      "cost": 4.0,
+      "cost_percent": 0.0,
+      "weight": 8.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Range_Improvements"
+        ]
+      ],
+      "position": 67
+    },
+    {
+      "id": "Dive_Brakes",
+      "name": "Dive Brakes",
+      "icon": "https://hoi4.paradoxwikis.com/images/f/f2/Airplane_dive_brakes.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_dive_brakes.png",
+      "slot": "special",
+      "family": "Unique_special_modules",
+      "frames": [
+        {
+          "size": "Small"
+        }
+      ],
+      "unique": "Dive Brakes",
+      "cost": 2.0,
+      "cost_percent": 0.0,
+      "weight": 2.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Aircraft_Construction"
+        ]
+      ],
+      "position": 68
+    },
+    {
+      "id": "Non-Strategic_Material_Usage_(Small)",
+      "name": "Non-Strategic Material Usage",
+      "icon": "https://hoi4.paradoxwikis.com/images/6/61/Airplane_non_strategic_materials.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_non_strategic_materials.png",
+      "slot": "special",
+      "family": "Unique_special_modules",
+      "frames": [
+        {
+          "size": "Small"
+        }
+      ],
+      "unique": "Non-Strategic Material Usage",
+      "cost": 0.0,
+      "cost_percent": -7.5,
+      "weight": 0.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Aircraft_Construction"
+        ]
+      ],
+      "position": 69
+    },
+    {
+      "id": "Non-Strategic_Material_Usage_(Medium)",
+      "name": "Non-Strategic Material Usage",
+      "icon": "https://hoi4.paradoxwikis.com/images/6/61/Airplane_non_strategic_materials.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_non_strategic_materials.png",
+      "slot": "special",
+      "family": "Unique_special_modules",
+      "frames": [
+        {
+          "size": "Medium"
+        }
+      ],
+      "unique": "Non-Strategic Material Usage",
+      "cost": 0.0,
+      "cost_percent": -7.5,
+      "weight": 0.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Aircraft_Construction"
+        ]
+      ],
+      "position": 70
+    },
+    {
+      "id": "Non-Strategic_Material_Usage_(Large)",
+      "name": "Non-Strategic Material Usage",
+      "icon": "https://hoi4.paradoxwikis.com/images/6/61/Airplane_non_strategic_materials.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_non_strategic_materials.png",
+      "slot": "special",
+      "family": "Unique_special_modules",
+      "frames": [
+        {
+          "size": "Large"
+        }
+      ],
+      "unique": "Non-Strategic Material Usage",
+      "cost": 0.0,
+      "cost_percent": -7.5,
+      "weight": 0.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Aircraft_Construction"
+        ]
+      ],
+      "position": 71
+    },
+    {
+      "id": "Drop_Tanks",
+      "name": "Drop Tanks",
+      "icon": "https://hoi4.paradoxwikis.com/images/0/01/Airplane_drop_tanks.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_drop_tanks.png",
+      "slot": "special",
+      "family": "Unique_special_modules",
+      "frames": [
+        {
+          "size": "Small"
+        }
+      ],
+      "unique": "Drop Tanks",
+      "cost": 1.0,
+      "cost_percent": 0.0,
+      "weight": 3.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Range_Improvements"
+        ]
+      ],
+      "position": 72
+    },
+    {
+      "id": "Self_Sealing_Fuel_Tanks_(Small)",
+      "name": "Self Sealing Fuel Tanks",
+      "icon": "https://hoi4.paradoxwikis.com/images/c/c7/Airplane_self_sealing_fuel_tank.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_self_sealing_fuel_tank.png",
+      "slot": "special",
+      "family": "Unique_special_modules",
+      "frames": [
+        {
+          "size": "Small"
+        }
+      ],
+      "unique": "Self Sealing Fuel Tanks",
+      "cost": 1.0,
+      "cost_percent": 0.0,
+      "weight": 1.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Survivability_Studies"
+        ]
+      ],
+      "position": 73
+    },
+    {
+      "id": "Self_Sealing_Fuel_Tanks_(Medium)",
+      "name": "Self Sealing Fuel Tanks",
+      "icon": "https://hoi4.paradoxwikis.com/images/c/c7/Airplane_self_sealing_fuel_tank.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_self_sealing_fuel_tank.png",
+      "slot": "special",
+      "family": "Unique_special_modules",
+      "frames": [
+        {
+          "size": "Medium"
+        }
+      ],
+      "unique": "Self Sealing Fuel Tanks",
+      "cost": 1.5,
+      "cost_percent": 0.0,
+      "weight": 1.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Survivability_Studies"
+        ]
+      ],
+      "position": 74
+    },
+    {
+      "id": "Self_Sealing_Fuel_Tanks_(Large)",
+      "name": "Self Sealing Fuel Tanks",
+      "icon": "https://hoi4.paradoxwikis.com/images/c/c7/Airplane_self_sealing_fuel_tank.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_self_sealing_fuel_tank.png",
+      "slot": "special",
+      "family": "Unique_special_modules",
+      "frames": [
+        {
+          "size": "Large"
+        }
+      ],
+      "unique": "Self Sealing Fuel Tanks",
+      "cost": 2.0,
+      "cost_percent": 0.0,
+      "weight": 1.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Survivability_Studies"
+        ]
+      ],
+      "position": 75
+    },
+    {
+      "id": "Floats",
+      "name": "Floats",
+      "icon": "https://hoi4.paradoxwikis.com/images/2/23/Airplane_floats.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_floats.png",
+      "slot": "special",
+      "family": "Naval_modules",
+      "frames": [
+        {
+          "size": "Small",
+          "except": "carrier"
+        }
+      ],
+      "unique": "Floats",
+      "cost": 1.0,
+      "cost_percent": 0.0,
+      "weight": 1.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Aircraft_Construction"
+        ]
+      ],
+      "position": 76
+    },
+    {
+      "id": "Flying_Boat_(Medium)",
+      "name": "Flying Boat",
+      "icon": "https://hoi4.paradoxwikis.com/images/1/12/Airplane_flying_boat.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_flying_boat.png",
+      "slot": "special",
+      "family": "Naval_modules",
+      "frames": [
+        {
+          "size": "Medium"
+        }
+      ],
+      "unique": "Flying Boat",
+      "cost": 4.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Aircraft_Construction"
+        ]
+      ],
+      "position": 77
+    },
+    {
+      "id": "Flying_Boat_(Large)",
+      "name": "Flying Boat",
+      "icon": "https://hoi4.paradoxwikis.com/images/1/12/Airplane_flying_boat.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_flying_boat.png",
+      "slot": "special",
+      "family": "Naval_modules",
+      "frames": [
+        {
+          "size": "Large"
+        }
+      ],
+      "unique": "Flying Boat",
+      "cost": 4.0,
+      "cost_percent": 0.0,
+      "weight": 0.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Aircraft_Construction"
+        ]
+      ],
+      "position": 78
+    },
+    {
+      "id": "Demining_Coil",
+      "name": "Demining Coil",
+      "icon": "https://hoi4.paradoxwikis.com/images/8/89/Airplane_demining_coil.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_demining_coil.png",
+      "slot": "special",
+      "family": "Naval_modules",
+      "frames": [
+        {
+          "size": "Medium"
+        },
+        {
+          "size": "Large"
+        }
+      ],
+      "unique": "Demining Coil",
+      "cost": 3.0,
+      "cost_percent": 0.0,
+      "weight": 20.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Aerial_Minesweeping"
+        ]
+      ],
+      "position": 79
+    },
+    {
+      "id": "Air-Air_Radar_I",
+      "name": "Air-Air Radar I",
+      "icon": "https://hoi4.paradoxwikis.com/images/c/cb/Airplane_air_air_radar_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_air_air_radar_1.png",
+      "slot": "special",
+      "family": "Electronics",
+      "frames": [
+        {}
+      ],
+      "unique": "Air-Air Radar",
+      "cost": 4.0,
+      "cost_percent": 0.0,
+      "weight": 1.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Centimetric_Radar"
+        ]
+      ],
+      "position": 80
+    },
+    {
+      "id": "Air-Air_Radar_II",
+      "name": "Air-Air Radar II",
+      "icon": "https://hoi4.paradoxwikis.com/images/1/1e/Airplane_air_air_radar_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_air_air_radar_2.png",
+      "slot": "special",
+      "family": "Electronics",
+      "frames": [
+        {}
+      ],
+      "unique": "Air-Air Radar",
+      "cost": 6.0,
+      "cost_percent": 0.0,
+      "weight": 2.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Phased_Array"
+        ]
+      ],
+      "position": 81
+    },
+    {
+      "id": "Air-Ground_Radar_I",
+      "name": "Air-Ground Radar I",
+      "icon": "https://hoi4.paradoxwikis.com/images/a/ac/Airplane_air_ground_radar_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_air_ground_radar_1.png",
+      "slot": "special",
+      "family": "Electronics",
+      "frames": [
+        {}
+      ],
+      "unique": "Air-Ground Radar",
+      "cost": 2.0,
+      "cost_percent": 0.0,
+      "weight": 2.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Centimetric_Radar"
+        ]
+      ],
+      "position": 82
+    },
+    {
+      "id": "Air-Ground_Radar_II",
+      "name": "Air-Ground Radar II",
+      "icon": "https://hoi4.paradoxwikis.com/images/6/6c/Airplane_air_ground_radar_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_air_ground_radar_2.png",
+      "slot": "special",
+      "family": "Electronics",
+      "frames": [
+        {}
+      ],
+      "unique": "Air-Ground Radar",
+      "cost": 3.5,
+      "cost_percent": 0.0,
+      "weight": 2.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Monopulse_Radar"
+        ]
+      ],
+      "position": 83
+    },
+    {
+      "id": "Bomb_Sights_I",
+      "name": "Bomb Sights I",
+      "icon": "https://hoi4.paradoxwikis.com/images/8/83/Airplane_bomb_sights_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_bomb_sights_1.png",
+      "slot": "special",
+      "family": "Electronics",
+      "frames": [
+        {}
+      ],
+      "unique": "Bomb Sights",
+      "cost": 1.5,
+      "cost_percent": 0.0,
+      "weight": 1.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Mechanical_Computing"
+        ]
+      ],
+      "position": 84
+    },
+    {
+      "id": "Bomb_Sights_II",
+      "name": "Bomb Sights II",
+      "icon": "https://hoi4.paradoxwikis.com/images/4/4a/Airplane_bomb_sights_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_bomb_sights_2.png",
+      "slot": "special",
+      "family": "Electronics",
+      "frames": [
+        {}
+      ],
+      "unique": "Bomb Sights",
+      "cost": 2.0,
+      "cost_percent": 0.0,
+      "weight": 1.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Improved_Computing_Machine"
+        ]
+      ],
+      "position": 85
+    },
+    {
+      "id": "Radio_Navigation_I",
+      "name": "Radio Navigation I",
+      "icon": "https://hoi4.paradoxwikis.com/images/7/73/Airplane_radio_navigation_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_radio_navigation_1.png",
+      "slot": "special",
+      "family": "Electronics",
+      "frames": [
+        {}
+      ],
+      "unique": "Radio Navigation",
+      "cost": 1.0,
+      "cost_percent": 0.0,
+      "weight": 1.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Radio"
+        ]
+      ],
+      "position": 86
+    },
+    {
+      "id": "Radio_Navigation_II",
+      "name": "Radio Navigation II",
+      "icon": "https://hoi4.paradoxwikis.com/images/b/b8/Airplane_radio_navigation_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_radio_navigation_2.png",
+      "slot": "special",
+      "family": "Electronics",
+      "frames": [
+        {}
+      ],
+      "unique": "Radio Navigation",
+      "cost": 1.5,
+      "cost_percent": 0.0,
+      "weight": 1.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Improved_Radio"
+        ]
+      ],
+      "position": 87
+    },
+    {
+      "id": "Light_MG_Defense_Turret",
+      "name": "Light MG Defense Turret",
+      "icon": "https://hoi4.paradoxwikis.com/images/2/2b/Airplane_lmg_turret_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_lmg_turret_1.png",
+      "slot": "special",
+      "family": "Defense_turrets",
+      "frames": [
+        {
+          "size": "Small"
+        },
+        {
+          "size": "Medium"
+        },
+        {
+          "size": "Large"
+        }
+      ],
+      "cost": 1.0,
+      "cost_percent": 0.0,
+      "weight": 1.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Light_MG"
+        ]
+      ],
+      "position": 88
+    },
+    {
+      "id": "Light_MG_Defense_Turret_2x",
+      "name": "Light MG Defense Turret 2x",
+      "icon": "https://hoi4.paradoxwikis.com/images/b/b3/Airplane_lmg_turret_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_lmg_turret_2.png",
+      "slot": "special",
+      "family": "Defense_turrets",
+      "frames": [
+        {
+          "size": "Medium"
+        },
+        {
+          "size": "Large"
+        }
+      ],
+      "cost": 2.0,
+      "cost_percent": 0.0,
+      "weight": 2.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Light_MG"
+        ]
+      ],
+      "position": 89
+    },
+    {
+      "id": "Heavy_MG_Defense_Turret",
+      "name": "Heavy MG Defense Turret",
+      "icon": "https://hoi4.paradoxwikis.com/images/7/78/Airplane_hmg_turret_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_hmg_turret_1.png",
+      "slot": "special",
+      "family": "Defense_turrets",
+      "frames": [
+        {
+          "size": "Small"
+        },
+        {
+          "size": "Medium"
+        },
+        {
+          "size": "Large"
+        }
+      ],
+      "cost": 2.0,
+      "cost_percent": 0.0,
+      "weight": 2.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Heavy_MG"
+        ]
+      ],
+      "position": 90
+    },
+    {
+      "id": "Heavy_MG_Defense_Turret_2x",
+      "name": "Heavy MG Defense Turret 2x",
+      "icon": "https://hoi4.paradoxwikis.com/images/7/7b/Airplane_hmg_turret_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_hmg_turret_2.png",
+      "slot": "special",
+      "family": "Defense_turrets",
+      "frames": [
+        {
+          "size": "Medium"
+        },
+        {
+          "size": "Large"
+        }
+      ],
+      "cost": 4.0,
+      "cost_percent": 0.0,
+      "weight": 4.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Heavy_MG"
+        ]
+      ],
+      "position": 91
+    },
+    {
+      "id": "Cannon_Defense_Turret",
+      "name": "Cannon Defense Turret",
+      "icon": "https://hoi4.paradoxwikis.com/images/9/94/Airplane_cannon_turret_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_cannon_turret_1.png",
+      "slot": "special",
+      "family": "Defense_turrets",
+      "frames": [
+        {
+          "size": "Small"
+        },
+        {
+          "size": "Medium"
+        },
+        {
+          "size": "Large"
+        }
+      ],
+      "cost": 4.0,
+      "cost_percent": 0.0,
+      "weight": 4.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Large_Cannons",
+          "Cannons_II"
+        ]
+      ],
+      "position": 92
+    },
+    {
+      "id": "Cannon_Defense_Turret_2x",
+      "name": "Cannon Defense Turret 2x",
+      "icon": "https://hoi4.paradoxwikis.com/images/7/71/Airplane_cannon_turret_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Airplane_cannon_turret_2.png",
+      "slot": "special",
+      "family": "Defense_turrets",
+      "frames": [
+        {
+          "size": "Medium"
+        },
+        {
+          "size": "Large"
+        }
+      ],
+      "cost": 8.0,
+      "cost_percent": 0.0,
+      "weight": 8.0,
+      "thrust": 0.0,
+      "requires": [
+        [
+          "Large_Cannons",
+          "Cannons_II"
+        ]
+      ],
+      "position": 93
+    }
+  ]
+}

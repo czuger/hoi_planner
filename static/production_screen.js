@@ -5,8 +5,9 @@
  * written on the screen's focus, through `model.set` and friends, which call `ctx.edited`; the
  * redraw that follows comes back through `render`. Adding an item, or switching a line to
  * another, picks from the item list drawn in the dialog (`#prod-list`), which only offers what
- * the tab's research areas unlock, and in the Blindés tab the plan's tank designs made by then,
- * which the tab lists above its lines (`ctx.designs`, the design screen opening over this one).
+ * the tab's research areas unlock, and in the Blindés and Aviation tabs the plan's tank and
+ * aircraft designs made by then, which the tab lists above its lines (`ctx.designs`, the design
+ * screen opening over this one).
  */
 
 window.Planner.productionScreen = function (ctx, model) {
@@ -175,7 +176,7 @@ window.Planner.productionScreen = function (ctx, model) {
     var mine = walk.lines.filter(function (e) { return tabOf(model.itemOf(e.now.equipment)) === tab; });
     var gone = walk.stopped.filter(function (e) { return tabOf(model.itemOf(e.before.equipment)) === tab; });
     linesEl.innerHTML =
-      (tab === "armor" ? designStrip() : "") +
+      (ctx.designs.kindForTab(tab) ? designStrip(ctx.designs.kindForTab(tab)) : "") +
       (mine.length ? "" : '<div class="ps-empty">Aucune ligne de production à cette date.</div>') +
       mine.map(function (entry) { return card(entry, researched); }).join("") +
       '<button class="ps-add" data-act="add">+ Ajouter une production</button>' +
@@ -184,12 +185,12 @@ window.Planner.productionScreen = function (ctx, model) {
     renderPicker(researched);
   }
 
-  /* The plan's tank designs, as the Blindés tab lists them above its lines: those made on this
-     focus or an earlier one, then, faded, those made later. */
-  function designStrip() {
+  /* The plan's designs of `kind`, as the Blindés or Aviation tab lists them above its lines:
+     those made on this focus or an earlier one, then, faded, those made later. */
+  function designStrip(kind) {
     var plan = ctx.state.plan;
     var at = plan.indexOf(focusId);
-    var chips = ctx.designs.all().map(function (entry) {
+    var chips = ctx.designs.all(kind).map(function (entry) {
       var design = entry.design;
       var line = plan.indexOf(entry.focusId);
       var why = ctx.designs.reasons(design, entry.focusId).join(". ");
@@ -205,7 +206,8 @@ window.Planner.productionScreen = function (ctx, model) {
         (why ? '<span class="warn">⚠</span>' : "") + "</button>";
     }).join("");
     return '<div class="tk-strip"><span class="ps-section">Conceptions</span>' + chips +
-      '<button class="tk-new" data-act="new-design" title="Concevoir un char sur ce focus">+ Nouvelle conception</button></div>';
+      '<button class="tk-new" data-act="new-design" data-kind="' + kind + '" title="Concevoir un ' +
+      (kind === "aircraft" ? "avion" : "char") + ' sur ce focus">+ Nouvelle conception</button></div>';
   }
 
   /* The designs a line can be switched to or started on: made on this focus or an earlier one. */
@@ -214,7 +216,8 @@ window.Planner.productionScreen = function (ctx, model) {
     var plan = ctx.state.plan;
     var at = plan.indexOf(focusId);
     var q = $("#prod-q").value.trim().toLowerCase();
-    var rows = tab !== "armor" ? [] : ctx.designs.all().filter(function (entry) {
+    var kind = ctx.designs.kindForTab(tab);
+    var rows = !kind ? [] : ctx.designs.all(kind).filter(function (entry) {
       var name = ctx.designs.nameOf(entry.design);
       return plan.indexOf(entry.focusId) <= at && (!q || name.toLowerCase().indexOf(q) !== -1) &&
         !(current && current.equipment === "design:" + entry.design.design);
@@ -311,7 +314,7 @@ window.Planner.productionScreen = function (ctx, model) {
       return;
     }
     if (button.dataset.act === "design") { ctx.designs.open(button.dataset.design); return; }
-    if (button.dataset.act === "new-design") { ctx.designs.create(focusId); return; }
+    if (button.dataset.act === "new-design") { ctx.designs.create(focusId, button.dataset.kind); return; }
     var cardEl = button.closest(".ps-card");
     if (!cardEl) return;
     var lineId = cardEl.dataset.line;

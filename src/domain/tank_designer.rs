@@ -2,7 +2,7 @@ use std::collections::HashMap;
 
 use serde::{Deserialize, Serialize};
 
-use crate::domain::{TankChassis, TankDesign, TankModule, TankSlot, TankUpgrade};
+use crate::domain::{Design, TankChassis, TankModule, TankSlot, TankUpgrade};
 
 /// The tank designer: the chassis, the modules and the upgrades a design is made of, in page
 /// order, as `data/tank_designer.json` holds them.
@@ -57,7 +57,7 @@ impl TankDesigner {
     /// What a design costs to produce: its chassis, its modules and its upgrade levels added
     /// up, then changed by the modules' percents. The same sum as `costOf` in
     /// `static/designs.js`: change one and change the other.
-    pub fn cost(&self, design: &TankDesign) -> f64 {
+    pub fn cost(&self, design: &Design) -> f64 {
         let modules: Vec<&TankModule> = design
             .modules
             .values()
@@ -93,7 +93,7 @@ mod tests {
     use std::collections::BTreeMap;
 
     use super::*;
-    use crate::domain::{TankChassis, UpgradeTier};
+    use crate::domain::{DesignKind, TankChassis, UpgradeTier};
 
     fn module(id: &str, position: i64) -> TankModule {
         TankModule {
@@ -158,8 +158,9 @@ mod tests {
                 upgrade(TankSlot::Armor, 0.2),
             ],
         );
-        let design = TankDesign {
+        let design = Design {
             design: "t1".to_string(),
+            kind: DesignKind::Tank,
             name: String::new(),
             chassis: "C".to_string(),
             modules: BTreeMap::from([

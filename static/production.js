@@ -12,7 +12,7 @@
  * (`production_screen.js`) at that date; a faint one shows on the others when hovered. An item
  * can be produced on a line once the technology unlocking it is researched by then (planned on
  * that line or an earlier one, or counted as owned from the start: `ctx.technologies`). A line can
- * also build a tank design of the plan (`design:<id>`, `ctx.designs`) from the focus it is made on;
+ * also build a tank or aircraft design of the plan (`design:<id>`, `ctx.designs`) from the focus it is made on;
  * the designs a focus makes light its 🔧 too.
  */
 

@@ -1,7 +1,9 @@
 //! Reading the catalogs out of the wiki pages saved by hand. Pure: nothing is fetched.
 
+mod aircraft_designer_page;
 mod condition;
 mod construction_page;
+mod designer_table;
 mod doctrine_page;
 mod equipment_box;
 mod event_page;
@@ -22,6 +24,7 @@ mod tank_designer_page;
 mod technology_page;
 pub(crate) mod text;
 
+pub use aircraft_designer_page::{AircraftDesignerPage, parse_aircraft_designer};
 pub use construction_page::parse_buildings;
 pub use doctrine_page::{DoctrinePageSource, parse_doctrine_pages};
 pub use event_page::{EventPageSource, parse_event_pages};

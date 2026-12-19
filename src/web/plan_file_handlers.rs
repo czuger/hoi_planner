@@ -177,10 +177,8 @@ fn unknown_ids(fields: &PlanFields, catalogs: &Catalogs) -> Value {
             None => !catalogs.equipment.contains(equipment_id),
         })
         .collect();
-    let designer = &catalogs.tank_designer;
     let unknown_modules: Vec<&String> = designs()
-        .flat_map(|design| std::iter::once(&design.chassis).chain(design.modules.values()))
-        .filter(|id| designer.chassis(id).is_none() && designer.module(id).is_none())
+        .flat_map(|design| catalogs.unknown_parts(design))
         .collect();
     let projects = || fields.focus_construction.values().flatten();
     let unknown_buildings: Vec<&String> = projects()

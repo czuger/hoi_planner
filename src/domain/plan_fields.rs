@@ -10,7 +10,7 @@ use crate::domain::rules::{
     DEFAULT_DAYS_PER_FOCUS, MAX_LINE_FACTORIES, MAX_PROJECT_FACTORIES, MAX_PROJECT_LEVELS,
     MAX_UPGRADE_LEVEL,
 };
-use crate::domain::{ConstructionProject, ProductionLine, TankDesign, assign_line_ids};
+use crate::domain::{ConstructionProject, Design, ProductionLine, assign_line_ids};
 
 /// Why a posted body is not a plan.
 #[derive(Debug, Clone, PartialEq, Eq, Error)]
@@ -95,12 +95,15 @@ pub enum PlanFieldsError {
     /// `focus_designs` is not an object.
     #[error("focus_designs doit être un objet.")]
     DesignsNotAnObject,
-    /// A value of `focus_designs` is not a list of tank designs.
+    /// A value of `focus_designs` is not a list of designs.
     #[error(
         "focus_designs doit contenir des listes de conceptions (design, name, chassis, modules, engine_level, armor_level)."
     )]
     DesignsNotDesigns,
-    /// A design fills a slot the tank designer does not have.
+    /// A design is made in a designer this app does not have.
+    #[error("Une conception est un char ou un avion, pas « {0} ».")]
+    UnknownDesignKind(String),
+    /// A design fills a slot its designer does not have.
     #[error("Une conception n'a pas d'emplacement « {0} ».")]
     UnknownDesignSlot(String),
     /// A design's engine or armor is upgraded out of the game's range.
@@ -152,7 +155,7 @@ pub struct PlanFields {
     /// `{focus id: [construction projects]}`, in the order they sit next to the focus.
     pub focus_construction: BTreeMap<String, Vec<ConstructionProject>>,
     /// `{focus id: [tank designs]}`: the designs made on each focus, in their order.
-    pub focus_designs: BTreeMap<String, Vec<TankDesign>>,
+    pub focus_designs: BTreeMap<String, Vec<Design>>,
     /// `{focus id: [doctrine ids]}`, in the order they sit next to the focus.
     pub focus_doctrines: BTreeMap<String, Vec<String>>,
     /// `{focus id: [event or decision ids]}`, in the order they sit next to the focus.

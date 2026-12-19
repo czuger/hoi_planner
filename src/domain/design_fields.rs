@@ -1,4 +1,4 @@
-//! `focus_designs` out of a posted body: the tank designs of a plan.
+//! `focus_designs` out of a posted body: the tank and aircraft designs of a plan.
 
 use std::collections::BTreeMap;
 
@@ -6,14 +6,13 @@ use serde_json::Value;
 
 use crate::domain::plan_fields::{is_blank, whole_number};
 use crate::domain::rules::MAX_UPGRADE_LEVEL;
-use crate::domain::tank_design::DESIGN_SLOTS;
-use crate::domain::{PlanFieldsError, TankDesign};
+use crate::domain::{Design, DesignKind, PlanFieldsError};
 
-/// `{focus id: [{design, name, chassis, modules, engine_level, armor_level}]}`, nothing posted
+/// `{focus id: [{design, kind, name, chassis, modules, engine_level, armor_level}]}`, nothing posted
 /// being none.
 pub(crate) fn focus_designs(
     value: Option<&Value>,
-) -> Result<BTreeMap<String, Vec<TankDesign>>, PlanFieldsError> {
+) -> Result<BTreeMap<String, Vec<Design>>, PlanFieldsError> {
     if is_blank(value) {
         return Ok(BTreeMap::new());
     }
@@ -32,9 +31,9 @@ pub(crate) fn focus_designs(
         .collect()
 }
 
-/// One design: its id and chassis as non-empty text, its name as text, its modules keyed by
-/// the design's slots, its upgrade levels in the game's range.
-fn design(value: &Value) -> Result<TankDesign, PlanFieldsError> {
+/// One design: its id and chassis as non-empty text, its kind a tank when unsaid, its name as
+/// text, its modules keyed by its kind's slots, its upgrade levels in the game's range.
+fn design(value: &Value) -> Result<Design, PlanFieldsError> {
     let text = |key: &str| {
         value
             .get(key)
@@ -51,21 +50,38 @@ fn design(value: &Value) -> Result<TankDesign, PlanFieldsError> {
             None => Err(PlanFieldsError::DesignsNotDesigns),
         }
     };
-    Ok(TankDesign {
+    let kind = kind(value.get("kind"))?;
+    Ok(Design {
         design: text("design")?,
+        kind,
         name: value
             .get("name")
             .and_then(Value::as_str)
             .unwrap_or_default()
             .to_string(),
         chassis: text("chassis")?,
-        modules: modules(value.get("modules"))?,
+        modules: modules(value.get("modules"), kind)?,
         engine_level: level("engine_level")?,
         armor_level: level("armor_level")?,
     })
 }
 
-fn modules(value: Option<&Value>) -> Result<BTreeMap<String, String>, PlanFieldsError> {
+fn kind(value: Option<&Value>) -> Result<DesignKind, PlanFieldsError> {
+    match value {
+        None | Some(Value::Null) => Ok(DesignKind::Tank),
+        Some(Value::String(kind)) => match kind.as_str() {
+            "tank" => Ok(DesignKind::Tank),
+            "aircraft" => Ok(DesignKind::Aircraft),
+            _ => Err(PlanFieldsError::UnknownDesignKind(kind.clone())),
+        },
+        Some(_) => Err(PlanFieldsError::DesignsNotDesigns),
+    }
+}
+
+fn modules(
+    value: Option<&Value>,
+    kind: DesignKind,
+) -> Result<BTreeMap<String, String>, PlanFieldsError> {
     if is_blank(value) {
         return Ok(BTreeMap::new());
     }
@@ -79,7 +95,7 @@ fn modules(value: Option<&Value>) -> Result<BTreeMap<String, String>, PlanFields
                 .as_str()
                 .filter(|module| !module.is_empty())
                 .ok_or(PlanFieldsError::DesignsNotDesigns)?;
-            if !DESIGN_SLOTS.contains(&slot.as_str()) {
+            if !kind.slots().contains(&slot.as_str()) {
                 return Err(PlanFieldsError::UnknownDesignSlot(slot.clone()));
             }
             Ok((slot.clone(), module.to_string()))
@@ -93,7 +109,7 @@ mod tests {
 
     use super::*;
 
-    fn read(value: Value) -> Result<BTreeMap<String, Vec<TankDesign>>, PlanFieldsError> {
+    fn read(value: Value) -> Result<BTreeMap<String, Vec<Design>>, PlanFieldsError> {
         focus_designs(Some(&value))
     }
 
@@ -146,6 +162,28 @@ mod tests {
         assert_eq!(
             read(json!({"A": [{"design": "t1", "chassis": "C", "modules": {"hood": "M"}}]})),
             Err(PlanFieldsError::UnknownDesignSlot("hood".to_string()))
+        );
+    }
+
+    #[test]
+    fn an_aircraft_keys_its_modules_by_the_aircraft_slots() {
+        let designs = read(json!({"A": [
+            {"design": "a1", "kind": "aircraft", "chassis": "Basic_Small_Airframe",
+             "modules": {"weapon_1": "2x_Light_Machine_Gun", "engine": "1x_Engine_I"}},
+        ]}))
+        .unwrap();
+        assert_eq!(designs["A"][0].kind, DesignKind::Aircraft);
+        assert_eq!(designs["A"][0].modules["weapon_1"], "2x_Light_Machine_Gun");
+        assert_eq!(
+            read(
+                json!({"A": [{"design": "a1", "kind": "aircraft", "chassis": "C",
+                "modules": {"turret": "M"}}]})
+            ),
+            Err(PlanFieldsError::UnknownDesignSlot("turret".to_string()))
+        );
+        assert_eq!(
+            read(json!({"A": [{"design": "s1", "kind": "ship", "chassis": "C"}]})),
+            Err(PlanFieldsError::UnknownDesignKind("ship".to_string()))
         );
     }
 

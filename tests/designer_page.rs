@@ -1,11 +1,11 @@
-//! The tank designer page parser, on markup built for each test.
+//! The tank and aircraft designer page parsers, on markup built for each test.
 
 mod common;
 
-use common::designer_markup::{cost, heading, row, table, tech, upgrade_table};
+use common::designer_markup::{cost, frames, heading, marked_row, row, table, tech, upgrade_table};
 use common::technology;
-use hoi4_planner::domain::{TankSlot, TechnologyCatalog};
-use hoi4_planner::wiki::parse_tank_designer;
+use hoi4_planner::domain::{AirSlot, TankSlot, TechnologyCatalog};
+use hoi4_planner::wiki::{parse_aircraft_designer, parse_tank_designer};
 
 fn research() -> TechnologyCatalog {
     TechnologyCatalog::new(vec![
@@ -184,4 +184,181 @@ fn a_prerequisite_no_technology_answers_to_is_said() {
             .requires
             .is_empty()
     );
+}
+
+fn air_research() -> TechnologyCatalog {
+    TechnologyCatalog::new(vec![
+        technology(
+            "Basic_Small_Airframe",
+            "Basic Small Airframe",
+            Some(1936),
+            0,
+        ),
+        technology("Engines_I", "Engines I", Some(1936), 1),
+        technology("Radio", "Radio", Some(1936), 2),
+    ])
+}
+
+fn aircraft_page() -> String {
+    heading("Small_Airframes")
+        + &table(
+            &[
+                "",
+                "Airframe",
+                "Weight",
+                "Modules",
+                "Production Cost",
+                "Prerequisites",
+            ],
+            &[
+                marked_row(
+                    "Basic Small Airframe",
+                    &[
+                        "4",
+                        "2/3",
+                        "5",
+                        &tech("Air_technology", "Basic_Small_Airframe"),
+                    ],
+                ),
+                marked_row(
+                    "Basic Carrier Airframe",
+                    &[
+                        "5",
+                        "2/3",
+                        "8.5",
+                        &tech("Air_technology", "Basic_Small_Airframe"),
+                    ],
+                ),
+            ],
+        )
+        + &heading("Medium_Airframes")
+        + &heading("Engine_modules")
+        + &table(
+            &[
+                "",
+                "Module",
+                "Eligible Frames",
+                "Thrust",
+                "Production Cost",
+                "Prerequisites",
+            ],
+            &[marked_row(
+                "1x Engine I",
+                &[
+                    &frames(&["All Small except Supersonic"]),
+                    "11",
+                    "12",
+                    &tech("Air_technology", "Engines_I"),
+                ],
+            )],
+        )
+        + &heading("Weapon_modules")
+        + &heading("Secondary_Weapons")
+        + &table(
+            &[
+                "",
+                "Type",
+                "Eligible Frames",
+                "Weight",
+                "Production Cost",
+                "Prerequisites",
+            ],
+            &[marked_row(
+                "Airdropped Mines",
+                &[
+                    &frames(&["All Airframes"]),
+                    "2",
+                    "2",
+                    &tech("Air_technology", "Radio"),
+                ],
+            )],
+        )
+        + &heading("Auxiliary_modules")
+        + &heading("Electronics")
+        + &table(
+            &[
+                "",
+                "Module",
+                "Eligible Frames",
+                "Weight",
+                "Production Cost",
+                "Prerequisites",
+            ],
+            &[
+                marked_row(
+                    "Radio Navigation I",
+                    &[
+                        &frames(&["All Airframes"]),
+                        "1",
+                        "1",
+                        &tech("Engineering_technology", "Radio"),
+                    ],
+                ),
+                marked_row(
+                    "Non-Strategic Material Usage",
+                    &[
+                        &frames(&["All Small"]),
+                        "",
+                        &cost("-7.5%"),
+                        "Somebody's focus",
+                    ],
+                ),
+            ],
+        )
+        + &heading("Defense_turrets")
+}
+
+#[test]
+fn an_airframe_has_its_size_and_slots() {
+    let page = parse_aircraft_designer(&aircraft_page(), &air_research());
+    let airframes = &page.designer.airframes;
+    assert_eq!(airframes.len(), 2);
+    assert_eq!(airframes[0].id, "Basic_Small_Airframe");
+    assert_eq!(airframes[0].size, "Small");
+    assert_eq!(
+        (airframes[0].weapon_slots, airframes[0].special_slots),
+        (2, 3)
+    );
+    assert_eq!(airframes[0].cost, 5.0);
+    assert_eq!(airframes[0].weight, 4.0);
+    assert_eq!(
+        airframes[0].requires,
+        vec![vec!["Basic_Small_Airframe".to_string()]]
+    );
+    assert!(!airframes[0].carrier);
+    assert!(airframes[1].carrier);
+}
+
+#[test]
+fn an_air_module_has_its_slot_frames_and_thrust() {
+    let page = parse_aircraft_designer(&aircraft_page(), &air_research());
+    let engine = page.designer.module("1x_Engine_I").unwrap();
+    assert_eq!(engine.slot, AirSlot::Engine);
+    assert_eq!(engine.thrust, 11.0);
+    assert_eq!(engine.cost, 12.0);
+    assert_eq!(engine.frames[0].size, "Small");
+    assert_eq!(engine.frames[0].except, "supersonic");
+    let mines = page.designer.module("Airdropped_Mines").unwrap();
+    assert_eq!(mines.slot, AirSlot::Weapon);
+    assert!(!mines.main);
+    assert_eq!(mines.frames[0].size, "");
+}
+
+#[test]
+fn an_electronic_module_is_carried_once_per_type() {
+    let page = parse_aircraft_designer(&aircraft_page(), &air_research());
+    let radio = page.designer.module("Radio_Navigation_I").unwrap();
+    assert_eq!(radio.slot, AirSlot::Special);
+    assert_eq!(radio.unique, "Radio Navigation");
+}
+
+#[test]
+fn an_air_module_needing_no_technology_is_left_out() {
+    let page = parse_aircraft_designer(&aircraft_page(), &air_research());
+    assert!(
+        page.designer
+            .module("Non-Strategic_Material_Usage")
+            .is_none()
+    );
+    assert_eq!(page.designer.modules.len(), 3);
 }

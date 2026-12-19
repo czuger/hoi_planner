@@ -46,7 +46,7 @@
     commentText: {},    // comment id -> text
     production: {},     // focus id -> [{line, equipment, factories, designer}], what it changes
     construction: {},   // focus id -> [{project, building, state, levels, factories}], what it changes
-    designs: {},        // focus id -> [{design, name, chassis, modules, engine_level, armor_level}]
+    designs: {},        // focus id -> [{design, kind, name, chassis, modules, engine_level, armor_level}]
     doctrines: {},      // focus id -> doctrine ids
     events: {},         // focus id -> event and decision ids
     eventOptions: {}    // event id -> the place, from 0, of the option it is meant to take

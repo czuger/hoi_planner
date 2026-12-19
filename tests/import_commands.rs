@@ -8,7 +8,8 @@ use common::construction_markup::{
     building_row, building_table, heading as section_heading, state_row, state_table,
 };
 use common::designer_markup::{
-    heading as designer_heading, row as designer_row, table as designer_table, tech,
+    frames, heading as designer_heading, marked_row, row as designer_row, table as designer_table,
+    tech,
 };
 use common::doctrine_markup::{doctrine_cell, grand_table};
 use common::event_markup::{cost, event_box, focus_trigger, listed, option};
@@ -375,8 +376,13 @@ fn a_list_with_no_german_state_writes_neither_file() {
 }
 
 fn save_designer_page(workspace: &Workspace, page: &str) {
+    save_designer_pages(workspace, page, &an_aircraft_designer_page());
+}
+
+fn save_designer_pages(workspace: &Workspace, page: &str, aircraft: &str) {
     fs::create_dir(workspace.dir.path().join("data/designers")).unwrap();
     fs::write(&workspace.files.tank_designer_page, page).unwrap();
+    fs::write(&workspace.files.aircraft_designer_page, aircraft).unwrap();
     fs::write(
         &workspace.files.technologies_json,
         r#"[{"id": "Radio", "name": "Radio", "icon": "", "icon_page": "", "domain": "Électronique",
@@ -406,6 +412,43 @@ fn a_tank_designer_page() -> String {
         + &designer_heading("Tank_Special_Modules")
 }
 
+fn an_aircraft_designer_page() -> String {
+    designer_heading("Small_Airframes")
+        + &designer_table(
+            &[
+                "",
+                "Airframe",
+                "Weight",
+                "Modules",
+                "Production Cost",
+                "Prerequisites",
+            ],
+            &[marked_row("Basic Small Airframe", &["4", "2/3", "5", "–"])],
+        )
+        + &designer_heading("Medium_Airframes")
+        + &designer_heading("Fighter_Weapons")
+        + &designer_table(
+            &[
+                "",
+                "Module",
+                "Eligible Frames",
+                "Weight",
+                "Production Cost",
+                "Prerequisites",
+            ],
+            &[marked_row(
+                "2x Light Machine Gun",
+                &[
+                    &frames(&["All Small", "All Medium"]),
+                    "1",
+                    "1",
+                    &tech("Electronics_technology", "Radio"),
+                ],
+            )],
+        )
+        + &designer_heading("Close_Air_Support_Weapons")
+}
+
 #[test]
 fn the_tank_designer_page_becomes_the_json() {
     let workspace = workspace();
@@ -416,12 +459,39 @@ fn the_tank_designer_page_becomes_the_json() {
         DesignerCounts {
             chassis: 1,
             modules: 1,
+            airframes: 1,
+            air_modules: 1,
             unknown: Vec::new()
         }
     );
     let json = read_json(&workspace.files.tank_designer_json);
     assert_eq!(json["chassis"][0]["id"], "Basic_Medium_Tank_Chassis");
     assert_eq!(json["modules"][0]["requires"][0][0], "Radio");
+    let json = read_json(&workspace.files.aircraft_designer_json);
+    assert_eq!(json["airframes"][0]["id"], "Basic_Small_Airframe");
+    assert_eq!(json["airframes"][0]["weapon_slots"], 2);
+    assert_eq!(json["modules"][0]["requires"][0][0], "Radio");
+}
+
+#[test]
+fn an_aircraft_designer_page_with_no_airframe_writes_neither_file() {
+    let workspace = workspace();
+    let aircraft = an_aircraft_designer_page();
+    save_designer_pages(
+        &workspace,
+        &a_tank_designer_page(),
+        aircraft
+            .split("<h3><span class=\"mw-headline\" id=\"Medium_Airframes\"")
+            .nth(1)
+            .unwrap(),
+    );
+
+    assert!(matches!(
+        parse_designers(&workspace.files),
+        Err(AppError::NothingParsed { .. })
+    ));
+    assert!(!workspace.files.tank_designer_json.exists());
+    assert!(!workspace.files.aircraft_designer_json.exists());
 }
 
 #[test]

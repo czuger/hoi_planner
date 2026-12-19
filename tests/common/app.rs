@@ -95,6 +95,7 @@ impl TestApp {
             buildings: BuildingCatalog::new(super::buildings()),
             states: GermanStateCatalog::new(super::states()),
             tank_designer: super::tank_designer(),
+            aircraft_designer: super::aircraft_designer(),
         })
         .await
     }

@@ -6,17 +6,14 @@ use regex::Regex;
 use crate::domain::{
     TankChassis, TankDesigner, TankModule, TankSlot, TankUpgrade, TechnologyCatalog, UpgradeTier,
 };
-use crate::wiki::html_table::{TableRow, section_tree, table_rows, tables};
-use crate::wiki::html_tree::{HtmlTree, NodeId};
+use crate::wiki::designer_table::{
+    NUMBER, Research, anchor, cell_text, column, cost, row_id, rows, special_project,
+};
+use crate::wiki::html_table::{TableRow, section_tree};
+use crate::wiki::html_tree::HtmlTree;
 use crate::wiki::politics_entry::picture_links;
-use crate::wiki::technology_page::prerequisites;
-use crate::wiki::text::{clean, extend_unique};
 
-// safe: the patterns are compile-time constants.
-static CITATION: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"\s*\[\d+\]").expect("valid regex"));
-static NUMBER: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"[+-]?\d+(?:\.\d+)?").expect("valid regex"));
+// safe: the pattern is a compile-time constant.
 static LEVEL_COST: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"Production Cost:\s*\+?(\d+(?:\.\d+)?)").expect("valid regex"));
 
@@ -32,9 +29,6 @@ const CHASSIS_KINDS: [&str; 6] = [
 
 /// The sizes of turrets and weapons, smallest first.
 const SIZES: [&str; 4] = ["Small", "Medium", "Heavy", "Super-Heavy"];
-
-/// A prerequisite on the special projects page, which the research tree does not carry.
-const SPECIAL_PROJECT_LINK: &str = "/Special_project#";
 
 /// One table of modules: the heading it opens with, the one after it, the slot its modules go
 /// into, their family, and the chassis they fit when the page says so in words rather than in
@@ -142,8 +136,7 @@ pub struct TankDesignerPage {
 /// whose prerequisites name no technology (another country's focus).
 pub fn parse_tank_designer(markup: &str, technologies: &TechnologyCatalog) -> TankDesignerPage {
     let mut reading = Reading {
-        technologies,
-        unknown: Vec::new(),
+        research: Research::new(technologies),
     };
     let chassis = reading.chassis(markup);
     let mut modules = Vec::new();
@@ -159,14 +152,13 @@ pub fn parse_tank_designer(markup: &str, technologies: &TechnologyCatalog) -> Ta
     .collect();
     TankDesignerPage {
         designer: TankDesigner::new(chassis, modules, upgrades),
-        unknown: reading.unknown,
+        unknown: reading.research.unknown,
     }
 }
 
 /// What the page has given so far, and the research tree its links are resolved against.
 struct Reading<'a> {
-    technologies: &'a TechnologyCatalog,
-    unknown: Vec<String>,
+    research: Research<'a>,
 }
 
 impl Reading<'_> {
@@ -193,6 +185,7 @@ impl Reading<'_> {
                     .unwrap_or_default(),
                 cost: column(&row, "Production Cost").map_or(0.0, |c| cost(&tree, c).0),
                 requires: self
+                    .research
                     .requires(&tree, column(&row, "Prerequisites"))
                     .unwrap_or_default(),
                 position: chassis.len() as i64,
@@ -211,7 +204,7 @@ impl Reading<'_> {
             let prerequisites = column(&row, "Prerequisites");
             let special_project = special_project(&tree, prerequisites);
             let requires = if special_project.is_empty() {
-                let Some(requires) = self.requires(&tree, prerequisites) else {
+                let Some(requires) = self.research.requires(&tree, prerequisites) else {
                     continue;
                 };
                 requires
@@ -280,6 +273,7 @@ impl Reading<'_> {
                 continue;
             };
             let requires = self
+                .research
                 .requires(&tree, column(&row, "Prerequisites"))
                 .unwrap_or_default();
             tiers.push(UpgradeTier { up_to, requires });
@@ -290,95 +284,6 @@ impl Reading<'_> {
             tiers,
         })
     }
-
-    /// A Prerequisites cell as groups of technology ids, `None` when it names something but no
-    /// technology: the module belongs to another country.
-    fn requires(&mut self, tree: &HtmlTree, cell: Option<NodeId>) -> Option<Vec<Vec<String>>> {
-        let (groups, _) = prerequisites(tree, cell);
-        let said = cell.map(|c| cell_text(tree, c)).unwrap_or_default();
-        if groups.is_empty() && !said.is_empty() && said != "–" && said != "-" {
-            return None;
-        }
-        let resolved = groups
-            .into_iter()
-            .map(|group| {
-                group
-                    .into_iter()
-                    .filter_map(|anchor| self.technology(&anchor))
-                    .collect::<Vec<_>>()
-            })
-            .filter(|group| !group.is_empty())
-            .collect();
-        Some(resolved)
-    }
-
-    fn technology(&mut self, anchor: &str) -> Option<String> {
-        if self.technologies.contains(anchor) {
-            return Some(anchor.to_string());
-        }
-        let found = self
-            .technologies
-            .entries()
-            .iter()
-            .find(|technology| technology.id.eq_ignore_ascii_case(anchor))
-            .map(|technology| technology.id.clone());
-        if found.is_none() {
-            extend_unique(&mut self.unknown, [anchor.to_string()]);
-        }
-        found
-    }
-}
-
-fn anchor(id: &str) -> String {
-    format!(r#"id="{id}""#)
-}
-
-/// The rows of a section's tables, the navigation boxes' included, which have no name column.
-fn rows(tree: &HtmlTree) -> Vec<TableRow> {
-    tables(tree)
-        .into_iter()
-        .flat_map(|table| table_rows(tree, table))
-        .collect()
-}
-
-/// The cell under the heading named `name`: the page footnotes some headings.
-fn column(row: &TableRow, name: &str) -> Option<NodeId> {
-    row.iter()
-        .find(|(heading, _)| CITATION.replace_all(heading, "") == name)
-        .map(|(_, cell)| *cell)
-}
-
-fn cell_text(tree: &HtmlTree, cell: NodeId) -> String {
-    clean(&CITATION.replace_all(&tree.text(cell), ""))
-}
-
-/// The row's anchor, or the name underscored when it has none.
-fn row_id(tree: &HtmlTree, name_cell: NodeId, name: &str) -> String {
-    tree.parent(name_cell)
-        .and_then(|tr| tree.attr(tr, "id"))
-        .map(str::to_string)
-        .unwrap_or_else(|| name.replace(' ', "_"))
-}
-
-/// A cost cell as what it adds and the percent it changes the cost by: `10, +50%`, `2`, `–20%`.
-fn cost(tree: &HtmlTree, cell: NodeId) -> (f64, f64) {
-    let text = cell_text(tree, cell).replace(['–', '−'], "-");
-    let mut flat = 0.0;
-    let mut percent = 0.0;
-    for part in text.split(',') {
-        let Some(number) = NUMBER
-            .find(part)
-            .and_then(|n| n.as_str().parse::<f64>().ok())
-        else {
-            continue;
-        };
-        if part.contains('%') {
-            percent += number;
-        } else {
-            flat += number;
-        }
-    }
-    (flat, percent)
 }
 
 /// The chassis a module fits: its Allowed Chassis column when it has one, what the page says
@@ -412,21 +317,5 @@ fn size(tree: &HtmlTree, row: &TableRow) -> String {
         .iter()
         .find(|size| size.eq_ignore_ascii_case(&said))
         .map(|size| size.to_string())
-        .unwrap_or_default()
-}
-
-/// The special project a Prerequisites cell names, by its link's words; empty when none.
-fn special_project(tree: &HtmlTree, cell: Option<NodeId>) -> String {
-    let Some(cell) = cell else {
-        return String::new();
-    };
-    tree.find(cell, "a")
-        .into_iter()
-        .filter(|link| {
-            tree.attr(*link, "href")
-                .is_some_and(|href| href.starts_with(SPECIAL_PROJECT_LINK))
-        })
-        .map(|link| clean(&tree.text(link)))
-        .find(|words| !words.is_empty())
         .unwrap_or_default()
 }

@@ -1,12 +1,13 @@
-/* The design screen: one tank design, drawn after the game's tank designer. A chassis, the
- * main armament and turret, suspension, armor and engine, four special slots, the engine and
- * armor upgrades, and the production cost they add up to.
+/* The design screen: one design, drawn after the game's tank or aircraft designer. A frame (a
+ * chassis or an airframe), its slots in three columns as its kind lays them out
+ * (`design_kinds.js`), a tank's engine and armor upgrades, and the production cost they add up
+ * to.
  *
  * `designs.js` makes it once, handing it its `model`. It opens over the production screen, from
- * the Blindés tab, and closes back onto it. Every edit goes through the model, which calls
- * `ctx.edited`; the redraw comes back through `render`. A slot clicked opens the list of the
- * modules it takes beside the board (`#tk-list`), kept to those fitting the chassis and turret.
- * The research a design is checked against is that of the focus it is made on.
+ * the Blindés or Aviation tab, and closes back onto it. Every edit goes through the model, which
+ * calls `ctx.edited`; the redraw comes back through `render`. A slot clicked opens the list of
+ * the modules it takes beside the board (`#tk-list`), kept to those fitting the frame. The
+ * research a design is checked against is that of the focus it is made on.
  */
 
 window.Planner.designScreen = function (ctx, model) {
@@ -33,19 +34,14 @@ window.Planner.designScreen = function (ctx, model) {
 
   /* --- drawing ------------------------------------------------------------- */
 
-  function chassisSelect(design, researched) {
-    var groups = {};
-    var order = [];
-    model.data.chassis.forEach(function (c) {
-      if (!groups[c.kind]) { groups[c.kind] = []; order.push(c.kind); }
-      groups[c.kind].push(c);
-    });
-    var known = model.data.chassis.some(function (c) { return c.id === design.chassis; });
-    return '<select id="tk-chassis" title="Changer de châssis : les modules qui n\'y vont plus sont retirés">' +
+  function chassisSelect(design, kind, researched) {
+    var known = !!kind.frameById[design.chassis];
+    return '<select id="tk-chassis" title="Changer de ' + kind.frameNoun.toLowerCase() +
+      ' : les modules qui n\'y vont plus sont retirés">' +
       (known ? "" : '<option value="' + esc(design.chassis) + '" selected>' + esc(model.chassisOf(design).name) + "</option>") +
-      order.map(function (kind) {
-        return '<optgroup label="Char ' + esc(model.KINDS[kind] || kind) + '">' + groups[kind].map(function (c) {
-          var locked = !model.met(c.requires, researched);
+      kind.frameGroups().map(function (group) {
+        return '<optgroup label="' + esc(group.label) + '">' + group.frames.map(function (c) {
+          var locked = c.special_project || !model.met(c.requires, researched);
           return '<option value="' + esc(c.id) + '"' + (c.id === design.chassis ? " selected" : "") + ">" +
             esc(c.name) + (locked ? " 🔒" : "") + " — " + c.cost + "</option>";
         }).join("") + "</optgroup>";
@@ -54,7 +50,7 @@ window.Planner.designScreen = function (ctx, model) {
 
   function slotButton(design, slot, researched) {
     var id = design.modules[slot.key];
-    var module = id ? model.moduleOf(id) : null;
+    var module = id ? model.moduleOf(design, id) : null;
     var why = module ? model.moduleWhy(module, slot.key, design, researched) : "";
     var note = module && module.special_project ? "Projet spécial : " + module.special_project : "";
     return '<div class="tk-slot' + (module ? "" : " vacant") + (why ? " broken" : "") +
@@ -71,8 +67,9 @@ window.Planner.designScreen = function (ctx, model) {
       "</div>";
   }
 
-  function upgrade(design, slot, field, label, researched) {
-    var top = model.maxLevel(slot, researched);
+  function upgrade(design, kind, u, researched) {
+    var slot = u.slot, field = u.field, label = u.label;
+    var top = kind.maxLevel(slot, researched);
     var level = design[field];
     var why = level > top ? "Au plus +" + top + " à cette date" : "";
     return '<div class="tk-upgrade' + (why ? " broken" : "") + '">' +
@@ -82,7 +79,7 @@ window.Planner.designScreen = function (ctx, model) {
       '<input type="number" class="ps-n" data-field="' + field + '" min="0" max="' + model.MAX_LEVEL +
       '" value="' + level + '">' +
       '<button data-act="up" data-field="' + field + '" title="Un niveau de plus">+</button></div>' +
-      '<span class="sub">au plus +' + top + " · +" + model.levelCost(slot) + " par niveau</span>" +
+      '<span class="sub">au plus +' + top + " · +" + kind.levelCost(slot) + " par niveau</span>" +
       (why ? Planner.warn(why) : "") + "</div>";
   }
 
@@ -90,6 +87,7 @@ window.Planner.designScreen = function (ctx, model) {
     var found = current();
     if (!found) { dialog.close(); return; }
     var design = found.design;
+    var kind = model.kindOf(design);
     var plan = ctx.state.plan;
     var researched = ctx.technologies.researchedThrough(found.focusId);
     var chassis = model.chassisOf(design);
@@ -105,46 +103,53 @@ window.Planner.designScreen = function (ctx, model) {
     $("#tk-cost").textContent = "Coût de production : " + model.costText(design);
 
     var slots = {};
-    model.SLOTS.forEach(function (slot) { slots[slot.key] = slotButton(design, slot, researched); });
+    kind.slots(design).forEach(function (slot) { slots[slot.key] = slotButton(design, slot, researched); });
+    var columns = kind.layout(design);
+    var facts = kind.designFacts(design);
     var lines = model.linesBuilding(design.design);
     board.innerHTML =
       '<div class="tk-row">' +
       '<label class="tk-field">Nom <input id="tk-name" type="text" maxlength="60" value="' + esc(design.name || "") +
       '" placeholder="' + esc(chassis.name) + '"></label>' +
-      '<label class="tk-field">Châssis ' + chassisSelect(design, researched) + "</label>" +
+      '<label class="tk-field">' + esc(kind.frameNoun) + " " + chassisSelect(design, kind, researched) + "</label>" +
       (chassisWhy ? Planner.warn(chassisWhy) : "") +
       '<span class="grow"></span>' +
       '<button data-act="remove" class="tk-remove" title="Supprimer cette conception' +
       (lines ? " (" + lines + " ligne(s) de production la nomment)" : "") + '">Supprimer</button>' +
       "</div>" +
       '<div class="tk-layout">' +
-      '<div class="tk-col tk-main">' +
-      '<div class="tk-chassis">' + (chassis.icon ? '<img src="' + esc(chassis.icon) + '" alt="">' : "") +
-      '<span class="sub">Char ' + esc(model.KINDS[chassis.kind] || chassis.kind) + " · châssis " + chassis.cost + "</span></div>" +
-      slots.weapon + slots.turret + "</div>" +
-      '<div class="tk-col">' + slots.suspension + slots.armor + slots.engine + "</div>" +
-      '<div class="tk-col">' + slots.special_1 + slots.special_2 + slots.special_3 + slots.special_4 + "</div>" +
+      columns.map(function (keys, at) {
+        var head = at ? "" :
+          '<div class="tk-chassis">' + (chassis.icon ? '<img src="' + esc(chassis.icon) + '" alt="">' : "") +
+          '<span class="sub">' + esc(kind.frameNote(chassis)) + "</span>" +
+          (facts ? '<span class="sub tk-facts' + (facts.heavy ? " heavy" : "") + '"' +
+            (facts.heavy ? ' title="Plus lourd que la poussée de ses moteurs"' : "") + ">" + esc(facts.text) + "</span>" : "") +
+          "</div>";
+        return '<div class="tk-col' + (at ? "" : " tk-main") + '">' + head +
+          keys.map(function (key) { return slots[key] || ""; }).join("") + "</div>";
+      }).join("") +
       "</div>" +
-      '<div class="tk-row tk-upgrades">' +
-      upgrade(design, "engine", "engine_level", "Amélioration du moteur", researched) +
-      upgrade(design, "armor", "armor_level", "Amélioration du blindage", researched) +
-      "</div>" +
+      (kind.upgrades.length
+        ? '<div class="tk-row tk-upgrades">' +
+          kind.upgrades.map(function (u) { return upgrade(design, kind, u, researched); }).join("") + "</div>"
+        : "") +
       (reasons.length
         ? '<div class="tk-reasons">' + reasons.map(function (r) { return "<div>⚠ " + esc(r) + "</div>"; }).join("") + "</div>"
         : "");
-    renderPicker(design, researched);
+    renderPicker(design, kind, researched);
   }
 
-  /* The modules the open slot takes, those not fitting the chassis or turret left out. */
-  function renderPicker(design, researched) {
+  /* The modules the open slot takes, those not fitting the frame left out. */
+  function renderPicker(design, kind, researched) {
+    var slot = picking ? kind.slots(design).filter(function (s) { return s.key === picking; })[0] : null;
+    if (!slot) picking = null;
     pickerEl.classList.toggle("hidden", !picking);
     if (!picking) return;
-    var slot = model.SLOTS.filter(function (s) { return s.key === picking; })[0];
     $("#tk-picker-title").textContent = slot.label;
     var q = $("#tk-q").value.trim().toLowerCase();
     var onlyReady = $("#tk-ready").checked;
-    var rows = model.data.modules.filter(function (m) {
-      return m.slot === slot.slot && !model.fitWhy(m, design) &&
+    var rows = kind.modules.filter(function (m) {
+      return m.slot === slot.slot && !kind.fitWhy(m, slot.key, design) &&
         (!q || m.name.toLowerCase().indexOf(q) !== -1);
     }).map(function (m) {
       var why = model.moduleWhy(m, slot.key, design, researched);
@@ -155,8 +160,7 @@ window.Planner.designScreen = function (ctx, model) {
         '" title="' + esc(title) + '">' +
         (m.icon ? '<img src="' + esc(m.icon) + '" alt="" loading="lazy">' : '<span class="noicon"></span>') +
         '<span class="nm">' + esc(m.name) + "</span>" +
-        '<span class="facts">' + esc([costParts(m), m.size ? "taille " + (model.SIZE_NAMES[m.size] || m.size) : ""]
-          .filter(Boolean).join(" · ")) + "</span>" +
+        '<span class="facts">' + esc([costParts(m), kind.moduleFacts(m)].filter(Boolean).join(" · ")) + "</span>" +
         '<span class="add">' + (here ? "✓" : why ? "🔒" : "+") + "</span></div>";
     }).join("");
     listEl.innerHTML = rows || '<div class="ps-empty">Aucun module ne va ici.</div>';

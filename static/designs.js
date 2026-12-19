@@ -1,19 +1,16 @@
-/* Tank designs: what they are made of, what they cost, and why one warns.
+/* Designs: tanks and aircraft, what they are made of, what they cost, and why one warns.
  *
  * `app.js` calls `Planner.designPane(ctx)` once and hands the result to production as
- * `ctx.designs`. A plan keeps, on each focus, the tank designs made on it
- * (`ctx.state.designs`, {focus id: [{design, name, chassis, modules, engine_level,
- * armor_level}]}), `modules` keyed by slot. A design takes the date of its focus: its chassis,
- * modules and upgrade levels must be researched by then (planned on that line or an earlier one,
- * or owned from the start: `ctx.technologies`), or it warns. A production line builds it under
- * the id `design:<id>`, from its focus on.
+ * `ctx.designs`. A plan keeps, on each focus, the designs made on it (`ctx.state.designs`,
+ * {focus id: [{design, kind, name, chassis, modules, engine_level, armor_level}]}), `kind` left
+ * out for a tank and `aircraft` for an aircraft, whose `chassis` is its airframe, `modules` keyed
+ * by slot. A design takes the date of its focus: its frame, modules and upgrade levels must be
+ * researched by then (planned on that line or an earlier one, or owned from the start:
+ * `ctx.technologies`), or it warns. A production line builds it under the id `design:<id>`, from
+ * its focus on.
  *
- * The cost is the chassis's, plus each module's and each upgrade level's, changed by the
- * modules' percents: the same sum as `TankDesigner::cost` in `src/domain/tank_designer.rs`,
- * which the exported file and its text are written from. Change one and change the other.
- *
- * The designer itself, chassis, modules and upgrades, is the JSON of the hidden
- * `#tank-designer`. Nothing here checks a design against the game beyond what fits where.
+ * What differs between the two designers (slots, fit rules, upgrades, cost) is in
+ * `design_kinds.js`. Nothing here checks a design against the game beyond what fits where.
  */
 
 window.Planner.designPane = function (ctx) {
@@ -21,64 +18,8 @@ window.Planner.designPane = function (ctx) {
 
   var PREFIX = "design:";
   var MAX_LEVEL = 20;
-  var SIZES = ["Small", "Medium", "Heavy", "Super-Heavy"];
-  var KINDS = {
-    "Light": "léger", "Medium": "moyen", "Heavy": "lourd", "Super-Heavy": "super-lourd",
-    "Modern": "moderne", "Amphibious": "amphibie"
-  };
-  var SIZE_NAMES = { "Small": "petite", "Medium": "moyenne", "Heavy": "lourde", "Super-Heavy": "super-lourde" };
-  /* The slots of a design, as its `modules` are keyed, and the kind of module each takes. */
-  var SLOTS = [
-    { key: "weapon", slot: "weapon", label: "Armement principal" },
-    { key: "turret", slot: "turret", label: "Tourelle" },
-    { key: "suspension", slot: "suspension", label: "Suspension" },
-    { key: "armor", slot: "armor", label: "Blindage" },
-    { key: "engine", slot: "engine", label: "Moteur" },
-    { key: "special_1", slot: "special", label: "Module spécial 1" },
-    { key: "special_2", slot: "special", label: "Module spécial 2" },
-    { key: "special_3", slot: "special", label: "Module spécial 3" },
-    { key: "special_4", slot: "special", label: "Module spécial 4" }
-  ];
-  /* The slots a new design, or one switched to another chassis, is filled in. */
-  var CORE = ["turret", "suspension", "armor", "engine"];
-
-  var holder = document.querySelector("#tank-designer");
-  var data = { chassis: [], modules: [], upgrades: [] };
-  try { data = JSON.parse(holder.dataset.designer || "{}"); } catch (error) { /* an empty designer */ }
-  var chassisById = {}, moduleById = {};
-  (data.chassis || []).forEach(function (c) { chassisById[c.id] = c; });
-  (data.modules || []).forEach(function (m) { moduleById[m.id] = m; });
 
   function attached() { return ctx.state.designs; }
-
-  function slotOf(key) { return SLOTS.filter(function (s) { return s.key === key; })[0] || null; }
-
-  /* --- finding a design ---------------------------------------------------- */
-
-  /* Every design, with the focus it is made on, in plan order. */
-  function all() {
-    var out = [];
-    ctx.state.plan.forEach(function (focusId) {
-      (attached()[focusId] || []).forEach(function (design) { out.push({ design: design, focusId: focusId }); });
-    });
-    return out;
-  }
-
-  function find(designId) {
-    return all().filter(function (e) { return e.design.design === designId; })[0] || null;
-  }
-
-  function chassisOf(design) {
-    return chassisById[design.chassis] ||
-      { id: design.chassis, name: design.chassis.replace(/_/g, " "), icon: "", kind: "", cost: 0, requires: [] };
-  }
-
-  function moduleOf(id) {
-    return moduleById[id] ||
-      { id: id, name: id.replace(/_/g, " "), icon: "", slot: "", chassis: [], size: "", cost: 0, cost_percent: 0, requires: [] };
-  }
-
-  function nameOf(design) { return (design.name || "").trim() || chassisOf(design).name; }
 
   /* --- the rules ----------------------------------------------------------- */
 
@@ -97,133 +38,95 @@ window.Planner.designPane = function (ctx) {
     return missing.length ? "Nécessite " + missing.join(", ") : "";
   }
 
-  function sizeRank(size) { return Math.max(0, SIZES.indexOf(size || "Small")); }
+  var kinds = Planner.designKinds({ met: met, researchWhy: researchWhy });
 
-  /* Why a module does not fit a design's chassis or turret; empty when it does. */
-  function fitWhy(module, design) {
-    var kind = chassisOf(design).kind;
-    if (module.chassis && module.chassis.length && kind && module.chassis.indexOf(kind) === -1) {
-      return "Ne va pas sur un châssis " + (KINDS[kind] || kind);
-    }
-    if (module.slot === "weapon") {
-      var turret = design.modules.turret ? moduleOf(design.modules.turret) : null;
-      if (!turret) return "Il faut d'abord une tourelle";
-      if (sizeRank(module.size) > sizeRank(turret.size)) {
-        return "Trop gros pour la tourelle (arme " + (SIZE_NAMES[module.size] || module.size) +
-          ", tourelle " + (SIZE_NAMES[turret.size || "Small"] || turret.size) + ")";
-      }
-    }
-    return "";
+  function kindOf(design) { return kinds[design.kind === "aircraft" ? "aircraft" : "tank"]; }
+
+  function slotOf(design, key) {
+    return kindOf(design).slots(design).filter(function (s) { return s.key === key; })[0] || null;
   }
+
+  /* --- finding a design ---------------------------------------------------- */
+
+  /* Every design, with the focus it is made on, in plan order; only those of `kind` if given. */
+  function all(kind) {
+    var out = [];
+    ctx.state.plan.forEach(function (focusId) {
+      (attached()[focusId] || []).forEach(function (design) {
+        if (!kind || kindOf(design).name === kind) out.push({ design: design, focusId: focusId });
+      });
+    });
+    return out;
+  }
+
+  function find(designId) {
+    return all().filter(function (e) { return e.design.design === designId; })[0] || null;
+  }
+
+  function chassisOf(design) { return kindOf(design).frameOf(design); }
+
+  function moduleOf(design, id) { return kindOf(design).moduleOf(id); }
+
+  function nameOf(design) { return (design.name || "").trim() || chassisOf(design).name; }
 
   /* Why a module cannot go in a slot of a design at its date; empty when it can. */
   function moduleWhy(module, key, design, researched) {
-    var slot = slotOf(key);
-    if (!moduleById[module.id]) return "Module absent de ce catalogue";
-    if (slot && module.slot !== slot.slot) return "Pas pour cet emplacement";
-    var unique = module.family === "unique" && Object.keys(design.modules).some(function (other) {
-      return other !== key && design.modules[other] === module.id;
-    });
-    if (unique) return "Une seule fois par conception";
-    return fitWhy(module, design) || researchWhy(module.requires, researched);
-  }
-
-  /* The highest upgrade level researched for `slot` (engine, armor). */
-  function maxLevel(slot, researched) {
-    var upgrade = (data.upgrades || []).filter(function (u) { return u.slot === slot; })[0];
-    if (!upgrade) return 0;
-    return upgrade.tiers.reduce(function (top, tier) {
-      return met(tier.requires, researched) ? Math.max(top, tier.up_to) : top;
-    }, 0);
-  }
-
-  function levelCost(slot) {
-    var upgrade = (data.upgrades || []).filter(function (u) { return u.slot === slot; })[0];
-    return upgrade ? upgrade.cost_per_level : 0;
+    var kind = kindOf(design);
+    var slot = slotOf(design, key);
+    if (!kind.moduleById[module.id]) return "Module absent de ce catalogue";
+    if (!slot) return "Emplacement absent de ce " + kind.frameNoun.toLowerCase();
+    if (module.slot !== slot.slot) return "Pas pour cet emplacement";
+    return kind.repeatWhy(module, key, design) || kind.fitWhy(module, key, design) ||
+      researchWhy(module.requires, researched);
   }
 
   /* Why a design warns at its date: [text]. */
   function reasons(design, focusId) {
     var researched = ctx.technologies.researchedThrough(focusId);
+    var kind = kindOf(design);
     var out = [];
-    var chassis = chassisOf(design);
-    if (!chassisById[design.chassis]) out.push("Châssis absent de ce catalogue");
+    if (!kind.frameById[design.chassis]) out.push(kind.frameNoun + " absent(e) de ce catalogue");
     else {
-      var why = researchWhy(chassis.requires, researched);
-      if (why) out.push("Châssis pas encore recherché : " + why.replace(/^Nécessite /, ""));
+      var why = researchWhy(chassisOf(design).requires, researched);
+      if (why) out.push(kind.frameNoun + " pas encore recherché(e) : " + why.replace(/^Nécessite /, ""));
     }
-    SLOTS.forEach(function (slot) {
-      var id = design.modules[slot.key];
-      if (!id) return;
-      var why = moduleWhy(moduleOf(id), slot.key, design, researched);
-      if (why) out.push(moduleOf(id).name + " : " + why);
+    Object.keys(design.modules).forEach(function (key) {
+      var module = moduleOf(design, design.modules[key]);
+      var why = moduleWhy(module, key, design, researched);
+      if (why) out.push(module.name + " : " + why);
     });
-    [["engine", "engine_level", "Moteur"], ["armor", "armor_level", "Blindage"]].forEach(function (u) {
-      var top = maxLevel(u[0], researched);
-      if (design[u[1]] > top) out.push(u[2] + " +" + design[u[1]] + " : au plus +" + top + " à cette date");
-    });
-    return out;
+    return out.concat(kind.extraReasons(design, researched));
   }
 
-  function costOf(design) {
-    var modules = Object.keys(design.modules).map(function (key) { return moduleById[design.modules[key]]; })
-      .filter(Boolean);
-    var flat = (chassisById[design.chassis] ? chassisById[design.chassis].cost : 0) +
-      modules.reduce(function (sum, m) { return sum + m.cost; }, 0) +
-      levelCost("engine") * design.engine_level + levelCost("armor") * design.armor_level;
-    var percent = modules.reduce(function (sum, m) { return sum + m.cost_percent; }, 0);
-    return flat * (1 + percent / 100);
-  }
+  function costOf(design) { return kindOf(design).cost(design); }
 
   function costText(design) { return costOf(design).toFixed(2); }
 
   /* --- editing ------------------------------------------------------------- */
 
-  function nextId() {
+  function nextId(letter) {
     var top = 0;
+    var pattern = new RegExp("^" + letter + "(\\d+)$");
     Object.keys(attached()).forEach(function (focusId) {
       attached()[focusId].forEach(function (design) {
-        var n = /^t(\d+)$/.exec(design.design);
+        var n = pattern.exec(design.design);
         if (n) top = Math.max(top, parseInt(n[1], 10));
       });
     });
-    return "t" + (top + 1);
+    return letter + (top + 1);
   }
 
-  /* The module a core slot gets: the page's default type when it fits, else the first
-     that fits and is researched, else the first that fits. */
-  function defaultFor(key, design, researched) {
-    var slot = slotOf(key);
-    var fitting = (data.modules || []).filter(function (m) {
-      return m.slot === slot.slot && !fitWhy(m, design);
-    });
-    var ready = fitting.filter(function (m) { return met(m.requires, researched); });
-    return (ready.filter(function (m) { return m.default; })[0] || ready[0] || fitting[0] || {}).id || null;
-  }
-
-  /* Drops the modules a chassis no longer takes, and fills the empty core slots. */
-  function refit(design, researched) {
-    SLOTS.forEach(function (slot) {
-      var id = design.modules[slot.key];
-      if (id && moduleById[id] && fitWhy(moduleById[id], design)) delete design.modules[slot.key];
-    });
-    CORE.forEach(function (key) {
-      if (design.modules[key]) return;
-      var id = defaultFor(key, design, researched);
-      if (id) design.modules[key] = id;
-    });
-    // A turret changed may leave the weapon too big for it.
-    if (design.modules.weapon && fitWhy(moduleOf(design.modules.weapon), design)) delete design.modules.weapon;
-  }
-
-  /* Makes a design on `focusId` on the first chassis researched by then; returns its id. */
-  function add(focusId) {
+  /* Makes a design of `kindName` on `focusId`, on the first frame researched by then; returns
+     its id. */
+  function add(focusId, kindName) {
+    var kind = kinds[kindName] || kinds.tank;
     var researched = ctx.technologies.researchedThrough(focusId);
-    var chassis = (data.chassis || []).filter(function (c) { return met(c.requires, researched); })[0] ||
-      (data.chassis || [])[0];
-    if (!chassis) return null;
-    var design = { design: nextId(), name: "", chassis: chassis.id, modules: {}, engine_level: 0, armor_level: 0 };
-    refit(design, researched);
+    var frame = kind.frames.filter(function (f) { return met(f.requires, researched) && !f.special_project; })[0] ||
+      kind.frames[0];
+    if (!frame) return null;
+    var design = { design: nextId(kind.letter), name: "", chassis: frame.id, modules: {}, engine_level: 0, armor_level: 0 };
+    if (kind.name !== "tank") design.kind = kind.name;
+    kind.refit(design, researched);
     attached()[focusId] = (attached()[focusId] || []).concat([design]);
     ctx.edited();
     return design.design;
@@ -238,7 +141,7 @@ window.Planner.designPane = function (ctx) {
     ["engine_level", "armor_level"].forEach(function (k) {
       design[k] = Math.max(0, Math.min(MAX_LEVEL, parseInt(design[k], 10) || 0));
     });
-    if (patch.chassis) refit(design, ctx.technologies.researchedThrough(found.focusId));
+    if (patch.chassis) kindOf(design).refit(design, ctx.technologies.researchedThrough(found.focusId));
     ctx.edited();
   }
 
@@ -247,11 +150,8 @@ window.Planner.designPane = function (ctx) {
     var found = find(designId);
     if (!found) return;
     if (moduleId) found.design.modules[key] = moduleId; else delete found.design.modules[key];
-    if (key === "turret" && found.design.modules.weapon &&
-        fitWhy(moduleOf(found.design.modules.weapon), found.design)) {
-      delete found.design.modules.weapon;
-      ctx.say("Armement retiré : trop gros pour cette tourelle.", true);
-    }
+    var said = kindOf(found.design).afterModule(found.design, key);
+    if (said) ctx.say(said, true);
     ctx.edited();
   }
 
@@ -282,15 +182,15 @@ window.Planner.designPane = function (ctx) {
     var designId = equipmentId.slice(PREFIX.length);
     var found = find(designId);
     if (!found) {
-      return { id: equipmentId, name: "Conception supprimée", icon: "", technology: null, domain: "Blindés",
-               cost: "", naval: false, design: designId };
+      return { id: equipmentId, name: "Conception supprimée", icon: "", technology: null,
+               domain: /^a\d+$/.test(designId) ? "Aviation" : "Blindés", cost: "", naval: false, design: designId };
     }
     return {
       id: equipmentId,
       name: nameOf(found.design),
       icon: chassisOf(found.design).icon,
       technology: null,
-      domain: "Blindés",
+      domain: kindOf(found.design).domain,
       cost: costText(found.design),
       naval: false,
       design: designId
@@ -318,13 +218,32 @@ window.Planner.designPane = function (ctx) {
     });
   }
 
+  /* One stored design, kept to what a design of its kind is made of; null if it is none. */
+  function loaded(d) {
+    if (!d || typeof d.design !== "string" || typeof d.chassis !== "string") return null;
+    var aircraft = d.kind === "aircraft";
+    var kind = kinds[aircraft ? "aircraft" : "tank"];
+    var modules = {};
+    Object.keys(d.modules || {}).forEach(function (key) {
+      if (kind.keys.indexOf(key) !== -1 && typeof d.modules[key] === "string") modules[key] = d.modules[key];
+    });
+    var design = {
+      design: d.design,
+      name: typeof d.name === "string" ? d.name : "",
+      chassis: d.chassis,
+      modules: modules,
+      engine_level: Math.max(0, Math.min(MAX_LEVEL, parseInt(d.engine_level, 10) || 0)),
+      armor_level: Math.max(0, Math.min(MAX_LEVEL, parseInt(d.armor_level, 10) || 0))
+    };
+    if (aircraft) design.kind = "aircraft";
+    return design;
+  }
+
   var model = {
     PREFIX: PREFIX,
-    SLOTS: SLOTS,
-    KINDS: KINDS,
-    SIZE_NAMES: SIZE_NAMES,
     MAX_LEVEL: MAX_LEVEL,
-    data: data,
+    kinds: kinds,
+    kindOf: kindOf,
     all: all,
     find: find,
     chassisOf: chassisOf,
@@ -332,10 +251,7 @@ window.Planner.designPane = function (ctx) {
     nameOf: nameOf,
     met: met,
     researchWhy: researchWhy,
-    fitWhy: fitWhy,
     moduleWhy: moduleWhy,
-    maxLevel: maxLevel,
-    levelCost: levelCost,
     reasons: reasons,
     costOf: costOf,
     costText: costText,
@@ -358,9 +274,11 @@ window.Planner.designPane = function (ctx) {
     costText: costText,
     reasons: reasons,
     chassisOf: chassisOf,
-    /* Makes a design on `focusId` and opens it. */
-    create: function (focusId) {
-      var id = add(focusId);
+    /* The designer a production tab offers designs of: `tank`, `aircraft`, or null. */
+    kindForTab: function (tab) { return tab === "armor" ? "tank" : tab === "air" ? "aircraft" : null; },
+    /* Makes a design of `kind` on `focusId` and opens it. */
+    create: function (focusId, kind) {
+      var id = add(focusId, kind);
       if (id) screen.open(id);
     },
     open: function (designId) { screen.open(designId); },
@@ -369,26 +287,11 @@ window.Planner.designPane = function (ctx) {
     /* Redraws the design screen when it is open. */
     render: function () { screen.render(); },
 
-    /* The designs of a stored plan, {focus id: [design]}, kept to what a design is made of. */
+    /* The designs of a stored plan, {focus id: [design]}. */
     load: function (byFocus) {
       var designs = {};
       Object.keys(byFocus || {}).forEach(function (focusId) {
-        var list = (byFocus[focusId] || []).filter(function (d) {
-          return d && typeof d.design === "string" && typeof d.chassis === "string";
-        }).map(function (d) {
-          var modules = {};
-          Object.keys(d.modules || {}).forEach(function (key) {
-            if (slotOf(key) && typeof d.modules[key] === "string") modules[key] = d.modules[key];
-          });
-          return {
-            design: d.design,
-            name: typeof d.name === "string" ? d.name : "",
-            chassis: d.chassis,
-            modules: modules,
-            engine_level: Math.max(0, Math.min(MAX_LEVEL, parseInt(d.engine_level, 10) || 0)),
-            armor_level: Math.max(0, Math.min(MAX_LEVEL, parseInt(d.armor_level, 10) || 0))
-          };
-        });
+        var list = (byFocus[focusId] || []).map(loaded).filter(Boolean);
         if (list.length) designs[focusId] = list;
       });
       ctx.state.designs = designs;

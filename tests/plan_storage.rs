@@ -6,7 +6,7 @@ use std::collections::BTreeMap;
 
 use hoi4_planner::db::{PlanRecord, Store};
 use hoi4_planner::domain::{
-    ConstructionProject, DRAFT_PLAN_ID, PlanFields, ProductionLine, TankDesign,
+    ConstructionProject, DRAFT_PLAN_ID, Design, DesignKind, PlanFields, ProductionLine,
 };
 use hoi4_planner::error::AppError;
 use hoi4_planner::service::{clear_draft, load_draft, save_draft, save_plan};
@@ -602,8 +602,9 @@ async fn a_plan_keeps_its_construction_and_drops_what_has_no_focus() {
 #[tokio::test]
 async fn a_plan_keeps_its_tank_designs_and_drops_what_has_no_focus() {
     let store = store().await;
-    let design = |id: &str| TankDesign {
+    let design = |id: &str| Design {
         design: id.to_string(),
+        kind: DesignKind::Tank,
         name: "Panzer III".to_string(),
         chassis: "Basic_Medium_Tank_Chassis".to_string(),
         modules: BTreeMap::from([("engine".to_string(), "Gasoline_Engine".to_string())]),

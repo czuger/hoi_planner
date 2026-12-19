@@ -1,12 +1,17 @@
 //! The catalogs and the arithmetic of a plan: pure, no I/O.
 
+mod air_module;
+mod aircraft_designer;
+mod airframe;
 mod building;
 mod building_catalog;
 mod catalog;
 mod catalogs;
 mod construction_fields;
 mod construction_project;
+mod design;
 mod design_fields;
+mod design_parts;
 mod doctrine;
 mod doctrine_catalog;
 mod equipment;
@@ -29,18 +34,21 @@ mod snapshot;
 mod staff_catalog;
 mod staff_member;
 mod tank_chassis;
-mod tank_design;
 mod tank_designer;
 mod tank_module;
 mod tank_upgrade;
 mod technology;
 mod technology_catalog;
 
+pub use air_module::{AirModule, AirSlot, FrameRule};
+pub use aircraft_designer::AircraftDesigner;
+pub use airframe::Airframe;
 pub use building::Building;
 pub use building_catalog::BuildingCatalog;
 pub use catalog::Catalog;
 pub use catalogs::Catalogs;
 pub use construction_project::{ConstructionChange, ConstructionProject};
+pub use design::{AIRCRAFT_SLOTS, DESIGN_PREFIX, Design, DesignKind, TANK_SLOTS, design_of};
 pub use doctrine::Doctrine;
 pub use doctrine_catalog::DoctrineCatalog;
 pub use equipment::Equipment;
@@ -65,7 +73,6 @@ pub use snapshot::{Snapshot, SnapshotChange, snapshot_changes};
 pub use staff_catalog::StaffCatalog;
 pub use staff_member::StaffMember;
 pub use tank_chassis::TankChassis;
-pub use tank_design::{DESIGN_PREFIX, DESIGN_SLOTS, TankDesign, design_of};
 pub use tank_designer::TankDesigner;
 pub use tank_module::{TankModule, TankSlot};
 pub use tank_upgrade::{TankUpgrade, UpgradeTier};

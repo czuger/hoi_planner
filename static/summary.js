@@ -26,8 +26,10 @@ Planner.summaryDialog = function () {
     var fromImg = function (row) { var img = row.querySelector("img"); return img && img.src; };
     var chassis = Object.create(null);
     try {
-      var designer = JSON.parse(document.querySelector("#tank-designer").dataset.designer || "{}");
-      (designer.chassis || []).forEach(function (c) { if (c.icon) chassis[c.id] = c.icon; });
+      ["#tank-designer", "#aircraft-designer"].forEach(function (selector) {
+        var designer = JSON.parse(document.querySelector(selector).dataset.designer || "{}");
+        (designer.chassis || designer.airframes || []).forEach(function (c) { if (c.icon) chassis[c.id] = c.icon; });
+      });
     } catch (error) { /* no chassis icons */ }
     var designers = Object.create(null);
     document.querySelectorAll("#designer-list .row").forEach(function (row) {

@@ -1,8 +1,8 @@
 use serde::de::DeserializeOwned;
 
 use crate::domain::{
-    BuildingCatalog, Catalog, Catalogs, DoctrineCatalog, EquipmentCatalog, GameEventCatalog,
-    GermanStateCatalog, StaffCatalog, TankDesigner, TechnologyCatalog,
+    AircraftDesigner, BuildingCatalog, Catalog, Catalogs, DoctrineCatalog, EquipmentCatalog,
+    GameEventCatalog, GermanStateCatalog, StaffCatalog, TankDesigner, TechnologyCatalog,
 };
 use crate::error::AppError;
 
@@ -69,6 +69,12 @@ const BUNDLED_TANK_DESIGNER: BundledCatalog = BundledCatalog {
     text: include_str!("../../data/tank_designer.json"),
 };
 
+/// The aircraft designer, `data/aircraft_designer.json`.
+const BUNDLED_AIRCRAFT_DESIGNER: BundledCatalog = BundledCatalog {
+    file: "aircraft_designer.json",
+    text: include_str!("../../data/aircraft_designer.json"),
+};
+
 impl BundledCatalog {
     /// Reads the entries of the catalog.
     ///
@@ -105,6 +111,7 @@ pub fn bundled_catalogs() -> Result<Catalogs, AppError> {
         buildings: BuildingCatalog::new(BUNDLED_BUILDINGS.entries()?),
         states: GermanStateCatalog::new(BUNDLED_STATES.entries()?),
         tank_designer: tank_designer()?,
+        aircraft_designer: aircraft_designer()?,
     })
 }
 
@@ -112,6 +119,12 @@ pub fn bundled_catalogs() -> Result<Catalogs, AppError> {
 fn tank_designer() -> Result<TankDesigner, AppError> {
     let read: TankDesigner = BUNDLED_TANK_DESIGNER.document()?;
     Ok(TankDesigner::new(read.chassis, read.modules, read.upgrades))
+}
+
+/// The aircraft designer, its lookups built.
+fn aircraft_designer() -> Result<AircraftDesigner, AppError> {
+    let read: AircraftDesigner = BUNDLED_AIRCRAFT_DESIGNER.document()?;
+    Ok(AircraftDesigner::new(read.airframes, read.modules))
 }
 
 #[cfg(test)]
@@ -131,6 +144,8 @@ mod tests {
         assert!(catalogs.states.len() > 20);
         assert!(catalogs.tank_designer.chassis.len() > 10);
         assert!(catalogs.tank_designer.modules.len() > 50);
+        assert!(catalogs.aircraft_designer.airframes.len() > 10);
+        assert!(catalogs.aircraft_designer.modules.len() > 50);
     }
 
     #[test]

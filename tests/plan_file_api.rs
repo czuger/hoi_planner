@@ -790,6 +790,60 @@ async fn the_file_carries_the_tank_designs_and_the_lines_building_them() {
 }
 
 #[tokio::test]
+async fn the_file_carries_the_aircraft_designs_by_their_airframe() {
+    let app = TestApp::with_production().await;
+    let panel = json!({
+        "focus_ids": ["Rhineland"],
+        "focus_designs": {"Rhineland": [
+            {"design": "a1", "kind": "aircraft", "name": "Bf 109", "chassis": "Basic_Small_Airframe",
+             "modules": {"weapon_1": "2x_Light_Machine_Gun", "engine": "1x_Engine_I"}},
+        ]},
+        "focus_production": {"Rhineland": [
+            {"line": "l1", "equipment": "design:a1", "factories": 10},
+        ]},
+    });
+    let file = export(&app, panel.clone()).await.json();
+    assert_eq!(file["focus_designs"]["Rhineland"][0]["kind"], "aircraft");
+    assert_eq!(
+        file["focuses"][0]["designs"],
+        json!([{
+            "design": "a1", "kind": "aircraft", "name": "Bf 109",
+            "chassis": "Basic Small Airframe", "chassis_id": "Basic_Small_Airframe",
+            "modules": ["2x Light Machine Gun", "1x Engine I"], "cost": "18.00",
+        }])
+    );
+    assert_eq!(file["focuses"][0]["production"][0]["name"], "Bf 109");
+
+    let answer = app.post("/api/plans/import", file).await.json();
+    assert_eq!(answer["unknown_modules"], json!([]));
+    assert_eq!(
+        answer["plan"]["focus_designs"]["Rhineland"][0]["kind"],
+        "aircraft"
+    );
+
+    let text = app.post("/api/plans/export/text", panel).await;
+    assert!(text.body.contains(
+        "Conceptions : Bf 109 (Basic Small Airframe : 2x Light Machine Gun, 1x Engine I) · coût 18.00"
+    ));
+}
+
+#[tokio::test]
+async fn an_aircraft_part_is_looked_up_in_the_aircraft_designer() {
+    let app = TestApp::with_production().await;
+    let mut file = a_file();
+    file["focus_designs"] = json!({"Rhineland": [
+        {"design": "a1", "kind": "aircraft", "chassis": "Basic_Medium_Tank_Chassis",
+         "modules": {"engine": "1x_Engine_I", "special_1": "Gasoline_Engine"}},
+    ]});
+
+    let body = app.post("/api/plans/import", file).await.json();
+    assert_eq!(
+        body["unknown_modules"],
+        json!(["Basic_Medium_Tank_Chassis", "Gasoline_Engine"])
+    );
+}
+
+#[tokio::test]
 async fn importing_says_which_designs_and_modules_are_missing() {
     let app = TestApp::with_production().await;
     let mut file = a_file();

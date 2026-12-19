@@ -83,7 +83,7 @@ fn focus_block(row: &EchoRow, days_per_focus: i64) -> String {
     block
 }
 
-/// A tank design: `Panzer III (Basic Medium Tank Chassis : Gasoline Engine, Basic Radio,
+/// A tank or aircraft design: `Panzer III (Basic Medium Tank Chassis : Gasoline Engine, Basic Radio,
 /// moteur +3) · coût 6.05`.
 fn design(design: &EchoDesign) -> String {
     let mut parts = design.modules.clone();
@@ -448,6 +448,7 @@ mod tests {
             buildings: buildings(),
             states: states(),
             tank_designer: Default::default(),
+            aircraft_designer: Default::default(),
         };
         plan_text(&PlanFile::new(
             name.map(ToString::to_string),

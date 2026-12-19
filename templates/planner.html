@@ -333,7 +333,7 @@
 <dialog id="design-screen" class="screen" aria-labelledby="tk-title">
   <div class="ps-head">
     <img id="tk-icon" alt="" hidden>
-    <div class="ps-title"><strong id="tk-title">Conception de char</strong><span id="tk-date" class="sub"></span></div>
+    <div class="ps-title"><strong id="tk-title">Conception</strong><span id="tk-date" class="sub"></span></div>
     <span class="grow"></span>
     <span id="tk-cost" class="ps-total"></span>
     <button id="tk-close" title="Retour à la production (Échap)">✕</button>
@@ -355,6 +355,7 @@
     </aside>
   </div>
   <div id="tank-designer" data-designer="{{ tank_designer_json }}" hidden></div>
+  <div id="aircraft-designer" data-designer="{{ aircraft_designer_json }}" hidden></div>
 </dialog>
 <dialog id="cons-screen" class="screen" aria-labelledby="cs-focus">
   <svg class="ps-symbols" aria-hidden="true">
@@ -426,6 +427,7 @@
 <script src="static/technologies.js"></script>
 <script src="static/staff_screen.js"></script>
 <script src="static/staff.js"></script>
+<script src="static/design_kinds.js"></script>
 <script src="static/designs.js"></script>
 <script src="static/design_screen.js"></script>
 <script src="static/production_screen.js"></script>

@@ -12,8 +12,9 @@ pub mod temp_store;
 pub mod wiki_markup;
 
 use hoi4_planner::domain::{
-    Building, Doctrine, Equipment, EventKind, Focus, GameEvent, GermanState, StaffMember,
-    TankChassis, TankDesigner, TankModule, TankSlot, TankUpgrade, Technology, UpgradeTier,
+    AirModule, AirSlot, AircraftDesigner, Airframe, Building, Doctrine, Equipment, EventKind,
+    Focus, FrameRule, GameEvent, GermanState, StaffMember, TankChassis, TankDesigner, TankModule,
+    TankSlot, TankUpgrade, Technology, UpgradeTier,
 };
 
 pub const FOCUS_ID: &str = "Fortify_the_Vaterland";
@@ -291,5 +292,54 @@ pub fn tank_designer() -> TankDesigner {
             radio,
         ],
         vec![engine],
+    )
+}
+
+/// A small airframe that needs Basic Small Airframe, an engine and a light machine gun.
+pub fn aircraft_designer() -> AircraftDesigner {
+    let airframe = Airframe {
+        id: "Basic_Small_Airframe".to_string(),
+        name: "Basic Small Airframe".to_string(),
+        icon: format!("{WIKI}/images/c/c1/Light_plane.png"),
+        icon_page: format!("{WIKI}/File:Light_plane.png"),
+        size: "Small".to_string(),
+        carrier: false,
+        supersonic: false,
+        cost: 5.0,
+        weight: 4.0,
+        weapon_slots: 2,
+        special_slots: 3,
+        requires: vec![vec!["Basic_Small_Airframe".to_string()]],
+        special_project: String::new(),
+        position: 0,
+    };
+    let module = |id: &str, slot: AirSlot, cost: f64, position: i64| AirModule {
+        id: id.to_string(),
+        name: id.replace('_', " "),
+        icon: String::new(),
+        icon_page: String::new(),
+        slot,
+        family: String::new(),
+        frames: vec![FrameRule {
+            size: "Small".to_string(),
+            except: String::new(),
+            secondary: false,
+        }],
+        main: slot == AirSlot::Weapon,
+        unique: String::new(),
+        cost,
+        cost_percent: 0.0,
+        weight: 1.0,
+        thrust: if slot == AirSlot::Engine { 11.0 } else { 0.0 },
+        requires: Vec::new(),
+        special_project: String::new(),
+        position,
+    };
+    AircraftDesigner::new(
+        vec![airframe],
+        vec![
+            module("1x_Engine_I", AirSlot::Engine, 12.0, 0),
+            module("2x_Light_Machine_Gun", AirSlot::Weapon, 1.0, 1),
+        ],
     )
 }

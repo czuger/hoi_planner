@@ -1,4 +1,4 @@
-//! The few pieces of the saved Tank designer page the parser tests need.
+//! The few pieces of the saved Tank and Aircraft designer pages the parser tests need.
 //!
 //! A section is an `<h3>` (or `<h2>`) headline; a chassis or module is a row of its table, its
 //! anchor on the `<tr>`, its prerequisites links to the research pages.
@@ -65,4 +65,22 @@ pub fn upgrade_table(kind: &str, per_level: &str, tiers: &[(&str, String)]) -> S
         "<table class=\"wikitable plainlist\"><tbody><tr><th>{kind} Upgrade Levels </th>\
          <th>Effects per Upgrade Level </th><th>Prerequisites </th></tr>{rows}</tbody></table>\n"
     )
+}
+
+/// One row of the Aircraft designer page, its anchor on a mark in its name cell rather than on
+/// the `<tr>`.
+pub fn marked_row(name: &str, cells: &[&str]) -> String {
+    let id = name.replace(' ', "_");
+    let cells: String = cells.iter().map(|c| format!("<td>{c}</td>")).collect();
+    format!(
+        "<tr><td><a href=\"/File:{id}.png\" class=\"image\">\
+         <img alt=\"{name}.png\" src=\"/images/1/11/{id}.png\"></a></td>\
+         <td><span id=\"{id}\"></span>{name} </td>{cells}</tr>"
+    )
+}
+
+/// An *Eligible Frames* cell: one item per airframe rule.
+pub fn frames(items: &[&str]) -> String {
+    let items: String = items.iter().map(|i| format!("<li>{i}</li>")).collect();
+    format!("<ul>{items}</ul>")
 }

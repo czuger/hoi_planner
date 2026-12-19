@@ -24,6 +24,11 @@ Planner.summaryDialog = function () {
     }
     var fromData = function (row) { return row.dataset.icon; };
     var fromImg = function (row) { var img = row.querySelector("img"); return img && img.src; };
+    var chassis = Object.create(null);
+    try {
+      var designer = JSON.parse(document.querySelector("#tank-designer").dataset.designer || "{}");
+      (designer.chassis || []).forEach(function (c) { if (c.icon) chassis[c.id] = c.icon; });
+    } catch (error) { /* no chassis icons */ }
     var designers = Object.create(null);
     document.querySelectorAll("#designer-list .row").forEach(function (row) {
       if (row.dataset.icon) designers[row.querySelector(".nm").textContent.trim()] = row.dataset.icon;
@@ -36,6 +41,7 @@ Planner.summaryDialog = function () {
       building: byId("#cons-list .row", fromImg),
       doctrine: byId("#doct-list .row", fromData),
       event: byId("#event-list .row", fromData),
+      chassis: chassis,
       designer: designers
     };
   }
@@ -145,6 +151,13 @@ Planner.summaryDialog = function () {
       section("🎖️", "État-major", (row.staff || []).map(function (member) {
         return item(icons.staff[member.id], member.name, esc(member.post));
       })) +
+      section("🛠️", "Conceptions", (row.designs || []).map(function (design) {
+        var parts = design.modules.slice();
+        if (design.engine_level) parts.push("moteur +" + design.engine_level);
+        if (design.armor_level) parts.push("blindage +" + design.armor_level);
+        return item(icons.chassis[design.chassis_id], design.name,
+          esc(design.chassis + (parts.length ? " : " + parts.join(", ") : "") + " · coût " + design.cost));
+      })) +
       section("🔧", "Production", (row.production || []).map(production)) +
       section("🏗️", "Construction", (row.construction || []).map(construction)) +
       section("📜", "Doctrines", (row.doctrines || []).map(function (doctrine) {
@@ -161,6 +174,13 @@ Planner.summaryDialog = function () {
 
   function draw(file) {
     icons = icons || readIcons();
+    // A line building a design of the plan shows its chassis.
+    Object.keys(file.focus_designs || {}).forEach(function (focusId) {
+      file.focus_designs[focusId].forEach(function (design) {
+        var src = icons.chassis[design.chassis];
+        if (src) icons.item["design:" + design.design] = src;
+      });
+    });
     var rows = file.focuses || [];
     var last = rows.length ? rows[rows.length - 1].completes_on : null;
     var name = (file.name || "").trim() || "Plan";

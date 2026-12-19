@@ -273,6 +273,7 @@ async fn a_plan_survives_the_round_trip() {
                 {"project": "c1", "building": "Civilian_factory", "state": "50",
                  "levels": 2, "factories": 15},
             ]},
+            "focus_designs": {},
             "focus_doctrines": {"Rhineland": ["Wolfpacks"]},
             "focus_events": {"Anschluss": ["germany.4"]},
             "event_options": {"germany.4": 1},
@@ -745,4 +746,79 @@ async fn the_text_names_the_doctrines_events_and_decisions() {
     assert!(text.contains("Doctrines : Superior Firepower (Terre)\n"));
     assert!(text.contains("Événements : Anschluss → « No »\n"));
     assert!(text.contains("Décisions : Reichskommissariat Norwegen\n"));
+}
+
+#[tokio::test]
+async fn the_file_carries_the_tank_designs_and_the_lines_building_them() {
+    let app = TestApp::with_production().await;
+    let panel = json!({
+        "name": "Panzer",
+        "focus_ids": ["Rhineland"],
+        "focus_designs": {"Rhineland": [
+            {"design": "t1", "name": "Panzer III", "chassis": "Basic_Medium_Tank_Chassis",
+             "modules": {"engine": "Gasoline_Engine", "special_1": "Basic_Radio"},
+             "engine_level": 3},
+        ]},
+        "focus_production": {"Rhineland": [
+            {"line": "l1", "equipment": "design:t1", "factories": 5},
+        ]},
+    });
+    let file = export(&app, panel.clone()).await.json();
+    assert_eq!(file["focus_designs"]["Rhineland"][0]["armor_level"], 0);
+    assert_eq!(
+        file["focuses"][0]["designs"],
+        json!([{
+            "design": "t1", "name": "Panzer III", "chassis": "Basic Medium Tank Chassis",
+            "chassis_id": "Basic_Medium_Tank_Chassis",
+            "modules": ["Gasoline Engine", "Basic Radio"], "engine_level": 3, "cost": "5.55",
+        }])
+    );
+    assert_eq!(file["focuses"][0]["production"][0]["name"], "Panzer III");
+
+    let answer = app.post("/api/plans/import", file).await.json();
+    let mut designs = panel["focus_designs"].clone();
+    designs["Rhineland"][0]["armor_level"] = json!(0);
+    assert_eq!(answer["plan"]["focus_designs"], designs);
+    assert_eq!(answer["unknown_equipment"], json!([]));
+    assert_eq!(answer["unknown_modules"], json!([]));
+
+    let text = app.post("/api/plans/export/text", panel).await;
+    assert!(text.body.contains(
+        "Conceptions : Panzer III (Basic Medium Tank Chassis : Gasoline Engine, Basic Radio, moteur +3) · coût 5.55"
+    ));
+    assert!(text.body.contains("Production : 5 usines · Panzer III"));
+}
+
+#[tokio::test]
+async fn importing_says_which_designs_and_modules_are_missing() {
+    let app = TestApp::with_production().await;
+    let mut file = a_file();
+    file["focus_designs"] = json!({"Rhineland": [
+        {"design": "t1", "chassis": "Basic_Medium_Tank_Chassis", "modules": {"engine": "Jet"}},
+    ]});
+    file["focus_production"] = json!({"Rhineland": [
+        {"line": "l1", "equipment": "design:t1", "factories": 1},
+        {"line": "l2", "equipment": "design:t9", "factories": 1},
+    ]});
+
+    let body = app.post("/api/plans/import", file).await.json();
+    assert_eq!(body["unknown_modules"], json!(["Jet"]));
+    assert_eq!(body["unknown_equipment"], json!(["design:t9"]));
+}
+
+#[tokio::test]
+async fn a_design_with_a_slot_the_designer_lacks_is_refused() {
+    let app = TestApp::with_production().await;
+    let panel = json!({
+        "focus_ids": ["Rhineland"],
+        "focus_designs": {"Rhineland": [{"design": "t1", "chassis": "C", "modules": {"hood": "M"}}]},
+    });
+    let answer = export(&app, panel).await;
+    assert_eq!(answer.status, StatusCode::BAD_REQUEST);
+    assert!(
+        answer.json()["error"]
+            .as_str()
+            .unwrap()
+            .contains("« hood »")
+    );
 }

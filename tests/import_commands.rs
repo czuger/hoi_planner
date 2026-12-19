@@ -7,6 +7,9 @@ use std::fs;
 use common::construction_markup::{
     building_row, building_table, heading as section_heading, state_row, state_table,
 };
+use common::designer_markup::{
+    heading as designer_heading, row as designer_row, table as designer_table, tech,
+};
 use common::doctrine_markup::{doctrine_cell, grand_table};
 use common::event_markup::{cost, event_box, focus_trigger, listed, option};
 use common::politics_markup::{
@@ -18,8 +21,9 @@ use common::wiki_markup::{plain_row, wiki_heading};
 use hoi4_planner::data_files::DataFiles;
 use hoi4_planner::error::AppError;
 use hoi4_planner::service::{
-    ConstructionCounts, EventCounts, ResearchCounts, parse_construction, parse_doctrines,
-    parse_events, parse_focuses, parse_politics, parse_technologies,
+    ConstructionCounts, DesignerCounts, EventCounts, ResearchCounts, parse_construction,
+    parse_designers, parse_doctrines, parse_events, parse_focuses, parse_politics,
+    parse_technologies,
 };
 use serde_json::Value;
 use tempfile::TempDir;
@@ -368,4 +372,84 @@ fn a_list_with_no_german_state_writes_neither_file() {
     ));
     assert!(!workspace.files.buildings_json.exists());
     assert!(!workspace.files.states_json.exists());
+}
+
+fn save_designer_page(workspace: &Workspace, page: &str) {
+    fs::create_dir(workspace.dir.path().join("data/designers")).unwrap();
+    fs::write(&workspace.files.tank_designer_page, page).unwrap();
+    fs::write(
+        &workspace.files.technologies_json,
+        r#"[{"id": "Radio", "name": "Radio", "icon": "", "icon_page": "", "domain": "Électronique",
+             "section": "", "year": 1936, "base_days": 100, "position": 0}]"#,
+    )
+    .unwrap();
+}
+
+fn a_tank_designer_page() -> String {
+    designer_heading("Tank_Chassis")
+        + &designer_table(
+            &["", "Chassis", "Type", "Production Cost", "Prerequisites"],
+            &[designer_row(
+                "Basic Medium Tank Chassis",
+                &["Medium", "3.75", "–"],
+            )],
+        )
+        + &designer_heading("Land_Cruiser_Chassis")
+        + &designer_heading("Tank_Radios")
+        + &designer_table(
+            &["", "Module", "Production Cost", "Prerequisites"],
+            &[designer_row(
+                "Basic Radio",
+                &["0.5", &tech("Electronics_technology", "Radio")],
+            )],
+        )
+        + &designer_heading("Tank_Special_Modules")
+}
+
+#[test]
+fn the_tank_designer_page_becomes_the_json() {
+    let workspace = workspace();
+    save_designer_page(&workspace, &a_tank_designer_page());
+
+    assert_eq!(
+        parse_designers(&workspace.files).unwrap(),
+        DesignerCounts {
+            chassis: 1,
+            modules: 1,
+            unknown: Vec::new()
+        }
+    );
+    let json = read_json(&workspace.files.tank_designer_json);
+    assert_eq!(json["chassis"][0]["id"], "Basic_Medium_Tank_Chassis");
+    assert_eq!(json["modules"][0]["requires"][0][0], "Radio");
+}
+
+#[test]
+fn a_designer_page_with_no_module_writes_nothing() {
+    let workspace = workspace();
+    let page = a_tank_designer_page();
+    save_designer_page(
+        &workspace,
+        page.split("<h3><span class=\"mw-headline\" id=\"Tank_Radios\"")
+            .next()
+            .unwrap(),
+    );
+
+    assert!(matches!(
+        parse_designers(&workspace.files),
+        Err(AppError::NothingParsed { .. })
+    ));
+    assert!(!workspace.files.tank_designer_json.exists());
+}
+
+#[test]
+fn designers_need_the_research_catalog_first() {
+    let workspace = workspace();
+    fs::create_dir(workspace.dir.path().join("data/designers")).unwrap();
+    fs::write(&workspace.files.tank_designer_page, a_tank_designer_page()).unwrap();
+
+    assert!(matches!(
+        parse_designers(&workspace.files),
+        Err(AppError::FileRead { .. })
+    ));
 }

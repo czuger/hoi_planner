@@ -293,7 +293,10 @@ fn number_in(tree: &HtmlTree, cell: Option<NodeId>) -> Option<i64> {
 ///
 /// Links after the red `Excludes` are exclusions: node ids grow in document order. An `One of:`
 /// list is a single group; any other link is a group of its own.
-fn prerequisites(tree: &HtmlTree, cell: Option<NodeId>) -> (Vec<Vec<String>>, Vec<String>) {
+pub(crate) fn prerequisites(
+    tree: &HtmlTree,
+    cell: Option<NodeId>,
+) -> (Vec<Vec<String>>, Vec<String>) {
     let mut requires = Vec::new();
     let mut excludes = Vec::new();
     let Some(cell) = cell else {

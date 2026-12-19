@@ -6,6 +6,7 @@ mod catalog;
 mod catalogs;
 mod construction_fields;
 mod construction_project;
+mod design_fields;
 mod doctrine;
 mod doctrine_catalog;
 mod equipment;
@@ -27,6 +28,11 @@ mod slug;
 mod snapshot;
 mod staff_catalog;
 mod staff_member;
+mod tank_chassis;
+mod tank_design;
+mod tank_designer;
+mod tank_module;
+mod tank_upgrade;
 mod technology;
 mod technology_catalog;
 
@@ -46,8 +52,8 @@ pub use german_state::GermanState;
 pub use german_state_catalog::GermanStateCatalog;
 pub use plan::{DRAFT_PLAN_ID, Plan};
 pub use plan_echo::{
-    EchoChange, EchoConstruction, EchoDoctrine, EchoEvent, EchoProduction, EchoRow, EchoStaff,
-    EchoTechnology,
+    EchoChange, EchoConstruction, EchoDesign, EchoDoctrine, EchoEvent, EchoProduction, EchoRow,
+    EchoStaff, EchoTechnology,
 };
 pub use plan_fields::{PlanFields, PlanFieldsError, posted_name};
 pub use plan_file::{FILE_FORMAT, PlanFile, PlanFileError, VERSION, read_plan_file};
@@ -58,5 +64,10 @@ pub use slug::slugify;
 pub use snapshot::{Snapshot, SnapshotChange, snapshot_changes};
 pub use staff_catalog::StaffCatalog;
 pub use staff_member::StaffMember;
+pub use tank_chassis::TankChassis;
+pub use tank_design::{DESIGN_PREFIX, DESIGN_SLOTS, TankDesign, design_of};
+pub use tank_designer::TankDesigner;
+pub use tank_module::{TankModule, TankSlot};
+pub use tank_upgrade::{TankUpgrade, UpgradeTier};
 pub use technology::Technology;
 pub use technology_catalog::TechnologyCatalog;

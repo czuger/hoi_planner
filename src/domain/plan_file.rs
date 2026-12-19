@@ -5,8 +5,8 @@ use serde_json::{Map, Value};
 use thiserror::Error;
 
 use crate::domain::{
-    Catalogs, ConstructionProject, EchoRow, PlanFields, ProductionLine, parse_start, schedule,
-    snapshot_changes,
+    Catalogs, ConstructionProject, EchoRow, PlanFields, ProductionLine, TankDesign, parse_start,
+    schedule, snapshot_changes,
 };
 
 /// The format name an exported file declares, the only thing telling it from any other JSON.
@@ -14,10 +14,10 @@ pub const FILE_FORMAT: &str = "hoi4-planner-plan";
 
 /// What a future change to these fields would raise, so that an older planner refuses a file
 /// it would misread.
-pub const VERSION: u64 = 9;
+pub const VERSION: u64 = 10;
 
 /// The plan fields of a file; the rest of it is the envelope and the readable echo.
-const PLAN_KEYS: [&str; 14] = [
+const PLAN_KEYS: [&str; 15] = [
     "name",
     "focus_ids",
     "start_date",
@@ -29,6 +29,7 @@ const PLAN_KEYS: [&str; 14] = [
     "technology_designers",
     "focus_production",
     "focus_construction",
+    "focus_designs",
     "focus_doctrines",
     "focus_events",
     "event_options",
@@ -86,6 +87,8 @@ pub struct PlanFile {
     pub focus_production: BTreeMap<String, Vec<ProductionLine>>,
     /// `{focus id: [construction projects]}`, each as it stands from the focus's date.
     pub focus_construction: BTreeMap<String, Vec<ConstructionProject>>,
+    /// `{focus id: [tank designs]}`.
+    pub focus_designs: BTreeMap<String, Vec<TankDesign>>,
     /// `{focus id: [doctrine ids]}`.
     pub focus_doctrines: BTreeMap<String, Vec<String>>,
     /// `{focus id: [event or decision ids]}`.
@@ -93,7 +96,8 @@ pub struct PlanFile {
     /// `{event id: option}`.
     pub event_options: BTreeMap<String, i64>,
     /// The readable echo: each focus's name, term, completion date, technologies, staff,
-    /// comments, production lines, construction projects, doctrines, events and decisions.
+    /// comments, tank designs, production lines, construction projects, doctrines, events and
+    /// decisions.
     pub focuses: Vec<EchoRow>,
 }
 
@@ -132,6 +136,7 @@ impl PlanFile {
             technology_designers: fields.technology_designers,
             focus_production: fields.focus_production,
             focus_construction: fields.focus_construction,
+            focus_designs: fields.focus_designs,
             focus_doctrines: fields.focus_doctrines,
             focus_events: fields.focus_events,
             event_options: fields.event_options,
@@ -408,6 +413,7 @@ mod tests {
                 "technology_designers": {},
                 "focus_production": {},
                 "focus_construction": {},
+                "focus_designs": {},
                 "focus_doctrines": {},
                 "focus_events": {},
                 "event_options": {},

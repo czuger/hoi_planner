@@ -94,6 +94,7 @@ impl TestApp {
             events: GameEventCatalog::new(super::events()),
             buildings: BuildingCatalog::new(super::buildings()),
             states: GermanStateCatalog::new(super::states()),
+            tank_designer: super::tank_designer(),
         })
         .await
     }

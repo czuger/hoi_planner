@@ -11,7 +11,9 @@
  * The column holds a 🔧 on the focuses that change something, which opens the production screen
  * (`production_screen.js`) at that date; a faint one shows on the others when hovered. An item
  * can be produced on a line once the technology unlocking it is researched by then (planned on
- * that line or an earlier one, or counted as owned from the start: `ctx.technologies`).
+ * that line or an earlier one, or counted as owned from the start: `ctx.technologies`). A line can
+ * also build a tank design of the plan (`design:<id>`, `ctx.designs`) from the focus it is made on;
+ * the designs a focus makes light its 🔧 too.
  */
 
 window.Planner.productionPane = function (ctx) {
@@ -40,14 +42,15 @@ window.Planner.productionPane = function (ctx) {
 
   function attached() { return ctx.state.production; }
 
-  /* An item a lost catalog entry still names. */
+  /* An item of the catalog, a design of the plan, or what a lost catalog entry still names. */
   function itemOf(id) {
-    return catalog[id] ||
+    return catalog[id] || ctx.designs.item(id) ||
       { id: id, name: id.replace(/_/g, " "), icon: "", technology: null, domain: "", cost: "", naval: false };
   }
 
   /* Why an item cannot be produced at a focus yet, in words; empty when it can. */
-  function itemWhy(item, researched) {
+  function itemWhy(item, researched, focusId) {
+    if (item.design) return ctx.designs.buildWhy(item.design, focusId);
     if (!item.technology || researched[item.technology]) return "";
     return "Nécessite " + ctx.technologies.nameOf(item.technology);
   }
@@ -126,7 +129,7 @@ window.Planner.productionPane = function (ctx) {
   /* Why a line set or changed at `focusId` warns; empty when it does not. */
   function lineWhy(line, was, focusId, researched) {
     var reasons = [];
-    if (!was || was.equipment !== line.equipment) reasons.push(itemWhy(itemOf(line.equipment), researched));
+    if (!was || was.equipment !== line.equipment) reasons.push(itemWhy(itemOf(line.equipment), researched, focusId));
     if (line.designer && (!was || was.designer !== line.designer)) {
       reasons.push(picker.why(picker.of(line.designer), focusId));
     }
@@ -150,12 +153,12 @@ window.Planner.productionPane = function (ctx) {
     return text + (parts.length ? " : " + parts.join(", ") : "");
   }
 
-  /* What a focus changes: [{text, reason}]. */
+  /* What a focus changes, the designs it makes first: [{text, reason}]. */
   function changesAt(focusId) {
-    if (!(attached()[focusId] || []).length) return [];
+    var out = ctx.designs.changesAt(focusId);
+    if (!(attached()[focusId] || []).length) return out;
     var researched = ctx.technologies.researchedThrough(focusId);
     var walk = running(focusId);
-    var out = [];
     walk.lines.forEach(function (entry) {
       if (!entry.here) return;
       out.push({

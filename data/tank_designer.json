@@ -1,0 +1,1455 @@
+{
+  "chassis": [
+    {
+      "id": "Inter-War_Light_Tank_Chassis",
+      "name": "Inter-War Light Tank Chassis",
+      "icon": "https://hoi4.paradoxwikis.com/images/0/09/Generic_inter_war_light_tank_chassis.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Generic_inter_war_light_tank_chassis.png",
+      "kind": "Light",
+      "cost": 2.0,
+      "requires": [
+        [
+          "Inter-War_Tank_Development"
+        ]
+      ],
+      "position": 0
+    },
+    {
+      "id": "Basic_Light_Tank_Chassis",
+      "name": "Basic Light Tank Chassis",
+      "icon": "https://hoi4.paradoxwikis.com/images/8/83/Generic_light_tank_chassis_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Generic_light_tank_chassis_1.png",
+      "kind": "Light",
+      "cost": 2.35,
+      "requires": [
+        [
+          "Basic_Light_Tank_Chassis"
+        ]
+      ],
+      "position": 1
+    },
+    {
+      "id": "Improved_Light_Tank_Chassis",
+      "name": "Improved Light Tank Chassis",
+      "icon": "https://hoi4.paradoxwikis.com/images/6/6b/Generic_light_tank_chassis_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Generic_light_tank_chassis_2.png",
+      "kind": "Light",
+      "cost": 2.7,
+      "requires": [
+        [
+          "Improved_Light_Tank_Chassis"
+        ]
+      ],
+      "position": 2
+    },
+    {
+      "id": "Advanced_Light_Tank_Chassis",
+      "name": "Advanced Light Tank Chassis",
+      "icon": "https://hoi4.paradoxwikis.com/images/0/09/Generic_light_tank_chassis_3.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Generic_light_tank_chassis_3.png",
+      "kind": "Light",
+      "cost": 3.0,
+      "requires": [
+        [
+          "Advanced_Light_Tank_Chassis"
+        ]
+      ],
+      "position": 3
+    },
+    {
+      "id": "Inter-War_Medium_Tank_Chassis",
+      "name": "Inter-War Medium Tank Chassis",
+      "icon": "https://hoi4.paradoxwikis.com/images/e/eb/Generic_inter_war_medium_tank_chassis.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Generic_inter_war_medium_tank_chassis.png",
+      "kind": "Medium",
+      "cost": 3.5,
+      "requires": [
+        [
+          "Inter-War_Tank_Development"
+        ]
+      ],
+      "position": 4
+    },
+    {
+      "id": "Basic_Medium_Tank_Chassis",
+      "name": "Basic Medium Tank Chassis",
+      "icon": "https://hoi4.paradoxwikis.com/images/f/f3/Generic_medium_tank_chassis_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Generic_medium_tank_chassis_1.png",
+      "kind": "Medium",
+      "cost": 3.75,
+      "requires": [
+        [
+          "Basic_Medium_Tank_Chassis"
+        ]
+      ],
+      "position": 5
+    },
+    {
+      "id": "Improved_Medium_Tank_Chassis",
+      "name": "Improved Medium Tank Chassis",
+      "icon": "https://hoi4.paradoxwikis.com/images/8/8b/Generic_medium_tank_chassis_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Generic_medium_tank_chassis_2.png",
+      "kind": "Medium",
+      "cost": 4.0,
+      "requires": [
+        [
+          "Improved_Medium_Tank_Chassis"
+        ]
+      ],
+      "position": 6
+    },
+    {
+      "id": "Advanced_Medium_Tank_Chassis",
+      "name": "Advanced Medium Tank Chassis",
+      "icon": "https://hoi4.paradoxwikis.com/images/0/0e/Generic_medium_tank_chassis_3.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Generic_medium_tank_chassis_3.png",
+      "kind": "Medium",
+      "cost": 4.25,
+      "requires": [
+        [
+          "Advanced_Medium_Tank_Chassis"
+        ]
+      ],
+      "position": 7
+    },
+    {
+      "id": "Inter-War_Heavy_Tank_Chassis",
+      "name": "Inter-War Heavy Tank Chassis",
+      "icon": "https://hoi4.paradoxwikis.com/images/b/bb/Generic_inter_war_heavy_tank_chassis.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Generic_inter_war_heavy_tank_chassis.png",
+      "kind": "Heavy",
+      "cost": 9.0,
+      "requires": [
+        [
+          "Inter-War_Tank_Development"
+        ]
+      ],
+      "position": 8
+    },
+    {
+      "id": "Basic_Heavy_Tank_Chassis",
+      "name": "Basic Heavy Tank Chassis",
+      "icon": "https://hoi4.paradoxwikis.com/images/4/4d/Generic_heavy_tank_chassis_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Generic_heavy_tank_chassis_1.png",
+      "kind": "Heavy",
+      "cost": 10.0,
+      "requires": [
+        [
+          "Basic_Heavy_Tank_Chassis"
+        ]
+      ],
+      "position": 9
+    },
+    {
+      "id": "Improved_Heavy_Tank_Chassis",
+      "name": "Improved Heavy Tank Chassis",
+      "icon": "https://hoi4.paradoxwikis.com/images/b/bf/Generic_heavy_tank_chassis_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Generic_heavy_tank_chassis_2.png",
+      "kind": "Heavy",
+      "cost": 11.0,
+      "requires": [
+        [
+          "Improved_Heavy_Tank_Chassis"
+        ]
+      ],
+      "position": 10
+    },
+    {
+      "id": "Advanced_Heavy_Tank_Chassis",
+      "name": "Advanced Heavy Tank Chassis",
+      "icon": "https://hoi4.paradoxwikis.com/images/b/b0/Generic_heavy_tank_chassis_3.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Generic_heavy_tank_chassis_3.png",
+      "kind": "Heavy",
+      "cost": 12.0,
+      "requires": [
+        [
+          "Advanced_Heavy_Tank_Chassis"
+        ]
+      ],
+      "position": 11
+    },
+    {
+      "id": "Modern_Tank_Chassis",
+      "name": "Modern Tank Chassis",
+      "icon": "https://hoi4.paradoxwikis.com/images/a/a9/Generic_modern_tank_chassis.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Generic_modern_tank_chassis.png",
+      "kind": "Modern",
+      "cost": 6.0,
+      "requires": [
+        [
+          "Modern_Tank_Chassis"
+        ]
+      ],
+      "position": 12
+    },
+    {
+      "id": "Super-Heavy_Tank_Chassis",
+      "name": "Super-Heavy Tank Chassis",
+      "icon": "https://hoi4.paradoxwikis.com/images/9/92/Generic_super_heavy_tank_chassis.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Generic_super_heavy_tank_chassis.png",
+      "kind": "Super-Heavy",
+      "cost": 28.0,
+      "requires": [
+        [
+          "Super-Heavy_Tank_Chassis"
+        ]
+      ],
+      "position": 13
+    },
+    {
+      "id": "Amphibious_Tank_Chassis",
+      "name": "Amphibious Tank Chassis",
+      "icon": "https://hoi4.paradoxwikis.com/images/e/eb/Generic_amphibious_tank_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Generic_amphibious_tank_1.png",
+      "kind": "Amphibious",
+      "cost": 4.5,
+      "requires": [
+        [
+          "Amphibious_Tank_Chassis"
+        ]
+      ],
+      "position": 14
+    }
+  ],
+  "modules": [
+    {
+      "id": "Diesel_Engine",
+      "name": "Diesel Engine",
+      "icon": "https://hoi4.paradoxwikis.com/images/4/42/Tank_module_diesel_engine.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_diesel_engine.png",
+      "slot": "engine",
+      "cost": 1.0,
+      "cost_percent": 0.0,
+      "position": 0
+    },
+    {
+      "id": "Gas_Turbine",
+      "name": "Gas Turbine",
+      "icon": "https://hoi4.paradoxwikis.com/images/c/c1/Tank_module_gas_turbine_engine.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_gas_turbine_engine.png",
+      "slot": "engine",
+      "cost": 3.0,
+      "cost_percent": 0.0,
+      "special_project": "Jet Engine",
+      "position": 1
+    },
+    {
+      "id": "Gasoline_Engine",
+      "name": "Gasoline Engine",
+      "icon": "https://hoi4.paradoxwikis.com/images/4/41/Tank_module_gasoline_engine.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_gasoline_engine.png",
+      "slot": "engine",
+      "cost": 1.0,
+      "cost_percent": 0.0,
+      "default": true,
+      "position": 2
+    },
+    {
+      "id": "Petrol-Electric_Engine",
+      "name": "Petrol-Electric Engine",
+      "icon": "https://hoi4.paradoxwikis.com/images/1/10/Tank_module_petrol_electric_engine.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_petrol_electric_engine.png",
+      "slot": "engine",
+      "cost": 2.0,
+      "cost_percent": 15.0,
+      "position": 3
+    },
+    {
+      "id": "Bogie_Suspension",
+      "name": "Bogie Suspension",
+      "icon": "https://hoi4.paradoxwikis.com/images/7/78/Tank_module_bogie_suspension.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_bogie_suspension.png",
+      "slot": "suspension",
+      "family": "tracked",
+      "cost": 0.0,
+      "cost_percent": 0.0,
+      "default": true,
+      "position": 4
+    },
+    {
+      "id": "Christie_Suspension",
+      "name": "Christie Suspension",
+      "icon": "https://hoi4.paradoxwikis.com/images/3/36/Tank_module_christie_suspension.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_christie_suspension.png",
+      "slot": "suspension",
+      "family": "tracked",
+      "cost": 1.0,
+      "cost_percent": 0.0,
+      "position": 5
+    },
+    {
+      "id": "Interleaved_Roadwheels",
+      "name": "Interleaved Roadwheels",
+      "icon": "https://hoi4.paradoxwikis.com/images/c/c0/Tank_module_interleaved_roadwheels.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_interleaved_roadwheels.png",
+      "slot": "suspension",
+      "family": "tracked",
+      "cost": 2.0,
+      "cost_percent": 0.0,
+      "position": 6
+    },
+    {
+      "id": "Torsion_Bar",
+      "name": "Torsion Bar",
+      "icon": "https://hoi4.paradoxwikis.com/images/c/c8/Tank_module_torsion_bar.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_torsion_bar.png",
+      "slot": "suspension",
+      "family": "tracked",
+      "cost": 1.0,
+      "cost_percent": 0.0,
+      "position": 7
+    },
+    {
+      "id": "Half-track_Suspension",
+      "name": "Half-track Suspension",
+      "icon": "https://hoi4.paradoxwikis.com/images/3/36/Tank_module_half_track_suspension.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_half_track_suspension.png",
+      "slot": "suspension",
+      "family": "non_tracked",
+      "chassis": [
+        "Light"
+      ],
+      "cost": 0.0,
+      "cost_percent": -5.0,
+      "requires": [
+        [
+          "Mechanized_Equipment_I"
+        ]
+      ],
+      "position": 8
+    },
+    {
+      "id": "Wheeled_Suspension",
+      "name": "Wheeled Suspension",
+      "icon": "https://hoi4.paradoxwikis.com/images/a/a3/Tank_module_wheeled_suspension.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_wheeled_suspension.png",
+      "slot": "suspension",
+      "family": "non_tracked",
+      "chassis": [
+        "Light"
+      ],
+      "cost": 0.0,
+      "cost_percent": -10.0,
+      "requires": [
+        [
+          "Early_Truck"
+        ]
+      ],
+      "position": 9
+    },
+    {
+      "id": "Riveted_Armor",
+      "name": "Riveted Armor",
+      "icon": "https://hoi4.paradoxwikis.com/images/d/d9/Tank_module_riveted_armor.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_riveted_armor.png",
+      "slot": "armor",
+      "cost": 0.0,
+      "cost_percent": -20.0,
+      "default": true,
+      "position": 10
+    },
+    {
+      "id": "Cast_Armor",
+      "name": "Cast Armor",
+      "icon": "https://hoi4.paradoxwikis.com/images/5/58/Tank_module_cast_armor.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_cast_armor.png",
+      "slot": "armor",
+      "cost": 0.0,
+      "cost_percent": 20.0,
+      "position": 11
+    },
+    {
+      "id": "Welded_Armor",
+      "name": "Welded Armor",
+      "icon": "https://hoi4.paradoxwikis.com/images/8/89/Tank_module_welded_armor.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_welded_armor.png",
+      "slot": "armor",
+      "cost": 0.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Basic_Armor_Protection"
+        ]
+      ],
+      "position": 12
+    },
+    {
+      "id": "Light_Fixed_Superstructure",
+      "name": "Light Fixed Superstructure",
+      "icon": "https://hoi4.paradoxwikis.com/images/2/2c/Tank_module_light_fixed_superstructure.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_light_fixed_superstructure.png",
+      "slot": "turret",
+      "chassis": [
+        "Light",
+        "Medium",
+        "Heavy",
+        "Super-Heavy"
+      ],
+      "size": "Medium",
+      "cost": 1.0,
+      "cost_percent": 0.0,
+      "position": 13
+    },
+    {
+      "id": "Light_One_Man_Turret",
+      "name": "Light One Man Turret",
+      "icon": "https://hoi4.paradoxwikis.com/images/0/09/Tank_module_light_one_man_turret.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_light_one_man_turret.png",
+      "slot": "turret",
+      "chassis": [
+        "Light",
+        "Medium",
+        "Heavy",
+        "Super-Heavy"
+      ],
+      "size": "Small",
+      "cost": 1.0,
+      "cost_percent": 0.0,
+      "position": 14
+    },
+    {
+      "id": "Light_Two_Man_Turret",
+      "name": "Light Two Man Turret",
+      "icon": "https://hoi4.paradoxwikis.com/images/3/37/Tank_module_light_two_man_turret.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_light_two_man_turret.png",
+      "slot": "turret",
+      "chassis": [
+        "Light",
+        "Medium",
+        "Heavy",
+        "Super-Heavy"
+      ],
+      "size": "Small",
+      "cost": 1.25,
+      "cost_percent": 0.0,
+      "position": 15
+    },
+    {
+      "id": "Light_Three_Man_Turret",
+      "name": "Light Three Man Turret",
+      "icon": "https://hoi4.paradoxwikis.com/images/2/25/Tank_module_light_three_man_turret.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_light_three_man_turret.png",
+      "slot": "turret",
+      "chassis": [
+        "Light",
+        "Medium",
+        "Heavy",
+        "Super-Heavy"
+      ],
+      "size": "Small",
+      "cost": 1.5,
+      "cost_percent": 0.0,
+      "position": 16
+    },
+    {
+      "id": "Medium_Fixed_Superstructure",
+      "name": "Medium Fixed Superstructure",
+      "icon": "https://hoi4.paradoxwikis.com/images/7/7a/Tank_module_medium_fixed_superstructure.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_medium_fixed_superstructure.png",
+      "slot": "turret",
+      "chassis": [
+        "Medium",
+        "Heavy",
+        "Super-Heavy"
+      ],
+      "size": "Heavy",
+      "cost": 1.5,
+      "cost_percent": 0.0,
+      "position": 17
+    },
+    {
+      "id": "Medium_One_Man_Turret",
+      "name": "Medium One Man Turret",
+      "icon": "https://hoi4.paradoxwikis.com/images/f/ff/Tank_module_medium_one_man_turret.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_medium_one_man_turret.png",
+      "slot": "turret",
+      "chassis": [
+        "Medium",
+        "Heavy",
+        "Super-Heavy"
+      ],
+      "size": "Medium",
+      "cost": 1.25,
+      "cost_percent": 0.0,
+      "position": 18
+    },
+    {
+      "id": "Medium_Two_Man_Turret",
+      "name": "Medium Two Man Turret",
+      "icon": "https://hoi4.paradoxwikis.com/images/c/c6/Tank_module_medium_two_man_turret.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_medium_two_man_turret.png",
+      "slot": "turret",
+      "chassis": [
+        "Medium",
+        "Heavy",
+        "Super-Heavy"
+      ],
+      "size": "Medium",
+      "cost": 1.75,
+      "cost_percent": 0.0,
+      "position": 19
+    },
+    {
+      "id": "Medium_Three_Man_Turret",
+      "name": "Medium Three Man Turret",
+      "icon": "https://hoi4.paradoxwikis.com/images/b/b2/Tank_module_medium_three_man_turret.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_medium_three_man_turret.png",
+      "slot": "turret",
+      "chassis": [
+        "Medium",
+        "Heavy",
+        "Super-Heavy"
+      ],
+      "size": "Medium",
+      "cost": 2.25,
+      "cost_percent": 0.0,
+      "position": 20
+    },
+    {
+      "id": "Heavy_Fixed_Superstructure",
+      "name": "Heavy Fixed Superstructure",
+      "icon": "https://hoi4.paradoxwikis.com/images/4/4f/Tank_module_heavy_fixed_superstructure.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_heavy_fixed_superstructure.png",
+      "slot": "turret",
+      "chassis": [
+        "Heavy",
+        "Super-Heavy"
+      ],
+      "size": "Super-Heavy",
+      "cost": 5.0,
+      "cost_percent": 0.0,
+      "position": 21
+    },
+    {
+      "id": "Heavy_Two_Man_Turret",
+      "name": "Heavy Two Man Turret",
+      "icon": "https://hoi4.paradoxwikis.com/images/b/b8/Tank_module_heavy_two_man_turret.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_heavy_two_man_turret.png",
+      "slot": "turret",
+      "chassis": [
+        "Heavy",
+        "Super-Heavy"
+      ],
+      "size": "Heavy",
+      "cost": 5.0,
+      "cost_percent": 0.0,
+      "position": 22
+    },
+    {
+      "id": "Heavy_Three_Man_Turret",
+      "name": "Heavy Three Man Turret",
+      "icon": "https://hoi4.paradoxwikis.com/images/7/7a/Tank_module_heavy_three_man_turret.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_heavy_three_man_turret.png",
+      "slot": "turret",
+      "chassis": [
+        "Heavy",
+        "Super-Heavy"
+      ],
+      "size": "Heavy",
+      "cost": 5.5,
+      "cost_percent": 0.0,
+      "position": 23
+    },
+    {
+      "id": "Super-Heavy_Three_Man_Turret",
+      "name": "Super-Heavy Three Man Turret",
+      "icon": "https://hoi4.paradoxwikis.com/images/6/6f/Tank_module_super_heavy_three_man_turret.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_super_heavy_three_man_turret.png",
+      "slot": "turret",
+      "chassis": [
+        "Super-Heavy"
+      ],
+      "size": "Super-Heavy",
+      "cost": 10.0,
+      "cost_percent": 50.0,
+      "position": 24
+    },
+    {
+      "id": "Super-Heavy_Four_Man_Turret",
+      "name": "Super-Heavy Four Man Turret",
+      "icon": "https://hoi4.paradoxwikis.com/images/0/05/Tank_module_super_heavy_four_man_turret.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_super_heavy_four_man_turret.png",
+      "slot": "turret",
+      "chassis": [
+        "Super-Heavy"
+      ],
+      "size": "Super-Heavy",
+      "cost": 12.0,
+      "cost_percent": 50.0,
+      "position": 25
+    },
+    {
+      "id": "Modern_Turret",
+      "name": "Modern Turret",
+      "icon": "https://hoi4.paradoxwikis.com/images/8/8f/Tank_module_modern_turret.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_modern_turret.png",
+      "slot": "turret",
+      "chassis": [
+        "Modern"
+      ],
+      "size": "Heavy",
+      "cost": 8.0,
+      "cost_percent": 0.0,
+      "position": 26
+    },
+    {
+      "id": "Improvised_Turret",
+      "name": "Improvised Turret",
+      "icon": "https://hoi4.paradoxwikis.com/images/5/57/Tank_module_secondary_turret_hmg.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_secondary_turret_hmg.png",
+      "slot": "turret",
+      "chassis": [
+        "Light"
+      ],
+      "size": "Small",
+      "cost": 0.1,
+      "cost_percent": 0.0,
+      "position": 27
+    },
+    {
+      "id": "Heavy_Machine_Gun",
+      "name": "Heavy Machine Gun",
+      "icon": "https://hoi4.paradoxwikis.com/images/7/76/Tank_module_heavy_machine_gun.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_heavy_machine_gun.png",
+      "slot": "weapon",
+      "family": "armament",
+      "size": "Small",
+      "cost": 0.5,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Basic_Infantry_equipment"
+        ]
+      ],
+      "position": 28
+    },
+    {
+      "id": "Automatic_Cannon",
+      "name": "Automatic Cannon",
+      "icon": "https://hoi4.paradoxwikis.com/images/b/ba/Tank_module_auto_cannon.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_auto_cannon.png",
+      "slot": "weapon",
+      "family": "armament",
+      "size": "Small",
+      "cost": 1.5,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Towed_Anti-Air"
+        ]
+      ],
+      "position": 29
+    },
+    {
+      "id": "Improved_Automatic_Cannon",
+      "name": "Improved Automatic Cannon",
+      "icon": "https://hoi4.paradoxwikis.com/images/8/85/Tank_module_auto_cannon_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_auto_cannon_2.png",
+      "slot": "weapon",
+      "family": "armament",
+      "size": "Small",
+      "cost": 2.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Improved_Anti-Air"
+        ]
+      ],
+      "position": 30
+    },
+    {
+      "id": "Basic_Anti-Air_Gun",
+      "name": "Basic Anti-Air Gun",
+      "icon": "https://hoi4.paradoxwikis.com/images/7/75/Tank_module_aa_gun.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_aa_gun.png",
+      "slot": "weapon",
+      "family": "armament",
+      "size": "Small",
+      "cost": 2.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Towed_Anti-Air"
+        ]
+      ],
+      "position": 31
+    },
+    {
+      "id": "Improved_Anti-Air_Gun",
+      "name": "Improved Anti-Air Gun",
+      "icon": "https://hoi4.paradoxwikis.com/images/8/80/Tank_module_aa_gun_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_aa_gun_2.png",
+      "slot": "weapon",
+      "family": "armament",
+      "size": "Small",
+      "cost": 3.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Improved_Anti-Air"
+        ]
+      ],
+      "position": 32
+    },
+    {
+      "id": "Advanced_Anti-Air_Gun",
+      "name": "Advanced Anti-Air Gun",
+      "icon": "https://hoi4.paradoxwikis.com/images/a/a2/Tank_module_aa_gun_3.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_aa_gun_3.png",
+      "slot": "weapon",
+      "family": "armament",
+      "size": "Medium",
+      "cost": 4.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Advanced_Anti-Air"
+        ]
+      ],
+      "position": 33
+    },
+    {
+      "id": "Small_Cannon",
+      "name": "Small Cannon",
+      "icon": "https://hoi4.paradoxwikis.com/images/6/6a/Tank_module_small_cannon.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_small_cannon.png",
+      "slot": "weapon",
+      "family": "armament",
+      "size": "Small",
+      "cost": 1.5,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Towed_Artillery"
+        ]
+      ],
+      "position": 34
+    },
+    {
+      "id": "Improved_Small_Cannon",
+      "name": "Improved Small Cannon",
+      "icon": "https://hoi4.paradoxwikis.com/images/d/db/Tank_module_small_cannon_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_small_cannon_2.png",
+      "slot": "weapon",
+      "family": "armament",
+      "size": "Small",
+      "cost": 3.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Inter-War_Artillery"
+        ]
+      ],
+      "position": 35
+    },
+    {
+      "id": "Medium_Cannon",
+      "name": "Medium Cannon",
+      "icon": "https://hoi4.paradoxwikis.com/images/8/86/Tank_module_medium_cannon.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_medium_cannon.png",
+      "slot": "weapon",
+      "family": "armament",
+      "size": "Medium",
+      "cost": 3.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Improved_Artillery"
+        ]
+      ],
+      "position": 36
+    },
+    {
+      "id": "Improved_Medium_Cannon",
+      "name": "Improved Medium Cannon",
+      "icon": "https://hoi4.paradoxwikis.com/images/f/ff/Tank_module_medium_cannon_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_medium_cannon_2.png",
+      "slot": "weapon",
+      "family": "armament",
+      "size": "Medium",
+      "cost": 4.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Advanced_Artillery",
+          "Improved_Anti-Tank_Upgrade_I"
+        ]
+      ],
+      "position": 37
+    },
+    {
+      "id": "Close_Support_Gun",
+      "name": "Close Support Gun",
+      "icon": "https://hoi4.paradoxwikis.com/images/0/01/Tank_module_close_support_gun.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_close_support_gun.png",
+      "slot": "weapon",
+      "family": "armament",
+      "size": "Small",
+      "cost": 4.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Inter-War_Artillery"
+        ]
+      ],
+      "position": 38
+    },
+    {
+      "id": "Medium_Howitzer",
+      "name": "Medium Howitzer",
+      "icon": "https://hoi4.paradoxwikis.com/images/6/60/Tank_module_medium_howitzer.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_medium_howitzer.png",
+      "slot": "weapon",
+      "family": "armament",
+      "size": "Medium",
+      "cost": 4.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Improved_Artillery"
+        ]
+      ],
+      "position": 39
+    },
+    {
+      "id": "Improved_Medium_Howitzer",
+      "name": "Improved Medium Howitzer",
+      "icon": "https://hoi4.paradoxwikis.com/images/1/1d/Tank_module_medium_howitzer_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_medium_howitzer_2.png",
+      "slot": "weapon",
+      "family": "armament",
+      "size": "Medium",
+      "cost": 5.5,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Improved_Artillery_Upgrade_II"
+        ]
+      ],
+      "position": 40
+    },
+    {
+      "id": "Rocket_Launcher",
+      "name": "Rocket Launcher",
+      "icon": "https://hoi4.paradoxwikis.com/images/1/13/Tank_module_rocket_artillery_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_rocket_artillery_1.png",
+      "slot": "weapon",
+      "family": "armament",
+      "size": "Medium",
+      "cost": 4.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Towed_Rocket_Artillery"
+        ]
+      ],
+      "position": 41
+    },
+    {
+      "id": "Improved_Rocket_Launcher",
+      "name": "Improved Rocket Launcher",
+      "icon": "https://hoi4.paradoxwikis.com/images/2/2e/Tank_module_rocket_artillery_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_rocket_artillery_2.png",
+      "slot": "weapon",
+      "family": "armament",
+      "size": "Medium",
+      "cost": 5.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Advanced_Rocket_Artillery"
+        ]
+      ],
+      "position": 42
+    },
+    {
+      "id": "Basic_High-Velocity_Cannon",
+      "name": "Basic High-Velocity Cannon",
+      "icon": "https://hoi4.paradoxwikis.com/images/d/d8/Tank_module_high_velocity_cannon.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_high_velocity_cannon.png",
+      "slot": "weapon",
+      "family": "armament",
+      "size": "Small",
+      "cost": 3.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Towed_Anti-Tank"
+        ]
+      ],
+      "position": 43
+    },
+    {
+      "id": "Improved_High-Velocity_Cannon",
+      "name": "Improved High-Velocity Cannon",
+      "icon": "https://hoi4.paradoxwikis.com/images/8/85/Tank_module_high_velocity_cannon_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_high_velocity_cannon_2.png",
+      "slot": "weapon",
+      "family": "armament",
+      "size": "Medium",
+      "cost": 5.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Improved_Anti-Tank_Upgrade_II"
+        ]
+      ],
+      "position": 44
+    },
+    {
+      "id": "Advanced_High-Velocity_Cannon",
+      "name": "Advanced High-Velocity Cannon",
+      "icon": "https://hoi4.paradoxwikis.com/images/7/78/Tank_module_high_velocity_cannon_3.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_high_velocity_cannon_3.png",
+      "slot": "weapon",
+      "family": "armament",
+      "size": "Heavy",
+      "cost": 7.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Advanced_Anti-Tank"
+        ]
+      ],
+      "position": 45
+    },
+    {
+      "id": "Basic_Heavy_Cannon",
+      "name": "Basic Heavy Cannon",
+      "icon": "https://hoi4.paradoxwikis.com/images/5/5e/Tank_module_heavy_cannon.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_heavy_cannon.png",
+      "slot": "weapon",
+      "family": "armament",
+      "size": "Heavy",
+      "cost": 6.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Towed_Anti-Air",
+          "Towed_Anti-Tank"
+        ]
+      ],
+      "position": 46
+    },
+    {
+      "id": "Improved_Heavy_Cannon",
+      "name": "Improved Heavy Cannon",
+      "icon": "https://hoi4.paradoxwikis.com/images/1/15/Tank_module_heavy_cannon_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_heavy_cannon_2.png",
+      "slot": "weapon",
+      "family": "armament",
+      "size": "Heavy",
+      "cost": 7.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Improved_Anti-Air_Upgrade_I",
+          "Improved_Anti-Tank"
+        ]
+      ],
+      "position": 47
+    },
+    {
+      "id": "Advanced_Heavy_Cannon",
+      "name": "Advanced Heavy Cannon",
+      "icon": "https://hoi4.paradoxwikis.com/images/9/9a/Tank_module_heavy_cannon_3.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_heavy_cannon_3.png",
+      "slot": "weapon",
+      "family": "armament",
+      "size": "Heavy",
+      "cost": 8.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Advanced_Anti-Air",
+          "Advanced_Anti-Tank"
+        ]
+      ],
+      "position": 48
+    },
+    {
+      "id": "Heavy_Howitzer",
+      "name": "Heavy Howitzer",
+      "icon": "https://hoi4.paradoxwikis.com/images/d/d0/Tank_module_heavy_howitzer.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_heavy_howitzer.png",
+      "slot": "weapon",
+      "family": "armament",
+      "size": "Heavy",
+      "cost": 7.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Advanced_Artillery_Upgrade"
+        ]
+      ],
+      "position": 49
+    },
+    {
+      "id": "Super-Heavy_Cannon",
+      "name": "Super-Heavy Cannon",
+      "icon": "https://hoi4.paradoxwikis.com/images/9/97/Tank_module_super_heavy_cannon.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_super_heavy_cannon.png",
+      "slot": "weapon",
+      "family": "armament",
+      "size": "Super-Heavy",
+      "cost": 12.5,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Super-Heavy_Tank_Chassis"
+        ]
+      ],
+      "position": 50
+    },
+    {
+      "id": "Flamethrower",
+      "name": "Flamethrower",
+      "icon": "https://hoi4.paradoxwikis.com/images/8/8a/Tank_module_flamethrower.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_flamethrower.png",
+      "slot": "weapon",
+      "family": "flamethrower",
+      "chassis": [
+        "Light",
+        "Medium",
+        "Heavy"
+      ],
+      "size": "Small",
+      "cost": 0.5,
+      "cost_percent": 0.0,
+      "special_project": "Flamethrower Tank",
+      "position": 51
+    },
+    {
+      "id": "Advanced_Flamethrower",
+      "name": "Advanced Flamethrower",
+      "icon": "https://hoi4.paradoxwikis.com/images/b/b6/Tank_module_flamethrower_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_flamethrower_2.png",
+      "slot": "weapon",
+      "family": "flamethrower",
+      "chassis": [
+        "Light",
+        "Medium",
+        "Heavy"
+      ],
+      "size": "Small",
+      "cost": 1.2,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Advanced_Flamethrower"
+        ]
+      ],
+      "position": 52
+    },
+    {
+      "id": "Heavy_Machine_Gun_(Secondary_Turret)",
+      "name": "Heavy Machine Gun",
+      "icon": "https://hoi4.paradoxwikis.com/images/5/57/Tank_module_secondary_turret_hmg.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_secondary_turret_hmg.png",
+      "slot": "special",
+      "family": "secondary_turret",
+      "cost": 1.5,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Basic_Infantry_equipment"
+        ]
+      ],
+      "position": 53
+    },
+    {
+      "id": "Small_Cannon_(Secondary_Turret)",
+      "name": "Small Cannon",
+      "icon": "https://hoi4.paradoxwikis.com/images/2/2b/Tank_module_secondary_turret_small_cannon.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_secondary_turret_small_cannon.png",
+      "slot": "special",
+      "family": "secondary_turret",
+      "cost": 3.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Towed_Artillery"
+        ]
+      ],
+      "position": 54
+    },
+    {
+      "id": "Basic_Radio",
+      "name": "Basic Radio",
+      "icon": "https://hoi4.paradoxwikis.com/images/b/b6/Tank_module_radio_1.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_radio_1.png",
+      "slot": "special",
+      "family": "radio",
+      "cost": 0.5,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Radio"
+        ]
+      ],
+      "position": 55
+    },
+    {
+      "id": "Improved_Radio",
+      "name": "Improved Radio",
+      "icon": "https://hoi4.paradoxwikis.com/images/8/84/Tank_module_radio_2.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_radio_2.png",
+      "slot": "special",
+      "family": "radio",
+      "cost": 1.5,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Improved_Radio"
+        ]
+      ],
+      "position": 56
+    },
+    {
+      "id": "Advanced_Radio",
+      "name": "Advanced Radio",
+      "icon": "https://hoi4.paradoxwikis.com/images/4/4b/Tank_module_radio_3.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_radio_3.png",
+      "slot": "special",
+      "family": "radio",
+      "cost": 2.5,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Advanced_Radio"
+        ]
+      ],
+      "position": 57
+    },
+    {
+      "id": "Additional_Machineguns",
+      "name": "Additional Machineguns",
+      "icon": "https://hoi4.paradoxwikis.com/images/a/aa/Tank_module_additional_machine_guns.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_additional_machine_guns.png",
+      "slot": "special",
+      "family": "special",
+      "cost": 0.5,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Basic_Infantry_equipment"
+        ]
+      ],
+      "position": 58
+    },
+    {
+      "id": "Extra_Ammunition_Storage",
+      "name": "Extra Ammunition Storage",
+      "icon": "https://hoi4.paradoxwikis.com/images/d/dc/Tank_module_extra_ammo_storage.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_extra_ammo_storage.png",
+      "slot": "special",
+      "family": "special",
+      "cost": 0.0,
+      "cost_percent": 0.0,
+      "position": 59
+    },
+    {
+      "id": "Fuel_Drum",
+      "name": "Fuel Drum",
+      "icon": "https://hoi4.paradoxwikis.com/images/3/35/Tank_module_fuel_drum.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_fuel_drum.png",
+      "slot": "special",
+      "family": "special",
+      "cost": 1.0,
+      "cost_percent": 0.0,
+      "position": 60
+    },
+    {
+      "id": "Smoke_Launchers",
+      "name": "Smoke Launchers",
+      "icon": "https://hoi4.paradoxwikis.com/images/8/86/Tank_module_smoke_launcher.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_smoke_launcher.png",
+      "slot": "special",
+      "family": "special",
+      "cost": 0.5,
+      "cost_percent": 0.0,
+      "position": 61
+    },
+    {
+      "id": "Amphibious_Drive",
+      "name": "Amphibious Drive",
+      "icon": "https://hoi4.paradoxwikis.com/images/f/f3/Tank_module_amphibious_drive.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_amphibious_drive.png",
+      "slot": "special",
+      "family": "unique",
+      "chassis": [
+        "Light",
+        "Medium",
+        "Heavy"
+      ],
+      "cost": 2.0,
+      "cost_percent": 10.0,
+      "requires": [
+        [
+          "Amphibious_Drive"
+        ]
+      ],
+      "position": 62
+    },
+    {
+      "id": "Armor_Skirts",
+      "name": "Armor Skirts",
+      "icon": "https://hoi4.paradoxwikis.com/images/9/98/Tank_module_add_on_armor.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_add_on_armor.png",
+      "slot": "special",
+      "family": "unique",
+      "chassis": [
+        "Light",
+        "Medium",
+        "Heavy",
+        "Super-Heavy",
+        "Modern"
+      ],
+      "cost": 0.5,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Improved_Armor_Protection"
+        ]
+      ],
+      "position": 63
+    },
+    {
+      "id": "Auto_Loader",
+      "name": "Auto Loader",
+      "icon": "https://hoi4.paradoxwikis.com/images/1/1b/Tank_module_autoloader.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_autoloader.png",
+      "slot": "special",
+      "family": "unique",
+      "chassis": [
+        "Light",
+        "Medium",
+        "Heavy",
+        "Super-Heavy",
+        "Modern"
+      ],
+      "cost": 1.5,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Advanced_Artillery_Upgrade",
+          "Advanced_Anti-Air",
+          "Advanced_Anti-Tank"
+        ]
+      ],
+      "position": 64
+    },
+    {
+      "id": "Dozer_Blade",
+      "name": "Dozer Blade",
+      "icon": "https://hoi4.paradoxwikis.com/images/9/9b/Tank_module_dozer_blade.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_dozer_blade.png",
+      "slot": "special",
+      "family": "unique",
+      "chassis": [
+        "Light",
+        "Medium",
+        "Heavy",
+        "Super-Heavy",
+        "Modern"
+      ],
+      "cost": 1.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Engineer_Company_II"
+        ]
+      ],
+      "position": 65
+    },
+    {
+      "id": "Easy_Maintenance",
+      "name": "Easy Maintenance",
+      "icon": "https://hoi4.paradoxwikis.com/images/1/1c/Tank_module_easy_maintenance_access.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_easy_maintenance_access.png",
+      "slot": "special",
+      "family": "unique",
+      "chassis": [
+        "Light",
+        "Medium",
+        "Heavy",
+        "Super-Heavy",
+        "Modern"
+      ],
+      "cost": 0.0,
+      "cost_percent": -7.5,
+      "requires": [
+        [
+          "Maintenance_Company_II"
+        ]
+      ],
+      "position": 66
+    },
+    {
+      "id": "Squeeze-bore_Adaptor",
+      "name": "Squeeze-bore Adaptor",
+      "icon": "https://hoi4.paradoxwikis.com/images/0/04/Tank_module_squeezebore_adaptor.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_squeezebore_adaptor.png",
+      "slot": "special",
+      "family": "unique",
+      "chassis": [
+        "Light",
+        "Medium",
+        "Heavy",
+        "Super-Heavy",
+        "Modern"
+      ],
+      "cost": 0.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Anti-Tank_Upgrade"
+        ]
+      ],
+      "position": 67
+    },
+    {
+      "id": "Sloped_Armor",
+      "name": "Sloped Armor",
+      "icon": "https://hoi4.paradoxwikis.com/images/5/5d/Tank_module_sloped_armor.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_sloped_armor.png",
+      "slot": "special",
+      "family": "unique",
+      "chassis": [
+        "Light",
+        "Medium",
+        "Heavy",
+        "Super-Heavy",
+        "Modern"
+      ],
+      "cost": 0.0,
+      "cost_percent": 10.0,
+      "position": 68
+    },
+    {
+      "id": "Stabilizer",
+      "name": "Stabilizer",
+      "icon": "https://hoi4.paradoxwikis.com/images/e/ee/Tank_module_stabilizer.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_stabilizer.png",
+      "slot": "special",
+      "family": "unique",
+      "chassis": [
+        "Light",
+        "Medium",
+        "Heavy",
+        "Super-Heavy",
+        "Modern"
+      ],
+      "cost": 2.0,
+      "cost_percent": 0.0,
+      "requires": [
+        [
+          "Improved_Computing_Machine"
+        ]
+      ],
+      "position": 69
+    },
+    {
+      "id": "Wet_Ammunition_Storage",
+      "name": "Wet Ammunition Storage",
+      "icon": "https://hoi4.paradoxwikis.com/images/a/a6/Tank_module_wet_ammo_storage.png",
+      "icon_page": "https://hoi4.paradoxwikis.com/File:Tank_module_wet_ammo_storage.png",
+      "slot": "special",
+      "family": "unique",
+      "chassis": [
+        "Light",
+        "Medium",
+        "Heavy",
+        "Super-Heavy",
+        "Modern"
+      ],
+      "cost": 1.0,
+      "cost_percent": 0.0,
+      "position": 70
+    }
+  ],
+  "upgrades": [
+    {
+      "slot": "engine",
+      "cost_per_level": 0.1,
+      "tiers": [
+        {
+          "up_to": 4
+        },
+        {
+          "up_to": 9,
+          "requires": [
+            [
+              "Basic_Engine"
+            ]
+          ]
+        },
+        {
+          "up_to": 14,
+          "requires": [
+            [
+              "Improved_Engine"
+            ]
+          ]
+        },
+        {
+          "up_to": 17,
+          "requires": [
+            [
+              "Advanced_Engine"
+            ]
+          ]
+        },
+        {
+          "up_to": 20,
+          "requires": [
+            [
+              "Modern_Engine"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "slot": "armor",
+      "cost_per_level": 0.2,
+      "tiers": [
+        {
+          "up_to": 4
+        },
+        {
+          "up_to": 9,
+          "requires": [
+            [
+              "Basic_Armor_Protection"
+            ]
+          ]
+        },
+        {
+          "up_to": 14,
+          "requires": [
+            [
+              "Improved_Armor_Protection"
+            ]
+          ]
+        },
+        {
+          "up_to": 17,
+          "requires": [
+            [
+              "Advanced_Armor_Protection"
+            ]
+          ]
+        },
+        {
+          "up_to": 20,
+          "requires": [
+            [
+              "Modern_Armor_Protection"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

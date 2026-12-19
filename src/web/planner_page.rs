@@ -58,6 +58,9 @@ pub struct PlannerPage {
     /// The designers, which a technology is tagged with and a production line run by, rather
     /// than a line hiring them; handed over in a hidden list of their own.
     pub designer_rows: Vec<StaffRow>,
+    /// The tank designer as JSON, its chassis, modules and upgrades, which the design screen
+    /// draws from.
+    pub tank_designer_json: String,
     /// The production catalog.
     pub equipment_rows: Vec<EquipmentRow>,
     /// What civilian factories can build, in page order.
@@ -119,6 +122,7 @@ impl PlannerPage {
             tech_rows: technology_rows(technologies.to_vec())?,
             staff_rows: staff_rows(staff)?,
             designer_rows: staff_rows(designers)?,
+            tank_designer_json: serde_json::to_string(&catalogs.tank_designer)?,
             equipment_rows: equipment_rows(catalogs.equipment.entries().to_vec()),
             buildings: catalogs.buildings.entries().to_vec(),
             states: catalogs.states.entries().to_vec(),

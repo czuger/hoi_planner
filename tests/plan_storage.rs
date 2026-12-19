@@ -5,7 +5,9 @@ mod common;
 use std::collections::BTreeMap;
 
 use hoi4_planner::db::{PlanRecord, Store};
-use hoi4_planner::domain::{ConstructionProject, DRAFT_PLAN_ID, PlanFields, ProductionLine};
+use hoi4_planner::domain::{
+    ConstructionProject, DRAFT_PLAN_ID, PlanFields, ProductionLine, TankDesign,
+};
 use hoi4_planner::error::AppError;
 use hoi4_planner::service::{clear_draft, load_draft, save_draft, save_plan};
 
@@ -595,4 +597,29 @@ async fn a_plan_keeps_its_construction_and_drops_what_has_no_focus() {
     let stored = PlanRecord::find(&store, "rush").await.unwrap().unwrap();
     assert_eq!(stored.focus_construction.len(), 1);
     assert_eq!(stored.focus_construction["A"], projects);
+}
+
+#[tokio::test]
+async fn a_plan_keeps_its_tank_designs_and_drops_what_has_no_focus() {
+    let store = store().await;
+    let design = |id: &str| TankDesign {
+        design: id.to_string(),
+        name: "Panzer III".to_string(),
+        chassis: "Basic_Medium_Tank_Chassis".to_string(),
+        modules: BTreeMap::from([("engine".to_string(), "Gasoline_Engine".to_string())]),
+        engine_level: 2,
+        armor_level: 1,
+    };
+    let plan = PlanFields {
+        focus_designs: BTreeMap::from([
+            ("A".to_string(), vec![design("t1")]),
+            ("Gone".to_string(), vec![design("t2")]),
+        ]),
+        ..fields(&["A"])
+    };
+    save_plan(&store, "Rush", &plan).await.unwrap();
+
+    let stored = PlanRecord::find(&store, "rush").await.unwrap().unwrap();
+    assert_eq!(stored.focus_designs.len(), 1);
+    assert_eq!(stored.focus_designs["A"], vec![design("t1")]);
 }

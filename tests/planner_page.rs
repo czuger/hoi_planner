@@ -615,3 +615,18 @@ async fn the_page_carries_each_focus_s_description_and_effects_once() {
     );
     assert_eq!(texts.as_object().unwrap().len(), 1);
 }
+
+#[tokio::test]
+async fn the_design_screen_is_handed_the_tank_designer() {
+    let body = TestApp::with_production().await.get("/").await.body;
+    let screen = body.split_once("<dialog id=\"design-screen\"").unwrap().1;
+    let screen = screen.split_once("</dialog>").unwrap().0;
+    assert!(screen.contains("id=\"tk-board\""));
+    let designer = screen
+        .split_once("id=\"tank-designer\" data-designer=\"")
+        .unwrap()
+        .1;
+    assert!(designer.contains("Basic_Medium_Tank_Chassis"));
+    assert!(designer.contains("Gasoline_Engine"));
+    assert!(body.contains("<script src=\"static/designs.js\"></script>"));
+}

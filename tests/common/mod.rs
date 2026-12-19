@@ -3,6 +3,7 @@
 
 pub mod app;
 pub mod construction_markup;
+pub mod designer_markup;
 pub mod doctrine_markup;
 pub mod event_markup;
 pub mod politics_markup;
@@ -12,7 +13,7 @@ pub mod wiki_markup;
 
 use hoi4_planner::domain::{
     Building, Doctrine, Equipment, EventKind, Focus, GameEvent, GermanState, StaffMember,
-    Technology,
+    TankChassis, TankDesigner, TankModule, TankSlot, TankUpgrade, Technology, UpgradeTier,
 };
 
 pub const FOCUS_ID: &str = "Fortify_the_Vaterland";
@@ -238,4 +239,57 @@ pub fn states() -> Vec<GermanState> {
         german_state("50", "Rheinland", 0),
         german_state("51", "Moselland", 1),
     ]
+}
+
+/// One tank module, shaped as the parser hands it over.
+pub fn tank_module(id: &str, slot: TankSlot, cost: f64, position: i64) -> TankModule {
+    TankModule {
+        id: id.to_string(),
+        name: id.replace('_', " "),
+        icon: format!("{WIKI}/images/a/a1/{id}.png"),
+        icon_page: format!("{WIKI}/File:{id}.png"),
+        slot,
+        family: String::new(),
+        chassis: Vec::new(),
+        size: String::new(),
+        cost,
+        cost_percent: 0.0,
+        default: false,
+        requires: Vec::new(),
+        special_project: String::new(),
+        position,
+    }
+}
+
+/// A medium chassis that needs Construction I, an engine, a radio that needs Construction II,
+/// and the engine's upgrades.
+pub fn tank_designer() -> TankDesigner {
+    let chassis = TankChassis {
+        id: "Basic_Medium_Tank_Chassis".to_string(),
+        name: "Basic Medium Tank Chassis".to_string(),
+        icon: format!("{WIKI}/images/b/b1/Medium.png"),
+        icon_page: format!("{WIKI}/File:Medium.png"),
+        kind: "Medium".to_string(),
+        cost: 3.75,
+        requires: vec![vec!["Construction_I".to_string()]],
+        position: 0,
+    };
+    let mut radio = tank_module("Basic_Radio", TankSlot::Special, 0.5, 1);
+    radio.requires = vec![vec!["Construction_II".to_string()]];
+    let engine = TankUpgrade {
+        slot: TankSlot::Engine,
+        cost_per_level: 0.1,
+        tiers: vec![UpgradeTier {
+            up_to: 4,
+            requires: Vec::new(),
+        }],
+    };
+    TankDesigner::new(
+        vec![chassis],
+        vec![
+            tank_module("Gasoline_Engine", TankSlot::Engine, 1.0, 0),
+            radio,
+        ],
+        vec![engine],
+    )
 }

@@ -5,10 +5,12 @@ use serde_json::Value;
 use thiserror::Error;
 
 use crate::domain::construction_fields::focus_construction;
+use crate::domain::design_fields::focus_designs;
 use crate::domain::rules::{
     DEFAULT_DAYS_PER_FOCUS, MAX_LINE_FACTORIES, MAX_PROJECT_FACTORIES, MAX_PROJECT_LEVELS,
+    MAX_UPGRADE_LEVEL,
 };
-use crate::domain::{ConstructionProject, ProductionLine, assign_line_ids};
+use crate::domain::{ConstructionProject, ProductionLine, TankDesign, assign_line_ids};
 
 /// Why a posted body is not a plan.
 #[derive(Debug, Clone, PartialEq, Eq, Error)]
@@ -90,6 +92,22 @@ pub enum PlanFieldsError {
     /// A project queues no level, or more than a building can have.
     #[error("Une construction a un nombre max de 1 à {MAX_PROJECT_LEVELS}.")]
     ProjectLevelsOutOfRange,
+    /// `focus_designs` is not an object.
+    #[error("focus_designs doit être un objet.")]
+    DesignsNotAnObject,
+    /// A value of `focus_designs` is not a list of tank designs.
+    #[error(
+        "focus_designs doit contenir des listes de conceptions (design, name, chassis, modules, engine_level, armor_level)."
+    )]
+    DesignsNotDesigns,
+    /// A design fills a slot the tank designer does not have.
+    #[error("Une conception n'a pas d'emplacement « {0} ».")]
+    UnknownDesignSlot(String),
+    /// A design's engine or armor is upgraded out of the game's range.
+    #[error(
+        "Le moteur et le blindage d'une conception s'améliorent de 0 à {MAX_UPGRADE_LEVEL} niveaux."
+    )]
+    UpgradeOutOfRange,
     /// `focus_doctrines` is not an object.
     #[error("focus_doctrines doit être un objet.")]
     DoctrinesNotAnObject,
@@ -133,6 +151,8 @@ pub struct PlanFields {
     pub focus_production: BTreeMap<String, Vec<ProductionLine>>,
     /// `{focus id: [construction projects]}`, in the order they sit next to the focus.
     pub focus_construction: BTreeMap<String, Vec<ConstructionProject>>,
+    /// `{focus id: [tank designs]}`: the designs made on each focus, in their order.
+    pub focus_designs: BTreeMap<String, Vec<TankDesign>>,
     /// `{focus id: [doctrine ids]}`, in the order they sit next to the focus.
     pub focus_doctrines: BTreeMap<String, Vec<String>>,
     /// `{focus id: [event or decision ids]}`, in the order they sit next to the focus.
@@ -173,6 +193,7 @@ impl PlanFields {
             technology_designers: technology_designers(payload.get("technology_designers"))?,
             focus_production: focus_production(payload.get("focus_production"))?,
             focus_construction: focus_construction(payload.get("focus_construction"))?,
+            focus_designs: focus_designs(payload.get("focus_designs"))?,
             focus_doctrines: attached_lists(
                 payload.get("focus_doctrines"),
                 PlanFieldsError::DoctrinesNotAnObject,
@@ -200,6 +221,7 @@ impl PlanFields {
             technology_designers: BTreeMap::new(),
             focus_production: BTreeMap::new(),
             focus_construction: BTreeMap::new(),
+            focus_designs: BTreeMap::new(),
             focus_doctrines: BTreeMap::new(),
             focus_events: BTreeMap::new(),
             event_options: BTreeMap::new(),

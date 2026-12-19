@@ -6,7 +6,9 @@ use axum::http::header::{CONTENT_DISPOSITION, CONTENT_TYPE};
 use axum::response::{IntoResponse, Response};
 use serde_json::{Value, json};
 
-use crate::domain::{Catalogs, Plan, PlanFields, PlanFile, plan_text, posted_name, read_plan_file};
+use crate::domain::{
+    Catalogs, Plan, PlanFields, PlanFile, design_of, plan_text, posted_name, read_plan_file,
+};
 use crate::error::AppError;
 use crate::service::PlanDownload;
 use crate::web::api_error::ApiError;
@@ -87,6 +89,7 @@ fn saved_fields(plan: Plan) -> (String, PlanFields) {
         technology_designers: plan.technology_designers,
         focus_production: plan.focus_production,
         focus_construction: plan.focus_construction,
+        focus_designs: plan.focus_designs,
         focus_doctrines: plan.focus_doctrines,
         focus_events: plan.focus_events,
         event_options: plan.event_options,
@@ -100,8 +103,8 @@ fn saved_fields(plan: Plan) -> (String, PlanFields) {
 /// catalog does not have, handed back with the rest rather than dropped, so that a plan from a
 /// fuller catalog says what is missing instead of quietly coming up short.
 /// `unknown_technologies`, `unknown_staff`, `unknown_equipment`, `unknown_buildings`,
-/// `unknown_states`, `unknown_doctrines` and `unknown_events` do the same for the other
-/// catalogs.
+/// `unknown_states`, `unknown_doctrines`, `unknown_events` and `unknown_modules` (the tank
+/// chassis and modules of its designs) do the same for the other catalogs.
 ///
 /// # Errors
 /// Answers 400 when the body is not one of our plan files or holds no valid plan.
@@ -136,6 +139,7 @@ fn imported(plan: &Value, fields: PlanFields, catalogs: &Catalogs) -> Value {
         "technology_designers": fields.technology_designers,
         "focus_production": fields.focus_production,
         "focus_construction": fields.focus_construction,
+        "focus_designs": fields.focus_designs,
         "focus_doctrines": fields.focus_doctrines,
         "focus_events": fields.focus_events,
         "event_options": fields.event_options,
@@ -162,12 +166,21 @@ fn unknown_ids(fields: &PlanFields, catalogs: &Catalogs) -> Value {
         .flatten()
         .filter(|staff_id| !catalogs.staff.contains(staff_id))
         .collect();
+    let designs = || fields.focus_designs.values().flatten();
     let unknown_equipment: Vec<&String> = fields
         .focus_production
         .values()
         .flatten()
         .map(|line| &line.equipment)
-        .filter(|equipment_id| !catalogs.equipment.contains(equipment_id))
+        .filter(|equipment_id| match design_of(equipment_id) {
+            Some(design_id) => !designs().any(|design| design.design == design_id),
+            None => !catalogs.equipment.contains(equipment_id),
+        })
+        .collect();
+    let designer = &catalogs.tank_designer;
+    let unknown_modules: Vec<&String> = designs()
+        .flat_map(|design| std::iter::once(&design.chassis).chain(design.modules.values()))
+        .filter(|id| designer.chassis(id).is_none() && designer.module(id).is_none())
         .collect();
     let projects = || fields.focus_construction.values().flatten();
     let unknown_buildings: Vec<&String> = projects()
@@ -199,6 +212,7 @@ fn unknown_ids(fields: &PlanFields, catalogs: &Catalogs) -> Value {
         "unknown_states": unknown_states,
         "unknown_doctrines": unknown_doctrines,
         "unknown_events": unknown_events,
+        "unknown_modules": unknown_modules,
     })
 }
 

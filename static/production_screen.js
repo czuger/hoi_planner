@@ -5,7 +5,8 @@
  * written on the screen's focus, through `model.set` and friends, which call `ctx.edited`; the
  * redraw that follows comes back through `render`. Adding an item, or switching a line to
  * another, picks from the item list drawn in the dialog (`#prod-list`), which only offers what
- * the tab's research areas unlock.
+ * the tab's research areas unlock, and in the Blindés tab the plan's tank designs made by then,
+ * which the tab lists above its lines (`ctx.designs`, the design screen opening over this one).
  */
 
 window.Planner.productionScreen = function (ctx, model) {
@@ -95,7 +96,7 @@ window.Planner.productionScreen = function (ctx, model) {
   function card(entry, researched) {
     var now = entry.now;
     var item = model.itemOf(now.equipment);
-    var reasons = [model.itemWhy(item, researched), designers.why(designers.of(now.designer), focusId)]
+    var reasons = [model.itemWhy(item, researched, focusId), designers.why(designers.of(now.designer), focusId)]
       .filter(Boolean).join(". ");
     var scale = scaleOf(now.line, now.factories, item.naval);
     var action = entry.born === focusId
@@ -174,12 +175,61 @@ window.Planner.productionScreen = function (ctx, model) {
     var mine = walk.lines.filter(function (e) { return tabOf(model.itemOf(e.now.equipment)) === tab; });
     var gone = walk.stopped.filter(function (e) { return tabOf(model.itemOf(e.before.equipment)) === tab; });
     linesEl.innerHTML =
+      (tab === "armor" ? designStrip() : "") +
       (mine.length ? "" : '<div class="ps-empty">Aucune ligne de production à cette date.</div>') +
       mine.map(function (entry) { return card(entry, researched); }).join("") +
       '<button class="ps-add" data-act="add">+ Ajouter une production</button>' +
       (gone.length ? '<div class="ps-section">Arrêtées à cette date</div>' + gone.map(stoppedCard).join("") : "");
 
     renderPicker(researched);
+  }
+
+  /* The plan's tank designs, as the Blindés tab lists them above its lines: those made on this
+     focus or an earlier one, then, faded, those made later. */
+  function designStrip() {
+    var plan = ctx.state.plan;
+    var at = plan.indexOf(focusId);
+    var chips = ctx.designs.all().map(function (entry) {
+      var design = entry.design;
+      var line = plan.indexOf(entry.focusId);
+      var why = ctx.designs.reasons(design, entry.focusId).join(". ");
+      var chassis = ctx.designs.chassisOf(design);
+      var when = entry.focusId === focusId ? "faite ici" : "ligne " + (line + 1);
+      return '<button class="tk-chip' + (entry.focusId === focusId ? " here" : "") + (line > at ? " later" : "") +
+        (why ? " broken" : "") + '" data-act="design" data-design="' + esc(design.design) + '" title="' +
+        esc(ctx.designs.nameOf(design) + " — " + chassis.name + " · coût " + ctx.designs.costText(design) +
+          (why ? "\n⚠ " + why : "") + "\n(cliquer pour ouvrir)") + '">' +
+        (chassis.icon ? '<img src="' + esc(chassis.icon) + '" alt="" loading="lazy">' : '<span class="noicon"></span>') +
+        '<span class="nm">' + esc(ctx.designs.nameOf(design)) + "</span>" +
+        '<span class="sub">' + esc(when) + " · " + esc(ctx.designs.costText(design)) + "</span>" +
+        (why ? '<span class="warn">⚠</span>' : "") + "</button>";
+    }).join("");
+    return '<div class="tk-strip"><span class="ps-section">Conceptions</span>' + chips +
+      '<button class="tk-new" data-act="new-design" title="Concevoir un char sur ce focus">+ Nouvelle conception</button></div>';
+  }
+
+  /* The designs a line can be switched to or started on: made on this focus or an earlier one. */
+  function renderDesignRows(current) {
+    var box = $("#prod-designs");
+    var plan = ctx.state.plan;
+    var at = plan.indexOf(focusId);
+    var q = $("#prod-q").value.trim().toLowerCase();
+    var rows = tab !== "armor" ? [] : ctx.designs.all().filter(function (entry) {
+      var name = ctx.designs.nameOf(entry.design);
+      return plan.indexOf(entry.focusId) <= at && (!q || name.toLowerCase().indexOf(q) !== -1) &&
+        !(current && current.equipment === "design:" + entry.design.design);
+    }).map(function (entry) {
+      var design = entry.design;
+      var chassis = ctx.designs.chassisOf(design);
+      return '<div class="row" data-id="design:' + esc(design.design) + '" title="' +
+        esc(ctx.designs.nameOf(design) + " — " + chassis.name) + '">' +
+        (chassis.icon ? '<img src="' + esc(chassis.icon) + '" alt="" loading="lazy">' : '<span class="noicon"></span>') +
+        '<span class="nm">' + esc(ctx.designs.nameOf(design)) + "</span>" +
+        '<span class="facts">coût ' + esc(ctx.designs.costText(design)) + "</span>" +
+        '<span class="add">' + (current ? "⇄" : "+") + "</span></div>";
+    });
+    box.innerHTML = rows.length ? '<div class="domain">Conceptions du plan</div>' + rows.join("") : "";
+    box.classList.toggle("hidden", !rows.length);
   }
 
   /* The item list, kept to the tab's research areas. */
@@ -195,7 +245,7 @@ window.Planner.productionScreen = function (ctx, model) {
 
     listEl.querySelectorAll(".row").forEach(function (row) {
       var item = model.catalog[row.dataset.id];
-      var reason = model.itemWhy(item, researched);
+      var reason = model.itemWhy(item, researched, focusId);
       var match = tabOf(item) === tab &&
                   (!q || row.dataset.name.indexOf(q) !== -1) &&
                   !(onlyReady && reason) &&
@@ -214,6 +264,7 @@ window.Planner.productionScreen = function (ctx, model) {
       else if (!el.classList.contains("hidden")) used = true;
     });
     close();
+    renderDesignRows(current);
   }
 
   function lineNow(lineId) {
@@ -259,6 +310,8 @@ window.Planner.productionScreen = function (ctx, model) {
       $("#prod-q").focus();
       return;
     }
+    if (button.dataset.act === "design") { ctx.designs.open(button.dataset.design); return; }
+    if (button.dataset.act === "new-design") { ctx.designs.create(focusId); return; }
     var cardEl = button.closest(".ps-card");
     if (!cardEl) return;
     var lineId = cardEl.dataset.line;
@@ -292,7 +345,7 @@ window.Planner.productionScreen = function (ctx, model) {
     if (n >= 1) model.set(focusId, lineId, { factories: n }); else renderScreen();
   });
 
-  listEl.addEventListener("click", function (e) {
+  function pickItem(e) {
     var row = e.target.closest(".row");
     if (!row || !picking) return;
     if (picking.line) {
@@ -302,7 +355,9 @@ window.Planner.productionScreen = function (ctx, model) {
     }
     picking = null;
     renderScreen();
-  });
+  }
+  listEl.addEventListener("click", pickItem);
+  $("#prod-designs").addEventListener("click", pickItem);
 
   dialog.querySelectorAll(".ps-tab").forEach(function (button) {
     button.addEventListener("click", function () {

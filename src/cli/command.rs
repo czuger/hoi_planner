@@ -1,6 +1,6 @@
 use crate::error::AppError;
 
-const USAGE: &str = "Usage : hoi4_planner [serve | healthcheck | parse-focuses | parse-technologies | parse-politics | parse-doctrines | parse-events | parse-construction]";
+const USAGE: &str = "Usage : hoi4_planner [serve | healthcheck | parse-focuses | parse-technologies | parse-politics | parse-doctrines | parse-events | parse-construction | parse-designers]";
 
 /// What one run of the binary is asked to do.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -21,6 +21,9 @@ pub enum Command {
     ParseEvents,
     /// Reads `data/construction/*.html` into `data/buildings.json` and `data/states.json`.
     ParseConstruction,
+    /// Reads `data/designers/*.html` into `data/tank_designer.json`, against
+    /// `data/technologies.json`.
+    ParseDesigners,
 }
 
 impl Command {
@@ -46,6 +49,7 @@ impl Command {
             "parse-doctrines" => Ok(Command::ParseDoctrines),
             "parse-events" => Ok(Command::ParseEvents),
             "parse-construction" => Ok(Command::ParseConstruction),
+            "parse-designers" => Ok(Command::ParseDesigners),
             _ => Err(usage()),
         }
     }
@@ -85,6 +89,10 @@ mod tests {
         assert_eq!(
             parse(&["parse-construction"]).unwrap(),
             Command::ParseConstruction
+        );
+        assert_eq!(
+            parse(&["parse-designers"]).unwrap(),
+            Command::ParseDesigners
         );
     }
 

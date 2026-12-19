@@ -28,3 +28,6 @@ pub const MAX_PROJECT_FACTORIES: i64 = 15;
 
 /// The most levels one construction project queues, which is a factory's most per state.
 pub const MAX_PROJECT_LEVELS: i64 = 20;
+
+/// The highest level a tank design's engine or armor is upgraded to.
+pub const MAX_UPGRADE_LEVEL: i64 = 20;

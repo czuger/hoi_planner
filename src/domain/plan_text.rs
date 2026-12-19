@@ -1,8 +1,8 @@
 use chrono::{Datelike, NaiveDate};
 
 use crate::domain::{
-    EchoChange, EchoConstruction, EchoDoctrine, EchoEvent, EchoProduction, EchoRow, EventKind,
-    PlanFile, parse_start,
+    EchoChange, EchoConstruction, EchoDesign, EchoDoctrine, EchoEvent, EchoProduction, EchoRow,
+    EventKind, PlanFile, parse_start,
 };
 
 /// The months as the page writes them (`months` in `static/common.js`).
@@ -57,6 +57,7 @@ fn focus_block(row: &EchoRow, days_per_focus: i64) -> String {
         .iter()
         .map(|member| format!("{} ({})", member.name, member.post))
         .collect();
+    let designs: Vec<String> = row.designs.iter().map(design).collect();
     let production: Vec<String> = row.production.iter().map(production_line).collect();
     let construction: Vec<String> = row.construction.iter().map(project).collect();
     let doctrines: Vec<String> = row.doctrines.iter().map(doctrine).collect();
@@ -67,6 +68,7 @@ fn focus_block(row: &EchoRow, days_per_focus: i64) -> String {
     for (label, items) in [
         ("Technologies", technologies.join(", ")),
         ("État-major", staff.join(", ")),
+        ("Conceptions", designs.join(" ; ")),
         ("Production", production.join(", ")),
         ("Construction", construction.join(", ")),
         ("Doctrines", doctrines.join(", ")),
@@ -79,6 +81,24 @@ fn focus_block(row: &EchoRow, days_per_focus: i64) -> String {
         }
     }
     block
+}
+
+/// A tank design: `Panzer III (Basic Medium Tank Chassis : Gasoline Engine, Basic Radio,
+/// moteur +3) · coût 6.05`.
+fn design(design: &EchoDesign) -> String {
+    let mut parts = design.modules.clone();
+    if design.engine_level > 0 {
+        parts.push(format!("moteur +{}", design.engine_level));
+    }
+    if design.armor_level > 0 {
+        parts.push(format!("blindage +{}", design.armor_level));
+    }
+    let what = if parts.is_empty() {
+        design.chassis.clone()
+    } else {
+        format!("{} : {}", design.chassis, parts.join(", "))
+    };
+    format!("{} ({what}) · coût {}", design.name, design.cost)
 }
 
 /// What a focus does to a production line: `10 usines · Weapons I (Rheinmetall)` when it
@@ -427,6 +447,7 @@ mod tests {
             events: events(),
             buildings: buildings(),
             states: states(),
+            tank_designer: Default::default(),
         };
         plan_text(&PlanFile::new(
             name.map(ToString::to_string),

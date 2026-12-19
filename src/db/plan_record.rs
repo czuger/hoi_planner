@@ -16,7 +16,7 @@ macro_rules! columns {
     () => {
         "slug, name, focus_ids, start_date, days_per_focus, focus_days, focus_technologies, \
          focus_staff, focus_comments, technology_designers, focus_production, focus_construction, \
-         focus_doctrines, focus_events, event_options, created_at, updated_at"
+         focus_designs, focus_doctrines, focus_events, event_options, created_at, updated_at"
     };
 }
 
@@ -35,6 +35,7 @@ struct PlanRow {
     technology_designers: String,
     focus_production: String,
     focus_construction: String,
+    focus_designs: String,
     focus_doctrines: String,
     focus_events: String,
     event_options: String,
@@ -93,7 +94,7 @@ impl PlanRecord {
     /// `focus_days` is trimmed to the order being stored: a focus dragged out of the plan
     /// takes its term with it, rather than leaving a mark nothing on the page can see or clear.
     /// `focus_technologies`, `focus_staff`, `focus_comments`, `focus_production`,
-    /// `focus_construction`, `focus_doctrines` and `focus_events` are trimmed the same way, as what a focus carries
+    /// `focus_construction`, `focus_designs`, `focus_doctrines` and `focus_events` are trimmed the same way, as what a focus carries
     /// has no date without it, and a comment no line to sit on.
     /// A technology keeps its designer, and an event its option, only while it is still in the
     /// plan.
@@ -136,7 +137,7 @@ impl PlanRecord {
 const UPSERT: &str = concat!(
     "INSERT INTO plans (",
     columns!(),
-    ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
      ON CONFLICT (slug) DO UPDATE SET
          name = excluded.name,
          focus_ids = excluded.focus_ids,
@@ -149,6 +150,7 @@ const UPSERT: &str = concat!(
          technology_designers = excluded.technology_designers,
          focus_production = excluded.focus_production,
          focus_construction = excluded.focus_construction,
+         focus_designs = excluded.focus_designs,
          focus_doctrines = excluded.focus_doctrines,
          focus_events = excluded.focus_events,
          event_options = excluded.event_options,
@@ -159,7 +161,7 @@ const UPSERT: &str = concat!(
 
 /// The maps of a plan, trimmed to its order, as JSON in the order `UPSERT` binds them: from
 /// `focus_days` to `event_options`.
-fn trimmed_columns(fields: &PlanFields) -> Result<[String; 10], AppError> {
+fn trimmed_columns(fields: &PlanFields) -> Result<[String; 11], AppError> {
     let order = &fields.focus_ids;
     let focus_days: BTreeMap<&String, i64> = fields
         .focus_days
@@ -180,6 +182,7 @@ fn trimmed_columns(fields: &PlanFields) -> Result<[String; 10], AppError> {
         ))?,
         to_json(&attached_to_order(&fields.focus_production, order))?,
         to_json(&attached_to_order(&fields.focus_construction, order))?,
+        to_json(&attached_to_order(&fields.focus_designs, order))?,
         to_json(&attached_to_order(&fields.focus_doctrines, order))?,
         to_json(&focus_events)?,
         to_json(&tags_in_plan(&fields.event_options, &focus_events))?,
@@ -239,6 +242,7 @@ fn into_plan(row: PlanRow) -> Result<Plan, AppError> {
         technology_designers: from_json(&row.technology_designers)?,
         focus_production,
         focus_construction: from_json(&row.focus_construction)?,
+        focus_designs: from_json(&row.focus_designs)?,
         focus_doctrines: from_json(&row.focus_doctrines)?,
         focus_events: from_json(&row.focus_events)?,
         event_options: from_json(&row.event_options)?,

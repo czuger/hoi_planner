@@ -2,7 +2,7 @@ use serde::de::DeserializeOwned;
 
 use crate::domain::{
     BuildingCatalog, Catalog, Catalogs, DoctrineCatalog, EquipmentCatalog, GameEventCatalog,
-    GermanStateCatalog, StaffCatalog, TechnologyCatalog,
+    GermanStateCatalog, StaffCatalog, TankDesigner, TechnologyCatalog,
 };
 use crate::error::AppError;
 
@@ -63,12 +63,26 @@ const BUNDLED_STATES: BundledCatalog = BundledCatalog {
     text: include_str!("../../data/states.json"),
 };
 
+/// The tank designer, `data/tank_designer.json`.
+const BUNDLED_TANK_DESIGNER: BundledCatalog = BundledCatalog {
+    file: "tank_designer.json",
+    text: include_str!("../../data/tank_designer.json"),
+};
+
 impl BundledCatalog {
     /// Reads the entries of the catalog.
     ///
     /// # Errors
     /// Fails when the compiled-in JSON is not a list of `T`.
     fn entries<T: DeserializeOwned>(&self) -> Result<Vec<T>, AppError> {
+        self.document()
+    }
+
+    /// Reads the catalog as one document.
+    ///
+    /// # Errors
+    /// Fails when the compiled-in JSON is not a `T`.
+    fn document<T: DeserializeOwned>(&self) -> Result<T, AppError> {
         serde_json::from_str(self.text).map_err(|source| AppError::InvalidCatalogFile {
             path: format!("{} (intégré au binaire)", self.file),
             source,
@@ -90,7 +104,14 @@ pub fn bundled_catalogs() -> Result<Catalogs, AppError> {
         events: GameEventCatalog::new(BUNDLED_EVENTS.entries()?),
         buildings: BuildingCatalog::new(BUNDLED_BUILDINGS.entries()?),
         states: GermanStateCatalog::new(BUNDLED_STATES.entries()?),
+        tank_designer: tank_designer()?,
     })
+}
+
+/// The tank designer, its lookups built.
+fn tank_designer() -> Result<TankDesigner, AppError> {
+    let read: TankDesigner = BUNDLED_TANK_DESIGNER.document()?;
+    Ok(TankDesigner::new(read.chassis, read.modules, read.upgrades))
 }
 
 #[cfg(test)]
@@ -108,6 +129,8 @@ mod tests {
         assert!(catalogs.events.len() > 150);
         assert!(catalogs.buildings.len() > 10);
         assert!(catalogs.states.len() > 20);
+        assert!(catalogs.tank_designer.chassis.len() > 10);
+        assert!(catalogs.tank_designer.modules.len() > 50);
     }
 
     #[test]

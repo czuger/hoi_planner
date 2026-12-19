@@ -46,6 +46,7 @@
     commentText: {},    // comment id -> text
     production: {},     // focus id -> [{line, equipment, factories, designer}], what it changes
     construction: {},   // focus id -> [{project, building, state, levels, factories}], what it changes
+    designs: {},        // focus id -> [{design, name, chassis, modules, engine_level, armor_level}]
     doctrines: {},      // focus id -> doctrine ids
     events: {},         // focus id -> event and decision ids
     eventOptions: {}    // event id -> the place, from 0, of the option it is meant to take
@@ -233,6 +234,7 @@
     var techs = techPane.render();
     var hired = staffPane.render();
     var made = productionPane.render();
+    designPane.render();
     var built = constructionPane.render();
     var doctrines = doctrinePane.render();
     var happenings = eventPane.render();
@@ -271,6 +273,7 @@
     state.staff = withoutDesigners(stored.focus_staff || {});
     state.designers = stored.technology_designers || {};
     commentPane.load(stored.focus_comments || {});
+    designPane.load(stored.focus_designs || {});
     productionPane.load(stored.focus_production || {});
     constructionPane.load(stored.focus_construction || {});
     state.doctrines = stored.focus_doctrines || {};
@@ -296,6 +299,7 @@
       technology_designers: state.designers,
       focus_production: productionPane.stored(),
       focus_construction: constructionPane.stored(),
+      focus_designs: designPane.stored(),
       focus_doctrines: state.doctrines,
       focus_events: state.events,
       event_options: state.eventOptions
@@ -320,6 +324,8 @@
   var techPane = Planner.technologyPane(ctx);
   ctx.technologies = techPane;
   var staffPane = Planner.staffPane(ctx);
+  var designPane = Planner.designPane(ctx);
+  ctx.designs = designPane;
   var productionPane = Planner.productionPane(ctx);
   var constructionPane = Planner.constructionPane(ctx);
   var doctrinePane = Planner.doctrinePane(ctx);
@@ -354,12 +360,14 @@
     var members = (state.staff[id] || []).length;
     var notes = (state.comments[id] || []).length;
     var made = productionPane.changesOn(id);
+    var designed = designPane.changesOn(id);
     var built = constructionPane.changesOn(id);
     var doctrines = (state.doctrines[id] || []).length;
     var happenings = (state.events[id] || []).length;
     if (techs) lost.push(techs + " technologie(s)");
     if (members) lost.push(members + " membre(s) de l'état-major");
     if (made) lost.push(made + " modification(s) de production");
+    if (designed) lost.push(designed + " conception(s) de char");
     if (built) lost.push(built + " modification(s) de construction");
     if (doctrines) lost.push(doctrines + " doctrine(s)");
     if (happenings) lost.push(happenings + " événement(s) ou décision(s)");
@@ -370,6 +378,7 @@
     delete state.comments[id];
     delete state.production[id];
     delete state.construction[id];
+    delete state.designs[id];
     delete state.doctrines[id];
     delete state.events[id];
     state.plan.splice(i, 1);
@@ -429,6 +438,7 @@
     state.commentText = {};
     state.production = {};
     state.construction = {};
+    state.designs = {};
     state.doctrines = {};
     state.events = {};
     state.eventOptions = {};
@@ -755,6 +765,7 @@
       var unknownStates = body.unknown_states || [];
       var unknownDoctrines = body.unknown_doctrines || [];
       var unknownEvents = body.unknown_events || [];
+      var unknownModules = body.unknown_modules || [];
       if (unknown.length) {
         say("Importé — " + unknown.length + " focus absent(s) de ce catalogue : " + names(unknown), false);
       } else if (unknownTechnologies.length) {
@@ -778,6 +789,9 @@
       } else if (unknownEvents.length) {
         say("Importé — " + unknownEvents.length + " événement(s) ou décision(s) absent(s) de ce catalogue : " +
             unknownEvents.join(", "), false);
+      } else if (unknownModules.length) {
+        say("Importé — " + unknownModules.length + " châssis ou module(s) de char absent(s) de ce catalogue : " +
+            unknownModules.join(", "), false);
       } else {
         say(state.plan.length + " focus importés. Enregistrez le plan pour le garder.", true);
       }

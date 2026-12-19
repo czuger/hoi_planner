@@ -7,7 +7,7 @@ use serde::Serialize;
 use crate::domain::{
     BuildingCatalog, Catalogs, ConstructionChange, DoctrineCatalog, EquipmentCatalog, EventKind,
     GameEventCatalog, GermanStateCatalog, PlanFields, ProductionChange, ScheduleRow, StaffCatalog,
-    TechnologyCatalog,
+    TankDesign, TankDesigner, TechnologyCatalog, design_of,
 };
 
 /// One focus as the file spells it out for whoever opens it.
@@ -32,6 +32,9 @@ pub struct EchoRow {
     /// The comments written on its line.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub comments: Vec<String>,
+    /// The tank designs made on it.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub designs: Vec<EchoDesign>,
     /// What it does to the production lines: those it starts, changes or stops.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub production: Vec<EchoProduction>,
@@ -67,7 +70,12 @@ impl EchoRow {
             ),
             staff: echo_staff(fields.focus_staff.get(id), &catalogs.staff),
             comments: fields.focus_comments.get(id).cloned().unwrap_or_default(),
-            production: echo_production(production, &catalogs.equipment, &catalogs.staff),
+            designs: echo_designs(fields.focus_designs.get(id), &catalogs.tank_designer),
+            production: echo_production(
+                production,
+                &ItemNames::new(fields, catalogs),
+                &catalogs.staff,
+            ),
             construction: echo_construction(construction, &catalogs.buildings, &catalogs.states),
             doctrines: echo_doctrines(fields.focus_doctrines.get(id), &catalogs.doctrines),
             events: echo_events(
@@ -82,6 +90,33 @@ impl EchoRow {
             completes_on: row.completes_on,
         }
     }
+}
+
+/// One tank design as the file spells it out next to the focus it is made on.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct EchoDesign {
+    /// The design's id in the plan, which a production line names as `design:<id>`.
+    pub design: String,
+    /// The name given to it, or its chassis's when it has none.
+    pub name: String,
+    /// The chassis's id.
+    pub chassis_id: String,
+    /// The chassis's name.
+    pub chassis: String,
+    /// The modules' names, in the order of the designer's slots.
+    pub modules: Vec<String>,
+    /// The engine's upgrade level.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub engine_level: i64,
+    /// The armor's upgrade level.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub armor_level: i64,
+    /// Its production cost, to two decimals.
+    pub cost: String,
+}
+
+fn is_zero(level: &i64) -> bool {
+    *level == 0
 }
 
 /// One doctrine as the file spells it out next to its focus.
@@ -273,18 +308,102 @@ fn echo_technologies(
         .collect()
 }
 
+/// A focus's tank designs by name, with what they cost; a chassis or module the designer has
+/// lost is named from its id.
+fn echo_designs(attached: Option<&Vec<TankDesign>>, designer: &TankDesigner) -> Vec<EchoDesign> {
+    attached
+        .into_iter()
+        .flatten()
+        .map(|design| {
+            let chassis = designer
+                .chassis(&design.chassis)
+                .map_or_else(|| design.chassis.replace('_', " "), |c| c.name.clone());
+            EchoDesign {
+                design: design.design.clone(),
+                name: design_name(design, &chassis),
+                modules: crate::domain::DESIGN_SLOTS
+                    .iter()
+                    .filter_map(|slot| design.modules.get(*slot))
+                    .map(|id| {
+                        designer
+                            .module(id)
+                            .map_or_else(|| id.replace('_', " "), |m| m.name.clone())
+                    })
+                    .collect(),
+                chassis,
+                chassis_id: design.chassis.clone(),
+                engine_level: design.engine_level,
+                armor_level: design.armor_level,
+                cost: format!("{:.2}", designer.cost(design)),
+            }
+        })
+        .collect()
+}
+
+fn design_name(design: &TankDesign, chassis: &str) -> String {
+    let name = design.name.trim();
+    if name.is_empty() {
+        chassis.to_string()
+    } else {
+        name.to_string()
+    }
+}
+
+/// What a production line can build, named: an item of the catalog, or a design of the plan.
+struct ItemNames<'a> {
+    equipment: &'a EquipmentCatalog,
+    designs: BTreeMap<&'a str, String>,
+}
+
+impl<'a> ItemNames<'a> {
+    fn new(fields: &'a PlanFields, catalogs: &'a Catalogs) -> ItemNames<'a> {
+        let designer = &catalogs.tank_designer;
+        let designs = fields
+            .focus_designs
+            .values()
+            .flatten()
+            .map(|design| {
+                let chassis = designer
+                    .chassis(&design.chassis)
+                    .map_or_else(|| design.chassis.replace('_', " "), |c| c.name.clone());
+                (design.design.as_str(), design_name(design, &chassis))
+            })
+            .collect();
+        ItemNames {
+            equipment: &catalogs.equipment,
+            designs,
+        }
+    }
+
+    /// The item's id, name and whether dockyards build it; none when nothing answers to it.
+    fn get(&self, id: &str) -> Option<(String, String, bool)> {
+        match design_of(id) {
+            Some(design) => Some((id.to_string(), self.designs.get(design)?.clone(), false)),
+            None => {
+                let item = self.equipment.get(id)?;
+                Some((item.id.clone(), item.name.clone(), item.naval))
+            }
+        }
+    }
+
+    fn name(&self, id: &str) -> String {
+        self.get(id)
+            .map_or_else(|| id.replace('_', " "), |(_, name, _)| name)
+    }
+}
+
 /// What a focus does to the production lines, by name, leaving out the lines whose item the
-/// catalog has lost.
+/// catalog, or the plan's designs, have lost.
 fn echo_production(
     changes: &[ProductionChange],
-    equipment: &EquipmentCatalog,
+    items: &ItemNames,
     staff: &StaffCatalog,
 ) -> Vec<EchoProduction> {
     let designer_name = |id: Option<&str>| Some(staff.get(id?)?.name.clone());
     changes
         .iter()
-        .filter_map(|change| Some((change, equipment.get(&change.now.equipment)?)))
-        .map(|(change, item)| {
+        .filter_map(|change| Some((change, items.get(&change.now.equipment)?)))
+        .map(|(change, (item_id, item_name, naval))| {
             let now = &change.now;
             let before = change.before.as_ref();
             let kind = change_kind(before.is_some(), change.stops());
@@ -292,14 +411,14 @@ fn echo_production(
             EchoProduction {
                 line: now.line.clone(),
                 change: kind,
-                id: item.id.clone(),
-                name: item.name.clone(),
+                id: item_id,
+                name: item_name,
                 factories: now.factories,
-                naval: item.naval,
+                naval,
                 designer: designer_name(now.designer.as_deref()),
                 name_before: before
                     .filter(|before| changed && before.equipment != now.equipment)
-                    .map(|before| item_name(&before.equipment, equipment)),
+                    .map(|before| items.name(&before.equipment)),
                 factories_before: before
                     .filter(|before| changed && before.factories != now.factories)
                     .map(|before| before.factories),
@@ -360,14 +479,6 @@ fn change_kind(was_running: bool, stops: bool) -> EchoChange {
         (true, true) => EchoChange::Stopped,
         (true, false) => EchoChange::Changed,
     }
-}
-
-/// An item's name, or its id spelled out when the catalog has lost it.
-fn item_name(id: &str, equipment: &EquipmentCatalog) -> String {
-    equipment
-        .get(id)
-        .map(|item| item.name.clone())
-        .unwrap_or_else(|| id.replace('_', " "))
 }
 
 /// A focus's staff by name and post, leaving out the ids the catalog has lost and the designers

@@ -18,6 +18,7 @@ mod staff_page;
 mod starting_research;
 mod starting_technologies;
 mod state_list;
+mod tank_designer_page;
 mod technology_page;
 pub(crate) mod text;
 
@@ -31,4 +32,5 @@ pub use staff_page::parse_staff;
 pub use starting_research::{StartingResearch, parse_starting_research};
 pub use starting_technologies::mark_starting;
 pub use state_list::parse_german_states;
+pub use tank_designer_page::{TankDesignerPage, parse_tank_designer};
 pub use technology_page::{TechnologyPageSource, parse_equipment_pages, parse_technology_pages};

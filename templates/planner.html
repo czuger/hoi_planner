@@ -310,6 +310,7 @@
         <label class="sub" title="Masquer ceux dont la technologie n'est ni acquise de base, ni planifiée à cette ligne ou avant">
           <input type="checkbox" id="prod-ready" checked> seulement les disponibles</label>
       </div>
+      <div class="list compact hidden" id="prod-designs"></div>
       <div class="list compact" id="prod-list">
         {% for row in equipment_rows %}
           {% if row.opens_domain %}
@@ -328,6 +329,32 @@
       </div>
     </aside>
   </div>
+</dialog>
+<dialog id="design-screen" class="screen" aria-labelledby="tk-title">
+  <div class="ps-head">
+    <img id="tk-icon" alt="" hidden>
+    <div class="ps-title"><strong id="tk-title">Conception de char</strong><span id="tk-date" class="sub"></span></div>
+    <span class="grow"></span>
+    <span id="tk-cost" class="ps-total"></span>
+    <button id="tk-close" title="Retour à la production (Échap)">✕</button>
+  </div>
+  <div class="ps-body">
+    <div class="tk-board" id="tk-board"></div>
+    <aside class="ps-picker hidden" id="tk-picker">
+      <div class="ps-picker-head">
+        <strong id="tk-picker-title"></strong>
+        <span class="grow"></span>
+        <button id="tk-picker-close" title="Fermer la liste (Échap)">✕</button>
+      </div>
+      <div class="toolbar">
+        <input type="search" id="tk-q" placeholder="Chercher un module…" autocomplete="off">
+        <label class="sub" title="Masquer les modules dont la technologie n'est ni acquise de base, ni planifiée à cette ligne ou avant">
+          <input type="checkbox" id="tk-ready" checked> seulement les disponibles</label>
+      </div>
+      <div class="list compact" id="tk-list"></div>
+    </aside>
+  </div>
+  <div id="tank-designer" data-designer="{{ tank_designer_json }}" hidden></div>
 </dialog>
 <dialog id="cons-screen" class="screen" aria-labelledby="cs-focus">
   <svg class="ps-symbols" aria-hidden="true">
@@ -399,6 +426,8 @@
 <script src="static/technologies.js"></script>
 <script src="static/staff_screen.js"></script>
 <script src="static/staff.js"></script>
+<script src="static/designs.js"></script>
+<script src="static/design_screen.js"></script>
 <script src="static/production_screen.js"></script>
 <script src="static/production.js"></script>
 <script src="static/construction_screen.js"></script>

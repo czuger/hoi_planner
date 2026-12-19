@@ -112,6 +112,11 @@ pub struct DataFiles {
     /// The states Germany owns at the start, parsed out of it, committed, which the binary
     /// compiles in.
     pub states_json: PathBuf,
+    /// The tank designer page, saved by hand.
+    pub tank_designer_page: PathBuf,
+    /// The chassis, modules and upgrades parsed out of it, committed, which the binary
+    /// compiles in.
+    pub tank_designer_json: PathBuf,
 }
 
 impl DataFiles {
@@ -154,6 +159,8 @@ impl DataFiles {
             buildings_json: data.join("buildings.json"),
             states_page: data.join("construction").join("List_of_states.html"),
             states_json: data.join("states.json"),
+            tank_designer_page: data.join("designers").join("Tank_designer.html"),
+            tank_designer_json: data.join("tank_designer.json"),
         }
     }
 }

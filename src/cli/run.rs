@@ -9,8 +9,8 @@ use crate::config::AppConfig;
 use crate::data_files::DataFiles;
 use crate::error::AppError;
 use crate::service::{
-    parse_construction, parse_doctrines, parse_events, parse_focuses, parse_politics,
-    parse_technologies,
+    parse_construction, parse_designers, parse_doctrines, parse_events, parse_focuses,
+    parse_politics, parse_technologies,
 };
 
 /// Runs what the command line asks, and turns a failure into a message and an exit code.
@@ -75,6 +75,19 @@ async fn dispatch(args: impl IntoIterator<Item = String>) -> Result<(), AppError
                 counts.states,
                 files.states_json.display()
             );
+            Ok(())
+        }
+        Command::ParseDesigners => {
+            let counts = parse_designers(&files)?;
+            println!(
+                "{} châssis et {} modules de char -> {}",
+                counts.chassis,
+                counts.modules,
+                files.tank_designer_json.display()
+            );
+            if !counts.unknown.is_empty() {
+                println!("Prérequis sans technologie : {}", counts.unknown.join(", "));
+            }
             Ok(())
         }
     }
